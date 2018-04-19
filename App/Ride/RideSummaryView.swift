@@ -190,6 +190,11 @@ protocol RideSummaryViewDelegate: class {
                 
                 rewardView.emoji = displaySafeEmoji
                 rewardView.body = descriptionText
+                
+                if let iconURLString = rewardDict["icon_url_string"] as? String {
+                    rewardView.iconURLString = iconURLString
+                }
+                
                 rewardViews.append(rewardView)
             }
         }

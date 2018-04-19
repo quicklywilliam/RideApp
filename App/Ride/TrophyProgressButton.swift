@@ -47,6 +47,12 @@ public protocol TrophyProgressButtonDelegate: class {
             return self.borderWidth * 1.5
         }
     }
+        
+    @IBInspectable var showsRewardsBorder: Bool = true {
+        didSet {
+            reloadCountProgressUI()
+        }
+    }
     
     @IBInspectable var showsCount: Bool = true {
         didSet {
@@ -162,7 +168,7 @@ public protocol TrophyProgressButtonDelegate: class {
         emojiProgressView.image = emojiSaturated
         emojiView.image = emojiDesaturated
         
-        if (self.trophyProgress?.reward != nil) {
+        if (self.showsRewardsBorder && self.trophyProgress?.reward != nil) {
             if self.borderLayer == nil {
                 let borderLayer = CAShapeLayer()
                 borderLayer.fillColor = UIColor.clear.cgColor

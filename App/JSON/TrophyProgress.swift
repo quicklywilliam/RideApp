@@ -19,6 +19,7 @@ public struct TrophyProgress {
     var body: String? = nil
     var moreInfoUrl: URL? = nil
     var iconURL: URL? = nil
+    var imageURL: URL? = nil
     var instructions: String? = nil
     var lastEarned: Date? = nil
     
@@ -42,8 +43,16 @@ public struct TrophyProgress {
             self.moreInfoUrl = URL(string: urlString)
         }
         
+        if let urlString = dictionary["image_url"].string {
+            self.imageURL = URL(string: urlString)
+        } else {
+            self.imageURL = nil
+        }
+        
         if let urlString = dictionary["icon_url"].string {
             self.iconURL = URL(string: urlString)
+        } else {
+            self.iconURL = nil
         }
         
         self.reward = TrophyReward(dictionary["reward"])

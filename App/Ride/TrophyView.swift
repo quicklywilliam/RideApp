@@ -7,6 +7,8 @@
 //
 
 import Foundation
+import Kingfisher
+
 
 @IBDesignable public class TrophyView : UIView {
     public var associatedObject: Any?
@@ -35,6 +37,12 @@ import Foundation
         }
     }
     
+    @IBInspectable var iconURLString: String? = nil {
+        didSet {
+            reloadUI()
+        }
+    }
+    
     @IBInspectable var body: String = "" {
         didSet {
             reloadUI()
@@ -47,6 +55,7 @@ import Foundation
         }
     }
     
+    private var iconImageView: UIImageView!
     private var emojiLabel: UILabel!
     private var bodyLabel: UILabel!
     
@@ -69,6 +78,15 @@ import Foundation
     }
     
     func reloadUI() {
+        if let iconURLString = iconURLString, let iconURL = URL(string: iconURLString) {
+            self.iconImageView.kf.setImage(with: iconURL)
+            self.iconImageView.isHidden = false
+            emojiLabel.isHidden = true
+        } else {
+            emojiLabel.isHidden = false
+            iconImageView.isHidden = true
+        }
+        
         emojiLabel.text = emoji
         bodyLabel.text = body
         
@@ -130,6 +148,14 @@ import Foundation
         emojiLabel.translatesAutoresizingMaskIntoConstraints = false
         self.addSubview(emojiLabel)
         
+        iconImageView = UIImageView()
+        iconImageView.backgroundColor = UIColor.clear
+        iconImageView.clipsToBounds = false
+        iconImageView.contentMode = .scaleAspectFit
+        iconImageView.translatesAutoresizingMaskIntoConstraints = false
+        iconImageView.isHidden = true
+        self.addSubview(iconImageView)
+        
         bodyLabel = UILabel()
         bodyLabel.backgroundColor = UIColor.clear
         bodyLabel.lineBreakMode = .byWordWrapping
@@ -156,6 +182,13 @@ import Foundation
         
         let widthConstraints = NSLayoutConstraint.constraints(withVisualFormat: String(format:"H:|-[emojiLabel(%f)]-12-[bodyLabel]|", self.emojiFont.pointSize*1.1), options: [.alignAllCenterY], metrics: nil, views: ["emojiLabel": emojiLabel, "bodyLabel": bodyLabel])
         currentConstraints.append(contentsOf: widthConstraints)
+        
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.height, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.width, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.top, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.bottom, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant: 0))
         
         var heightConstraints = NSLayoutConstraint.constraints(withVisualFormat: "V:|-4-[bodyLabel(>=emojiLabel)]-4-|", options: [], metrics: nil, views: ["emojiLabel": emojiLabel, "bodyLabel": bodyLabel])
         if (drawsDottedOutline) {

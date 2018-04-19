@@ -49,6 +49,7 @@
 		0BBCC5AB5665CDE692F5D418EB18142C /* FBSDKGameRequestDialog.m in Sources */ = {isa = PBXBuildFile; fileRef = 81B59A75E8C01331DB207C4B24EA58E1 /* FBSDKGameRequestDialog.m */; };
 		0CAE153A9D8DFCDA9CD8050A0191F859 /* Eureka.bundle in Resources */ = {isa = PBXBuildFile; fileRef = BA937266B1DB7EB02AB3BC5427452614 /* Eureka.bundle */; };
 		0CC0EB95B6885B065161D63962F698B1 /* BFCancellationToken.h in Headers */ = {isa = PBXBuildFile; fileRef = 1EF62B5B061DAAF3834EBDE758995346 /* BFCancellationToken.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0CCC5A6293655E2840B879CD7E0E03FF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A4F7813571E1A42E269ECA14AF60553B /* Foundation.framework */; };
 		0D5AC78738C16CA085D91A89EC7E858F /* successIconSubtle@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8F15924E3950907C5E353543CF78EE96 /* successIconSubtle@3x.png */; };
 		0D84DD22010AE944B003B98138ED8BAE /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E292E6488D91392B159A8D861372BBF3 /* UIKit.framework */; };
 		0E355ECD7F3B594BB1F160F5815E42F6 /* TakeoverNotificationViewController~iphonelandscape.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0BB958D43C77808D40FA78D2FCE2EC5F /* TakeoverNotificationViewController~iphonelandscape.xib */; };
@@ -60,7 +61,6 @@
 		0F8D46B68AC42BADE9D9B28C546F769E /* LegendRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E463D96721C78B040D80D1E6EE7F2E /* LegendRenderer.swift */; };
 		0F91DA4887ED7547B48D7E6B13EC3215 /* ChevronUpShapeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00EC1E2DAA0B9B08758FDF87208659F5 /* ChevronUpShapeRenderer.swift */; };
 		0FB6434BA8491ED55C8499B3B360DE5E /* FBSDKAppEventsUtility.m in Sources */ = {isa = PBXBuildFile; fileRef = 12DC9CB72CE3FA0FDD768FE539FFC6C2 /* FBSDKAppEventsUtility.m */; };
-		0FCD2AAAE74EBEBF591CAF8520D28C11 /* Pods-Ride Report Notification Content-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 702835BA7C3C780752381FBAEA4CE7C8 /* Pods-Ride Report Notification Content-dummy.m */; };
 		0FD11274BC7D17C1FDEABC3A3F82C575 /* ChartDataEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE1024CC40D6D43E50D4BE98E0C31E5 /* ChartDataEntry.swift */; };
 		104F7504309459681FFD96618516291F /* FBSDKCloseIcon.m in Sources */ = {isa = PBXBuildFile; fileRef = 90B07D90232BDCCDDD24D46BCF34FB82 /* FBSDKCloseIcon.m */; };
 		10839BE4DCA013D0D5E6DDAAD1B38463 /* BFTaskCompletionSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 59DA61EE3C3AF5B9C06FC668984FE5ED /* BFTaskCompletionSource.m */; };
@@ -99,7 +99,6 @@
 		1DCAF25D84E53829BB1D6F6EE11FE6D1 /* ObjectIdentityProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCE501BE996072110EA8EB56D10EF3E /* ObjectIdentityProvider.swift */; };
 		1E0C1C24BB58DC9EAE01F0AC167FD4D2 /* FBSDKProfilePictureView.h in Headers */ = {isa = PBXBuildFile; fileRef = 6BBFC927808C58240DF12BD15CF1FE46 /* FBSDKProfilePictureView.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1E157747466C9ADBF7A5E2F6D04088E7 /* FBSDKErrorRecoveryConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 78BD8925106FE068B52FF060F00DA459 /* FBSDKErrorRecoveryConfiguration.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		1E2839B4E8C504CF4CCFB4B3FC5FCB6E /* Pods-Ride Report Notification Content-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = CC2719BF5C80BBD79E8143D17202FF87 /* Pods-Ride Report Notification Content-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1E3A45D61C5E3CC212438D03B0A4C763 /* FBSDKShareMessengerGenericTemplateElement.m in Sources */ = {isa = PBXBuildFile; fileRef = E49129B99357B689348AC461BCDEA1FF /* FBSDKShareMessengerGenericTemplateElement.m */; };
 		1E4802C2A7E18B695584677DD121EEA8 /* FBSDKAppInviteDialog.h in Headers */ = {isa = PBXBuildFile; fileRef = A82842D683E18104EFC9EC1B71C299C8 /* FBSDKAppInviteDialog.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		1E5C8608F006FA46CEF5F15BBB1D8813 /* CheckRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA227BD0C89E931D0BE48D8137E0914 /* CheckRow.swift */; };
@@ -117,6 +116,7 @@
 		238C9CC2D949C584DE7E086BFF4CABC8 /* FBSDKBridgeAPICrypto.m in Sources */ = {isa = PBXBuildFile; fileRef = 678DB211CF2C48D24B96AA665A1BBC73 /* FBSDKBridgeAPICrypto.m */; };
 		23FCB0E765777806157BACA1FACD6939 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A4F7813571E1A42E269ECA14AF60553B /* Foundation.framework */; };
 		240EEC1DCCF3B9666D8BD9FDEE5F178C /* ChartViewBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4ACC18363B8DC31D3730A239547803 /* ChartViewBase.swift */; };
+		24155E7AE16873D825202C86F20282A0 /* Pods-Ride Report Notification Content-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 702835BA7C3C780752381FBAEA4CE7C8 /* Pods-Ride Report Notification Content-dummy.m */; };
 		2429D5C143D7F35D89795E1F2B3BC3E8 /* FBSDKGraphRequest+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 9084031BA730EE93779C8CCF371E3E31 /* FBSDKGraphRequest+Internal.h */; settings = {ATTRIBUTES = (Project, ); }; };
 		2433C1EF0CA19F668278082E1927892B /* FBSDKCoreKit-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = AF10570E31F1303F9CB0E6D7B705A34B /* FBSDKCoreKit-dummy.m */; };
 		2466FAC480C5E01D07EBBEF6CB53265F /* Weak.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E5565665C7B9AF08FF8AAD949E5EBA /* Weak.swift */; };
@@ -481,10 +481,10 @@
 		8D659D019E3980DE8F3D0E4BC839DE30 /* URL+OAuthSwift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC024CF1718BAC5C7BA0CEFE6399001 /* URL+OAuthSwift.swift */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		8DA7E6883118CB3C8132B64D3D43AE0B /* Resource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A66E08CAF951A36F93C659243DAB9BC /* Resource.swift */; };
 		8DD5ADE2DD9ED7E6707B6AABABA74896 /* FBSDKImageDownloader.m in Sources */ = {isa = PBXBuildFile; fileRef = 100AA573DF5BAC29FE68D6D890E33DEB /* FBSDKImageDownloader.m */; };
+		8E04B2C71E0E5CC83FF61DE20E0F16F8 /* Pods-Ride Report Notification Content-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = CC2719BF5C80BBD79E8143D17202FF87 /* Pods-Ride Report Notification Content-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		8E857F3169477E2A06BBDF8EC450E5D6 /* FBSDKHashtag.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A1B71FDBC5E1917BB972A6EB90590FC /* FBSDKHashtag.m */; };
 		8EB02CA4DBBB1C27C55389D38AD6D5BE /* ChartDataRendererBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6EDFA2ACEE556BC37EFE5AFF5FE0538 /* ChartDataRendererBase.swift */; };
 		8EBEF6277C286E49D589D2709134E696 /* FBSDKShareKit.h in Headers */ = {isa = PBXBuildFile; fileRef = CE518D6DC1FB55CDE9D99BC0CC061E9B /* FBSDKShareKit.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		8ED1521CFEC4900393E2A411E73A81B4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A4F7813571E1A42E269ECA14AF60553B /* Foundation.framework */; };
 		8F8BB3F396C2183FB47D7CE8D1DCBE0B /* Mockingjay-Core-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 48C2CC3663A5CF958963F5A78AC3B471 /* Mockingjay-Core-dummy.m */; };
 		8F9536BDA8EDAF854628064D319ECDDF /* TweakBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 042823B7840AD2D545483578FEB337AF /* TweakBinding.swift */; };
 		8FA9EE6D096BADB9F4C746836EBFE422 /* IBubbleChartDataSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A159FC32E355ED426D19CED75C0E93A9 /* IBubbleChartDataSet.swift */; };
@@ -983,6 +983,13 @@
 			remoteGlobalIDString = 5BAEE407D509A3F67350A21DD9179E25;
 			remoteInfo = URITemplate;
 		};
+		254DC326BC829BB4400104DC5002CA67 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9709635CA61F7F72E71552ACC5E71EC3;
+			remoteInfo = CocoaLumberjack;
+		};
 		25CEB568E9021E2044ED4904EFD87448 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
@@ -1123,13 +1130,6 @@
 			remoteGlobalIDString = A82A6236419C8A188054D5E8F7336ACD;
 			remoteInfo = SwiftMessages;
 		};
-		5E5F7FF6C2393F8BE8BB59CF71A03293 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = B8DD9E38A7CDDF400669527F34137DA8;
-			remoteInfo = SwiftyJSON;
-		};
 		6350E4426D2F2EB2D796A9505914E6A8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
@@ -1263,6 +1263,13 @@
 			remoteGlobalIDString = C4944FEC314D1A66588651D006273ADE;
 			remoteInfo = Kingfisher;
 		};
+		A413EAC4D721C67D3C23738978F0C5F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B8DD9E38A7CDDF400669527F34137DA8;
+			remoteInfo = SwiftyJSON;
+		};
 		A569AC5C7AAB40E23282CC604C5DAA38 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
@@ -1340,13 +1347,6 @@
 			remoteGlobalIDString = 44CAD6CE523055ED339E87154473A254;
 			remoteInfo = Bolts;
 		};
-		C16FB2A55FA71F7C4DD14E43D32B2FB0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 103C159A8E41B13CC7B3B8B027604542;
-			remoteInfo = GzipSwift;
-		};
 		C2481904114BA17CAF8A453DD6507D93 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
@@ -1375,6 +1375,13 @@
 			remoteGlobalIDString = 358EBBEDFE774FD978BC1649E700DE0B;
 			remoteInfo = UIImageColors;
 		};
+		D527CF3D2A194BA7D9CADD15533EB5F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4944FEC314D1A66588651D006273ADE;
+			remoteInfo = Kingfisher;
+		};
 		DCF270E95725649C28647C197F7A24D0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
@@ -1396,12 +1403,12 @@
 			remoteGlobalIDString = 8905DB6521F8FDC34752B69DEE3FDEB7;
 			remoteInfo = KeychainAccess;
 		};
-		E8BEC1A3506535CE0C918AC24FB81BE6 /* PBXContainerItemProxy */ = {
+		E96C39043177D1D485D68E74B388135D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D41D8CD98F00B204E9800998ECF8427E /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 9709635CA61F7F72E71552ACC5E71EC3;
-			remoteInfo = CocoaLumberjack;
+			remoteGlobalIDString = 103C159A8E41B13CC7B3B8B027604542;
+			remoteInfo = GzipSwift;
 		};
 		EB793F0F7E420DC53A7E22CCA52ABD7D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -2652,6 +2659,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6292910DCD311AF279F53D4BBB4E967F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CCC5A6293655E2840B879CD7E0E03FF /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		696D19E87B940CFC6733C2AECA19EA05 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -2736,14 +2751,6 @@
 			files = (
 				F5C8C3F45F42FBDE5D87000C71178D20 /* CFNetwork.framework in Frameworks */,
 				2D41430007CE8464586F521838A882C2 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F158751EE831E1F84BC4BEEFC8F0FFCA /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8ED1521CFEC4900393E2A411E73A81B4 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4734,19 +4741,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AED90A4B6BBBB8CC613C8C97E9F96200 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1E2839B4E8C504CF4CCFB4B3FC5FCB6E /* Pods-Ride Report Notification Content-umbrella.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		B4002B6E97835FDCCAA5963EFE09A3E0 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				1B9EDEDC964E6B08F78920B4F4B9DB84 /* Alamofire-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF5F69ED84BDE34594A0A1ADA15DA4C5 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E04B2C71E0E5CC83FF61DE20E0F16F8 /* Pods-Ride Report Notification Content-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5093,6 +5100,27 @@
 			productReference = 3AA6CDA97ED09D7AB431090AD9C53365 /* OAuthSwift.framework */;
 			productType = "com.apple.product-type.framework";
 		};
+		55F2F0576F14569E983D9D381A73B219 /* Pods-Ride Report Notification Content */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A31F1B72449352EF121FC8FE46F9C98 /* Build configuration list for PBXNativeTarget "Pods-Ride Report Notification Content" */;
+			buildPhases = (
+				E7AD878678E4CF0E84904968D08ABAB6 /* Sources */,
+				6292910DCD311AF279F53D4BBB4E967F /* Frameworks */,
+				BF5F69ED84BDE34594A0A1ADA15DA4C5 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EA3C4CE4B0AD86EB861D7B43F78ABC4C /* PBXTargetDependency */,
+				04450394582C4050C1986E5ABC5B18C4 /* PBXTargetDependency */,
+				E5CA5B59D1B9AB4CF6F7E8AAF4E31848 /* PBXTargetDependency */,
+				AD19562860C450760FC0E30423E34FE1 /* PBXTargetDependency */,
+			);
+			name = "Pods-Ride Report Notification Content";
+			productName = "Pods-Ride Report Notification Content";
+			productReference = 37BBAD73793EC1C04B3D24D00D8068E9 /* Pods_Ride_Report_Notification_Content.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 		5BAACC736A5215103E10E2DC0A74FDCD /* Mockingjay */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 16964F8FBB08BEB4B7115105EAFE5724 /* Build configuration list for PBXNativeTarget "Mockingjay" */;
@@ -5430,26 +5458,6 @@
 			productReference = B2E469C372037BD2332B804D08564590 /* Kingfisher.framework */;
 			productType = "com.apple.product-type.framework";
 		};
-		C7B81B70CD9353EEA8F819849236D5E2 /* Pods-Ride Report Notification Content */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 30AA4F0ECBBE8B14F52B15A2A39B6B7B /* Build configuration list for PBXNativeTarget "Pods-Ride Report Notification Content" */;
-			buildPhases = (
-				03F2D78018D5A8541ECC389AAC68C84D /* Sources */,
-				F158751EE831E1F84BC4BEEFC8F0FFCA /* Frameworks */,
-				AED90A4B6BBBB8CC613C8C97E9F96200 /* Headers */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				DAB88FE2D73AEB07A3029EE548CCFCAF /* PBXTargetDependency */,
-				607705CA0475AADFA4CC6AFBB2A1A51C /* PBXTargetDependency */,
-				7FC8F3DEEEAAA0AE8579E36C23254344 /* PBXTargetDependency */,
-			);
-			name = "Pods-Ride Report Notification Content";
-			productName = "Pods-Ride Report Notification Content";
-			productReference = 37BBAD73793EC1C04B3D24D00D8068E9 /* Pods_Ride_Report_Notification_Content.framework */;
-			productType = "com.apple.product-type.framework";
-		};
 		F307B842FF76B2DE6C55DB67C0885325 /* Charts */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B884B744051112994AC77F888AEB0925 /* Build configuration list for PBXNativeTarget "Charts" */;
@@ -5506,7 +5514,7 @@
 				4E9CB5FA53E7C59108A3E80AA40371DE /* OAuthSwift */,
 				315CC9BB8F88D73606879B14CBDEC8B3 /* Pods-Motion */,
 				B70AB2A5E342A06F1776834E96FC9BDC /* Pods-Ride Report */,
-				C7B81B70CD9353EEA8F819849236D5E2 /* Pods-Ride Report Notification Content */,
+				55F2F0576F14569E983D9D381A73B219 /* Pods-Ride Report Notification Content */,
 				68D9E533F2D4BE7AA6D74E676E9001F6 /* Pods-Ride Report Tests */,
 				3429F90D6817ED87B3AE886703A3021E /* Pods-Ride Report UITests */,
 				6FAACDA5D653C2A121E6A8569338C543 /* Pods-RouteRecorder */,
@@ -5623,14 +5631,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		03F2D78018D5A8541ECC389AAC68C84D /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				0FCD2AAAE74EBEBF591CAF8520D28C11 /* Pods-Ride Report Notification Content-dummy.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		0CE9CB44C3D5440A20B399B7BBF2E82D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -6219,6 +6219,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7AD878678E4CF0E84904968D08ABAB6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24155E7AE16873D825202C86F20282A0 /* Pods-Ride Report Notification Content-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EAC7EA95310C5E1E724C632852F7D186 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -6420,6 +6428,12 @@
 			target = BEF7E6E85DB5CDE5D7A18F4F2EB8494B /* FBSDKCoreKit */;
 			targetProxy = 465F44F5621C647EB50B96D70D2CE069 /* PBXContainerItemProxy */;
 		};
+		04450394582C4050C1986E5ABC5B18C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = GzipSwift;
+			target = 103C159A8E41B13CC7B3B8B027604542 /* GzipSwift */;
+			targetProxy = E96C39043177D1D485D68E74B388135D /* PBXContainerItemProxy */;
+		};
 		10E341C7F472AAAC14C8C93EBD284BF2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = WebLinking;
@@ -6534,12 +6548,6 @@
 			target = 44CAD6CE523055ED339E87154473A254 /* Bolts */;
 			targetProxy = 9F6E9621C6955D7EF1483415D4B839FA /* PBXContainerItemProxy */;
 		};
-		607705CA0475AADFA4CC6AFBB2A1A51C /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = GzipSwift;
-			target = 103C159A8E41B13CC7B3B8B027604542 /* GzipSwift */;
-			targetProxy = C16FB2A55FA71F7C4DD14E43D32B2FB0 /* PBXContainerItemProxy */;
-		};
 		6169374D6F53083E622D7B116F977489 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = URITemplate;
@@ -6612,12 +6620,6 @@
 			target = BEF7E6E85DB5CDE5D7A18F4F2EB8494B /* FBSDKCoreKit */;
 			targetProxy = ED10BC26748746CF602CA28BBB8A7A4E /* PBXContainerItemProxy */;
 		};
-		7FC8F3DEEEAAA0AE8579E36C23254344 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = SwiftyJSON;
-			target = B8DD9E38A7CDDF400669527F34137DA8 /* SwiftyJSON */;
-			targetProxy = 5E5F7FF6C2393F8BE8BB59CF71A03293 /* PBXContainerItemProxy */;
-		};
 		809D406D8391679A74D7309C6229A125 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = UIImageColors;
@@ -6677,6 +6679,12 @@
 			name = SwiftyJSON;
 			target = B8DD9E38A7CDDF400669527F34137DA8 /* SwiftyJSON */;
 			targetProxy = 32D918AA0BFE41F9F4B7C96E87235216 /* PBXContainerItemProxy */;
+		};
+		AD19562860C450760FC0E30423E34FE1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SwiftyJSON;
+			target = B8DD9E38A7CDDF400669527F34137DA8 /* SwiftyJSON */;
+			targetProxy = A413EAC4D721C67D3C23738978F0C5F3 /* PBXContainerItemProxy */;
 		};
 		B2884C9396206804300F861ACC5DFC63 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -6774,12 +6782,6 @@
 			target = B8DD9E38A7CDDF400669527F34137DA8 /* SwiftyJSON */;
 			targetProxy = 756AA42EC311004F2C90F65F8FB86755 /* PBXContainerItemProxy */;
 		};
-		DAB88FE2D73AEB07A3029EE548CCFCAF /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = CocoaLumberjack;
-			target = 9709635CA61F7F72E71552ACC5E71EC3 /* CocoaLumberjack */;
-			targetProxy = E8BEC1A3506535CE0C918AC24FB81BE6 /* PBXContainerItemProxy */;
-		};
 		DB395FAF1B080E0782076C3FB9859445 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = Charts;
@@ -6798,6 +6800,12 @@
 			target = 88E9EC28B8B46C3631E6B242B50F4442 /* Alamofire */;
 			targetProxy = B2A3BAA4FD5351B42056313DF5B9A59D /* PBXContainerItemProxy */;
 		};
+		E5CA5B59D1B9AB4CF6F7E8AAF4E31848 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Kingfisher;
+			target = C4944FEC314D1A66588651D006273ADE /* Kingfisher */;
+			targetProxy = D527CF3D2A194BA7D9CADD15533EB5F5 /* PBXContainerItemProxy */;
+		};
 		E7C26A5E69CEA844EFC2364EAC92F5B6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = GzipSwift;
@@ -6809,6 +6817,12 @@
 			name = "Mockingjay-Core";
 			target = B3EE28AE5D221294276115217A448342 /* Mockingjay-Core */;
 			targetProxy = 436ABCBC7A1DFCC5041FB11E5EC06CBD /* PBXContainerItemProxy */;
+		};
+		EA3C4CE4B0AD86EB861D7B43F78ABC4C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CocoaLumberjack;
+			target = 9709635CA61F7F72E71552ACC5E71EC3 /* CocoaLumberjack */;
+			targetProxy = 254DC326BC829BB4400104DC5002CA67 /* PBXContainerItemProxy */;
 		};
 		EFE866D217D6B1BE77E3857DE1D8D724 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -7135,48 +7149,6 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Release;
-		};
-		173FD195CAA4AC4675430FD5B3875948 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = FD44B6AAF2EF23CAA0E21E71580403D0 /* Pods-Ride Report Notification Content.debug.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				INFOPLIST_FILE = "Target Support Files/Pods-Ride Report Notification Content/Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Ride Report Notification Content/Pods-Ride Report Notification Content.modulemap";
-				MTL_ENABLE_DEBUG_INFO = YES;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = Pods_Ride_Report_Notification_Content;
-				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 3.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
 		};
 		1C7D17A37D091C98D2F0DD886C3A9320 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -7854,6 +7826,47 @@
 			};
 			name = Release;
 		};
+		65EC960CB8B322BD97C05E63E7842FB4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 44A5EF0EE4F8034BB6FC64B2D9191002 /* Pods-Ride Report Notification Content.release.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				INFOPLIST_FILE = "Target Support Files/Pods-Ride Report Notification Content/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Ride Report Notification Content/Pods-Ride Report Notification Content.modulemap";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = Pods_Ride_Report_Notification_Content;
+				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 3.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 		664E5DA3370E47A37DEF1F14F81E5303 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = C7646769283F104662B618DF87F05DCA /* SwiftyJSON.xcconfig */;
@@ -8151,43 +8164,6 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Debug;
-		};
-		7A3412D301A5EA118983504F7099417F /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8A0846B7F02C34A4A17523643A0FF02D /* Kingfisher.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_IDENTITY = "";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_PREFIX_HEADER = "Target Support Files/Kingfisher/Kingfisher-prefix.pch";
-				INFOPLIST_FILE = "Target Support Files/Kingfisher/Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/Kingfisher/Kingfisher.modulemap";
-				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_NAME = Kingfisher;
-				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
-				SWIFT_VERSION = 3.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
 		};
 		86D35E3187CB403632BB7B8EC0FAEE15 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -8509,43 +8485,6 @@
 			};
 			name = Debug;
 		};
-		ADBCA218B3E520DB8949011E22686B2A /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8A0846B7F02C34A4A17523643A0FF02D /* Kingfisher.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_IDENTITY = "";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_PREFIX_HEADER = "Target Support Files/Kingfisher/Kingfisher-prefix.pch";
-				INFOPLIST_FILE = "Target Support Files/Kingfisher/Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/Kingfisher/Kingfisher.modulemap";
-				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_NAME = Kingfisher;
-				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 3.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
 		B33992B2DAA161AD7D003E50D0117020 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = B5626C5F5CCFD2879B7C2DF2B440375D /* Mixpanel-swift.xcconfig */;
@@ -8620,6 +8559,44 @@
 			};
 			name = Release;
 		};
+		C5FCEDBB31A7964CB1C2FBE3708192FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8A0846B7F02C34A4A17523643A0FF02D /* Kingfisher.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREFIX_HEADER = "Target Support Files/Kingfisher/Kingfisher-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/Kingfisher/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/Kingfisher/Kingfisher.modulemap";
+				MTL_ENABLE_DEBUG_INFO = YES;
+				PRODUCT_NAME = Kingfisher;
+				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 3.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
 		CA7CA1F3CDE7B33685ADD1072D1AE3F6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E8BE02E019C2D51434D5E184420FF785 /* Charts.xcconfig */;
@@ -8693,6 +8670,44 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Debug;
+		};
+		CEDAD6D535833CF979AAE9E1AE3FA7F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8A0846B7F02C34A4A17523643A0FF02D /* Kingfisher.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREFIX_HEADER = "Target Support Files/Kingfisher/Kingfisher-prefix.pch";
+				INFOPLIST_FILE = "Target Support Files/Kingfisher/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/Kingfisher/Kingfisher.modulemap";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_NAME = Kingfisher;
+				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 3.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
 		};
 		CFF967D852D8357855961EE2D83459E7 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -9001,6 +9016,48 @@
 			};
 			name = Release;
 		};
+		F1E587908C8ED0F20C72ACAD2FAA32D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FD44B6AAF2EF23CAA0E21E71580403D0 /* Pods-Ride Report Notification Content.debug.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				INFOPLIST_FILE = "Target Support Files/Pods-Ride Report Notification Content/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Ride Report Notification Content/Pods-Ride Report Notification Content.modulemap";
+				MTL_ENABLE_DEBUG_INFO = YES;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = Pods_Ride_Report_Notification_Content;
+				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 3.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
 		F626AFC7D8E88771887B4834BC673DF3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A30468EE8538682FBE2C71ED494E2DCD /* GzipSwift.xcconfig */;
@@ -9038,47 +9095,6 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Debug;
-		};
-		FF4FF07199B02C1B9E4EDE2C56765370 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 44A5EF0EE4F8034BB6FC64B2D9191002 /* Pods-Ride Report Notification Content.release.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_BITCODE = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				INFOPLIST_FILE = "Target Support Files/Pods-Ride Report Notification Content/Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Ride Report Notification Content/Pods-Ride Report Notification Content.modulemap";
-				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = Pods_Ride_Report_Notification_Content;
-				PROVISIONING_PROFILE_SPECIFIER = "Ride Report Dev";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
-				SWIFT_VERSION = 3.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
 		};
 		FF978E4DA9F719A00E58F485829E2D63 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -9195,15 +9211,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		30AA4F0ECBBE8B14F52B15A2A39B6B7B /* Build configuration list for PBXNativeTarget "Pods-Ride Report Notification Content" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				173FD195CAA4AC4675430FD5B3875948 /* Debug */,
-				FF4FF07199B02C1B9E4EDE2C56765370 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		3AE0781779B5BF922B8F0C139B0F3EFC /* Build configuration list for PBXNativeTarget "Pods-RouteRecorder" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -9231,6 +9238,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		5A31F1B72449352EF121FC8FE46F9C98 /* Build configuration list for PBXNativeTarget "Pods-Ride Report Notification Content" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1E587908C8ED0F20C72ACAD2FAA32D9 /* Debug */,
+				65EC960CB8B322BD97C05E63E7842FB4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		6897CF43DB6D27B78D8848D0E5593B73 /* Build configuration list for PBXNativeTarget "Pods-Ride Report Tests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -9252,8 +9268,8 @@
 		76E7EFBCEA1340954A03AA68051C2306 /* Build configuration list for PBXNativeTarget "Kingfisher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				ADBCA218B3E520DB8949011E22686B2A /* Debug */,
-				7A3412D301A5EA118983504F7099417F /* Release */,
+				C5FCEDBB31A7964CB1C2FBE3708192FE /* Debug */,
+				CEDAD6D535833CF979AAE9E1AE3FA7F2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

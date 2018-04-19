@@ -15,8 +15,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     var trophyProgress: TrophyProgress? = nil
     
     private static let viewSizePercentageWidth: CGFloat = 0.8
-    private static let viewSizePercentageHeight: CGFloat = 0.2
+    private static let viewSizeHeight: CGFloat = 475
     
+    @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var trophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var rewardMessageLabel: UILabel!
@@ -27,6 +28,8 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     @IBOutlet weak var rewardImageView: UIImageView!
     @IBOutlet weak var rewardOrganizationName: UILabel!
     @IBOutlet weak var rewardDescriptionLabel: UILabel!
+    
+    private var borderLayer: CALayer?
     
     private var shouldShowTrophyProgressView = true
     private var sparkleInColor: UIColor?
@@ -59,6 +62,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.moreInfoTextView.isEditable = false
         
         self.trophyProgressButton.delegate = self
+        self.miniTrophyProgressButton.delegate = self
         
         refreshUI()
         
@@ -125,26 +129,61 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.trophyProgressButton.trophyProgress = trophyProgress
         self.trophyProgressButton.showsCount = false
         
+        self.miniTrophyProgressButton.trophyProgress = trophyProgress
+        self.miniTrophyProgressButton.showsCount = false
+        
         self.trophyProgressButton.isHidden = false
         self.rewardImageView.isHidden = true
+        self.miniTrophyProgressButton.isHidden = true
         self.rewardOrganizationName.isHidden = true
         self.rewardDescriptionLabel.superview?.isHidden = true
         self.shouldShowTrophyProgressView = true
         
+        if let imageURL = trophyProgress.imageURL {
+            self.trophyProgressButton.isHidden = true
+            self.shouldShowTrophyProgressView = false
+            self.rewardImageView.isHidden = false
+            self.miniTrophyProgressButton.isHidden = false
+            self.rewardImageView.kf.setImage(with: imageURL)
+        }
+        
         if let reward = trophyProgress.reward {
-            if let imageURL = reward.imageURL {
-                self.trophyProgressButton.isHidden = true
-                self.shouldShowTrophyProgressView = false
-                self.rewardImageView.isHidden = false
-                self.rewardImageView.kf.setImage(with: imageURL)
-            }
             if let orgName = reward.organizationName {
                 self.rewardOrganizationName.isHidden = false
                 self.rewardOrganizationName.text = orgName
             }
-            
             self.rewardDescriptionLabel.superview?.isHidden = false
             self.rewardDescriptionLabel.text = reward.description
+            
+            if self.borderLayer == nil {
+                let borderWidth: CGFloat = 4
+
+                let borderLayer = CAShapeLayer()
+                borderLayer.fillColor = UIColor.clear.cgColor
+                borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
+                borderLayer.lineWidth = borderWidth
+                borderLayer.lineJoin = kCALineJoinRound
+                borderLayer.lineDashPattern = [10,6]
+                
+                self.view.clipsToBounds = false
+                var frame = self.view.frame
+                frame.origin.x = 0
+                frame.origin.y = 0
+                frame.size.width = frame.size.width * TrophyViewController.viewSizePercentageWidth
+                frame.size.height = TrophyViewController.viewSizeHeight
+                let borderRect = frame
+                
+                borderLayer.bounds = borderRect
+                borderLayer.position = CGPoint(x: frame.size.width/2, y: frame.size.height/2)
+                borderLayer.path = UIBezierPath(roundedRect: borderRect, cornerRadius: 5).cgPath
+                
+                self.view.layer.addSublayer(borderLayer)
+                self.borderLayer = borderLayer
+            }
+            
+        } else if let borderLayer = self.borderLayer {
+            self.borderLayer = nil
+            borderLayer.removeFromSuperlayer()
         }
         
         if let _ = trophyProgress.moreInfoUrl {
