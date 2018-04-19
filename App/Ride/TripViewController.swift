@@ -13,6 +13,7 @@ import RouteRecorder
 class TripViewController: UIViewController {
     var mapInfoIsDismissed : Bool = false
     var isInitialTripUpdate = true
+    var isUpdatingHeight = false
     
     private var hasGivenFeedbackForReachedThreshold = true
     private var feedbackGenerator: NSObject!
@@ -101,12 +102,22 @@ class TripViewController: UIViewController {
             guard let strongSelf = self else {
                 return
             }
+            guard !strongSelf.isUpdatingHeight else {
+                return
+            }
+            strongSelf.isUpdatingHeight = true
             if let tripSummaryVC = strongSelf.tripSummaryViewController {
                 tripSummaryVC.selectedTrip = strongSelf.selectedTrip
                 let peakY = strongSelf.view.frame.size.height - tripSummaryVC.peakY
                 strongSelf.tripSummaryContainerView.frame = CGRect(x: 0, y: peakY, width: strongSelf.view.frame.width, height: strongSelf.view.frame.height)
             } else {
                 return
+            }
+            DispatchQueue.main.async {
+                guard let reallyStrongSelf = self else {
+                    return
+                }
+                reallyStrongSelf.isUpdatingHeight = false
             }
         }
     }
