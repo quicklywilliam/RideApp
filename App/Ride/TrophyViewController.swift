@@ -129,6 +129,8 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.trophyProgressButton.trophyProgress = trophyProgress
         self.trophyProgressButton.showsCount = false
         
+        self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
+        
         self.miniTrophyProgressButton.trophyProgress = trophyProgress
         self.miniTrophyProgressButton.showsCount = false
         
@@ -282,7 +284,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             }
         } else {
             self.detailLabel.text = detailString
-            self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
             self.rewardMessageLabel.isHidden = true
             self.rewardExpiresLabel.isHidden = true
             self.descriptionLabel.isHidden = false
