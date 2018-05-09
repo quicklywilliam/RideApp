@@ -238,13 +238,13 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         if let startPoint = self.startPoint, let pointAnnotation = annotation as? MGLPointAnnotation, pointAnnotation == startPoint {
             annotationImage = mapView.dequeueReusableAnnotationImage(withIdentifier: "startMarker")
             if (annotationImage == nil) {
-                let image = UIImage(named: "pinGreen.png")
+                let image = UIImage(named: "pinGreen")
                 annotationImage = MGLAnnotationImage(image: image!, reuseIdentifier: "startMarker")
             }
         } else if let endPoint = self.endPoint, let pointAnnotation = annotation as? MGLPointAnnotation, pointAnnotation == endPoint {
             annotationImage = mapView.dequeueReusableAnnotationImage(withIdentifier: "endMarker")
             if (annotationImage == nil) {
-                let image = UIImage(named: "pinRed.png")
+                let image = UIImage(named: "pinRed")
                 annotationImage = MGLAnnotationImage(image: image!, reuseIdentifier: "endMarker")
             }
         }

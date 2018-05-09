@@ -203,7 +203,7 @@ import AudioToolbox
         clearButton.addTarget(self, action: #selector(RideNotificationView.pressedClearButton), for: UIControlEvents.touchUpInside)
         contentView.addSubview(clearButton)
         
-        let shareImage = UIImage(named: "Action.png")?.withRenderingMode(UIImageRenderingMode.alwaysTemplate)
+        let shareImage = UIImage(named: "Action")?.withRenderingMode(UIImageRenderingMode.alwaysTemplate)
         shareButton = UIButton(frame: CGRect(x: 0,y: 0,width: 47,height: 87))
         shareButton.backgroundColor = UIColor.white.withAlphaComponent(0.01)
         shareButton.setImage(shareImage, for: UIControlState())

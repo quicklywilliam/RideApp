@@ -71,7 +71,7 @@
     CGRect frame = CGRectMake(10.0, kCounterDigitStartY, 17.0, 299.0);
     for (int i = 0; i < self.numberOfDigits; i++) {
         UIImageView *img = [[UIImageView alloc] initWithFrame:frame];
-        [img setImage:[UIImage imageNamed:@"counter-numbers.png"]];
+        [img setImage:[UIImage imageNamed:@"counter-numbers"]];
         img.layer.anchorPoint = CGPointMake(0, 0);
         [img setTag: (tagCounterRightToLeft - i)];
         [self.counterCanvas addSubview:img];
@@ -85,7 +85,7 @@
     
     // make the numbers
     CGRect maskRect = CGRectMake(0.0, 0.0, 10 + (self.numberOfDigits * 25), 70.0);
-    UIImage *maskImage = [UIImage imageNamed:@"counter-shadow.png"];
+    UIImage *maskImage = [UIImage imageNamed:@"counter-shadow"];
 
     CALayer *maskLayer = [CALayer new];
     maskLayer.frame = maskRect;
