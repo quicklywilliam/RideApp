@@ -351,9 +351,8 @@ public protocol TrophyProgressButtonDelegate: class {
             return
         }
         
-        let ratio = emojiImage.size.width/emojiImage.size.height
-        let downsampleDimension: CGFloat = 60
-        let colors = emojiImage.getColors(scaleDownSize: CGSize(width: downsampleDimension, height: downsampleDimension/ratio))
+
+        let colors = emojiImage.getColors()
         
         guard let saturatedGradientEmoji = gradientImage(withEmojiImage: emojiImage, colors: colors) else {
             return

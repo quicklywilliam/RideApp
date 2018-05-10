@@ -143,7 +143,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         guard let jsonData = try? Data(contentsOf: url) else {
             return
         }
-        statsJson = JSON(data: jsonData)
+        statsJson = try? JSON(data: jsonData)
         
         guard let json = statsJson else {
             return
