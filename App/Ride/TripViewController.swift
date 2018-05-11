@@ -102,9 +102,11 @@ class TripViewController: UIViewController {
             guard let strongSelf = self else {
                 return
             }
-            guard !strongSelf.isUpdatingHeight else {
-                return
-            }
+// Commenting this out because some necessary height updates are getting skipped. 
+// Hopefully the new constraints take care of any side affects, removing it does not seem to cause issues
+//            guard !strongSelf.isUpdatingHeight else {
+//                return
+//            }
             strongSelf.isUpdatingHeight = true
             if let tripSummaryVC = strongSelf.tripSummaryViewController {
                 tripSummaryVC.selectedTrip = strongSelf.selectedTrip
