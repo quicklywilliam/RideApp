@@ -13,6 +13,6 @@
 @property (nonatomic, assign) NSString *markdownStringValue;
 
 - (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString;
-- (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString completionBlock:(void (^)())block;;
+- (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString completionBlock:(void (^)(void))block;;
 
 @end

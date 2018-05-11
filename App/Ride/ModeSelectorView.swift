@@ -110,7 +110,7 @@ import RouteRecorder
     
     func reloadUI() {
         self.removeAllSegments()
-        let selectedMode = self.selectedMode
+        let _ = self.selectedMode
         
         for (i, mode) in self.shownModes.enumerated() {
             self.insertSegment(withTitle: mode.emoji, at: i, animated: false)

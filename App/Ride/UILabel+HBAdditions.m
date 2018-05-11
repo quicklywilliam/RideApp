@@ -37,7 +37,7 @@ static NSTimeInterval fadeDuration = 0.3;
     return self;
 }
 
-- (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString completionBlock:(void (^)())block;
+- (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString completionBlock:(void (^)(void))block;
 {
     NSDictionary *baseAttributes = [self.attributedText attributesAtIndex:0 effectiveRange:NULL];
     NSAttributedString *attributedString = [MGMushParser attributedStringFromMush:markdownString withBaseAttributes:baseAttributes];

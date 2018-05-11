@@ -35,7 +35,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     }
     
     func didUpdateInProgressRoute(route: Route) {
-        let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
+        _ = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         CoreDataManager.shared.saveContext()
     }
     

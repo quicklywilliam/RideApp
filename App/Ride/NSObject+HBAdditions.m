@@ -10,14 +10,14 @@
 
 @implementation NSObject (HBAdditions)
 
-- (void)performBlock:(void (^)())block;
+- (void)performBlock:(void (^)(void))block;
 {
     block();
 }
 
-- (void)performBlock:(void (^)())block afterDelay:(NSTimeInterval)delay;
+- (void)performBlock:(void (^)(void))block afterDelay:(NSTimeInterval)delay;
 {
-    void (^block_)() = [block copy];
+    void (^block_)(void) = [block copy];
     dispatch_async(dispatch_get_main_queue(), ^() {
         [self performSelector:@selector(performBlock:) withObject:block_ afterDelay:delay];
     });
