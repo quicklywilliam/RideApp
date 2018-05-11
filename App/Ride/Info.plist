@@ -140,6 +140,8 @@
 	<string>Tap &apos;Always Allow&apos; to log your bike rides automatically!</string>
 	<key>NSMotionUsageDescription</key>
 	<string>$(PRODUCT_NAME) uses your motion activity to automatically log your bike rides.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>$(PRODUCT_NAME) allows users to save a summary of a ride including a map and trip overview to their photo library.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
