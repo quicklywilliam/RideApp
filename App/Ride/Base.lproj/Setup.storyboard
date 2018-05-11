@@ -513,8 +513,11 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="603"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Link your Facebook or email so you can get your rides back if your phone is lost or stolen." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="wQe-d2-N04">
-                                <rect key="frame" x="23.5" y="140.5" width="328" height="64.5"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="250" text="Ok, now let's create your **free Ride Report account**" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="wQe-d2-N04">
+                                <rect key="frame" x="24" y="141" width="328" height="64"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="lessThanOrEqual" constant="64" id="mz1-09-3Ip"/>
+                                </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                 <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
@@ -523,7 +526,7 @@
                                 <rect key="frame" x="0.0" y="225.5" width="375" height="151"/>
                                 <subviews>
                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="enter your email" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="7eH-Vw-Tw4">
-                                        <rect key="frame" x="80" y="98" width="215" height="30"/>
+                                        <rect key="frame" x="80" y="74" width="215" height="30"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="30" id="2CG-S7-zcf"/>
                                         </constraints>
@@ -543,43 +546,59 @@
                                             <outlet property="delegate" destination="vbo-yq-yL7" id="jOG-GW-uCS"/>
                                         </connections>
                                     </textField>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="- or -" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="12" translatesAutoresizingMaskIntoConstraints="NO" id="cWa-Hr-6Ue">
-                                        <rect key="frame" x="172.5" y="62" width="30.5" height="28"/>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Z1K-A1-YW3">
+                                        <rect key="frame" x="0.0" y="-1" width="375" height="66"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="- or -" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="12" translatesAutoresizingMaskIntoConstraints="NO" id="OhO-ck-g2T">
+                                                <rect key="frame" x="172.5" y="38" width="30.5" height="28"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="28" id="AIX-9E-fFI"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <nil key="highlightedColor"/>
+                                                <variation key="default">
+                                                    <mask key="constraints">
+                                                        <exclude reference="AIX-9E-fFI"/>
+                                                    </mask>
+                                                </variation>
+                                                <variation key="widthClass=compact">
+                                                    <mask key="constraints">
+                                                        <include reference="AIX-9E-fFI"/>
+                                                    </mask>
+                                                </variation>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fKf-EN-lxW" customClass="FBSDKLoginButton">
+                                                <rect key="frame" x="80" y="0.0" width="215" height="30"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="30" id="RDN-m7-W12"/>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="215" id="hkD-qz-yZa"/>
+                                                </constraints>
+                                                <state key="normal" title="FB Connect Placeholder Button">
+                                                    <color key="titleColor" red="0.52941176469999995" green="0.64705882349999999" blue="0.99215686270000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <color key="titleShadowColor" red="0.5" green="0.5" blue="0.5" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </state>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="28" id="rPe-bV-IbP"/>
+                                            <constraint firstItem="OhO-ck-g2T" firstAttribute="top" secondItem="fKf-EN-lxW" secondAttribute="bottom" constant="8" id="44w-5M-ScS"/>
+                                            <constraint firstAttribute="height" constant="66" id="Jed-yV-xpA"/>
+                                            <constraint firstItem="fKf-EN-lxW" firstAttribute="centerX" secondItem="Z1K-A1-YW3" secondAttribute="centerX" id="UCU-Z8-SnF"/>
+                                            <constraint firstItem="fKf-EN-lxW" firstAttribute="top" secondItem="Z1K-A1-YW3" secondAttribute="top" id="lP2-J6-xBp"/>
+                                            <constraint firstAttribute="bottom" secondItem="OhO-ck-g2T" secondAttribute="bottom" id="t6W-Um-bsd"/>
+                                            <constraint firstItem="OhO-ck-g2T" firstAttribute="centerX" secondItem="Z1K-A1-YW3" secondAttribute="centerX" id="xBN-L6-sJp"/>
                                         </constraints>
-                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
-                                        <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                        <variation key="default">
-                                            <mask key="constraints">
-                                                <exclude reference="rPe-bV-IbP"/>
-                                            </mask>
-                                        </variation>
-                                        <variation key="widthClass=compact">
-                                            <mask key="constraints">
-                                                <include reference="rPe-bV-IbP"/>
-                                            </mask>
-                                        </variation>
-                                    </label>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mwQ-NZ-0tA" customClass="FBSDKLoginButton">
-                                        <rect key="frame" x="80" y="24" width="215" height="30"/>
-                                        <state key="normal" title="FB Connect Placeholder Button">
-                                            <color key="titleColor" red="0.52941176469999995" green="0.64705882349999999" blue="0.99215686270000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            <color key="titleShadowColor" red="0.5" green="0.5" blue="0.5" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </state>
-                                    </button>
+                                    </view>
                                 </subviews>
                                 <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
-                                    <constraint firstItem="7eH-Vw-Tw4" firstAttribute="top" secondItem="cWa-Hr-6Ue" secondAttribute="bottom" constant="8" id="70G-mG-AYJ"/>
-                                    <constraint firstAttribute="centerX" secondItem="mwQ-NZ-0tA" secondAttribute="centerX" id="D7d-VE-gbW"/>
+                                    <constraint firstItem="7eH-Vw-Tw4" firstAttribute="top" secondItem="Z1K-A1-YW3" secondAttribute="bottom" constant="9" id="0L4-i3-yoL"/>
+                                    <constraint firstAttribute="trailing" secondItem="Z1K-A1-YW3" secondAttribute="trailing" id="3ia-IE-LtB"/>
                                     <constraint firstAttribute="centerX" secondItem="7eH-Vw-Tw4" secondAttribute="centerX" id="OQB-xY-1I8"/>
-                                    <constraint firstItem="cWa-Hr-6Ue" firstAttribute="centerY" secondItem="Bc0-BS-lHY" secondAttribute="centerY" id="olP-0p-p4s"/>
-                                    <constraint firstAttribute="centerX" secondItem="cWa-Hr-6Ue" secondAttribute="centerX" constant="-0.5" id="pYK-6n-l5C"/>
-                                    <constraint firstItem="7eH-Vw-Tw4" firstAttribute="width" secondItem="mwQ-NZ-0tA" secondAttribute="width" id="rJG-Sc-MSS"/>
+                                    <constraint firstItem="7eH-Vw-Tw4" firstAttribute="width" secondItem="fKf-EN-lxW" secondAttribute="width" id="RY2-fF-6a4"/>
+                                    <constraint firstItem="Z1K-A1-YW3" firstAttribute="leading" secondItem="Bc0-BS-lHY" secondAttribute="leading" id="RmO-iS-h63"/>
                                     <constraint firstAttribute="height" constant="151" id="vUd-lF-7WR"/>
-                                    <constraint firstItem="cWa-Hr-6Ue" firstAttribute="top" secondItem="mwQ-NZ-0tA" secondAttribute="bottom" constant="8" id="yHo-7R-bhc"/>
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NMY-2y-IYc">
@@ -600,10 +619,12 @@
                         </subviews>
                         <color key="backgroundColor" red="0.95683129850000004" green="1" blue="0.92369692489999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
+                            <constraint firstItem="wQe-d2-N04" firstAttribute="top" secondItem="90M-RX-EC9" secondAttribute="top" constant="140.5" id="2n2-wN-WDA"/>
                             <constraint firstItem="90M-RX-EC9" firstAttribute="centerX" secondItem="NMY-2y-IYc" secondAttribute="centerX" id="3Uk-zL-8pb"/>
                             <constraint firstItem="wQe-d2-N04" firstAttribute="top" secondItem="90M-RX-EC9" secondAttribute="top" constant="60" id="E9F-lK-6wS"/>
                             <constraint firstAttribute="centerY" secondItem="Bc0-BS-lHY" secondAttribute="centerY" constant="0.5" id="LzJ-2m-XjK"/>
                             <constraint firstItem="90M-RX-EC9" firstAttribute="centerX" secondItem="wQe-d2-N04" secondAttribute="centerX" id="MMD-ke-Dnj"/>
+                            <constraint firstItem="Z1K-A1-YW3" firstAttribute="top" secondItem="wQe-d2-N04" secondAttribute="bottom" constant="20" id="O0L-hf-UAb"/>
                             <constraint firstAttribute="width" secondItem="Bc0-BS-lHY" secondAttribute="width" id="P0X-yt-2fz"/>
                             <constraint firstItem="Bc0-BS-lHY" firstAttribute="top" secondItem="wQe-d2-N04" secondAttribute="bottom" constant="20.5" id="RJN-DR-iyg"/>
                             <constraint firstItem="90M-RX-EC9" firstAttribute="centerX" secondItem="Bc0-BS-lHY" secondAttribute="centerX" id="cOa-oC-0wj"/>
@@ -627,14 +648,16 @@
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" translucent="NO" prompted="NO"/>
                     <connections>
                         <outlet property="emailTextField" destination="7eH-Vw-Tw4" id="3ev-Ra-bj5"/>
-                        <outlet property="facebookButton" destination="mwQ-NZ-0tA" id="aZo-3h-mgg"/>
+                        <outlet property="facebookButton" destination="fKf-EN-lxW" id="4kG-Fx-DBr"/>
+                        <outlet property="facebookContainerView" destination="Z1K-A1-YW3" id="fjg-jg-4Hm"/>
+                        <outlet property="facebookContainerViewHeightConstraint" destination="Jed-yV-xpA" id="eBR-2V-JSo"/>
                         <outlet property="haveAccountButton" destination="NMY-2y-IYc" id="ogF-vi-NUv"/>
                         <outlet property="helperTextLabel" destination="wQe-d2-N04" id="kRU-aZ-kXn"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bQH-ed-1on" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1593" y="2746"/>
+            <point key="canvasLocation" x="1592.8" y="2745.8770614692658"/>
         </scene>
         <!--Setup Confirm Email View Controller-->
         <scene sceneID="Gc1-K8-kPP">
