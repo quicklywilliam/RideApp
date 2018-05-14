@@ -1268,7 +1268,7 @@
                             <view contentMode="scaleToFill" horizontalHuggingPriority="751" verticalHuggingPriority="751" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="Ufy-in-gpd">
                                 <rect key="frame" x="0.0" y="500" width="375" height="120"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Map shows average ratings from Portland riders. Better routes are green, stressful routes are red." lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="11" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gvM-PU-BKI">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Map shows average ratings from Portland riders. Better routes are green, stressful routes are red." lineBreakMode="wordWrap" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="11" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gvM-PU-BKI">
                                         <rect key="frame" x="13" y="8" width="330" height="31.5"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="34" id="2FO-T0-Rna"/>
@@ -1282,8 +1282,8 @@
                                             </mask>
                                         </variation>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Miles Biked in Portland" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="LqR-ci-OtU">
-                                        <rect key="frame" x="197" y="50" width="170" height="70"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Miles Biked in Portland" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="LqR-ci-OtU">
+                                        <rect key="frame" x="198" y="50" width="169" height="70"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="56" id="6Sa-Wa-B0s"/>
                                             <constraint firstAttribute="height" constant="42" id="GIj-n2-lfU"/>
@@ -1326,7 +1326,7 @@
                                     <constraint firstAttribute="height" constant="120" id="7J5-hw-TrY"/>
                                     <constraint firstItem="LqR-ci-OtU" firstAttribute="top" secondItem="Ufy-in-gpd" secondAttribute="top" constant="50" id="8S5-jJ-lH5"/>
                                     <constraint firstItem="gvM-PU-BKI" firstAttribute="leading" secondItem="Ufy-in-gpd" secondAttribute="leading" constant="13" id="Mqk-3y-xpO"/>
-                                    <constraint firstItem="LqR-ci-OtU" firstAttribute="leading" secondItem="MF5-jO-gGh" secondAttribute="trailing" constant="7" id="Pya-ZQ-NCL"/>
+                                    <constraint firstItem="LqR-ci-OtU" firstAttribute="leading" secondItem="MF5-jO-gGh" secondAttribute="trailing" constant="8" symbolic="YES" id="Pya-ZQ-NCL"/>
                                     <constraint firstItem="MF5-jO-gGh" firstAttribute="top" secondItem="Ufy-in-gpd" secondAttribute="top" constant="50" id="Qie-w0-1kQ"/>
                                     <constraint firstItem="gvM-PU-BKI" firstAttribute="top" secondItem="Ufy-in-gpd" secondAttribute="top" constant="8" id="aKw-Lc-PKz"/>
                                     <constraint firstItem="MF5-jO-gGh" firstAttribute="height" secondItem="LqR-ci-OtU" secondAttribute="height" id="eHZ-GZ-GIK"/>
