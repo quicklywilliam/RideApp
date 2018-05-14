@@ -22,7 +22,7 @@ extension Character {
 
 extension String {
     func containsUnsupportEmoji()->Bool {
-        for c in self.characters {
+        for c in self {
             if (c.isUnsupportedEmoji()) {
                 return true
             }
@@ -32,7 +32,7 @@ extension String {
     }
     
     func stringByRemovingUnsupportedEmoji() -> String {
-        return String(self.characters.filter(){ (char) -> Bool in
+        return String(self.filter(){ (char) -> Bool in
             return !char.isUnsupportedEmoji()
         })
     }

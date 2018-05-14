@@ -26,6 +26,7 @@ import Foundation
     case skiing
     case wheelchair
     case snowboarding // be sure to update userSelectableValues if changing this
+    case kick_scooter
     case other = 999
     
     public static func ~= (left: ActivityType, right: ActivityType) -> Bool {
@@ -40,7 +41,7 @@ import Foundation
     }
     
     // userVisibleValues does not include stationary or unknown
-    public static var userSelectableValues: [ActivityType] = [.running, .cycling, .automotive, .walking, .bus, .rail, .aviation, .maritime, .motorcycle, .tram, .helicopter, .skateboarding, .skiing, .snowboarding, .wheelchair, .other]
+    public static var userSelectableValues: [ActivityType] = [.running, .cycling, .automotive, .walking, .bus, .rail, .aviation, .maritime, .motorcycle, .tram, .helicopter, .skateboarding, .skiing, .snowboarding, .wheelchair, .kick_scooter, .other]
     
     public var isMotorizedMode: Bool {
         get {
@@ -96,6 +97,8 @@ import Foundation
                 tripTypeString = "🏂"
             case .wheelchair:
                 tripTypeString = "♿️"
+            case .kick_scooter:
+                tripTypeString = "🛴"
             case .other:
                 tripTypeString = "❓"
             }
@@ -146,6 +149,8 @@ import Foundation
                 tripTypeString = "Snowboard Run"
             case .wheelchair:
                 tripTypeString = "Wheelchair Trip"
+            case .kick_scooter:
+                tripTypeString = "Scooter Trip"
             case .other:
                 tripTypeString = "Other Trip"
             }

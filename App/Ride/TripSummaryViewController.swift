@@ -342,6 +342,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             self.present(alertController, animated: true, completion: nil)
         } else {
             self.reloadUI()
+            self.view.layoutIfNeeded()
         }
         NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
     }

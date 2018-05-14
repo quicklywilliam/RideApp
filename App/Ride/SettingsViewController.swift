@@ -24,6 +24,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     override func viewDidLoad() {
         super.viewDidLoad()
         self.tableView.scrollsToTop = false // https://github.com/KnockSoftware/Ride/issues/204
+        
+        self.tableView.estimatedSectionHeaderHeight = 18.0
+        self.tableView.estimatedSectionFooterHeight = 18.0
     }
     
     override func viewWillAppear(_ animated: Bool) {

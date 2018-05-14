@@ -98,7 +98,7 @@ public class Profile: NSManagedObject {
     }
     
     class func resetPagitionState() {
-        if let profile = Static.profile {
+        if let _ = Static.profile {
             Static.profile.nextSyncURL = nil
             Static.profile.nextPageURL = nil
             CoreDataManager.shared.saveContext()

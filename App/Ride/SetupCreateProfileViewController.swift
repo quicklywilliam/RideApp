@@ -15,6 +15,8 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
     @IBOutlet weak var emailTextField : UITextField!
     @IBOutlet weak var haveAccountButton: UIButton!
     @IBOutlet weak var facebookButton: FBSDKLoginButton!
+    @IBOutlet weak var facebookContainerView: UIView!
+    @IBOutlet weak var facebookContainerViewHeightConstraint: NSLayoutConstraint!
     
     private var isCreatingProfileOutsideGettingStarted = false
     private var isInAlreadyHaveAccountState = false
@@ -44,6 +46,10 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
         if (isInAlreadyHaveAccountState) {
             self.helperTextLabel.markdownStringValue = "Log in to my Ride Report account"
             self.haveAccountButton.setTitle("I don't have an account", for: UIControlState())
+            
+            self.facebookContainerView.isHidden = false
+            self.facebookContainerViewHeightConstraint.constant = 66.0
+            self.facebookContainerView.setNeedsUpdateConstraints()
         } else {
             if let _ = self.parentSetupViewController, (parentSetupViewController?.hasAddedWatchkitToSetup)! {
                 // it's not the last step
@@ -52,7 +58,13 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
                 self.helperTextLabel.markdownStringValue = "Ok, last step!\n Let's create your **free Ride Report account**."
             }
             self.haveAccountButton.setTitle("I already have an account", for: UIControlState())
+            
+            // Hide facebook option for account creation
+            self.facebookContainerView.isHidden = true
+            self.facebookContainerViewHeightConstraint.constant = 0.0
+            self.facebookContainerView.setNeedsUpdateConstraints()
         }
+        updateNavBarContinueButton()
     }
     
     @objc func skip() {
@@ -147,11 +159,7 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
     }
     
     func textFieldDidBeginEditing(_ textField: UITextField) {
-        if (isInAlreadyHaveAccountState) {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Log in", style: UIBarButtonItemStyle.done, target: self, action: #selector(SetupCreateProfileViewController.create))
-        } else {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Create", style: UIBarButtonItemStyle.done, target: self, action: #selector(SetupCreateProfileViewController.create))
-        }
+        self.updateNavBarContinueButton()
     }
     
     func textFieldDidEndEditing(_ textField: UITextField) {
@@ -169,6 +177,13 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
         return true
     }
     
+    func updateNavBarContinueButton() {
+        if (isInAlreadyHaveAccountState) {
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Log in", style: UIBarButtonItemStyle.done, target: self, action: #selector(SetupCreateProfileViewController.create))
+        } else {
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Create", style: UIBarButtonItemStyle.done, target: self, action: #selector(SetupCreateProfileViewController.create))
+        }
+    }
     
     public func loginButton(_ loginButton: FBSDKLoginButton!, didCompleteWith result: FBSDKLoginManagerLoginResult!, error: Error!) {
         if (result.isCancelled) {

@@ -37,7 +37,7 @@ static NSTimeInterval fadeDuration = 0.3;
     return self;
 }
 
-- (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString completionBlock:(void (^)())block;
+- (UILabel *)animatedSetMarkdownStringValue:(NSString *)markdownString completionBlock:(void (^)(void))block;
 {
     NSDictionary *baseAttributes = [self.attributedText attributesAtIndex:0 effectiveRange:NULL];
     NSAttributedString *attributedString = [MGMushParser attributedStringFromMush:markdownString withBaseAttributes:baseAttributes];
@@ -181,7 +181,7 @@ static NSTimeInterval fadeDuration = 0.3;
                              for (int i = 0; i < match.numberOfRanges - 1; i++) {
                                  NSRange nudged = [match rangeAtIndex:i + 1];
                                  nudged.location -= nudge;
-                                 substrs[i] = [working attributedSubstringFromRange:nudged].mutableCopy;
+                                 substrs[i] = [self->working attributedSubstringFromRange:nudged].mutableCopy;
                              }
                              
                              // make replacement substrings
@@ -206,7 +206,7 @@ static NSTimeInterval fadeDuration = 0.3;
                                  NSRange nudged = [match rangeAtIndex:i + 1];
                                  nudged.location -= nudge;
                                  nudge += [substrs[i] length] - [replacements[i] length];
-                                 [working replaceCharactersInRange:nudged
+                                 [self->working replaceCharactersInRange:nudged
                                               withAttributedString:replacements[i]];
                              }
                          }];

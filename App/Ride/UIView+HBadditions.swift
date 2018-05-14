@@ -100,7 +100,7 @@ extension UIView {
             cell.color = color.cgColor
             cell.greenRange = 0.2
             cell.greenSpeed = 0.1
-            cell.contents = UIImage(named: "tspark.png")?.cgImage
+            cell.contents = UIImage(named: "tspark")?.cgImage
             
             return cell
         }

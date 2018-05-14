@@ -349,9 +349,7 @@ class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColo
             colors = cachedColor
         } else {
             // create it from scratch then store in the cache
-            let ratio = emojiImage.size.width/emojiImage.size.height
-            let downsampleDimension: CGFloat = 80
-            colors = emojiImage.getColors(scaleDownSize: CGSize(width: downsampleDimension, height: downsampleDimension/ratio))
+            colors = emojiImage.getColors()
             EncouragementView.emojiColorsCache.setObject(UIImageColorsWrapper(colors), forKey: self.gradientCacheKey as NSString)
         }
         

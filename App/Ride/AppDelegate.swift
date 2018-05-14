@@ -239,7 +239,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func transitionToMainNavController() {
         let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-        let viewController : UIViewController = storyBoard.instantiateViewController(withIdentifier: "mainViewController") as UIViewController!
+        let viewController : UIViewController = (storyBoard.instantiateViewController(withIdentifier: "mainViewController") as UIViewController?)!
         
         let transition = CATransition()
         transition.duration = 0.6
@@ -409,7 +409,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let jsonDict = try! JSONSerialization.jsonObject(with: fileData! as Data, options: JSONSerialization.ReadingOptions.allowFragments) as! NSDictionary
         
         MockingjayProtocol.addStub(matcher: uri("/api/v4/" + endpoint),
-                                   builder: json(jsonDict["body"]!, status: (jsonDict["status-code"]! as! NSNumber).intValue, headers: jsonDict["headers"]! as! [String: String])
+                                   builder: json(jsonDict["body"]!, status: (jsonDict["status-code"]! as! NSNumber).intValue, headers: jsonDict["headers"]! as? [String: String])
         )
     }
     #endif
