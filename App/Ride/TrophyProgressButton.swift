@@ -352,7 +352,7 @@ public protocol TrophyProgressButtonDelegate: class {
         }
         
 
-        let colors = emojiImage.getColors()
+        let colors = emojiImage.getColors(quality: .low)
         
         guard let saturatedGradientEmoji = gradientImage(withEmojiImage: emojiImage, colors: colors) else {
             return
