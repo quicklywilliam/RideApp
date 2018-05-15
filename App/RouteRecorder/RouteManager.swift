@@ -145,7 +145,6 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         self.routeRecorder.locationManager.distanceFilter = 300
         
         self.routeRecorder.locationManager.disallowDeferredLocationUpdates()
-        self.dateOfStoppingLocationManagerGPS = Date()
         
         if (self.locationUpdateBackgroundTaskID != UIBackgroundTaskInvalid) {
             DDLogInfo("Ending Route Manager Location Update Background task!")
@@ -198,6 +197,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         
         self.startTimeOfPossibleWalkingSession = nil
         self.numberOfNonMovingContiguousGPSLocations = 0
+        self.dateOfStoppingLocationManagerGPS = Date()
         
         if (abort || stoppedRoute.locationCount() <= 6) {
             // if it is aborted or it doesn't more than 6 points, toss it.
