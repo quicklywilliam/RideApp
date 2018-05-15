@@ -762,12 +762,11 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             } else if let priorRoute = Route.mostRecentRoute(), let priorLoc = priorRoute.mostRecentLocation(), loc.date < priorLoc.date {
                 // if the departure occured prior to the end of the last route, prepend it in that route
                 DDLogInfo("Including departure location in last route")
-
-                loc.route = priorRoute
-                if priorRoute.isClosed {
-                    priorRoute.reopen()
-                    priorRoute.close()
+                
+                guard !priorRoute.isClosed else {
+                    return
                 }
+                loc.route = priorRoute
                 RouteRecorderDatabaseManager.shared.saveContext()
             } else {
                 self.runPredictionAndStartRouteIfNeeded(withLocations: [loc])
