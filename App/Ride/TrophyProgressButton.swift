@@ -63,7 +63,8 @@ public protocol TrophyProgressButtonDelegate: class {
     var trophyProgress: TrophyProgress? = nil {
         didSet {
             reloadCountProgressUI()
-            reloadEmojiImages()
+            //reloadEmojiImages()
+            //reloadTest()
         }
     }
    
@@ -99,6 +100,8 @@ public protocol TrophyProgressButtonDelegate: class {
     private var emojiView: UIImageView!
     private var emojiProgressView: UIImageView!
     private var badgeView: BadgeSwift!
+    
+    private var emojiImageView: EmojiImageView!
     
     private var currentConstraints: [NSLayoutConstraint]! = []
     private var borderLayer: CAShapeLayer?
@@ -209,20 +212,26 @@ public protocol TrophyProgressButtonDelegate: class {
         self.clipsToBounds = false
         self.translatesAutoresizingMaskIntoConstraints = false
         
+        emojiImageView = EmojiImageView()
+        emojiImageView.image = Image(named: "Rides")
+        self.addSubview(emojiImageView)
+        
+        self.backgroundColor = .green
+        
         emojiView = UIImageView()
         emojiView.contentMode = .center
         emojiView.backgroundColor = UIColor.clear
         emojiView.clipsToBounds = false
         emojiView.alpha = 0.4
         emojiView.translatesAutoresizingMaskIntoConstraints = false
-        self.addSubview(emojiView)
+        //self.addSubview(emojiView)
         
         emojiProgressView = UIImageView()
         emojiProgressView.contentMode = .center
         emojiProgressView.backgroundColor = UIColor.clear
         emojiProgressView.clipsToBounds = false
         emojiProgressView.translatesAutoresizingMaskIntoConstraints = false
-        self.addSubview(emojiProgressView)
+        //self.addSubview(emojiProgressView)
         
         badgeView = BadgeSwift()
         self.addSubview(badgeView)
@@ -247,18 +256,37 @@ public protocol TrophyProgressButtonDelegate: class {
         currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.badgeDimension))
 
         
-        for view in [emojiView, emojiProgressView] {
+        for view in [emojiImageView] {
             currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant:0))
             currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant:0))
             currentConstraints.append(NSLayoutConstraint(item: view as Any, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.badgeDimension))
             currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.centerY, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:0))
         }
         
-        currentConstraints.append(NSLayoutConstraint(item: emojiView, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: badgeView, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:-3))
-        currentConstraints.append(NSLayoutConstraint(item: emojiView, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: badgeView, attribute: NSLayoutAttribute.centerX, multiplier: 1.0, constant: 3))
+//        currentConstraints.append(NSLayoutConstraint(item: emojiView, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: badgeView, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:-3))
+//        currentConstraints.append(NSLayoutConstraint(item: emojiView, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: badgeView, attribute: NSLayoutAttribute.centerX, multiplier: 1.0, constant: 3))
         
         // re-center the progress wheel
         reloadCountProgressUI()
+    }
+    
+    private func reloadTest() {
+        let imageData = ComputedImageData()
+        imageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
+        imageData.emoji = "🙃"
+        imageData.identifier = "heathertest"
+        
+        self.emojiImageView.setImage(with: imageData, options: KingfisherManager.shared.defaultOptions, completionHandler: {
+            (image, error, cacheType, imageUrl) in
+            if let image = image {
+                if cacheType != .disk {
+                    ImageCache.default.store(image, forKey: imageData.identifier, completionHandler: {
+                        () in
+                        print("COMPLETED")
+                    })
+                }
+            }
+        })
     }
     
     private func reloadEmojiImages() {
