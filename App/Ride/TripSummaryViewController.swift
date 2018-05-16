@@ -70,8 +70,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             if let trip = self.selectedTrip, trip.isInProgress {
                 return rideSummaryView.frame.maxY
             }
-            
-            return buttonsView.frame.maxY
+            // if the constraints have not updated at the time this is called, the wrong height can be used, so we have to include the ratings height constraint constant 
+            return buttonsView.frame.size.height > self.ratingChoiceHeightConstraint.constant ? buttonsView.frame.maxY : buttonsView.frame.maxY + self.ratingChoiceHeightConstraint.constant
         }
     }
     
