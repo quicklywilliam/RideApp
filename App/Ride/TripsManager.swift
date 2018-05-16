@@ -8,6 +8,7 @@
 
 import Foundation
 import RouteRecorder
+import CocoaLumberjack
 
 class TripsManager : NSObject, RouteRecorderDelegate {
     static private(set) var shared : TripsManager!
@@ -32,6 +33,10 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         trip.isInProgress = true
         CoreDataManager.shared.saveContext()
+        
+        if !UIDevice.current.isWiFiEnabled {
+            DDLogVerbose("WiFi is turned off.")
+        }
     }
     
     func didUpdateInProgressRoute(route: Route) {
