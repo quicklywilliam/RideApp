@@ -40,7 +40,18 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     }
     
     func didUpdateInProgressRoute(route: Route) {
-        _ = Trip.findAndUpdateOrCreateTrip(withRoute: route)
+        let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
+        
+        if (!trip.hasCrossedLongTripThreshold && trip.length > Trip.longTripThreshold) {
+            trip.hasCrossedLongTripThreshold = true
+            trip.showEnableLongTripModeNotification()
+        }
+        
+        if let route = trip.route, route.requiresManualStopping {
+            // currently we only show the in progress notification for Epic Trips
+            trip.updateTripInProgressNotification()
+        }
+        
         CoreDataManager.shared.saveContext()
     }
     
@@ -49,6 +60,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
             return
         }
         
+        trip.clearLongTripModeNotification()
         trip.clearTripInProgressNotification()
         
         CoreDataManager.shared.currentManagedObjectContext().delete(trip)
@@ -60,6 +72,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         trip.isInProgress = false
         CoreDataManager.shared.saveContext()
         
+        trip.clearLongTripModeNotification()
         trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
     }
 

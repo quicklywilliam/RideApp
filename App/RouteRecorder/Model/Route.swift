@@ -18,6 +18,8 @@ public class  Route: NSManagedObject {
     let simplificationSpeedEpisilon: CLLocationSpeed = 4
     var wasStoppedManually : Bool = false
     
+    public var requiresManualStopping: Bool = false
+    
     public internal(set) var activityType : ActivityType {
         get {
             return ActivityType(rawValue: self.activityTypeInteger) ?? ActivityType.unknown
