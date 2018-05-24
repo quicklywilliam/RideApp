@@ -12,6 +12,7 @@ class SetupRatingViewController: SetupChildViewController, RideNotificationViewD
     
     @IBOutlet weak var pushSimulationView : RideNotificationView!
     @IBOutlet weak var iPhoneContainerViewTopConstraint : NSLayoutConstraint!
+    @IBOutlet weak var pushSimulationViewHeightConstraint : NSLayoutConstraint!
     @IBOutlet weak var iPhoneContainerView : UIView!
     @IBOutlet weak var buttonContainerView : UIView!
     @IBOutlet weak var helperTextLabel : UILabel!
@@ -44,6 +45,7 @@ class SetupRatingViewController: SetupChildViewController, RideNotificationViewD
             }
         } else {
             helperTextLabel.markdownStringValue = "At the end of your trip, Ride Report automatically notifies you. **Slide the notification left** to rate your ride."
+            pushSimulationViewHeightConstraint.constant += 10
         }
         
         self.notificationHelperTextLabel.isHidden = true

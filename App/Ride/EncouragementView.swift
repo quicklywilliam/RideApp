@@ -13,19 +13,8 @@ import Kingfisher
 import UIImageColors
 import BadgeSwift
 
-class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColors struc
-    public var colors: UIImageColors!
-    
-    convenience init(_ colors: UIImageColors) {
-        self.init()
-        self.colors = colors
-    }
-}
-
 @IBDesignable public class EncouragementView : UIButton {
-    private static let emojiColorsCache = NSCache<NSString, UIImageColorsWrapper>()
     private let minimumColorValue: CGFloat = 0.84
-    public static var versionNumber = 1
     
     private let emojiImageSize: CGFloat = 80
     
@@ -60,15 +49,14 @@ class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColo
     }
     
     private var gradientCacheKey: String {
-        guard let trophyProgress = self.trophyProgress else {
-            return ""
+        get {
+            guard let trophyProgress = self.trophyProgress else {
+                return ""
+            }
+            
+            return EmojiImageView.gradientCacheKey(forEmoji: trophyProgress.emoji, iconURL: trophyProgress.iconURL)
         }
-        
-        if let iconURL = trophyProgress.iconURL {
-            return String(format: "%@-%i", iconURL.lastPathComponent, EncouragementView.versionNumber)
-        }
-        
-        return String(format: "%@-%i", trophyProgress.emoji, EncouragementView.versionNumber)
+
     }
 
     private var emojiCacheKey: String {
@@ -77,11 +65,7 @@ class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColo
                 return ""
             }
             
-            if let iconURL = trophyProgress.iconURL {
-                 return String(format: "%@-%i", iconURL.lastPathComponent, EncouragementView.versionNumber)
-            }
-            
-            return String(format: "%@-%i", trophyProgress.emoji, EncouragementView.versionNumber)
+            return EmojiImageView.cacheKey(forEmoji: trophyProgress.emoji, iconURL: trophyProgress.iconURL, size: self.emojiImageSize)
         }
     }
     
@@ -345,12 +329,12 @@ class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColo
         }
         
         var colors: UIImageColors!
-        if let cachedColor =  EncouragementView.emojiColorsCache.object(forKey: self.gradientCacheKey as NSString)?.colors {
+        if let cachedColor =  EmojiImageView.emojiColorsCache.object(forKey: self.gradientCacheKey as NSString)?.colors {
             colors = cachedColor
         } else {
             // create it from scratch then store in the cache
             colors = emojiImage.getColors(quality: .low)
-            EncouragementView.emojiColorsCache.setObject(UIImageColorsWrapper(colors), forKey: self.gradientCacheKey as NSString)
+            EmojiImageView.emojiColorsCache.setObject(UIImageColorsWrapper(colors), forKey: self.gradientCacheKey as NSString)
         }
         
         self.encouragementTitleLabel.textColor = colors.background

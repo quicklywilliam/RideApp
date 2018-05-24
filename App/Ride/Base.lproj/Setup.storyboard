@@ -461,6 +461,7 @@
                         <outlet property="nextButton" destination="2tn-qi-wgx" id="UM6-VA-Nb7"/>
                         <outlet property="notificationHelperTextLabel" destination="wbc-qD-8w8" id="B9x-i5-a8v"/>
                         <outlet property="pushSimulationView" destination="jcU-RA-OvC" id="jaI-MQ-10w"/>
+                        <outlet property="pushSimulationViewHeightConstraint" destination="BER-kM-m2S" id="geh-zv-BMB"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="B5y-yY-RUS" userLabel="First Responder" sceneMemberID="firstResponder"/>

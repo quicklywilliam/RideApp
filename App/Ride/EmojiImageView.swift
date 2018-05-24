@@ -10,6 +10,15 @@ import Foundation
 import Kingfisher
 import UIImageColors
 
+public class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColors struc
+    public var colors: UIImageColors!
+    
+    convenience init(_ colors: UIImageColors) {
+        self.init()
+        self.colors = colors
+    }
+}
+
 public class ComputedImageData {
     public var imageSize: CGSize = CGSize.zero
     public var saturated: Bool = false
@@ -20,7 +29,7 @@ public class ComputedImageData {
 }
 
 public class EmojiImageView: ImageView {
-    private static let iconColorsCache = NSCache<NSString, UIImageColorsWrapper>()
+    public static let emojiColorsCache = NSCache<NSString, UIImageColorsWrapper>()
     private let context = CIContext(options: nil)
     public static var versionNumber = 1
     
@@ -37,17 +46,15 @@ public class EmojiImageView: ImageView {
     public func setUpView() {
         self.backgroundColor = UIColor.clear
         self.clipsToBounds = false
-        //self.alpha = 0.4
         self.translatesAutoresizingMaskIntoConstraints = false
     }
     
     public func setImage(with computedImageData: ComputedImageData,
-                         completionHandler: CompletionHandler? = nil) {
+                         completionHandler: @escaping ()->Void ) {
         ImageCache.default.retrieveImage(forKey: computedImageData.identifier, options: nil) { (image, type) in
             if let image = image {
                 self.image = image
-                completionHandler?(image, nil, type, nil)
-                print("ICON CACHE USED")
+                completionHandler()
             }
             else {
                 DispatchQueue.global(qos: .background).async { [weak self] in
@@ -73,7 +80,7 @@ public class EmojiImageView: ImageView {
                                 ImageCache.default.store(image, forKey: computedImageData.identifier)
                                 DispatchQueue.main.async(execute: {
                                     strongSelf.image = image
-                                    completionHandler?(image, nil, .none, nil)
+                                    completionHandler()
                                 })
                             }
                         }
@@ -176,14 +183,13 @@ public class EmojiImageView: ImageView {
     }
     
     private func getColors(forImage image: Image, imageData: ComputedImageData) -> (UIImageColors?) {
-        let cacheKey = self.cacheKey(forImageData: imageData)
-        if let cachedColors =  EmojiImageView.iconColorsCache.object(forKey: cacheKey as NSString)?.colors {
-            print("USING CACHED COLORS")
+        let cacheKey = EmojiImageView.gradientCacheKey(forEmoji: imageData.emoji, iconURL: imageData.iconURL)
+        if let cachedColors =  EmojiImageView.emojiColorsCache.object(forKey: cacheKey as NSString)?.colors {
             return cachedColors
         } else {
             // create it from scratch then store in the cache
             let colors = image.getColors(quality: .low)
-            EmojiImageView.iconColorsCache.setObject(UIImageColorsWrapper(colors), forKey: cacheKey as NSString)
+            EmojiImageView.emojiColorsCache.setObject(UIImageColorsWrapper(colors), forKey: cacheKey as NSString)
             return colors
         }
     }
@@ -192,10 +198,9 @@ public class EmojiImageView: ImageView {
         // Question: Do we want to cache these icons, or do the URLS not change when the images change, leading to potentially stale images?
     
         if let iconURL = imageData.iconURL {
-            let cacheKey = self.cacheKey(forImageData: imageData)
+            let cacheKey = EmojiImageView.cacheKey(forEmoji: imageData.emoji, iconURL: imageData.iconURL, size: imageData.emojiFontSize)
             ImageCache.default.retrieveImage(forKey: cacheKey , options: KingfisherManager.shared.defaultOptions) { (image, type) in
                 if let iconImage = image {
-                    print("ICON CACHE USED")
                     completionHandler(iconImage, self.getColors(forImage: iconImage, imageData: imageData))
                 }
                 else {
@@ -223,12 +228,11 @@ public class EmojiImageView: ImageView {
         guard let emoji = imageData.emoji else {
             return
         }
-        let cacheKey = self.cacheKey(forImageData: imageData)
+        let cacheKey = EmojiImageView.cacheKey(forEmoji: imageData.emoji, iconURL: imageData.iconURL, size: imageData.emojiFontSize)
         ImageCache.default.retrieveImage(forKey: cacheKey , options: KingfisherManager.shared.defaultOptions) { (image, type) in
             var iconImage: Image?
             if let image = image {
                 iconImage = image
-                print("EMOJI CACHE USED")
             }
             else {
                 let paragraphStyle = NSMutableParagraphStyle()
@@ -252,12 +256,23 @@ public class EmojiImageView: ImageView {
         }
     }
     
-    private func cacheKey(forImageData imageData: ComputedImageData) -> String {
-        if let iconURL = imageData.iconURL {
-            return String("\(iconURL.lastPathComponent)-\(EmojiImageView.versionNumber)")
+    public static func cacheKey(forEmoji emoji: String?, iconURL: URL?, size: CGFloat) -> String {
+        if let iconURL = iconURL {
+            return String("emojiImageView-\(iconURL.lastPathComponent)-\(size)-\(EmojiImageView.versionNumber)")
         }
-        if let emoji = imageData.emoji {
-            return String("\(emoji)-\(EmojiImageView.versionNumber)")
+        if let emoji = emoji {
+            return String("emojiImageView-\(emoji)-\(size)-\(EmojiImageView.versionNumber)")
+            
+        }
+        return ""
+    }
+    
+    public static func gradientCacheKey(forEmoji emoji: String?, iconURL: URL?) -> String {
+        if let iconURL = iconURL {
+            return String(format: "%@-%i", iconURL.lastPathComponent, EmojiImageView.versionNumber)
+        }
+        if let emoji = emoji {
+            return String(format: "%@-%i", emoji, EmojiImageView.versionNumber)
         }
         return ""
     }
