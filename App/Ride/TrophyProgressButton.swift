@@ -83,6 +83,7 @@ public protocol TrophyProgressButtonDelegate: class {
                 return String(format: "%@-%.0f-%.0f-%i", iconURL.lastPathComponent, self.countLabelSize, self.emojiFontSize, TrophyProgressButton.versionNumber)
             }
             
+            print("SATURATED KEY: \(String(format: "%@-%.0f-%.0f-%i", trophyProgress.emoji, self.countLabelSize, self.emojiFontSize, TrophyProgressButton.versionNumber))")
             return String(format: "%@-%.0f-%.0f-%i", trophyProgress.emoji, self.countLabelSize, self.emojiFontSize, TrophyProgressButton.versionNumber)
         }
     }
@@ -251,6 +252,10 @@ public protocol TrophyProgressButtonDelegate: class {
     }
     
     private func reloadImageViews() {
+        
+        self.emojiImageView.image = nil
+        self.emojiProgressImageView.image = nil
+        
         let saturatedImageData = ComputedImageData()
         saturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
         saturatedImageData.emoji = self.trophyProgress?.emoji

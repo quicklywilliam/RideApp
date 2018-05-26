@@ -155,8 +155,13 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.rewardOrganizationName.isHidden = false
                 self.rewardOrganizationName.text = orgName
             }
-            self.rewardDescriptionLabel.isHidden = false
-            self.rewardDescriptionLabel.text = reward.description
+            if let description = reward.description, reward.description.count > 0 {
+                self.rewardDescriptionLabel.isHidden = false
+                self.rewardDescriptionLabel.text = description
+            }
+            else {
+                self.rewardDescriptionLabel.isHidden = true
+            }
             
             if self.borderLayer == nil {
                 let borderWidth: CGFloat = 4
