@@ -254,8 +254,6 @@ public protocol TrophyProgressButtonDelegate: class {
         
         self.emojiImageView.image = nil
         self.emojiProgressImageView.image = nil
-        self.emojiImageView.isHidden = true
-        self.emojiProgressImageView.isHidden = true
         
         let saturatedImageData = ComputedImageData()
         saturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
@@ -279,12 +277,10 @@ public protocol TrophyProgressButtonDelegate: class {
             }
             
             strongSelf.emojiImageView.setImage(with: saturatedImageData, completionHandler: {
-                strongSelf.emojiImageView.fadeIn()
                 strongSelf.reloadEmojiUI()
             })
             
             strongSelf.emojiProgressImageView.setImage(with: desaturatedImageData, completionHandler: {
-                strongSelf.emojiProgressImageView.fadeIn()
                 strongSelf.reloadEmojiUI()
             })
         }
