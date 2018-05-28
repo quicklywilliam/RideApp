@@ -198,9 +198,11 @@ public class EmojiImageView: ImageView {
             let cacheKey = EmojiImageView.cacheKey(forComputedImageData: imageData)
             ImageCache.default.retrieveImage(forKey: cacheKey , options: KingfisherManager.shared.defaultOptions) { (image, type) in
                 if let iconImage = image {
+                    print("USING CACHED ICON")
                     completionHandler(iconImage, EmojiImageView.getColors(forImage: iconImage, imageData: imageData))
                 }
                 else {
+                    print("DOWNLOADING ICON")
                     ImageDownloader.default.downloadImage(with: iconURL, options: [.scaleFactor(UIScreen.main.scale)], progressBlock: nil) {
                         (image, error, url, data) in
                         if let iconImage = image {
@@ -226,12 +228,10 @@ public class EmojiImageView: ImageView {
             return
         }
         let cacheKey = EmojiImageView.cacheKey(forComputedImageData: imageData)
-        print("CACHE KEY: \(cacheKey)")
         ImageCache.default.retrieveImage(forKey: cacheKey , options: [.scaleFactor(UIScreen.main.scale)]) { (image, type) in
             var iconImage: Image?
             if let image = image {
                 iconImage = image
-                print("USing \(imageData.emoji) cached image for size: \(imageData.emojiFontSize)")
             }
             else {
                 let paragraphStyle = NSMutableParagraphStyle()
@@ -247,7 +247,6 @@ public class EmojiImageView: ImageView {
                 
                 if let image = iconImage {
                     ImageCache.default.store(image, forKey: cacheKey)
-                    print("STORING \(imageData.emoji) IMAGE FOR size: \(imageData.emojiFontSize)")
                 }
             }
             if let image = iconImage {
@@ -261,7 +260,7 @@ public class EmojiImageView: ImageView {
             return String("\(iconURL.lastPathComponent)-\(imageData.imageSize.width)-\(EmojiImageView.versionNumber)")
         }
         if let emoji = imageData.emoji {
-            return String("\(emoji)-\(imageData.emojiFontSize)-\(imageData.imageSize.width)-\(EmojiImageView.versionNumber)")
+            return String("\(emoji)-\(imageData.emojiFontSize)-\(EmojiImageView.versionNumber)")
             
         }
         return ""
