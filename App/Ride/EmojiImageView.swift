@@ -198,11 +198,9 @@ public class EmojiImageView: ImageView {
             let cacheKey = EmojiImageView.cacheKey(forComputedImageData: imageData)
             ImageCache.default.retrieveImage(forKey: cacheKey , options: KingfisherManager.shared.defaultOptions) { (image, type) in
                 if let iconImage = image {
-                    print("USING CACHED ICON")
                     completionHandler(iconImage, EmojiImageView.getColors(forImage: iconImage, imageData: imageData))
                 }
                 else {
-                    print("DOWNLOADING ICON")
                     ImageDownloader.default.downloadImage(with: iconURL, options: [.scaleFactor(UIScreen.main.scale)], progressBlock: nil) {
                         (image, error, url, data) in
                         if let iconImage = image {
