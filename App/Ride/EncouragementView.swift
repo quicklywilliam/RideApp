@@ -281,6 +281,7 @@ import BadgeSwift
             return
         }
         emojiView.isHidden = true
+        backgroundImageView.isHidden = true
         
         self.emojiImageData.imageSize = CGSize(width:self.emojiImageSize, height:self.emojiImageSize)
         self.emojiImageData.emoji = self.trophyProgress?.emoji
@@ -296,6 +297,7 @@ import BadgeSwift
                 strongSelf.emojiView.image = image
                 strongSelf.emojiImage = image
                 strongSelf.emojiView.fadeIn()
+                strongSelf.backgroundImageView.fadeIn()
                 strongSelf.reloadEmojiUI()
                 if let gradientColors = colors {
                     strongSelf.refreshGradientBackgroundAndLabelColors(withColors: gradientColors)
