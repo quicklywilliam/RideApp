@@ -13,10 +13,9 @@ import CocoaLumberjack
 
 class RedeemRewardViewController: UIViewController {
     var tripReward: TripReward?
+    var trophyProgress: TrophyProgress?
     private static let viewSizePercentageWidth: CGFloat = 0.8
     private static let viewSizeHeight: CGFloat = 475
-    
-    private var rewardJSON: JSON?
 
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     @IBOutlet weak var contentView: UIView!
@@ -93,7 +92,18 @@ class RedeemRewardViewController: UIViewController {
                         strongSelf.contentView.isHidden = false
                         strongSelf.activityIndicator.isHidden = true
                         
-                        strongSelf.rewardJSON = json
+                        // Create a TrophyProgress instance out of the response and use that to populate the UI
+                        
+                            
+                        let trophyProgressDictionary = ["image_url" : json["image_url"],
+                                                        "icon_url" : json["icon_url"],
+                                                        "emoji" : "",
+                                                        "reward" : [
+                                                            "description" : json["description"],
+                                                            "organization_name" : json["organization_name"],
+                                                            "instances" : [["uuid" : json["uuid"], "expires" : json["expires"], "coupon" : json["coupon"], "voided" : json["voided"]]]]] as [String : Any]
+                        strongSelf.trophyProgress = TrophyProgress(JSON(trophyProgressDictionary))
+                        
                         strongSelf.refreshUI()
                     }
                 case .failure(_):
@@ -111,56 +121,57 @@ class RedeemRewardViewController: UIViewController {
     }
     
     private func refreshUI() {
-        guard let json = rewardJSON else {
+        guard let trophyProgress = self.trophyProgress else {
             return
         }
         
+        if let reward = trophyProgress.reward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
         
-        if let voided = json["voided"].bool, voided {
-            self.cancel(self)
-            
-            let alertController = UIAlertController(title: nil, message: "This reward has expired.", preferredStyle: UIAlertControllerStyle.alert)
-            alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
-            self.present(alertController, animated: true, completion: nil)
-            
-            return
-        }
-        
-        if let expiresString = json["expires"].string, let expiresDate = Date.dateFromJSONString(expiresString) {
-            if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
-                // if it's coming up in a week
-                expiresLabel.textColor = ColorPallete.shared.badRed
+            if(rewardInstance.voided) {
+                self.cancel(self)
+                
+                let alertController = UIAlertController(title: nil, message: "This reward has expired.", preferredStyle: UIAlertControllerStyle.alert)
+                alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+                self.present(alertController, animated: true, completion: nil)
+                
+                return
             }
             
-            expiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate)
-        } else {
-            expiresLabel.isHidden = true
-        }
-        
-        if let text = json["organization_name"].string {
-            organizationNameLabel.text = text
-        } else {
-            organizationNameLabel.isHidden = true
-        }
-        
-        if let imageURLString = json["image_url"].string, let url = URL(string: imageURLString) {
-            imageView.kf.setImage(with: url)
-        } else {
-            imageView.isHidden = true
-        }
-        
-        if let text = json["description"].string {
-            descriptionLabel.text = text
-        } else {
-            descriptionLabel.isHidden = true
-        }
-        
-        if let coupon = json["coupon"].dictionary, let title = coupon["title"]?.string, let message = coupon["message"]?.string {
+            if let expiresDate = rewardInstance.expires  {
+                if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
+                    // if it's coming up in a week
+                    expiresLabel.textColor = ColorPallete.shared.badRed
+                }
+                
+                expiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate)
+            } else {
+                expiresLabel.isHidden = true
+            }
+            
+            if let text = reward.organizationName {
+                organizationNameLabel.text = text
+            } else {
+                organizationNameLabel.isHidden = true
+            }
+            
+            if let imageURLString = trophyProgress.imageURL?.absoluteString, let url = URL(string: imageURLString) {
+                imageView.kf.setImage(with: url)
+            } else {
+                imageView.isHidden = true
+            }
+            
+            if let text = reward.description {
+                descriptionLabel.text = text
+            } else {
+                descriptionLabel.isHidden = true
+            }
+            
             couponTitleLabel.text = title
             couponMessageLabel.text = message
-        } else {
-            couponTitleLabel.isHidden = true
-            couponMessageLabel.isHidden = true
+          
+               // couponTitleLabel.isHidden = true
+        //couponMessageLabel.isHidden = true
+     
         }
     }
     

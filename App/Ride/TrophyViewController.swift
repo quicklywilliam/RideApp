@@ -20,14 +20,14 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var trophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var descriptionLabel: UILabel!
-    @IBOutlet weak var rewardMessageLabel: UILabel!
+    //@IBOutlet weak var rewardMessageLabel: UILabel!
     @IBOutlet weak var rewardExpiresLabel: UILabel!
     @IBOutlet weak var detailLabel: UILabel!
     @IBOutlet weak var moreInfoTextView: UITextView!
     
     @IBOutlet weak var rewardImageView: UIImageView!
     @IBOutlet weak var rewardOrganizationName: UILabel!
-    @IBOutlet weak var rewardDescriptionLabel: UILabel!
+    @IBOutlet weak var redeeemRewardButton: UIButton!
     
     private var borderLayer: CALayer?
     
@@ -144,7 +144,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.rewardImageView.isHidden = true
         self.miniTrophyProgressButton.isHidden = true
         self.rewardOrganizationName.isHidden = true
-        self.rewardDescriptionLabel.isHidden = true
+        //self.redeeemRewardButton.isHidden = true
         self.shouldShowTrophyProgressView = true
         
         if let imageURL = trophyProgress.imageURL {
@@ -160,13 +160,12 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.rewardOrganizationName.isHidden = false
                 self.rewardOrganizationName.text = orgName
             }
-            if let description = reward.description, reward.description.count > 0 {
-                self.rewardDescriptionLabel.isHidden = false
-                self.rewardDescriptionLabel.text = description
-            }
-            else {
-                self.rewardDescriptionLabel.isHidden = true
-            }
+//            if let description = reward.description, reward.description.count > 0 {
+//                self.redeeemRewardButton.isHidden = false
+//            }
+//            else {
+//                self.redeeemRewardButton.isHidden = true
+//            }
             
             if self.borderLayer == nil {
                 let borderWidth: CGFloat = 4
@@ -265,14 +264,14 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             dateFormatter.locale = Locale.current
             dateFormatter.dateFormat = "MMM d ''yy"
             
-            self.rewardMessageLabel.isHidden = false
+            //self.rewardMessageLabel.isHidden = false
             self.descriptionLabel.isHidden = true
             self.rewardExpiresLabel.isHidden = false
 
             if instance.voided {
                 self.detailLabel.text = ""
-                self.rewardMessageLabel.text = "VOID"
-                self.rewardMessageLabel.textColor = ColorPallete.shared.badRed
+                //self.rewardMessageLabel.text = "VOID"
+                //self.rewardMessageLabel.textColor = ColorPallete.shared.badRed
                 if let expiresDate = instance.expires {
                     self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
                 } else {
@@ -285,13 +284,13 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 else {
                     self.detailLabel.isHidden = true
                 }
-                if message.count > 0 {
-                    self.rewardMessageLabel.text = message
-                }
-                else {
-                    self.rewardMessageLabel.isHidden = true
-                }
-                                if let expiresDate = instance.expires {
+//                if message.count > 0 {
+//                    self.rewardMessageLabel.text = message
+//                }
+//                else {
+//                    self.rewardMessageLabel.isHidden = true
+//                }
+                if let expiresDate = instance.expires {
                     if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                         // if it's coming up in a week
                         self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed
@@ -304,7 +303,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             }
         } else {
             self.detailLabel.text = detailString
-            self.rewardMessageLabel.isHidden = true
+            //self.rewardMessageLabel.isHidden = true
             self.rewardExpiresLabel.isHidden = true
             self.descriptionLabel.isHidden = false
         }
@@ -312,5 +311,13 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     
     @IBAction func cancel(_ sender: AnyObject) {
         self.dismiss(animated: true, completion: nil)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if let identifier = segue.identifier, identifier == "redeemReward" {
+            let redeemRewardViewController: RedeemRewardViewController = segue.destination as! RedeemRewardViewController
+            redeemRewardViewController.trophyProgress = self.trophyProgress
+            redeemRewardViewController.tripReward = nil
+        }
     }
 }
