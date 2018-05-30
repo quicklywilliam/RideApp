@@ -19,7 +19,7 @@ public class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIIm
     }
 }
 
-public class ComputedImageData {
+public struct ComputedImageData {
     public var imageSize: CGSize = CGSize.zero
     public var saturated: Bool = false
     public var iconURL: URL?
@@ -32,6 +32,7 @@ public class EmojiImageView: ImageView {
     public static let emojiColorsCache = NSCache<NSString, UIImageColorsWrapper>()
     private let context = CIContext(options: nil)
     public static var versionNumber = 2
+    private var serialImageQueue = DispatchQueue(label: "emojiImageQueue")
     
     public override init(frame: CGRect) {
         super.init(frame: frame)
@@ -57,7 +58,8 @@ public class EmojiImageView: ImageView {
                 completionHandler()
             }
             else {
-                DispatchQueue.global(qos: .background).async { [weak self] in
+                self.isHidden = true
+                self.serialImageQueue.async { [weak self] in
                     let iconCompletionHandler: (Image?, UIImageColors?) -> Void = { (image, colors) in
                         guard let iconImage = image, let iconColors = colors else {
                             return
@@ -77,6 +79,7 @@ public class EmojiImageView: ImageView {
                                 ImageCache.default.store(image, forKey: computedImageData.identifier)
                                 DispatchQueue.main.async(execute: {
                                     strongSelf.image = image
+                                    strongSelf.fadeIn()
                                     completionHandler()
                                 })
                             }

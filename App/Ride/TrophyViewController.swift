@@ -144,7 +144,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.rewardImageView.isHidden = true
         self.miniTrophyProgressButton.isHidden = true
         self.rewardOrganizationName.isHidden = true
+
         self.redeeemRewardButton.isHidden = true
+        
         self.shouldShowTrophyProgressView = true
         
         if let imageURL = trophyProgress.imageURL {
@@ -160,12 +162,14 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.rewardOrganizationName.isHidden = false
                 self.rewardOrganizationName.text = orgName
             }
-//            if let description = reward.description, reward.description.count > 0 {
-//                self.redeeemRewardButton.isHidden = false
-//            }
-//            else {
-//                self.redeeemRewardButton.isHidden = true
-//            }
+
+            if let description = reward.description, reward.description.count > 0 {
+                self.redeeemRewardButton.isHidden = false
+            }
+            else {
+                self.redeeemRewardButton.isHidden = true
+            }
+
             
             if self.borderLayer == nil {
                 let borderWidth: CGFloat = 4
@@ -286,6 +290,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 else {
                     self.detailLabel.isHidden = true
                 }
+
 //                if message.count > 0 {
 //                    self.rewardMessageLabel.text = message
 //                }
@@ -293,6 +298,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
 //                    self.rewardMessageLabel.isHidden = true
 //                }
                 if let expiresDate = instance.expires {
+
                     if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                         // if it's coming up in a week
                         self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed

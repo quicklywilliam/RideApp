@@ -252,10 +252,13 @@ public protocol TrophyProgressButtonDelegate: class {
     
     private func reloadImageViews() {
         
-        self.emojiImageView.image = nil
-        self.emojiProgressImageView.image = nil
-        
-        let saturatedImageData = ComputedImageData()
+        guard self.emojiSaturatedCacheKey.count > 0, self.emojiDesaturatedCacheKey.count > 0 else {
+            self.emojiImageView.image = nil
+            self.emojiProgressImageView.image = nil
+            return
+        }
+    
+        var saturatedImageData = ComputedImageData()
         saturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
         saturatedImageData.emoji = self.trophyProgress?.emoji
         saturatedImageData.iconURL = self.trophyProgress?.iconURL
@@ -263,7 +266,7 @@ public protocol TrophyProgressButtonDelegate: class {
         saturatedImageData.identifier = self.emojiSaturatedCacheKey
         saturatedImageData.emojiFontSize = self.emojiFontSize
         
-        let desaturatedImageData = ComputedImageData()
+        var desaturatedImageData = ComputedImageData()
         desaturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
         desaturatedImageData.emoji = self.trophyProgress?.emoji
         desaturatedImageData.iconURL = self.trophyProgress?.iconURL
