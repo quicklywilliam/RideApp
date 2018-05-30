@@ -144,7 +144,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.rewardImageView.isHidden = true
         self.miniTrophyProgressButton.isHidden = true
         self.rewardOrganizationName.isHidden = true
-        //self.redeeemRewardButton.isHidden = true
+        self.redeeemRewardButton.isHidden = true
         self.shouldShowTrophyProgressView = true
         
         if let imageURL = trophyProgress.imageURL {
@@ -264,12 +264,14 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             dateFormatter.locale = Locale.current
             dateFormatter.dateFormat = "MMM d ''yy"
             
-            //self.rewardMessageLabel.isHidden = false
+            self.redeeemRewardButton.isHidden = false
             self.descriptionLabel.isHidden = true
             self.rewardExpiresLabel.isHidden = false
 
             if instance.voided {
                 self.detailLabel.text = ""
+                self.redeeemRewardButton.setTitle("VOID", for: .normal)
+                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .normal)
                 //self.rewardMessageLabel.text = "VOID"
                 //self.rewardMessageLabel.textColor = ColorPallete.shared.badRed
                 if let expiresDate = instance.expires {
@@ -313,11 +315,11 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.dismiss(animated: true, completion: nil)
     }
     
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if let identifier = segue.identifier, identifier == "redeemReward" {
-            let redeemRewardViewController: RedeemRewardViewController = segue.destination as! RedeemRewardViewController
-            redeemRewardViewController.trophyProgress = self.trophyProgress
-            redeemRewardViewController.tripReward = nil
-        }
+    @IBAction func redeemReward(_ sender: AnyObject) {
+        let redeemRewardViewController = RedeemRewardViewController()
+        redeemRewardViewController.trophyProgress = self.trophyProgress
+        redeemRewardViewController.tripReward = nil
+        
+        self.customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemRewardViewController, animated: true)
     }
 }

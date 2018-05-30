@@ -89,9 +89,6 @@ class RedeemRewardViewController: UIViewController {
                 switch response.result {
                 case .success(let json):
                     if let strongSelf = self {
-                        strongSelf.contentView.isHidden = false
-                        strongSelf.activityIndicator.isHidden = true
-                        
                         // Create a TrophyProgress instance out of the response and use that to populate the UI
                         
                             
@@ -118,12 +115,18 @@ class RedeemRewardViewController: UIViewController {
                 }
             })
         }
+        else {
+            self.refreshUI()
+        }
     }
     
     private func refreshUI() {
         guard let trophyProgress = self.trophyProgress else {
             return
         }
+        
+        self.contentView.isHidden = false
+        self.activityIndicator.isHidden = true
         
         if let reward = trophyProgress.reward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
         
