@@ -11,9 +11,7 @@ import SwiftyJSON
 import Presentr
 import CocoaLumberjack
 
-class RedeemRewardViewController: UIViewController {
-    var tripReward: TripReward?
-    var trophyProgress: TrophyProgress?
+class RedeemRewardViewController: UIViewController, PresentrDelegate {
     private static let viewSizePercentageWidth: CGFloat = 0.8
     private static let viewSizeHeight: CGFloat = 475
 
@@ -25,8 +23,15 @@ class RedeemRewardViewController: UIViewController {
     @IBOutlet weak var couponMessageLabel: UILabel!
     @IBOutlet weak var couponTitleLabel: UILabel!
     @IBOutlet weak var expiresLabel: UILabel!
+    @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     
     private var dateFormatter : DateFormatter!
+    
+    var trophyProgress: TrophyProgress? = nil {
+        didSet {
+            refreshUI()
+        }
+    }
     
     static func presenter()-> Presentr {
         let width = ModalSize.fluid(percentage: Float(RedeemRewardViewController.viewSizePercentageWidth))
@@ -35,13 +40,12 @@ class RedeemRewardViewController: UIViewController {
         let customType = PresentationType.custom(width: width, height: height, center: center)
         
         let customPresenter = Presentr(presentationType: customType)
-        customPresenter.transitionType = .coverVertical
+        customPresenter.transitionType = .flipHorizontal
         customPresenter.dismissTransitionType = .coverVertical
         customPresenter.dismissOnSwipe = true
         customPresenter.dismissOnSwipeDirection = .bottom
         customPresenter.roundCorners = true
         customPresenter.backgroundColor = ColorPallete.shared.darkGrey
-        customPresenter.backgroundOpacity = 0.8
         
         return customPresenter
     }
@@ -81,65 +85,22 @@ class RedeemRewardViewController: UIViewController {
         borderLayer.path = UIBezierPath(roundedRect: borderRect, cornerRadius: 5).cgPath
         
         self.view.layer.addSublayer(borderLayer)
-
-        
-        if let tripReward = self.tripReward, let uuid = tripReward.rewardUUID {
-            RideReportAPIClient.shared.getReward(uuid: uuid, completionHandler: {
-                [weak self] (response) in
-                switch response.result {
-                case .success(let json):
-                    if let strongSelf = self {
-                        // Create a TrophyProgress instance out of the response and use that to populate the UI
-                        
-                            
-                        let trophyProgressDictionary = ["image_url" : json["image_url"],
-                                                        "icon_url" : json["icon_url"],
-                                                        "emoji" : "",
-                                                        "reward" : [
-                                                            "description" : json["description"],
-                                                            "organization_name" : json["organization_name"],
-                                                            "instances" : [["uuid" : json["uuid"], "expires" : json["expires"], "coupon" : json["coupon"], "voided" : json["voided"]]]]] as [String : Any]
-                        strongSelf.trophyProgress = TrophyProgress(JSON(trophyProgressDictionary))
-                        
-                        strongSelf.refreshUI()
-                    }
-                case .failure(_):
-                    DDLogWarn("Error retriving getting reward!")
-                    if let strongSelf = self {
-                        let alertController = UIAlertController(title: nil, message: "Your reward could not be loaded. Please check that you are connected to the internet and try again", preferredStyle: UIAlertControllerStyle.alert)
-                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
-                        strongSelf.present(alertController, animated: true, completion: nil)
-                        
-                        strongSelf.cancel(strongSelf)
-                    }
-                }
-            })
-        }
-        else {
-            self.refreshUI()
-        }
     }
     
     private func refreshUI() {
         guard let trophyProgress = self.trophyProgress else {
+            self.activityIndicator.startAnimating()
             return
         }
         
+        self.miniTrophyProgressButton.trophyProgress = trophyProgress
+        self.miniTrophyProgressButton.showsCount = false
+        
         self.contentView.isHidden = false
+        self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
         
         if let reward = trophyProgress.reward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
-        
-            if(rewardInstance.voided) {
-                self.cancel(self)
-                
-                let alertController = UIAlertController(title: nil, message: "This reward has expired.", preferredStyle: UIAlertControllerStyle.alert)
-                alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-                
-                return
-            }
-            
             if let expiresDate = rewardInstance.expires  {
                 if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                     // if it's coming up in a week
@@ -171,10 +132,19 @@ class RedeemRewardViewController: UIViewController {
             
             couponTitleLabel.text = title
             couponMessageLabel.text = message
-          
-               // couponTitleLabel.isHidden = true
-        //couponMessageLabel.isHidden = true
-     
+        }
+    }
+    
+    func redeemReward() {
+        if let trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
+            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
+                switch response.result {
+                case .success(let json):
+                    rewardInstance.voided = json["voided"].boolValue
+                case .failure(_):
+                    break
+                }
+            })
         }
     }
     

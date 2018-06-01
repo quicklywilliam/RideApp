@@ -70,8 +70,7 @@ class TrophyCategoryViewController: UICollectionViewController {
             return
         }
         
+        customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)                                                                                                                                 
         trophyVC.trophyProgress = trophyProgress
-        
-        customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
     }
 }

@@ -27,7 +27,7 @@ enum TrophyRewardInstanceType {
 }
 
 struct TrophyRewardInstance {
-    let voided: Bool
+    var voided: Bool
     let uuid: String
     let expires: Date?
     let type: TrophyRewardInstanceType

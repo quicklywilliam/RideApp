@@ -337,6 +337,10 @@ class RideReportAPIClient: APIClientDelegate {
         })
     }
     
+    @discardableResult func redeemReward(uuid: String, completionHandler: @escaping AuthenticatedAPIRequest.APIResponseBlock)->AuthenticatedAPIRequest {
+        return AuthenticatedAPIRequest(client: APIClient.shared, method: .post, route: "rewards/" + uuid + "/redeem", completionHandler: completionHandler)
+    }
+    
     //
     // MARK: - Account API Methods
     //

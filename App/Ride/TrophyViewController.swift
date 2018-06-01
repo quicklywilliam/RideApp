@@ -12,15 +12,14 @@ import Presentr
 import CocoaLumberjack
 
 class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
-    var trophyProgress: TrophyProgress? = nil
     
     private static let viewSizePercentageWidth: CGFloat = 0.8
     private static let viewSizeHeight: CGFloat = 475
+    var popupView: PopupView!
     
     @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var trophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var descriptionLabel: UILabel!
-    //@IBOutlet weak var rewardMessageLabel: UILabel!
     @IBOutlet weak var rewardExpiresLabel: UILabel!
     @IBOutlet weak var detailLabel: UILabel!
     @IBOutlet weak var moreInfoTextView: UITextView!
@@ -28,11 +27,22 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     @IBOutlet weak var rewardImageView: UIImageView!
     @IBOutlet weak var rewardOrganizationName: UILabel!
     @IBOutlet weak var redeeemRewardButton: UIButton!
+    @IBOutlet weak var voidImageView: UIImageView!
+    @IBOutlet weak var redeemContentView: UIView!
+    
+    @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
+    @IBOutlet weak var contentStackView: UIStackView!
     
     private var borderLayer: CALayer?
     
     private var shouldShowTrophyProgressView = true
     private var sparkleInColor: UIColor?
+    
+    var trophyProgress: TrophyProgress? = nil {
+        didSet {
+            refreshUI()
+        }
+    }
     
     static func presenter()-> Presentr {
         let width = ModalSize.fluid(percentage: Float(TrophyViewController.viewSizePercentageWidth))
@@ -64,11 +74,35 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.trophyProgressButton.delegate = self
         self.miniTrophyProgressButton.delegate = self
         
+        self.contentStackView.isHidden = true
+        
         refreshUI()
         
         if trophyProgress != nil && trophyProgress!.count >= 1 {
             self.trophyProgressButton.layer.opacity = 0.0
         }
+        
+        self.popupView = PopupView(frame: CGRect.zero)
+        self.popupView.strokeColor = ColorPallete.shared.primaryDark
+        self.popupView.fillColor = ColorPallete.shared.almostWhite
+        self.popupView.translatesAutoresizingMaskIntoConstraints = false
+        self.popupView.isHidden = true
+        self.view.addSubview(self.popupView)
+        self.popupView.text = "You'll only be able to redeem this coupon once, make sure you're ready to use it!"
+        self.popupView.arrowOriginPercentageWidth = 0.5
+        
+        self.popupView.addConstraint(NSLayoutConstraint(item: self.popupView, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.greaterThanOrEqual, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: 45.0))
+        self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant: self.popupView.arrowHeight + 8))
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        self.popupView.isHidden = true
     }
     
     let sparkleDX: CGFloat = -40
@@ -129,8 +163,13 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     
     private func refreshUI() {
         guard let trophyProgress = trophyProgress else {
+            self.activityIndicator.startAnimating()
             return
         }
+        
+        self.contentStackView.isHidden = false
+        self.activityIndicator.stopAnimating()
+        self.activityIndicator.isHidden = true
         
         self.trophyProgressButton.trophyProgress = trophyProgress
         self.trophyProgressButton.showsCount = false
@@ -142,10 +181,11 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         
         self.trophyProgressButton.isHidden = false
         self.rewardImageView.isHidden = true
-        self.miniTrophyProgressButton.isHidden = true
         self.rewardOrganizationName.isHidden = true
 
         self.redeeemRewardButton.isHidden = true
+        self.redeeemRewardButton.tintColor = ColorPallete.shared.goodGreen
+        self.voidImageView.isHidden = true
         
         self.shouldShowTrophyProgressView = true
         
@@ -153,7 +193,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             self.trophyProgressButton.isHidden = true
             self.shouldShowTrophyProgressView = false
             self.rewardImageView.isHidden = false
-            self.miniTrophyProgressButton.isHidden = false
             self.rewardImageView.kf.setImage(with: imageURL)
         }
         
@@ -163,7 +202,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.rewardOrganizationName.text = orgName
             }
 
-            if let description = reward.description, reward.description.count > 0 {
+            if reward.instances.count > 0 {
                 self.redeeemRewardButton.isHidden = false
             }
             else {
@@ -185,8 +224,12 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 var frame = self.view.frame
                 frame.origin.x = 0
                 frame.origin.y = 0
-                frame.size.width = frame.size.width * TrophyViewController.viewSizePercentageWidth
                 frame.size.height = TrophyViewController.viewSizeHeight
+                
+                if let presentingVC = self.presentingViewController {
+                    frame.size.width = frame.size.width < presentingVC.view.frame.size.width ? frame.size.width : frame.size.width * TrophyViewController.viewSizePercentageWidth
+                }
+
                 let borderRect = frame
                 
                 borderLayer.bounds = borderRect
@@ -263,40 +306,31 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             }
         }
         
-        if let reward = trophyProgress.reward, let instance = reward.instances.first, case .coupon(let title, let message, _) = instance.type  {
+        self.detailLabel.text = detailString
+        
+        if let reward = trophyProgress.reward, let instance = reward.instances.first {
             let dateFormatter = DateFormatter()
             dateFormatter.locale = Locale.current
             dateFormatter.dateFormat = "MMM d ''yy"
             
             self.redeeemRewardButton.isHidden = false
-            self.descriptionLabel.isHidden = true
             self.rewardExpiresLabel.isHidden = false
 
             if instance.voided {
                 self.detailLabel.text = ""
-                self.redeeemRewardButton.setTitle("VOID", for: .normal)
-                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .normal)
-                //self.rewardMessageLabel.text = "VOID"
-                //self.rewardMessageLabel.textColor = ColorPallete.shared.badRed
+                self.voidImageView.isHidden = false
+                self.redeeemRewardButton.isEnabled = false
+                self.redeemContentView.bringSubview(toFront: self.voidImageView)
+                
                 if let expiresDate = instance.expires {
                     self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
                 } else {
                     self.rewardExpiresLabel.text = "Expired."
                 }
             } else {
-                if title.count > 0 {
-                    self.detailLabel.text = title
-                }
-                else {
-                    self.detailLabel.isHidden = true
-                }
-
-//                if message.count > 0 {
-//                    self.rewardMessageLabel.text = message
-//                }
-//                else {
-//                    self.rewardMessageLabel.isHidden = true
-//                }
+                self.voidImageView.isHidden = true
+                self.redeeemRewardButton.isEnabled = true
+                self.redeemContentView.bringSubview(toFront: self.redeemContentView)
                 if let expiresDate = instance.expires {
 
                     if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
@@ -308,13 +342,19 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 } else {
                     self.rewardExpiresLabel.isHidden = true
                 }
+                
+                // If this is the first time the user is viewing a redeemable reward, let them know they can only redeem it once
+                if true {//}!UserDefaults.standard.bool(forKey: "HasSeenRedeemWarning") {
+                    self.popupView.popIn()
+                    UserDefaults.standard.set(true, forKey: "HasSeenRedeemWarning")
+                    
+                }
             }
         } else {
-            self.detailLabel.text = detailString
-            //self.rewardMessageLabel.isHidden = true
             self.rewardExpiresLabel.isHidden = true
             self.descriptionLabel.isHidden = false
         }
+        
     }
     
     @IBAction func cancel(_ sender: AnyObject) {
@@ -322,10 +362,22 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     }
     
     @IBAction func redeemReward(_ sender: AnyObject) {
-        let redeemRewardViewController = RedeemRewardViewController()
-        redeemRewardViewController.trophyProgress = self.trophyProgress
-        redeemRewardViewController.tripReward = nil
-        
-        self.customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemRewardViewController, animated: true)
+        let presentingViewController = self.presentingViewController as? RideReportTabBarController
+        self.dismiss(animated: false) { [weak self] in
+            guard let strongSelf = self else {
+                return
+            }
+            let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+            let redeemVC : RedeemRewardViewController = storyBoard.instantiateViewController(withIdentifier: "redeemRewardViewController") as! RedeemRewardViewController
+            
+            if let presentingVC = presentingViewController {
+                // Present the redeem view from the presenting view controller so when it gets dismissed we are returned back there
+                presentingVC.customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemVC, animated: true)
+                
+                redeemVC.trophyProgress = strongSelf.trophyProgress
+                redeemVC.redeemReward()
+            }
+            
+        }
     }
 }

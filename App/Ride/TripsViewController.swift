@@ -13,6 +13,7 @@ import SystemConfiguration
 import Presentr
 import CocoaLumberjack
 import StoreKit
+import Alamofire
 
 // FIXME: comparison operators with optionals were removed from the Swift Standard Libary.
 // Consider refactoring the code to use the non-optional operators.
@@ -788,16 +789,46 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func didTapReward(withAssociatedObject object: Any) {
-        guard let reward = object as? TripReward else {
-            return
+        // Make sure the user has internet connectivity before loading trophy/reward
+        if let isReachable = NetworkReachabilityManager()?.isReachable, isReachable == true {
+            guard let reward = object as? TripReward else {
+                return
+            }
+            
+            let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+            guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
+                return
+            }
+            
+            customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
+            
+            // Create trophy from reward and present the trophy view from which the user can redeem the reward
+            reward.trophyProgressFromReward { [weak self] (trophyProgress) in
+                if let progress = trophyProgress {
+                    trophyVC.trophyProgress = progress
+                }
+                else {
+                    guard let strongself = self else {
+                        return
+                    }
+                    trophyVC.dismiss(animated: true, completion: {
+                        strongself.presentConnectivityAlert()
+                    })
+                }
+            }
+        }
+        else {
+            self.presentConnectivityAlert()
         }
         
-        let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-        let redeemVC : RedeemRewardViewController = storyBoard.instantiateViewController(withIdentifier: "redeemRewardViewController") as! RedeemRewardViewController
-        redeemVC.tripReward = reward
-        customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemVC, animated: true, completion: nil)
-
-        return
+    }
+    
+    func presentConnectivityAlert() {
+        DDLogWarn("Error retriving getting reward!")
+        
+        let alertController = UIAlertController(title: nil, message: "Your reward could not be loaded. Please check that you are connected to the internet and try again", preferredStyle: UIAlertControllerStyle.alert)
+        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+        self.present(alertController, animated: true, completion: nil)
     }
     
     @IBAction func actOnPromo(_ sender: AnyObject) {

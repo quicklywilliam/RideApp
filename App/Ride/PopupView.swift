@@ -19,6 +19,7 @@ import Foundation
     @IBInspectable var strokeColor: UIColor = UIColor.darkGray
     @IBInspectable var fontColor: UIColor = UIColor.darkGray
     @IBInspectable var fillColor: UIColor = UIColor.white
+    var arrowOriginPercentageWidth: CGFloat?
     @IBInspectable var text: String = "Popupview Text" {
         didSet {
             self.reloadView()
@@ -101,8 +102,13 @@ import Foundation
         path.lineWidth = strokeWidth
         path.stroke()
         
+        var origin = smallerPath.size.width
+        if let originPercentage = self.arrowOriginPercentageWidth {
+            origin = origin * originPercentage + arrowBaseWidth
+        }
+        
         if arrowHeight > 0 && arrowBaseWidth > 0 {
-            let arrowPoint = CGPoint(x: smallerPath.size.width - arrowInset - arrowBaseWidth, y: smallerPath.size.height + strokeWidth)
+            let arrowPoint = CGPoint(x: origin - arrowInset - arrowBaseWidth, y: smallerPath.size.height + strokeWidth)
             let arrowPath = UIBezierPath()
             
             let halfArrowWidth = arrowBaseWidth / 2.0

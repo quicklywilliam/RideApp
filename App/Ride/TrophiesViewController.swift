@@ -281,9 +281,8 @@ class TrophiesViewController: UITableViewController {
                     return
                 }
                 
-                trophyVC.trophyProgress = trophyProgress
-                
                 self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
+                trophyVC.trophyProgress = trophyProgress
             }
             
             i += 1
