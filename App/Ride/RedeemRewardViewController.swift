@@ -137,10 +137,15 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     
     func redeemReward() {
         if let trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
-            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
+            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { [weak self] (response) in
+                guard let strongSelf = self else {
+                    return
+                }
                 switch response.result {
                 case .success(let json):
                     rewardInstance.voided = json["voided"].boolValue
+                    strongSelf.trophyProgress?.reward?.instances.insert(rewardInstance, at: 0)
+                    CoreDataManager.shared.saveContext()
                 case .failure(_):
                     break
                 }
