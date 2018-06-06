@@ -99,6 +99,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 }
             } else {
                 self.trophyProgressButton.isHidden = false
+                self.rewardImageView.image = nil
             }
         }
     }
@@ -117,7 +118,12 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         }
         
         if let url = trophyProgress?.moreInfoUrl {
-            UIApplication.shared.openURL(url)
+            if #available(iOS 10.0, *) {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+            else {
+                UIApplication.shared.openURL(url)
+            }
         }
     }
     
@@ -138,7 +144,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.rewardImageView.isHidden = true
         self.miniTrophyProgressButton.isHidden = true
         self.rewardOrganizationName.isHidden = true
-        self.rewardDescriptionLabel.superview?.isHidden = true
+        self.rewardDescriptionLabel.isHidden = true
         self.shouldShowTrophyProgressView = true
         
         if let imageURL = trophyProgress.imageURL {
@@ -154,8 +160,13 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.rewardOrganizationName.isHidden = false
                 self.rewardOrganizationName.text = orgName
             }
-            self.rewardDescriptionLabel.superview?.isHidden = false
-            self.rewardDescriptionLabel.text = reward.description
+            if let description = reward.description, reward.description.count > 0 {
+                self.rewardDescriptionLabel.isHidden = false
+                self.rewardDescriptionLabel.text = description
+            }
+            else {
+                self.rewardDescriptionLabel.isHidden = true
+            }
             
             if self.borderLayer == nil {
                 let borderWidth: CGFloat = 4
@@ -189,9 +200,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         }
         
         if let _ = trophyProgress.moreInfoUrl {
-            moreInfoTextView.superview?.isHidden = false
+            moreInfoTextView.isHidden = false
         } else {
-            moreInfoTextView.superview?.isHidden = true
+            moreInfoTextView.isHidden = true
         }
         
         var detailString = ""
@@ -268,10 +279,19 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                     self.rewardExpiresLabel.text = "Expired."
                 }
             } else {
-                self.detailLabel.text = title
-                self.rewardMessageLabel.text = message
-            
-                if let expiresDate = instance.expires {
+                if title.count > 0 {
+                    self.detailLabel.text = title
+                }
+                else {
+                    self.detailLabel.isHidden = true
+                }
+                if message.count > 0 {
+                    self.rewardMessageLabel.text = message
+                }
+                else {
+                    self.rewardMessageLabel.isHidden = true
+                }
+                                if let expiresDate = instance.expires {
                     if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                         // if it's coming up in a week
                         self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed

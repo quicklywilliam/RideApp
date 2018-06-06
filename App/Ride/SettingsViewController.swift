@@ -124,7 +124,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        if (RideReportAPIClient.shared.accountVerificationStatus == .verified) && section == 1 {
+        if (RideReportAPIClient.shared.accountVerificationStatus != .verified) && section == 1 {
             return "Create an account so you can recover your rides if your phone is lost."
         }
         
