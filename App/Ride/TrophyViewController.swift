@@ -92,6 +92,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.popupView.arrowOriginPercentageWidth = 0.5
         
         self.popupView.addConstraint(NSLayoutConstraint(item: self.popupView, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.greaterThanOrEqual, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: 45.0))
+        self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.centerX, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.centerX, multiplier: 1.0, constant: 0.0))
         self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant: self.popupView.arrowHeight + 8))
     }
     
@@ -178,6 +179,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         
         self.miniTrophyProgressButton.trophyProgress = trophyProgress
         self.miniTrophyProgressButton.showsCount = false
+        self.miniTrophyProgressButton.isHidden = true
         
         self.trophyProgressButton.isHidden = false
         self.rewardImageView.isHidden = true
@@ -193,6 +195,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             self.trophyProgressButton.isHidden = true
             self.shouldShowTrophyProgressView = false
             self.rewardImageView.isHidden = false
+            self.miniTrophyProgressButton.isHidden = false
             self.rewardImageView.kf.setImage(with: imageURL)
         }
         
@@ -313,18 +316,26 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             dateFormatter.locale = Locale.current
             dateFormatter.dateFormat = "MMM d ''yy"
             
-            self.redeeemRewardButton.isHidden = false
             self.rewardExpiresLabel.isHidden = false
 
             if instance.voided {
                 self.detailLabel.text = ""
-                self.voidImageView.isHidden = false
+                // self.voidImageView.isHidden = false   < -- We could use a fancy void stamp image some day
                 self.redeeemRewardButton.isEnabled = false
+                self.redeeemRewardButton.setTitle("VOID", for: .disabled)
+                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
+                self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
                 self.redeemContentView.bringSubview(toFront: self.voidImageView)
                 
                 if let expiresDate = instance.expires {
-                    self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
-                } else {
+                    if expiresDate < Date() {
+                        self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
+                    }
+                    else {
+                        self.rewardExpiresLabel.isHidden = true
+                    }
+                }
+                else {
                     self.rewardExpiresLabel.text = "Expired."
                 }
             } else {
@@ -344,9 +355,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 }
                 
                 // If this is the first time the user is viewing a redeemable reward, let them know they can only redeem it once
-                if true {//}!UserDefaults.standard.bool(forKey: "HasSeenRedeemWarning") {
+                if !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning) {
                     self.popupView.popIn()
-                    UserDefaults.standard.set(true, forKey: "HasSeenRedeemWarning")
+                    UserDefaults.standard.set(true, forKey: UserDefaultsConstants.HasSeenRedeemWarning)
                     
                 }
             }

@@ -812,21 +812,19 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                         return
                     }
                     trophyVC.dismiss(animated: true, completion: {
-                        strongself.presentConnectivityAlert()
+                        strongself.presentFailureAlert(message: "Your reward could not be loaded.")
                     })
                 }
             }
         }
         else {
-            self.presentConnectivityAlert()
+            self.presentFailureAlert()
         }
         
     }
     
-    func presentConnectivityAlert() {
-        DDLogWarn("Error retriving getting reward!")
-        
-        let alertController = UIAlertController(title: nil, message: "Your reward could not be loaded. Please check that you are connected to the internet and try again", preferredStyle: UIAlertControllerStyle.alert)
+    func presentFailureAlert(message: String = "Your reward could not be loaded. Please check that you are connected to the internet and try again") {
+        let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertControllerStyle.alert)
         alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }

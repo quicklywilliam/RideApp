@@ -1762,7 +1762,7 @@ Label</string>
                                                     <action selector="redeemReward:" destination="FhQ-Sb-DMu" eventType="touchUpInside" id="jkm-qb-VwD"/>
                                                 </connections>
                                             </button>
-                                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="void" translatesAutoresizingMaskIntoConstraints="NO" id="MoE-dF-WFY">
+                                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MoE-dF-WFY">
                                                 <rect key="frame" x="81.5" y="-0.5" width="76" height="40"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="76" id="xdB-iz-caP"/>
@@ -2348,7 +2348,6 @@ Label</string>
         <image name="Map" width="30" height="30"/>
         <image name="Rides" width="30" height="30"/>
         <image name="UITableNext" width="13" height="21"/>
-        <image name="void" width="80" height="42"/>
     </resources>
     <inferredMetricsTieBreakers>
         <segue reference="WNJ-Ui-G2R"/>
