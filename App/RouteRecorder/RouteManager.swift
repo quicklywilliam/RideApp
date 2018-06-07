@@ -322,7 +322,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         self.beginDeferringUpdatesIfAppropriate()
         
         considerStoppingRoute: if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
-            guard route.requiresManualStopping else {
+            guard !route.requiresManualStopping else {
                 break considerStoppingRoute
             }
             
