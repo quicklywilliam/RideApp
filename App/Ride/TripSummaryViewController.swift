@@ -307,9 +307,10 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     
     private func didSelectMode() {
         if !self.modeSelectorView.isHidden {
+            let timingDuration = 0.5
             CATransaction.begin()
             let transition = CATransition()
-            transition.duration = 0.5
+            transition.duration = timingDuration
             transition.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseInEaseOut)
             transition.type = kCATransitionPush
             transition.subtype = kCATransitionFromLeft
@@ -322,7 +323,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             
             CATransaction.commit()
             
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + timingDuration) {
                 NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
             }
             
