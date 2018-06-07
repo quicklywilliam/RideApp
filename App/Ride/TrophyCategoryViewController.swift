@@ -16,6 +16,28 @@ class TrophyCategoryViewController: UICollectionViewController {
         super.viewWillAppear(animated)
         
         self.title = trophyCategory?.name ?? "Trophies"
+        
+        NotificationCenter.default.addObserver(forName: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: nil, queue: nil) { [weak self] (notification) in
+            guard let strongSelf = self else {
+                return
+            }
+            // If a reward has been redeemed we want to update the corresponding trophy progress so it cannot be redeemed again
+            let notificationDictionary = notification.object as? Dictionary<String, Any>
+            if let rewardInstance = notificationDictionary?["reward"] as? TrophyRewardInstance, let trophyProgress = notificationDictionary?["progress"] as? TrophyProgress, let progresses = strongSelf.trophyCategory?.trophyProgresses {
+                for index in 0..<progresses.count {
+                    if progresses[index].reward?.instances.contains(where: { instance in
+                        instance.uuid == rewardInstance.uuid }) == true {
+                        strongSelf.trophyCategory?.trophyProgresses.insert(trophyProgress, at: index)
+                    }
+                }
+            }
+        }
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        NotificationCenter.default.removeObserver(self)
     }
     
     override func numberOfSections(in collectionView: UICollectionView) -> Int {

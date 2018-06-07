@@ -143,14 +143,14 @@ public class  TripReward : NSManagedObject {
                 switch response.result {
                 case .success(let json):
                     let trophyProgressDictionary = ["image_url" : json["image_url"],
-                                                    "icon_url" : self.iconURLString ?? "",
-                                                    "emoji" : "💸",
-                                                    "count" : 1,
-                                                    "description" : self.descriptionText,
-                                                    "reward" : [
-                                                        "description" : json["description"],
-                                                        "organization_name" : json["organization_name"],
-                                                        "instances" : [["uuid" : json["uuid"], "expires" : json["expires"], "coupon" : json["coupon"], "voided" : json["voided"]]]]] as [String : Any]
+                                                     "icon_url" : self.iconURLString ?? "",
+                                                        "emoji" : "💸",
+                                                        "count" : 1,
+                                                  "description" : self.descriptionText,
+                                                       "reward" : [
+                                                  "description" : json["description"],
+                                            "organization_name" : json["organization_name"],
+                                                    "instances" : [["uuid" : json["uuid"], "expires" : json["expires"], "coupon" : json["coupon"], "voided" : json["voided"]]]]] as [String : Any]
                     trophyProgress = TrophyProgress(JSON(trophyProgressDictionary))
                 case .failure(_):
                     break

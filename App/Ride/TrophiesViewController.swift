@@ -36,12 +36,21 @@ class TrophiesViewController: UITableViewController {
         reachabilityManager = NetworkReachabilityManager()
     }
     
-    
     override func viewWillAppear(_ animated: Bool) {
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
             NotificationCenter.default.addObserver(self, selector: #selector(TrophiesViewController.updateData), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
         })
+        
+        NotificationCenter.default.addObserver(forName: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: nil, queue: nil) { [weak self] (notification) in
+            guard let strongSelf = self else {
+                return
+            }
+            RideReportAPIClient.shared.getTrophydex().apiResponse { (response) in
+                strongSelf.statsAnimationState = .animated
+                strongSelf.reloadData()
+            }
+        }
         
         self.trophiesPerRow =  Int(floor((self.view.frame.size.width) / (TrophyProgressButton.defaultBadgeDimension + TrophiesViewController.minimumTrophySpacing)))
         self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyProgressButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
@@ -217,9 +226,8 @@ class TrophiesViewController: UITableViewController {
                         return
                     }
                     
-                    trophyVC.trophyProgress = trophyProgress
-                    
                     self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
+                    trophyVC.trophyProgress = trophyProgress
                 }
                 
                 i += 1
@@ -261,21 +269,25 @@ class TrophiesViewController: UITableViewController {
         button.isUserInteractionEnabled = false
         
         trophiesView.spacing = trophySpacing
+        trophiesView.distribution = .fill
         
         var i = 0
         for trophyProgress in trophyCategory.trophyProgresses {
-            var trophyButon: TrophyProgressButton!
+            var trophyButton: TrophyProgressButton!
             if i >= trophiesView.arrangedSubviews.count {
-                trophyButon = TrophyProgressButton()
-                trophyButon.translatesAutoresizingMaskIntoConstraints = false
-                trophiesView.addArrangedSubview(trophyButon)
-            } else {
-                trophyButon = trophiesView.arrangedSubviews[i] as! TrophyProgressButton
+                trophyButton = TrophyProgressButton()
+                trophyButton.translatesAutoresizingMaskIntoConstraints = false
+                trophiesView.addArrangedSubview(trophyButton)
+            } else if let button = trophiesView.arrangedSubviews[i] as? TrophyProgressButton  {
+                trophyButton = button
+            }
+            else {
+                continue
             }
             
-            trophyButon.trophyProgress = trophyProgress
-            trophyButon.removeTarget(nil, action: nil, for: .touchUpInside)
-            trophyButon.addAction(for: .touchUpInside) {
+            trophyButton.trophyProgress = trophyProgress
+            trophyButton.removeTarget(nil, action: nil, for: .touchUpInside)
+            trophyButton.addAction(for: .touchUpInside) {
                 let storyBoard = UIStoryboard(name: "Main", bundle: nil)
                 guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
                     return
@@ -292,12 +304,20 @@ class TrophiesViewController: UITableViewController {
             }
         }
         
+        if i < self.trophiesPerRow {
+            // Sometimes when the stack view is not full of trophy buttons they get stretched, so let's add a placeholder view
+            let stretchingView = UIView()
+            stretchingView.setContentHuggingPriority(.defaultLow, for: .horizontal)
+            stretchingView.backgroundColor = .clear
+            stretchingView.translatesAutoresizingMaskIntoConstraints = false
+            trophiesView.addArrangedSubview(stretchingView)
+        }
+        
         while i < trophiesView.arrangedSubviews.count {
-            let trophyButon = trophiesView.arrangedSubviews[i] as! TrophyProgressButton
-
-            trophyButon.trophyProgress = nil
-            trophyButon.removeTarget(nil, action: nil, for: .touchUpInside)
-            
+            if let trophyButon = trophiesView.arrangedSubviews[i] as? TrophyProgressButton {
+                trophyButon.trophyProgress = nil
+                trophyButon.removeTarget(nil, action: nil, for: .touchUpInside)
+            }
             i += 1
         }
     }

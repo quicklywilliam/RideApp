@@ -15,6 +15,7 @@ enum AnimatedGradientLabelDirection: NSInteger {
 }
 
 class AnimatedGradientLabel : UILabel {
+    var shouldAnimateContinuously: Bool = false
     var direction = AnimatedGradientLabelDirection.rightToLeft {
         didSet {
             self.reloadAnimations()
@@ -104,7 +105,11 @@ class AnimatedGradientLabel : UILabel {
         
         self.maskinglabel.attributedText = self.attributedText
         self.maskinglabel.textColor = textColor
+        self.maskinglabel.font = self.font
         self.mask = self.maskinglabel
+        
+        self.adjustsFontSizeToFitWidth = true
+        self.maskinglabel.adjustsFontSizeToFitWidth = true
     }
     
     override func layoutSubviews() {
@@ -149,13 +154,17 @@ class AnimatedGradientLabel : UILabel {
                 animation.isRemovedOnCompletion = false
                 animation.repeatCount = Float.infinity
                 
+                let xOriginToValue: CGFloat = self.shouldAnimateContinuously ? 0 : -0.5
+                let xOriginFromValue: CGFloat = self.shouldAnimateContinuously ? 1.0 : 1.5
+                
                 if (self.direction == .leftToRight) {
-                    animation.fromValue = NSValue(cgPoint:CGPoint(x: -0.5 * proposedRect.size.width, y: proposedRect.midY))
-                    animation.toValue = NSValue(cgPoint:CGPoint(x: 1.5 * proposedRect.size.width, y: proposedRect.midY))
+                    animation.fromValue = NSValue(cgPoint:CGPoint(x: xOriginToValue * proposedRect.size.width, y: proposedRect.midY))
+                    animation.toValue = NSValue(cgPoint:CGPoint(x: xOriginFromValue * proposedRect.size.width, y: proposedRect.midY))
                 } else {
-                    animation.fromValue = NSValue(cgPoint:CGPoint(x: 1.5 * proposedRect.size.width, y: proposedRect.midY))
-                    animation.toValue = NSValue(cgPoint:CGPoint(x: -0.5 * proposedRect.size.width, y: proposedRect.midY))
+                    animation.fromValue = NSValue(cgPoint:CGPoint(x: xOriginFromValue * proposedRect.size.width, y: proposedRect.midY))
+                    animation.toValue = NSValue(cgPoint:CGPoint(x: xOriginToValue * proposedRect.size.width, y: proposedRect.midY))
                 }
+                
                 self.gradientTile1.add(animation, forKey: "position")
                 
                 animation.timeOffset = self.duration // the animation is copied in on addAnimation, so it is OK to re-use it

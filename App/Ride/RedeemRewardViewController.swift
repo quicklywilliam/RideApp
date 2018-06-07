@@ -20,7 +20,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     @IBOutlet weak var organizationNameLabel: UILabel!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var imageView: UIImageView!
-    @IBOutlet weak var couponMessageLabel: UILabel!
+    @IBOutlet weak var couponMessageLabel: AnimatedGradientLabel!
     @IBOutlet weak var couponTitleLabel: UILabel!
     @IBOutlet weak var expiresLabel: UILabel!
     @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
@@ -46,6 +46,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         customPresenter.dismissOnSwipeDirection = .bottom
         customPresenter.roundCorners = true
         customPresenter.backgroundColor = ColorPallete.shared.darkGrey
+        customPresenter.backgroundOpacity = 0.8
         
         return customPresenter
     }
@@ -130,22 +131,24 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 descriptionLabel.isHidden = true
             }
             
-            couponTitleLabel.text = title
-            couponMessageLabel.text = message
+            self.couponTitleLabel.text = title
+            self.couponMessageLabel.text = message
+            self.couponMessageLabel.adjustsFontSizeToFitWidth = true
+            self.couponMessageLabel.minimumScaleFactor = 0.5
+            self.couponMessageLabel.attributedText = NSAttributedString(string: message, attributes: [NSAttributedStringKey.font : UIFont.systemFont(ofSize: 80)])
+            self.couponMessageLabel.direction = .leftToRight
+            self.couponMessageLabel.shouldAnimateContinuously = true
         }
     }
     
     func redeemReward() {
-        if let trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
-            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { [weak self] (response) in
-                guard let strongSelf = self else {
-                    return
-                }
+        if var trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
+            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
                 switch response.result {
                 case .success(let json):
                     rewardInstance.voided = json["voided"].boolValue
-                    strongSelf.trophyProgress?.reward?.instances.insert(rewardInstance, at: 0)
-                    CoreDataManager.shared.saveContext()
+                    trophyProgress.reward?.instances.insert(rewardInstance, at: 0)
+                    NotificationCenter.default.post(name: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: ["progress" : trophyProgress, "reward" : rewardInstance])
                 case .failure(_):
                     break
                 }

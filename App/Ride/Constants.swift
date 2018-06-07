@@ -11,3 +11,7 @@ import Foundation
 struct UserDefaultsConstants {
     static let HasSeenRedeemWarning = "HasSeenRedeemWarning"
 }
+
+struct NotificationConstants {
+    static let RewardRedeemed = "RewardRedeemed"
+}

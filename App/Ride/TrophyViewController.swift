@@ -321,17 +321,20 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             if instance.voided {
                 self.detailLabel.text = ""
                 // self.voidImageView.isHidden = false   < -- We could use a fancy void stamp image some day
+                //self.redeemContentView.bringSubview(toFront: self.voidImageView)
+                
                 self.redeeemRewardButton.isEnabled = false
                 self.redeeemRewardButton.setTitle("VOID", for: .disabled)
                 self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
                 self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
-                self.redeemContentView.bringSubview(toFront: self.voidImageView)
+                
                 
                 if let expiresDate = instance.expires {
                     if expiresDate < Date() {
                         self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
                     }
                     else {
+                        // This probably means the coupon was voided because it was redeemed, so the future expiration date is just confusing. 
                         self.rewardExpiresLabel.isHidden = true
                     }
                 }
