@@ -756,7 +756,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return
         }
         
-        if let cell = self.tableView!.cellForRow(at: indexPath), cell.reuseIdentifier == "RewardsViewTableCell" {
+        if let cell = self.tableView!.cellForRow(at: indexPath), (cell.reuseIdentifier == "RewardsViewTableCell" || cell.reuseIdentifier == "LoadMoreViewTableCell") {
             // does nothing
             return
         }
