@@ -304,7 +304,7 @@ class TrophiesViewController: UITableViewController {
             }
         }
         
-        if i < self.trophiesPerRow {
+        if trophyCategory.trophyProgresses.count < self.trophiesPerRow {
             // Sometimes when the stack view is not full of trophy buttons they get stretched, so let's add a placeholder view
             let stretchingView = UIView()
             stretchingView.setContentHuggingPriority(.defaultLow, for: .horizontal)

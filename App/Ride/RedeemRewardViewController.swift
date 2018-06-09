@@ -133,11 +133,14 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             
             self.couponTitleLabel.text = title
             self.couponMessageLabel.text = message
+            self.couponMessageLabel.textColor = ColorPallete.shared.notificationActionGrey
             self.couponMessageLabel.adjustsFontSizeToFitWidth = true
             self.couponMessageLabel.minimumScaleFactor = 0.5
             self.couponMessageLabel.attributedText = NSAttributedString(string: message, attributes: [NSAttributedStringKey.font : UIFont.systemFont(ofSize: 80)])
             self.couponMessageLabel.direction = .leftToRight
             self.couponMessageLabel.shouldAnimateContinuously = true
+            self.couponMessageLabel.gradientColor = ColorPallete.shared.brightBlue
+            self.couponMessageLabel.duration = 2.0
         }
     }
     

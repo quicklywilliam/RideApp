@@ -10,12 +10,12 @@ import Foundation
 import SwiftyJSON
 import Presentr
 import CocoaLumberjack
+import SwiftMessages
 
 class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     
     private static let viewSizePercentageWidth: CGFloat = 0.8
     private static let viewSizeHeight: CGFloat = 475
-    var popupView: PopupView!
     
     @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var trophyProgressButton: TrophyProgressButton!
@@ -81,19 +81,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         if trophyProgress != nil && trophyProgress!.count >= 1 {
             self.trophyProgressButton.layer.opacity = 0.0
         }
-        
-        self.popupView = PopupView(frame: CGRect.zero)
-        self.popupView.strokeColor = ColorPallete.shared.primaryDark
-        self.popupView.fillColor = ColorPallete.shared.almostWhite
-        self.popupView.translatesAutoresizingMaskIntoConstraints = false
-        self.popupView.isHidden = true
-        self.view.addSubview(self.popupView)
-        self.popupView.text = "You'll only be able to redeem this coupon once, make sure you're ready to use it!"
-        self.popupView.arrowOriginPercentageWidth = 0.5
-        
-        self.popupView.addConstraint(NSLayoutConstraint(item: self.popupView, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.greaterThanOrEqual, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: 45.0))
-        self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.centerX, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.centerX, multiplier: 1.0, constant: 0.0))
-        self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant: self.popupView.arrowHeight + 8))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -102,8 +89,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        
-        self.popupView.isHidden = true
     }
     
     let sparkleDX: CGFloat = -40
@@ -117,6 +102,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     }
     
     private var shouldSparkleIn = false
+    
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
@@ -136,6 +122,28 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.trophyProgressButton.isHidden = false
                 self.rewardImageView.image = nil
             }
+        }
+        
+        // If this is the first time the user is viewing a redeemable reward, let them know they can only redeem it once
+        if let _ = trophyProgress.reward, !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning) {
+            var config = SwiftMessages.Config()
+            config.presentationStyle = .center
+            config.duration = .forever
+            config.dimMode = .gray(interactive: true)
+            
+            let messageView = MessageView.viewFromNib(layout: .centeredView)
+            messageView.configureTheme(.warning)
+            messageView.configureDropShadow()
+            messageView.configureContent(title:"Heads Up", body: "Rewards can only be redeemed once, so make sure you're ready to use it before pressing the Redeem Reward button.")
+            if let button = messageView.button {
+                button.setTitle("Got it", for: .normal)
+            }
+            messageView.buttonTapHandler = { _ in SwiftMessages.hide() }
+            messageView.tapHandler = { _ in SwiftMessages.hide() }
+            
+            SwiftMessages.show(config:config, view:messageView)
+            
+            UserDefaults.standard.set(true, forKey: UserDefaultsConstants.HasSeenRedeemWarning)
         }
     }
     
@@ -355,13 +363,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                     self.rewardExpiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate) + "."
                 } else {
                     self.rewardExpiresLabel.isHidden = true
-                }
-                
-                // If this is the first time the user is viewing a redeemable reward, let them know they can only redeem it once
-                if !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning) {
-                    self.popupView.popIn()
-                    UserDefaults.standard.set(true, forKey: UserDefaultsConstants.HasSeenRedeemWarning)
-                    
                 }
             }
         } else {
