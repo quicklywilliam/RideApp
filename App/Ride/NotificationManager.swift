@@ -10,6 +10,7 @@ import Foundation
 import UserNotifications
 import CocoaLumberjack
 import RouteRecorder
+import Mixpanel
 
 enum NotificationManagerAuthorizationStatus: Int16 {
     case notDetermined = 0
@@ -136,6 +137,10 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             
             for rating in Profile.profile().ratingVersion.availableRatings {
                 if identifier == rating.choice.notificationActionIdentifier {
+                    Mixpanel.mainInstance().track(
+                        event: "Trip Rated from Notification",
+                        properties: ["rating": rating.choice.numberValue.intValue]
+                    )
                     let notif = self.postTripRatedThanksNotification(ratingChoice: rating.choice)
                     
                     DDLogInfo("Beginning post trip rating background task!")
