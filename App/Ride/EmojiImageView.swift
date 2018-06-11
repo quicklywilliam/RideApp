@@ -10,8 +10,8 @@ import Foundation
 import Kingfisher
 import UIImageColors
 
-public class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColors struc
-    public var colors: UIImageColors!
+class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIImageColors struc
+    var colors: UIImageColors!
     
     convenience init(_ colors: UIImageColors) {
         self.init()
@@ -19,38 +19,38 @@ public class UIImageColorsWrapper { // wrapper to let us use NSCache on the UIIm
     }
 }
 
-public struct ComputedImageData {
-    public var imageSize: CGSize = CGSize.zero
-    public var saturated: Bool = false
-    public var iconURL: URL?
-    public var emoji: String? = ""
-    public var identifier: String = ""
-    public var emojiFontSize: CGFloat = 50
+struct ComputedImageData {
+    var imageSize: CGSize = CGSize.zero
+    var saturated: Bool = false
+    var iconURL: URL?
+    var emoji: String? = ""
+    var identifier: String = ""
+    var emojiFontSize: CGFloat = 50
 }
 
-public class EmojiImageView: ImageView {
-    public static let emojiColorsCache = NSCache<NSString, UIImageColorsWrapper>()
+class EmojiImageView: ImageView {
+    static let emojiColorsCache = NSCache<NSString, UIImageColorsWrapper>()
     private let context = CIContext(options: nil)
-    public static var versionNumber = 2
+    static var versionNumber = 2
     private var serialImageQueue = DispatchQueue(label: "emojiImageQueue")
     
-    public override init(frame: CGRect) {
+    override init(frame: CGRect) {
         super.init(frame: frame)
         self.setUpView()
     }
 
-    public required init?(coder aDecoder: NSCoder) {
+    required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
         self.setUpView()
     }
     
-    public func setUpView() {
+    func setUpView() {
         self.backgroundColor = UIColor.clear
         self.clipsToBounds = false
         self.translatesAutoresizingMaskIntoConstraints = false
     }
     
-    public func setImage(with computedImageData: ComputedImageData,
+    func setImage(with computedImageData: ComputedImageData,
                          completionHandler: @escaping ()->Void ) {
         ImageCache.default.retrieveImage(forKey: computedImageData.identifier, options: nil) { (image, type) in
             if let image = image {
@@ -194,7 +194,7 @@ public class EmojiImageView: ImageView {
         }
     }
     
-    public static func renderIconImage(withComputedData imageData: ComputedImageData, completionHandler:@escaping (Image?, UIImageColors?)->Void) {
+    static func renderIconImage(withComputedData imageData: ComputedImageData, completionHandler:@escaping (Image?, UIImageColors?)->Void) {
         // Question: Do we want to cache these icons, or do the URLS not change when the images change, leading to potentially stale images?
     
         if let iconURL = imageData.iconURL {
@@ -218,13 +218,16 @@ public class EmojiImageView: ImageView {
                                 completionHandler(image, EmojiImageView.getColors(forImage: image, imageData: imageData))
                             }
                         }
+                        else {
+                            print("\(error!.description)")
+                        }
                     }
                 }
             }
         }
     }
     
-    public static func renderEmojiImage(withComputedData imageData: ComputedImageData, completionHandler:@escaping (Image?, UIImageColors?)->Void) {
+    static func renderEmojiImage(withComputedData imageData: ComputedImageData, completionHandler:@escaping (Image?, UIImageColors?)->Void) {
         guard let emoji = imageData.emoji else {
             return
         }
@@ -256,7 +259,7 @@ public class EmojiImageView: ImageView {
         }
     }
     
-    public static func cacheKey(forComputedImageData imageData: ComputedImageData) -> String {
+    static func cacheKey(forComputedImageData imageData: ComputedImageData) -> String {
         if let iconURL = imageData.iconURL {
             return String("\(iconURL.lastPathComponent)-\(imageData.imageSize.width)-\(EmojiImageView.versionNumber)")
         }
@@ -267,7 +270,7 @@ public class EmojiImageView: ImageView {
         return ""
     }
     
-    public static func gradientCacheKey(forEmoji emoji: String?, iconURL: URL?) -> String {
+    static func gradientCacheKey(forEmoji emoji: String?, iconURL: URL?) -> String {
         if let iconURL = iconURL {
             return String(format: "%@-%i", iconURL.lastPathComponent, EmojiImageView.versionNumber)
         }

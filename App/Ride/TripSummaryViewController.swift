@@ -9,6 +9,8 @@
 import Foundation
 import CoreData
 import RouteRecorder
+import CocoaLumberjack
+import Alamofire
 
 class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     @IBOutlet weak var grabberBarView: UIView!
@@ -70,8 +72,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             if let trip = self.selectedTrip, trip.isInProgress {
                 return rideSummaryView.frame.maxY
             }
-            
-            return buttonsView.frame.maxY
+            // if the constraints have not updated at the time this is called, the wrong height can be used, so we have to include the ratings height constraint constant 
+            return buttonsView.frame.size.height > self.ratingChoiceHeightConstraint.constant ? buttonsView.frame.maxY : buttonsView.frame.maxY + self.ratingChoiceHeightConstraint.constant
         }
     }
     
@@ -305,9 +307,10 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     
     private func didSelectMode() {
         if !self.modeSelectorView.isHidden {
+            let timingDuration = 0.5
             CATransaction.begin()
             let transition = CATransition()
-            transition.duration = 0.5
+            transition.duration = timingDuration
             transition.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseInEaseOut)
             transition.type = kCATransitionPush
             transition.subtype = kCATransitionFromLeft
@@ -319,6 +322,11 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             self.changeModeLabel.isHidden = true
             
             CATransaction.commit()
+            
+            DispatchQueue.main.asyncAfter(deadline: .now() + timingDuration) {
+                NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
+            }
+            
         }
         
         let mode = self.modeSelectorView.selectedMode
@@ -348,16 +356,42 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     }
     
     func didTapReward(withAssociatedObject object: Any) {
-        guard let reward = object as? TripReward else {
-            return
+        if let isReachable = NetworkReachabilityManager()?.isReachable, isReachable == true {
+            guard let reward = object as? TripReward else {
+                return
+            }
+            
+            let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+            guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
+                return
+            }
+            
+            customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
+            
+            // Create trophy from reward and present the trophy view from which the user can redeem the reward
+            reward.trophyProgressFromReward { [weak self] (trophyProgress) in
+                if let progress = trophyProgress {
+                    trophyVC.trophyProgress = progress
+                }
+                else {
+                    guard let strongself = self else {
+                        return
+                    }
+                    trophyVC.dismiss(animated: true, completion: {
+                        strongself.presentFailureAlert(message: "Your reward could not be loaded.")
+                    })
+                }
+            }
         }
-        
-        let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-        let redeemVC : RedeemRewardViewController = storyBoard.instantiateViewController(withIdentifier: "redeemRewardViewController") as! RedeemRewardViewController
-        redeemVC.tripReward = reward
-        customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemVC, animated: true, completion: nil)
-        
-        return
+        else {
+            self.presentFailureAlert()
+        }
+    }
+    
+    func presentFailureAlert(message: String = "Your reward could not be loaded. Please check that you are connected to the internet and try again.") {
+        let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertControllerStyle.alert)
+        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+        self.present(alertController, animated: true, completion: nil)
     }
     
     //

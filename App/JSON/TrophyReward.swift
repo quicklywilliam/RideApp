@@ -27,7 +27,7 @@ enum TrophyRewardInstanceType {
 }
 
 struct TrophyRewardInstance {
-    let voided: Bool
+    var voided: Bool
     let uuid: String
     let expires: Date?
     let type: TrophyRewardInstanceType
@@ -58,7 +58,7 @@ struct TrophyRewardInstance {
 public struct TrophyReward {
     let description: String!
     let organizationName: String?
-    let instances: [TrophyRewardInstance]
+    var instances: [TrophyRewardInstance]
     
     init?(_ dictionary: JSON) {
         guard let thisDescription = dictionary["description"].string else {

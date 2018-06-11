@@ -11,23 +11,27 @@ import SwiftyJSON
 import Presentr
 import CocoaLumberjack
 
-class RedeemRewardViewController: UIViewController {
-    var tripReward: TripReward?
+class RedeemRewardViewController: UIViewController, PresentrDelegate {
     private static let viewSizePercentageWidth: CGFloat = 0.8
     private static let viewSizeHeight: CGFloat = 475
-    
-    private var rewardJSON: JSON?
 
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     @IBOutlet weak var contentView: UIView!
     @IBOutlet weak var organizationNameLabel: UILabel!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var imageView: UIImageView!
-    @IBOutlet weak var couponMessageLabel: UILabel!
+    @IBOutlet weak var couponMessageLabel: AnimatedGradientLabel!
     @IBOutlet weak var couponTitleLabel: UILabel!
     @IBOutlet weak var expiresLabel: UILabel!
+    @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     
     private var dateFormatter : DateFormatter!
+    
+    var trophyProgress: TrophyProgress? = nil {
+        didSet {
+            refreshUI()
+        }
+    }
     
     static func presenter()-> Presentr {
         let width = ModalSize.fluid(percentage: Float(RedeemRewardViewController.viewSizePercentageWidth))
@@ -36,7 +40,7 @@ class RedeemRewardViewController: UIViewController {
         let customType = PresentationType.custom(width: width, height: height, center: center)
         
         let customPresenter = Presentr(presentationType: customType)
-        customPresenter.transitionType = .coverVertical
+        customPresenter.transitionType = .flipHorizontal
         customPresenter.dismissTransitionType = .coverVertical
         customPresenter.dismissOnSwipe = true
         customPresenter.dismissOnSwipeDirection = .bottom
@@ -82,85 +86,76 @@ class RedeemRewardViewController: UIViewController {
         borderLayer.path = UIBezierPath(roundedRect: borderRect, cornerRadius: 5).cgPath
         
         self.view.layer.addSublayer(borderLayer)
-
-        
-        if let tripReward = self.tripReward, let uuid = tripReward.rewardUUID {
-            RideReportAPIClient.shared.getReward(uuid: uuid, completionHandler: {
-                [weak self] (response) in
-                switch response.result {
-                case .success(let json):
-                    if let strongSelf = self {
-                        strongSelf.contentView.isHidden = false
-                        strongSelf.activityIndicator.isHidden = true
-                        
-                        strongSelf.rewardJSON = json
-                        strongSelf.refreshUI()
-                    }
-                case .failure(_):
-                    DDLogWarn("Error retriving getting reward!")
-                    if let strongSelf = self {
-                        let alertController = UIAlertController(title: nil, message: "Your reward could not be loaded. Please check that you are connected to the internet and try again", preferredStyle: UIAlertControllerStyle.alert)
-                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
-                        strongSelf.present(alertController, animated: true, completion: nil)
-                        
-                        strongSelf.cancel(strongSelf)
-                    }
-                }
-            })
-        }
     }
     
     private func refreshUI() {
-        guard let json = rewardJSON else {
+        guard let trophyProgress = self.trophyProgress else {
+            self.activityIndicator.startAnimating()
             return
         }
         
+        self.miniTrophyProgressButton.trophyProgress = trophyProgress
+        self.miniTrophyProgressButton.showsCount = false
         
-        if let voided = json["voided"].bool, voided {
-            self.cancel(self)
-            
-            let alertController = UIAlertController(title: nil, message: "This reward has expired.", preferredStyle: UIAlertControllerStyle.alert)
-            alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
-            self.present(alertController, animated: true, completion: nil)
-            
-            return
-        }
+        self.contentView.isHidden = false
+        self.activityIndicator.stopAnimating()
+        self.activityIndicator.isHidden = true
         
-        if let expiresString = json["expires"].string, let expiresDate = Date.dateFromJSONString(expiresString) {
-            if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
-                // if it's coming up in a week
-                expiresLabel.textColor = ColorPallete.shared.badRed
+        if let reward = trophyProgress.reward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
+            if let expiresDate = rewardInstance.expires  {
+                if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
+                    // if it's coming up in a week
+                    expiresLabel.textColor = ColorPallete.shared.badRed
+                }
+                
+                expiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate)
+            } else {
+                expiresLabel.isHidden = true
             }
             
-            expiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate)
-        } else {
-            expiresLabel.isHidden = true
+            if let text = reward.organizationName {
+                organizationNameLabel.text = text
+            } else {
+                organizationNameLabel.isHidden = true
+            }
+            
+            if let imageURLString = trophyProgress.imageURL?.absoluteString, let url = URL(string: imageURLString) {
+                imageView.kf.setImage(with: url)
+            } else {
+                imageView.isHidden = true
+            }
+            
+            if let text = reward.description {
+                descriptionLabel.text = text
+            } else {
+                descriptionLabel.isHidden = true
+            }
+            
+            self.couponTitleLabel.text = title
+            self.couponMessageLabel.text = message
+            self.couponMessageLabel.textColor = ColorPallete.shared.notificationActionGrey
+            self.couponMessageLabel.adjustsFontSizeToFitWidth = true
+            self.couponMessageLabel.minimumScaleFactor = 0.5
+            self.couponMessageLabel.attributedText = NSAttributedString(string: message, attributes: [NSAttributedStringKey.font : UIFont.systemFont(ofSize: 80)])
+            self.couponMessageLabel.direction = .leftToRight
+            self.couponMessageLabel.shouldAnimateContinuously = true
+            self.couponMessageLabel.gradientColor = ColorPallete.shared.brightBlue
+            self.couponMessageLabel.duration = 2.0
         }
-        
-        if let text = json["organization_name"].string {
-            organizationNameLabel.text = text
-        } else {
-            organizationNameLabel.isHidden = true
-        }
-        
-        if let imageURLString = json["image_url"].string, let url = URL(string: imageURLString) {
-            imageView.kf.setImage(with: url)
-        } else {
-            imageView.isHidden = true
-        }
-        
-        if let text = json["description"].string {
-            descriptionLabel.text = text
-        } else {
-            descriptionLabel.isHidden = true
-        }
-        
-        if let coupon = json["coupon"].dictionary, let title = coupon["title"]?.string, let message = coupon["message"]?.string {
-            couponTitleLabel.text = title
-            couponMessageLabel.text = message
-        } else {
-            couponTitleLabel.isHidden = true
-            couponMessageLabel.isHidden = true
+    }
+    
+    func redeemReward() {
+        if var trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
+            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
+                switch response.result {
+                case .success(let json):
+                    rewardInstance.voided = json["voided"].boolValue
+                    trophyProgress.reward?.instances.insert(rewardInstance, at: 0)
+                    NotificationCenter.default.post(name: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: ["progress" : trophyProgress, "reward" : rewardInstance])
+                case .failure(_):
+                    break
+                }
+            })
         }
     }
     
