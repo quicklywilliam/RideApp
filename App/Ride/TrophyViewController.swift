@@ -125,7 +125,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         }
         
         // If this is the first time the user is viewing a redeemable reward, let them know they can only redeem it once
-        if let _ = trophyProgress.reward, !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning) {
+        if let reward = trophyProgress.reward, let instance = reward.instances.first, !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning), !instance.voided {
             var config = SwiftMessages.Config()
             config.presentationStyle = .center
             config.duration = .forever
@@ -134,7 +134,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             let messageView = MessageView.viewFromNib(layout: .centeredView)
             messageView.configureTheme(.warning)
             messageView.configureDropShadow()
-            messageView.configureContent(title:"Heads Up", body: "Rewards can only be redeemed once, so make sure you're ready to use it before pressing the Redeem Reward button.")
+            messageView.configureContent(title:"Ready to Redeem?", body: "Rewards can only be redeemed once, so make sure you're ready to use it before pressing the Redeem Reward button.")
             if let button = messageView.button {
                 button.setTitle("Got it", for: .normal)
             }

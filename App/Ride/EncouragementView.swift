@@ -48,23 +48,6 @@ import BadgeSwift
         }
     }
     
-    private var gradientCacheKey: String {
-        get {
-            guard let trophyProgress = self.trophyProgress else {
-                return ""
-            }
-            
-            return EmojiImageView.gradientCacheKey(forEmoji: trophyProgress.emoji, iconURL: trophyProgress.iconURL)
-        }
-
-    }
-
-    private var emojiCacheKey: String {
-        get {
-            return EmojiImageView.cacheKey(forComputedImageData: self.emojiImageData)
-        }
-    }
-    
     private var emojiImage: UIImage?
     
     private var emojiView: UIImageView!
@@ -275,9 +258,6 @@ import BadgeSwift
             
             self.reloadEmojiUI()
             self.refreshGradientBackgroundAndLabelColors(withColors: nil)
-            return
-        }
-        if emojiView.frame.width == 0 {
             return
         }
         
