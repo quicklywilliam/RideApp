@@ -1762,7 +1762,7 @@ Label</string>
                                                 <rect key="frame" x="-0.5" y="-0.5" width="240" height="40"/>
                                                 <state key="normal" title="Redeem Reward"/>
                                                 <connections>
-                                                    <action selector="redeemReward:" destination="FhQ-Sb-DMu" eventType="touchUpInside" id="jkm-qb-VwD"/>
+                                                    <action selector="redeemRewardButtonTapped:" destination="FhQ-Sb-DMu" eventType="touchUpInside" id="mHz-yR-xM8"/>
                                                 </connections>
                                             </button>
                                             <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MoE-dF-WFY">

@@ -10,7 +10,6 @@ import Foundation
 import SwiftyJSON
 import Presentr
 import CocoaLumberjack
-import SwiftMessages
 
 class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     
@@ -122,28 +121,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.trophyProgressButton.isHidden = false
                 self.rewardImageView.image = nil
             }
-        }
-        
-        // If this is the first time the user is viewing a redeemable reward, let them know they can only redeem it once
-        if let reward = trophyProgress.reward, let instance = reward.instances.first, !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning), !instance.voided {
-            var config = SwiftMessages.Config()
-            config.presentationStyle = .center
-            config.duration = .forever
-            config.dimMode = .gray(interactive: true)
-            
-            let messageView = MessageView.viewFromNib(layout: .centeredView)
-            messageView.configureTheme(.warning)
-            messageView.configureDropShadow()
-            messageView.configureContent(title:"Ready to Redeem?", body: "Rewards can only be redeemed once, so make sure you're ready to use it before pressing the Redeem Reward button.")
-            if let button = messageView.button {
-                button.setTitle("Got it", for: .normal)
-            }
-            messageView.buttonTapHandler = { _ in SwiftMessages.hide() }
-            messageView.tapHandler = { _ in SwiftMessages.hide() }
-            
-            SwiftMessages.show(config:config, view:messageView)
-            
-            UserDefaults.standard.set(true, forKey: UserDefaultsConstants.HasSeenRedeemWarning)
         }
     }
     
@@ -376,7 +353,28 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.dismiss(animated: true, completion: nil)
     }
     
-    @IBAction func redeemReward(_ sender: AnyObject) {
+    @IBAction func redeemRewardButtonTapped(_ sender: AnyObject) {
+        // If this is the first time the user is trying to use a redeemable reward, let them know they can only redeem it once
+        if let trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, let instance = reward.instances.first, !UserDefaults.standard.bool(forKey: UserDefaultsConstants.HasSeenRedeemWarning), !instance.voided {
+            
+            let alertController = UIAlertController(title: "Ready to Redeem?", message: "Most rewards can only be redeemed once, so make sure you're ready to use it before pressing the Redeem Reward button.", preferredStyle: .alert)
+
+            alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+            alertController.addAction(UIAlertAction(title: "Redeem Now", style: .default) { [weak self] (redeemAction) in
+                guard let strongSelf = self else {
+                    return
+                }
+                strongSelf.redeemReward()
+                UserDefaults.standard.set(true, forKey: UserDefaultsConstants.HasSeenRedeemWarning)
+            })
+            self.present(alertController, animated: true, completion: nil)
+        }
+        else {
+            self.redeemReward()
+        }
+    }
+    
+    func redeemReward() {
         let presentingViewController = self.presentingViewController as? RideReportTabBarController
         self.dismiss(animated: false) { [weak self] in
             guard let strongSelf = self else {
@@ -392,7 +390,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 redeemVC.trophyProgress = strongSelf.trophyProgress
                 redeemVC.redeemReward()
             }
-            
         }
     }
 }
