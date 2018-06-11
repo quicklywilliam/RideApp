@@ -19,6 +19,7 @@ class TrophiesViewController: UITableViewController {
     private var reachabilityManager: NetworkReachabilityManager?
     private var trophiesPerRow: Int!
     private var trophySpacing: CGFloat = 10.0
+    private let stretchingView = UIView()
     
     enum StatsAnimationState {
         case waitingForData
@@ -32,6 +33,10 @@ class TrophiesViewController: UITableViewController {
         
         self.tableView.rowHeight = UITableViewAutomaticDimension
         self.tableView.estimatedRowHeight = 136
+        
+        stretchingView.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        stretchingView.backgroundColor = .clear
+        stretchingView.translatesAutoresizingMaskIntoConstraints = false
         
         reachabilityManager = NetworkReachabilityManager()
     }
@@ -306,11 +311,10 @@ class TrophiesViewController: UITableViewController {
         
         if trophyCategory.trophyProgresses.count < self.trophiesPerRow {
             // Sometimes when the stack view is not full of trophy buttons they get stretched, so let's add a placeholder view
-            let stretchingView = UIView()
-            stretchingView.setContentHuggingPriority(.defaultLow, for: .horizontal)
-            stretchingView.backgroundColor = .clear
-            stretchingView.translatesAutoresizingMaskIntoConstraints = false
             trophiesView.addArrangedSubview(stretchingView)
+        }
+        else {
+            trophiesView.removeArrangedSubview(stretchingView)
         }
         
         while i < trophiesView.arrangedSubviews.count {
