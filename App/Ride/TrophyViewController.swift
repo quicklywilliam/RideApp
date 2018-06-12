@@ -360,7 +360,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             let alertController = UIAlertController(title: "Ready to Redeem?", message: "Most rewards can only be redeemed once, so make sure you're ready to use it before pressing the Redeem Reward button.", preferredStyle: .alert)
 
             alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
-            alertController.addAction(UIAlertAction(title: "Redeem Now", style: .default) { [weak self] (redeemAction) in
+            alertController.addAction(UIAlertAction(title: "Redeem Reward", style: .default) { [weak self] (redeemAction) in
                 guard let strongSelf = self else {
                     return
                 }
