@@ -20,6 +20,7 @@ class TrophiesViewController: UITableViewController {
     private var trophiesPerRow: Int!
     private var trophySpacing: CGFloat = 10.0
     private let stretchingView = UIView()
+    private var shouldHideStatSeries = false //If the user has no rides, do not show this cell
     
     enum StatsAnimationState {
         case waitingForData
@@ -87,6 +88,7 @@ class TrophiesViewController: UITableViewController {
     
     private func reloadData() {
         jsonRows = []
+        self.shouldHideStatSeries = false
         
         let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
         guard let jsonData = try? Data(contentsOf: url) else {
@@ -112,6 +114,24 @@ class TrophiesViewController: UITableViewController {
         
         if let jsonArray = json?["content"].array {
             jsonRows = jsonArray
+            
+            for row in jsonRows {
+                if let type = row["type"].string, type == "stats_series" {
+                    var totalRideCount = 0
+                    if let months = row["content"].array {
+                        for monthStats in months {
+                            if let rides = monthStats["rides"].int {
+                                totalRideCount += rides
+                            }
+                        }
+                        if totalRideCount == 0 {
+                            self.shouldHideStatSeries = true
+                            break
+                        }
+                    }
+                   
+                }
+            }
             
             self.tableView.reloadData()
         }
@@ -143,8 +163,11 @@ class TrophiesViewController: UITableViewController {
                     self.configureTrophyCategoryCell(tableCell, json: jsonRow)
                     return tableCell
                 } else if type == "stats_series" {
-                    let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
-                    self.configureStatsSeriesCell(tableCell, json: jsonRow)
+                    var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EmptyTableViewCell", for: indexPath)
+                    if !self.shouldHideStatSeries {
+                        tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
+                        self.configureStatsSeriesCell(tableCell, json: jsonRow)
+                    }
                     return tableCell
                 } else if type == "encouragements" {
                     let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
