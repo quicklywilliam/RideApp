@@ -78,7 +78,9 @@ class ReportModeClassificationViewController : UIViewController, MGLMapViewDeleg
     //
     
     func updateRideSummaryView() {
-        
+        guard let trip = self.trip else {
+            return
+        }
         self.rideSummaryView.dateString = String(format: "%@", self.dateTimeFormatter.string(from: trip.startDate as Date))
 
         self.rideSummaryView.body = trip.notificationString()
