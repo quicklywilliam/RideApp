@@ -159,10 +159,10 @@ public protocol TrophyProgressButtonDelegate: class {
             return
         }
         
-        if !didCallDidFinishInitialRendering {
+        if !didCallDidFinishInitialRendering, let saturatedImage = emojiImageView.image {
             didCallDidFinishInitialRendering = true
             if let delegate = self.delegate {
-                delegate.didFinishInitialRendering(color: emojiImageView.image?.getPixelColor(point: CGPoint(x: self.badgeDimension / 2, y: 0)))
+                delegate.didFinishInitialRendering(color: saturatedImage.getPixelColor(point: CGPoint(x:saturatedImage.size.width / 2, y: 0)))
             }
         }
         
