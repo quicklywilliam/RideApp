@@ -2098,7 +2098,7 @@ Label</string>
                                         <rect key="frame" x="0.0" y="333" width="375" height="80"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="18.2mph" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="rah-6h-h4X">
-                                                <rect key="frame" x="129" y="35" width="120" height="21"/>
+                                                <rect key="frame" x="129" y="35" width="120" height="26"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="120" id="8Sp-uA-T83"/>
                                                 </constraints>
@@ -2126,10 +2126,10 @@ Label</string>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3:23" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="fSQ-N3-RQV">
-                                                <rect key="frame" x="16" y="35" width="86" height="21"/>
+                                                <rect key="frame" x="16" y="35" width="86" height="26"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="86" id="A85-Y8-oMt"/>
-                                                    <constraint firstAttribute="height" constant="21" id="AIx-SH-Vky"/>
+                                                    <constraint firstAttribute="height" constant="26" id="AIx-SH-Vky"/>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                                 <color key="textColor" red="0.30980392159999998" green="0.6705882353" blue="0.047058823530000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -2144,7 +2144,7 @@ Label</string>
                                             <constraint firstItem="HkK-nb-V0e" firstAttribute="leading" secondItem="rah-6h-h4X" secondAttribute="leading" id="GkG-EF-073"/>
                                             <constraint firstItem="rah-6h-h4X" firstAttribute="height" secondItem="fSQ-N3-RQV" secondAttribute="height" id="HxH-qC-Ftw"/>
                                             <constraint firstItem="HkK-nb-V0e" firstAttribute="leading" secondItem="Iim-Yh-ddw" secondAttribute="trailing" constant="47" id="IeO-AM-S01"/>
-                                            <constraint firstItem="rah-6h-h4X" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="fSQ-N3-RQV" secondAttribute="trailing" symbolic="YES" id="JXj-fN-Ieu"/>
+                                            <constraint firstItem="rah-6h-h4X" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="fSQ-N3-RQV" secondAttribute="trailing" constant="8" symbolic="YES" id="JXj-fN-Ieu"/>
                                             <constraint firstAttribute="trailing" relation="lessThanOrEqual" secondItem="HkK-nb-V0e" secondAttribute="trailing" constant="164" id="Ou1-wS-8Wa"/>
                                             <constraint firstItem="fSQ-N3-RQV" firstAttribute="top" secondItem="Iim-Yh-ddw" secondAttribute="bottom" constant="8" id="dxx-4w-ldj"/>
                                             <constraint firstItem="Iim-Yh-ddw" firstAttribute="top" secondItem="aio-Zs-CJW" secondAttribute="top" constant="6" id="lDj-xJ-LbV"/>
