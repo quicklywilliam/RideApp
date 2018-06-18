@@ -55,6 +55,12 @@ import Foundation
         }
     }
     
+    public var isMicroMobilityVehicleMode: Bool {
+        get {
+            return (self == .kick_scooter)
+        }
+    }
+    
     public var description: String {
         return emoji
     }
