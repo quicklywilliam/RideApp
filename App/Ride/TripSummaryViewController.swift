@@ -45,7 +45,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 return 0
             }
             
-            if let trip = self.selectedTrip, trip.activityType == .cycling {
+            if let trip = self.selectedTrip, trip.activityType == .cycling || trip.activityType.isMicroMobilityVehicleMode {
                 return statsView2.frame.maxY
             }
             
@@ -141,7 +141,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             
             self.changeModeButton.isHidden = false
             
-            if self.selectedTrip.activityType == .cycling {
+            if self.selectedTrip.activityType == .cycling || self.selectedTrip.activityType.isMicroMobilityVehicleMode {
                 durationLabel.text = self.selectedTrip.duration().intervalString
                 weatherLabel.text = self.selectedTrip.weatherString()
                 
@@ -151,7 +151,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                     avgSpeedLabel.text = "--"
                 }
                 
-                if let calories = self.selectedTrip.calories {
+                if let calories = self.selectedTrip.calories, self.selectedTrip.activityType == .cycling {
                     calorieLabel.text = String(format: "%0.fcal", calories)
                 } else {
                     calorieLabel.text = "--"
