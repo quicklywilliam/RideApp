@@ -57,7 +57,7 @@ import Foundation
     
     public var isMicroMobilityVehicleMode: Bool {
         get {
-            return (self == .kick_scooter)
+            return (self == .kick_scooter || self == .cycling)
         }
     }
     
