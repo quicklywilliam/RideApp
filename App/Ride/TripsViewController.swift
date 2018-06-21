@@ -243,6 +243,10 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
         
         self.title = "Ride Report"
+        
+        if let tabBarController = self.tabBarController as? RideReportTabBarController {
+            tabBarController.refreshHelperPopupUI()
+        }
     }
     
     override func viewDidAppear(_ animated: Bool) {

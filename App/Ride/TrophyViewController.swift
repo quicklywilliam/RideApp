@@ -323,8 +323,11 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                         self.rewardExpiresLabel.isHidden = true
                     }
                 }
+                else if instance.voided {
+                    self.rewardExpiresLabel.text = "Redeemed."
+                }
                 else {
-                    self.rewardExpiresLabel.text = "Expired."
+                    self.rewardExpiresLabel.isHidden = true
                 }
             } else {
                 self.voidImageView.isHidden = true
