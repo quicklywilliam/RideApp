@@ -154,6 +154,21 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         }
     }
     
+    public func manuallyStartBikeTrip() {
+        if let route = self.currentRoute, !route.isClosed {
+            route.close()
+        }
+        
+        DDLogStateChange("Opening new route")
+        
+        self.currentRoute = Route()
+        self.currentRoute!.open()
+        self.currentRoute!.activityType = .cycling
+        self.currentRoute!.requiresManualStopping = true
+        
+        self.startLocationTrackingUsingGPS()
+    }
+    
     private func startLocationTrackingUsingGPS() {
         guard !self.isLocationManagerUsingGPS else {
             return
