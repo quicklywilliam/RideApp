@@ -211,6 +211,12 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         super.viewWillAppear(animated)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
         
+        if let tabBarController = self.parent?.tabBarController as? RideReportTabBarController {
+            if !tabBarController.popupView.isHidden {
+                tabBarController.popupView.fadeOut()
+            }
+        }
+        
         createBackgroundViewIfNeeded()
     }
     
