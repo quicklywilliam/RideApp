@@ -12,6 +12,7 @@ import CoreData
 import CocoaLumberjack
 import RouteRecorder
 import SwiftMessages
+import Mapbox
 
 #if DEBUG
     import CoreMotion
@@ -41,13 +42,24 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         
     private var dateFormatter : DateFormatter!
     
+    private var showNYMap : Bool = false
+    
     override func viewDidLoad() {
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current
         self.dateFormatter.dateFormat = "MM/dd"
         
-        
         self.mapView.delegate = self
+        var styleURL : URL?
+        switch RideReportAPIClient.shared.area {
+            case .area(let name, _, _, _) where name == "New York Metro":
+                showNYMap = true
+                styleURL = URL(string:"mapbox://styles/heatherb/cjiwao8dd9g9r2rl08q11zgn4")
+            default:
+                showNYMap = false
+                styleURL = showStressMap ? URL(string: "https://tiles.ride.report/styles/v8/heatmap-style.json") : URL(string: AuthenticatedAPIRequest.serverAddress + "styles/v8/trip-display-style.json")
+        }
+        
         if !showStressMap {
             self.mapView.isHidden = true
         }
@@ -55,12 +67,9 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         self.mapView.attributionButton.isHidden = true
         self.mapView.isRotateEnabled = false
         self.mapView.backgroundColor = UIColor(red: 249/255, green: 255/255, blue: 247/255, alpha: 1.0)
-
-        let styleURL = showStressMap ? URL(string: "https://tiles.ride.report/styles/v8/heatmap-style.json") : URL(string: AuthenticatedAPIRequest.serverAddress + "styles/v8/trip-display-style.json")
-        self.mapView.styleURL = styleURL
-        
+        self.mapView.styleURL = URL(string:"mapbox://styles/heatherb/cjj0glst40jgm2spe2zvw43k6")
         self.mapView.tintColor = ColorPallete.shared.transitBlue
-        
+
         // set the size of the url cache for tile caching.
         let memoryCapacity = 1 * 1024 * 1024
         let diskCapacity = 40 * 1024 * 1024
@@ -69,14 +78,14 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     }
     
     func mapView(_ mapView: MGLMapView, didFinishLoading style: MGLStyle) {
-        if let style = self.mapView.style, let source = style.source(withIdentifier: tripFeatureSourceIdentifier) as? MGLShapeSource {
-            self.selectedTripLineSource = source
-        }
-        
-        if (needsTripLoad) {
-            needsTripLoad = false
-            self.setSelectedTrip(_selectedTrip)
-        }
+//        if let style = self.mapView.style, let source = style.source(withIdentifier: tripFeatureSourceIdentifier) as? MGLShapeSource {
+//            self.selectedTripLineSource = source
+//        }
+//
+//        if (needsTripLoad) {
+//            needsTripLoad = false
+//            self.setSelectedTrip(_selectedTrip)
+//        }
 
     }
     
@@ -255,7 +264,8 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
         if (!self.hasCenteredMap && userLocation != nil) {
             if _selectedTrip == nil {
-                self.mapView.setCenter(userLocation!.coordinate, zoomLevel: 14, animated: false)
+                let location = CLLocation(latitude: 40.7461202, longitude: -73.9640277)
+                self.mapView.setCenter(location.coordinate, zoomLevel: 12, animated: false)
             }
         
             self.hasCenteredMap = true

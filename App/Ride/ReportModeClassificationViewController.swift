@@ -9,6 +9,7 @@
 import Foundation
 import Mixpanel
 import RouteRecorder
+import Mapbox
 
 class ReportModeClassificationViewController : UIViewController, MGLMapViewDelegate, UITextFieldDelegate {
     var trip: Trip! {

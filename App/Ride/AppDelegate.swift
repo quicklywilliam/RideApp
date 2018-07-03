@@ -16,6 +16,7 @@ import OAuthSwift
 import FBSDKCoreKit
 import Mixpanel
 import CocoaLumberjack
+import Mapbox
 
 #if DEBUG
     import Mockingjay
@@ -140,6 +141,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // Otherwise SetupPermissionsViewController starts up the permission-needing managers
             self.transitionToSetup()
         }
+        
+        MGLAccountManager.accessToken = "pk.eyJ1IjoiaGVhdGhlcmIiLCJhIjoiY2ppd2Ewb3c3MmFxYTNrbXNzN2pna2lueCJ9.887c-leysnkHk5k0VoJwZg"
         
         return FBSDKApplicationDelegate.sharedInstance().application(application, didFinishLaunchingWithOptions: launchOptions)
     }

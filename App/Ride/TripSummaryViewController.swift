@@ -11,6 +11,7 @@ import CoreData
 import RouteRecorder
 import CocoaLumberjack
 import Alamofire
+import CoreLocation
 
 class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     @IBOutlet weak var grabberBarView: UIView!

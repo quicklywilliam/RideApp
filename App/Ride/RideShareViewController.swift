@@ -8,6 +8,7 @@
 
 import Foundation
 import Mixpanel
+import Mapbox
 
 class RideShareViewController : UIViewController {
     var trip: Trip! {

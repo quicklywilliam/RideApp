@@ -13,24 +13,23 @@ PODS:
   - CocoaLumberjack/Default (3.4.2)
   - CocoaLumberjack/Swift (3.4.2):
     - CocoaLumberjack/Default
-  - Crashlytics (3.10.1):
-    - Fabric (~> 1.7.5)
-  - Eureka (4.1.1)
-  - Fabric (1.7.6)
-  - FBSDKCoreKit (4.33.0):
+  - Crashlytics (3.10.3):
+    - Fabric (~> 1.7.8)
+  - Eureka (4.2.0)
+  - Fabric (1.7.8)
+  - FBSDKCoreKit (4.34.0):
     - Bolts (~> 1.7)
-  - FBSDKLoginKit (4.33.0):
+  - FBSDKLoginKit (4.34.0):
     - FBSDKCoreKit
-  - FBSDKShareKit (4.33.0):
-    - FBSDKCoreKit (~> 4.33.0)
+  - FBSDKShareKit (4.34.0):
+    - FBSDKCoreKit (~> 4.34.0)
   - GzipSwift (4.0.4)
   - KeychainAccess (3.1.1)
-  - Kingfisher (4.7.0)
-  - Mapbox-iOS-SDK (3.6.3)
-  - Mapbox-iOS-SDK-symbols (3.6.3-symbols)
-  - Mixpanel-swift (2.4.1):
-    - Mixpanel-swift/Complete (= 2.4.1)
-  - Mixpanel-swift/Complete (2.4.1)
+  - Kingfisher (4.8.0)
+  - Mapbox-iOS-SDK (4.1.1)
+  - Mixpanel-swift (2.4.3):
+    - Mixpanel-swift/Complete (= 2.4.3)
+  - Mixpanel-swift/Complete (2.4.3)
   - Mockingjay (2.0.1):
     - Mockingjay/Core (= 2.0.1)
     - Mockingjay/XCTest (= 2.0.1)
@@ -38,9 +37,11 @@ PODS:
     - URITemplate (~> 2.0)
   - Mockingjay/XCTest (2.0.1):
     - Mockingjay/Core
-  - OAuthSwift (1.1.2)
+  - OAuthSwift (1.2.2)
   - Presentr (1.3.2)
-  - SwiftMessages (4.1.2)
+  - SwiftMessages (4.1.4):
+    - SwiftMessages/App (= 4.1.4)
+  - SwiftMessages/App (4.1.4)
   - SwiftyJSON (4.1.0)
   - UIImageColors (2.0.0)
   - URITemplate (2.0.3)
@@ -61,7 +62,6 @@ DEPENDENCIES:
   - KeychainAccess
   - Kingfisher
   - Mapbox-iOS-SDK
-  - Mapbox-iOS-SDK-symbols (from `https://raw.githubusercontent.com/mapbox/mapbox-gl-native/ios-v3.6.3/platform/ios/Mapbox-iOS-SDK-symbols.podspec`)
   - Mixpanel-swift
   - Mockingjay
   - Mockingjay/Core
@@ -99,37 +99,32 @@ SPEC REPOS:
     - URITemplate
     - WebLinking
 
-EXTERNAL SOURCES:
-  Mapbox-iOS-SDK-symbols:
-    :podspec: https://raw.githubusercontent.com/mapbox/mapbox-gl-native/ios-v3.6.3/platform/ios/Mapbox-iOS-SDK-symbols.podspec
-
 SPEC CHECKSUMS:
   Alamofire: e4fa87002c137ba2d8d634d2c51fabcda0d5c223
   BadgeSwift: 3defa56f504bfb46f2300122c4a565ec9e405c1e
   Bolts: ac6567323eac61e203f6a9763667d0f711be34c8
   Charts: 90a4d61da0f6e06684c591e3bcab11940fe61736
   CocoaLumberjack: db7cc9e464771f12054c22ff6947c5a58d43a0fd
-  Crashlytics: aee1a064cbbf99b32efa3f056a5f458d846bc8ff
-  Eureka: b88fb930e42c79f8c03c373d0fcdc28c1d6c50ed
-  Fabric: f8d42c893bb187326a7968b62abe55c36a987a46
-  FBSDKCoreKit: 572b047a7e029bc44542bcf8a59414e7ff2b543e
-  FBSDKLoginKit: 88cb456349cfb3b554427ce4f8b43729d85dfb40
-  FBSDKShareKit: b7b5002833a4104fbecad75e8e4e082e91c7a08a
+  Crashlytics: 2aea305161a2122492698c75af27f2b98aa49a25
+  Eureka: 0748c7bbb2560130e43c7bfa83e99c98854a1f42
+  Fabric: fba4684a95df789565b0b27fc5b6e68f1755af32
+  FBSDKCoreKit: 0ff57f093b85c8c9d5aba697d3edf68a8960ce78
+  FBSDKLoginKit: 8c78f57a145afb756e4755e69195ebe08a42466e
+  FBSDKShareKit: 511d1dfc71204c0a8d69e6c5e3c964dcf0d4f3d9
   GzipSwift: 1a5bc5f7827e09846b0635b5079f1224bc3b1c3a
   KeychainAccess: 7bd430028059754a3debab3cfc0bd1fc7fb85df3
-  Kingfisher: da6b005aa96d37698e3e4f1ccfe96a5b9bbf27d6
-  Mapbox-iOS-SDK: 27805cb5f36d2bffe732b1d392278f4e408d06d2
-  Mapbox-iOS-SDK-symbols: c3a077d2d84ddde5e6a487eed5261a035808f3f4
-  Mixpanel-swift: f70ce852e1b246ca524ac4bc2db384e7186dcd2a
+  Kingfisher: 976d828df2b24834c6a3f2fc4d82cdbd26552be1
+  Mapbox-iOS-SDK: 78e66fad4085433d04fccb9364df4be08042fb82
+  Mixpanel-swift: 58544ba12f05cbb4da9797a9bccc41e778bc1582
   Mockingjay: 11a621880d2887f1775bdcf824341eb68f218450
-  OAuthSwift: 5aa5659984d3ca3206ba636a9e7a9c6626b2e8bd
+  OAuthSwift: 27b34fe80b76b67cd8f45571e0be2432bc9f6de1
   Presentr: 797ae6ec8904eaba4ec58a4c2065bd66e31569ea
-  SwiftMessages: d81f48c1f8b6bc1dbebdfffe11226f0344f937ca
+  SwiftMessages: 2c33fdee8b8f38dfc7e1036684456b505891da8c
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
   UIImageColors: 3ae0150e539342697808281a3975fe5dec2024ce
   URITemplate: ace0c4c46dcf8afe6e89b4060621852886b15c3b
   WebLinking: b476999d59f78bd6649e6754d60693a7d147b00c
 
-PODFILE CHECKSUM: 192a5b05626cb1db50880e1bee9af617431adc7c
+PODFILE CHECKSUM: 5e748f8b8304cac5c34aa525bd6d496f80876bfe
 
 COCOAPODS: 1.5.0
