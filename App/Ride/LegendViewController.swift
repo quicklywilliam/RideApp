@@ -38,10 +38,13 @@ class LegendViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.collapseLevel = .notCollapsed
+        self.collapseLevel = .partiallyCollapsed
         
         grabberBarView.layer.cornerRadius = 3
         grabberBarView.clipsToBounds = true
+        
+        let partiallyCollapsedThreshold = self.collapsedView.frame.height + self.grabberBarView.frame.size.height
+        self.view.frame = CGRect(x: 0, y: self.view.frame.maxY - partiallyCollapsedThreshold, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     
     override func viewWillAppear(_ animated: Bool) {

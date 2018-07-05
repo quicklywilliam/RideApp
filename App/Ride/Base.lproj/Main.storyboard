@@ -1649,15 +1649,6 @@
                                     </mask>
                                 </variation>
                             </view>
-                            <containerView opaque="NO" contentMode="scaleToFill" ambiguous="YES" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eAc-Ua-FsU" customClass="PassthroughView" customModule="Ride_Report" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="618"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="618" id="I0J-Ix-mNW"/>
-                                </constraints>
-                                <connections>
-                                    <segue destination="2iW-aW-g7D" kind="embed" id="U0D-dR-ODh"/>
-                                </connections>
-                            </containerView>
                         </subviews>
                         <color key="backgroundColor" red="0.96470588239999999" green="1" blue="0.95686274510000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
@@ -1665,10 +1656,8 @@
                             <constraint firstItem="Ufy-in-gpd" firstAttribute="width" secondItem="XvQ-oQ-txJ" secondAttribute="width" id="8PW-Tp-SDi"/>
                             <constraint firstItem="XFN-j6-5nB" firstAttribute="centerX" secondItem="lf7-FO-9aT" secondAttribute="centerX" id="9p9-g6-RPX"/>
                             <constraint firstItem="XFN-j6-5nB" firstAttribute="centerY" secondItem="XvQ-oQ-txJ" secondAttribute="centerY" id="DSq-t0-sth"/>
-                            <constraint firstItem="eAc-Ua-FsU" firstAttribute="bottom" secondItem="lf7-FO-9aT" secondAttribute="bottom" id="VGA-Or-3uG"/>
                             <constraint firstItem="XFN-j6-5nB" firstAttribute="width" secondItem="XvQ-oQ-txJ" secondAttribute="width" id="Vjv-Sn-xKS"/>
                             <constraint firstItem="Ufy-in-gpd" firstAttribute="top" secondItem="lf7-FO-9aT" secondAttribute="top" id="WBI-Cs-uCY"/>
-                            <constraint firstItem="eAc-Ua-FsU" firstAttribute="width" secondItem="lf7-FO-9aT" secondAttribute="width" id="hgo-Ls-T2P"/>
                             <constraint firstItem="Ufy-in-gpd" firstAttribute="centerX" secondItem="lf7-FO-9aT" secondAttribute="centerX" id="l4k-cl-oDR"/>
                             <constraint firstItem="XFN-j6-5nB" firstAttribute="height" secondItem="XvQ-oQ-txJ" secondAttribute="height" id="tA5-Df-9qZ"/>
                         </constraints>
@@ -1700,7 +1689,6 @@
                     <connections>
                         <outlet property="counter" destination="MF5-jO-gGh" id="5TL-ju-Uwe"/>
                         <outlet property="counterText" destination="LqR-ci-OtU" id="oiP-7i-dyJ"/>
-                        <outlet property="legendContainerView" destination="eAc-Ua-FsU" id="UBv-qf-hjx"/>
                         <outlet property="mapInfoText" destination="gvM-PU-BKI" id="ohf-9W-apU"/>
                         <outlet property="mapInfoToolBar" destination="Ufy-in-gpd" id="buL-Ru-8Nu"/>
                     </connections>
@@ -2862,6 +2850,7 @@ Label</string>
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <viewLayoutGuide key="safeArea" id="uXm-va-qMj"/>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="M71-J0-rrV" userLabel="First Responder" sceneMemberID="firstResponder"/>

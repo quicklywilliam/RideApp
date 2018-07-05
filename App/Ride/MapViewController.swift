@@ -18,7 +18,23 @@ import Mapbox
     import CoreMotion
 #endif
 
-class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecognizerDelegate {
+enum MapFeatureType {
+    case bikeshareStation
+    case route
+    case railStation
+}
+
+struct MapFeature {
+    var feature : MGLFeature
+    var featureType : MapFeatureType
+    
+    init(feature: MGLFeature, featureType: MapFeatureType) {
+        self.feature = feature
+        self.featureType = featureType
+    }
+}
+
+class MapViewController: UIViewController, MGLMapViewDelegate, MGLCalloutViewDelegate, UIGestureRecognizerDelegate {
     @IBOutlet weak var mapView:  MGLMapView!
     @IBInspectable var showStressMap : Bool = false
     
@@ -44,6 +60,8 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     
     private var showNYMap : Bool = false
     
+    private var selectedMapFeature: MapFeature?
+    
     override func viewDidLoad() {
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current
@@ -60,15 +78,26 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
                 styleURL = showStressMap ? URL(string: "https://tiles.ride.report/styles/v8/heatmap-style.json") : URL(string: AuthenticatedAPIRequest.serverAddress + "styles/v8/trip-display-style.json")
         }
         
+        showNYMap = true
+        
         if !showStressMap {
             self.mapView.isHidden = true
         }
+        
         self.mapView.logoView.isHidden = true
         self.mapView.attributionButton.isHidden = true
         self.mapView.isRotateEnabled = false
         self.mapView.backgroundColor = UIColor(red: 249/255, green: 255/255, blue: 247/255, alpha: 1.0)
-        self.mapView.styleURL = URL(string:"mapbox://styles/heatherb/cjj0glst40jgm2spe2zvw43k6")
+        self.mapView.styleURL = URL(string:"mapbox://styles/heatherb/cjiwao8dd9g9r2rl08q11zgn4")
         self.mapView.tintColor = ColorPallete.shared.transitBlue
+        
+        if showNYMap {
+            let singleTap = UITapGestureRecognizer(target: self, action: #selector(handleMapTap(sender:)))
+            for recognizer in mapView.gestureRecognizers! where recognizer is UITapGestureRecognizer {
+                singleTap.require(toFail: recognizer)
+            }
+            mapView.addGestureRecognizer(singleTap)
+        }
 
         // set the size of the url cache for tile caching.
         let memoryCapacity = 1 * 1024 * 1024
@@ -88,6 +117,82 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
 //        }
 
     }
+    
+    @objc @IBAction func handleMapTap(sender: UITapGestureRecognizer) {
+        // Get the CGPoint where the user tapped.
+        let tapSpot = sender.location(in: mapView)
+        
+        // Access the features at that point within the citibike layer.
+        let citibikeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Citibike Stations"]))
+        let subwayStationFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Subway Stations"]))
+        let routeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Subway Stations"]))
+        
+        if let selectedFeature = citibikeFeatures.first {
+            self.selectedMapFeature = MapFeature(feature: selectedFeature, featureType: .bikeshareStation)
+        }
+        if let selectedFeature = subwayStationFeatures.first {
+            self.selectedMapFeature = MapFeature(feature: selectedFeature, featureType: .railStation)
+        }
+        
+        var annotationCoordinate = mapView.convert(tapSpot, toCoordinateFrom: self.view)
+        if let featureLatitude = self.selectedMapFeature?.feature.attribute(forKey: "latitude") as? Double, let featureLongitude = self.selectedMapFeature?.feature.attribute(forKey: "longitude") as? Double {
+            annotationCoordinate = CLLocationCoordinate2DMake(CLLocationDegrees(featureLatitude), CLLocationDegrees(featureLongitude))
+        }
+        
+        // Add a point annotation
+        let annotation = MGLPointAnnotation()
+        annotation.coordinate = annotationCoordinate
+        switch self.selectedMapFeature?.featureType {
+            case .bikeshareStation?:
+                if let stationName = self.selectedMapFeature?.feature.attribute(forKey: "stations__s") as? String {
+                    annotation.title = "\(stationName) Citibike Station"
+                }
+            case .railStation?:
+                if let stationName = self.selectedMapFeature?.feature.attribute(forKey: "name") as? String {
+                    annotation.title = "\(stationName) Station"
+                }
+                if let line = self.selectedMapFeature?.feature.attribute(forKey: "line") as? String {
+                    annotation.subtitle = "Lines \(line)"
+                }
+            case .route?:
+                annotation.title = "Route"
+            
+            case .none:
+                print("NONE")
+        }
+        
+        //annotation.subtitle = "The biggest park in New York City!"
+        
+        mapView.addAnnotation(annotation)
+        mapView.selectAnnotation(annotation, animated: true)
+    }
+    
+    func mapView(_ mapView: MGLMapView, viewFor annotation: MGLAnnotation) -> MGLAnnotationView? {
+        guard annotation is MGLPointAnnotation else {
+            return nil
+        }
+        
+        let reuseIdentifier = "\(annotation.coordinate.latitude), \(annotation.coordinate.longitude)"
+        
+        var annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: reuseIdentifier)
+        if annotationView == nil {
+            annotationView = MGLAnnotationView(reuseIdentifier: reuseIdentifier)
+            annotationView?.centerOffset = CGVector(dx: 0, dy: -7)
+            annotationView?.bounds = CGRect.zero
+        }
+            
+        return annotationView
+    }
+    
+    func mapView(_ mapView: MGLMapView, didDeselect annotation: MGLAnnotation) {
+        mapView.removeAnnotation(annotation)
+    }
+    
+//    func mapView(_ mapView: MGLMapView, calloutViewFor annotation: MGLAnnotation) -> MGLCalloutView? {
+//        let callout = CustomCalloutView(representedObject: annotation)
+//        callout.delegate = self
+//        return callout
+//    }
     
     deinit {
         NotificationCenter.default.removeObserver(self)
@@ -274,12 +379,17 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     
     func mapView(_ mapView: MGLMapView, annotationCanShowCallout annotation: MGLAnnotation) -> Bool {
         
-        return false
+        return true
     }
     
     func mapView(_ mapView: MGLMapView, rightCalloutAccessoryViewFor annotation: MGLAnnotation) -> UIView? {
-        let view = UIButton(type: UIButtonType.detailDisclosure)
+        var accessoryView = UIView()
+        if let featureType = self.selectedMapFeature?.featureType, featureType == .route {
+            accessoryView = UIButton(type: UIButtonType.detailDisclosure)
+        }
         
-        return view
+        return accessoryView
     }
+    
+    
 }
