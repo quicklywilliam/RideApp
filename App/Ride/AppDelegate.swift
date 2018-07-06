@@ -142,7 +142,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             self.transitionToSetup()
         }
         
-        MGLAccountManager.accessToken = "pk.eyJ1IjoiaGVhdGhlcmIiLCJhIjoiY2ppd2Ewb3c3MmFxYTNrbXNzN2pna2lueCJ9.887c-leysnkHk5k0VoJwZg"
+        MGLAccountManager.accessToken = "pk.eyJ1IjoicXVpY2tseXdpbGxpYW0iLCJhIjoibmZ3UkZpayJ9.8gNggPy6H5dpzf4Sph4-sA"
         
         return FBSDKApplicationDelegate.sharedInstance().application(application, didFinishLaunchingWithOptions: launchOptions)
     }

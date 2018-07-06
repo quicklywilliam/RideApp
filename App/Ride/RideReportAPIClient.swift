@@ -370,7 +370,6 @@ class RideReportAPIClient: APIClientDelegate {
             // do account status even in the background
             self.updateAccountStatus()
         }
-        
     }
 
     func profileDictionary() -> [String: Any] {
@@ -439,7 +438,11 @@ class RideReportAPIClient: APIClientDelegate {
         return AuthenticatedAPIRequest(client: APIClient.shared, method:.post, route: "status", parameters: parameters) { (response) -> Void in
             switch response.result {
             case .success(let json):
-                if let areaJson = json["area"].dictionary {
+                // If the user has provided a service area override, set that instead of what comes down in the response
+                if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String {
+                    RideReportAPIClient.shared.area = .area(name: serviceAreaOverride, meters: UInt(10000), metersPerHour: UInt(1000), launched: true)
+                }
+                else if let areaJson = json["area"].dictionary {
                     if let name = areaJson["name"]?.string, let meters = areaJson["count_info"]?["meters"].uInt, let metersPerHour = areaJson["count_info"]?["meters_per_hour"].uInt, let launched = areaJson["launched"]?.bool {
                         self.area = .area(name: name, meters: meters, metersPerHour: metersPerHour, launched: launched)
                     } else {

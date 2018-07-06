@@ -19,6 +19,10 @@
 		32972DC620E6CE7200CD19EE /* LegendViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendViewController.swift */; };
 		32A597B320EC20B500F0EBE9 /* CustomCalloutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */; };
 		32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
+		32DC475320EE8E18004A0560 /* ServiceAreaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */; };
+		32DC475520F0017B004A0560 /* NYCMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475420F0017B004A0560 /* NYCMapViewController.swift */; };
+		32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59620F00A4B005912FC /* StressMapViewController.swift */; };
+		32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
 		3D029A8C1E70CBAD0030397D /* RatingChoiceSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */; };
 		3D035CC71CCEBDE500444DCF /* ConnectedAppsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D035CC61CCEBDE500444DCF /* ConnectedAppsViewController.swift */; };
 		3D0D56081F58C8DB00410679 /* TripsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D56071F58C8DB00410679 /* TripsManager.swift */; };
@@ -546,6 +550,10 @@
 		32972DC520E6CE7200CD19EE /* LegendViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendViewController.swift; sourceTree = "<group>"; };
 		32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCalloutView.swift; sourceTree = "<group>"; };
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
+		32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAreaViewController.swift; sourceTree = "<group>"; };
+		32DC475420F0017B004A0560 /* NYCMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCMapViewController.swift; sourceTree = "<group>"; };
+		32F6D59620F00A4B005912FC /* StressMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressMapViewController.swift; sourceTree = "<group>"; };
+		32F6D59820F00B36005912FC /* RouteMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapViewController.swift; sourceTree = "<group>"; };
 		395EA790ADE58FE03FF7EBCE /* Pods-Ride Report UITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report UITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report UITests/Pods-Ride Report UITests.release.xcconfig"; sourceTree = "<group>"; };
 		3982D32D2159ADBEA1888D5B /* Pods_RouteRecorder.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RouteRecorder.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = RatingChoiceSelectorView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
@@ -1287,7 +1295,6 @@
 				840042621C1B774700368A82 /* RideShareViewController.swift */,
 				8451FA8A1B9E40B8008ACDCD /* HelpViewController.swift */,
 				8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */,
-				84D1555919D2733500316995 /* MapViewController.swift */,
 				847A056E1A02E757008F5371 /* TripsViewController.swift */,
 				84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */,
 				3D493C481E7C5EC800BB7B34 /* StatsViewController.swift */,
@@ -1298,6 +1305,11 @@
 				3DD15E151F97FA5700E32A0C /* TrophyCategoryViewController.swift */,
 				3DEF6A081FDF4CA600E5ABA7 /* TrophiesViewController.swift */,
 				32972DC520E6CE7200CD19EE /* LegendViewController.swift */,
+				32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */,
+				84D1555919D2733500316995 /* MapViewController.swift */,
+				32DC475420F0017B004A0560 /* NYCMapViewController.swift */,
+				32F6D59620F00A4B005912FC /* StressMapViewController.swift */,
+				32F6D59820F00B36005912FC /* RouteMapViewController.swift */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -2495,6 +2507,7 @@
 				3DA8C1081F8ECDC300BE1460 /* Encouragement.swift in Sources */,
 				8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */,
 				848777B71A6834C300B59B06 /* UIView+HBadditions.swift in Sources */,
+				32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */,
 				3D72BE181F58C47A0043ECBA /* Profile+CoreDataProperties.swift in Sources */,
 				3DA8C1091F8ECDC700BE1460 /* Encouragement+CoreDataProperties.swift in Sources */,
 				3D79FE601CBD955400EF21C5 /* HealthKitSetupViewController.swift in Sources */,
@@ -2508,6 +2521,7 @@
 				3D72BD9E1F58ABE80043ECBA /* TripReward.swift in Sources */,
 				84C29F6D1BDEDD070003A26B /* ClearButton.swift in Sources */,
 				3D72BD981F58ABE80043ECBA /* Trip.swift in Sources */,
+				32DC475320EE8E18004A0560 /* ServiceAreaViewController.swift in Sources */,
 				3D74E21C1DA2C0130079A7E6 /* TripSummaryViewController.swift in Sources */,
 				3D72BDF31F58B36E0043ECBA /* Rating.swift in Sources */,
 				84C28E101C125EFD0075DD7E /* NSObject+HBAdditions.m in Sources */,
@@ -2527,8 +2541,10 @@
 				84D1555A19D2733500316995 /* MapViewController.swift in Sources */,
 				3D65E8E11F634197002D143A /* TripsListRow+CoreDataProperties.swift in Sources */,
 				84F766BF1FE489FC00921697 /* EncouragementView.swift in Sources */,
+				32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */,
 				3D4CA9F01FD0C36D00BCFD33 /* RideReportTabBarController.swift in Sources */,
 				8409C4A81C518B2400999446 /* HealthKitManager.swift in Sources */,
+				32DC475520F0017B004A0560 /* NYCMapViewController.swift in Sources */,
 				84EA5BE11A6DE84900C71F53 /* SetupViewController.swift in Sources */,
 				3DF07A711DA5B9D20015005C /* NSLocale+Additions.swift in Sources */,
 				8451FA781B9E24FF008ACDCD /* SettingsViewController.swift in Sources */,
