@@ -33,7 +33,7 @@ class ReportModeClassificationViewController : UIViewController, MGLMapViewDeleg
     @IBOutlet weak var notesTextField: UITextField!
     @IBOutlet weak var shareView: UIView!
     @IBOutlet weak var rideSummaryView: RideNotificationView!
-    weak var mapViewController: MapViewController?
+    weak var mapViewController: RouteMapViewController?
 
     private var activityViewController: UIActivityViewController!
     
@@ -48,7 +48,7 @@ class ReportModeClassificationViewController : UIViewController, MGLMapViewDeleg
         
         for viewController in self.childViewControllers {
             if (viewController.isKind(of: MapViewController.self)) {
-                self.mapViewController = viewController as? MapViewController
+                self.mapViewController = viewController as? RouteMapViewController
             }
         }
         

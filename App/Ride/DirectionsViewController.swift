@@ -44,9 +44,12 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         case .area(let name, _, _, _) where name == "New York Metro":
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
         default:
-            self.mapViewController = storyboard.instantiateViewController(withIdentifier: "mapViewController") as? MapViewController
+            self.mapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
         }
+        
+        self.addChildViewController(self.mapViewController)
         self.mapContainerView.addSubview(self.mapViewController.view)
+        self.mapViewController.didMove(toParentViewController: self)
         
         self.mapViewController.mapView.userTrackingMode = .follow
         self.mapViewController.mapView.showsUserLocation = true

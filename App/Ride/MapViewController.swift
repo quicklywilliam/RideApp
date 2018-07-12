@@ -32,8 +32,6 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         self.dateFormatter.locale = Locale.current
         self.dateFormatter.dateFormat = "MM/dd"
         
-        self.mapView.delegate = self
-        
         self.mapView.logoView.isHidden = true
         self.mapView.attributionButton.isHidden = true
         self.mapView.isRotateEnabled = false
@@ -48,8 +46,6 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         URLCache.shared = urlCache
     }
     
-
-    
     deinit {
         NotificationCenter.default.removeObserver(self)
     }
@@ -57,31 +53,6 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     //
     // MARK: - Map Kit
     //
-    
-    func mapView(_ mapView: MGLMapView, imageFor annotation: MGLAnnotation) -> MGLAnnotationImage? {
-        var annotationImage: MGLAnnotationImage? = nil
-        if let startPoint = self.startPoint, let pointAnnotation = annotation as? MGLPointAnnotation, pointAnnotation == startPoint {
-            annotationImage = mapView.dequeueReusableAnnotationImage(withIdentifier: "startMarker")
-            if (annotationImage == nil) {
-                let image = UIImage(named: "pinGreen")
-                annotationImage = MGLAnnotationImage(image: image!, reuseIdentifier: "startMarker")
-            }
-        } else if let endPoint = self.endPoint, let pointAnnotation = annotation as? MGLPointAnnotation, pointAnnotation == endPoint {
-            annotationImage = mapView.dequeueReusableAnnotationImage(withIdentifier: "endMarker")
-            if (annotationImage == nil) {
-                let image = UIImage(named: "pinRed")
-                annotationImage = MGLAnnotationImage(image: image!, reuseIdentifier: "endMarker")
-            }
-        }
-        
-        return annotationImage
-    }
-    
-    func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
-        if let location = userLocation {
-            self.mapView.setCenter(location!.coordinate, zoomLevel: 14, animated: false)
-        }
-    }
     
     func mapView(_ mapView: MGLMapView, annotationCanShowCallout annotation: MGLAnnotation) -> Bool {
         

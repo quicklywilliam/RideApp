@@ -26,12 +26,14 @@ class RouteMapViewController: MapViewController {
     private var tripsAreLoaded = false
     private var isInitialAnimation = true
     
+    private var hasCenteredMap : Bool = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         self.mapView.styleURL = styleURL
         self.mapView.isHidden = true
-        
+        self.mapView.delegate = self
     }
     
     
@@ -203,8 +205,14 @@ class RouteMapViewController: MapViewController {
         return annotationImage
     }
     
-    override func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
-        
+    func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
+        if (!self.hasCenteredMap && userLocation != nil) {
+            if _selectedTrip == nil {
+                self.mapView.setCenter(userLocation!.coordinate, zoomLevel: 14, animated: false)
+            }
+            
+            self.hasCenteredMap = true
+        }
     }
     
     func mapView(_ mapView: MGLMapView, didFinishLoading style: MGLStyle) {
@@ -216,6 +224,6 @@ class RouteMapViewController: MapViewController {
             needsTripLoad = false
             self.setSelectedTrip(_selectedTrip)
         }
-        
     }
+    
 }

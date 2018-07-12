@@ -16,9 +16,12 @@
 		3293944A20A4B79000A2571B /* Setup.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944820A4B79000A2571B /* Setup.storyboard */; };
 		3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944B20A4B84C00A2571B /* ConnectedApp.storyboard */; };
 		3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293945120A4B9BD00A2571B /* Settings.storyboard */; };
-		32972DC620E6CE7200CD19EE /* LegendViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendViewController.swift */; };
+		32972DC620E6CE7200CD19EE /* LegendDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */; };
 		32A597B320EC20B500F0EBE9 /* CustomCalloutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */; };
 		32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
+		32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32DA7B8F20F3D44400880F4E /* Maps.storyboard */; };
+		32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9220F4146300880F4E /* LegendTableViewController.swift */; };
+		32DA7B9520F5369500880F4E /* LegendContainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */; };
 		32DC475320EE8E18004A0560 /* ServiceAreaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */; };
 		32DC475520F0017B004A0560 /* NYCMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475420F0017B004A0560 /* NYCMapViewController.swift */; };
 		32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59620F00A4B005912FC /* StressMapViewController.swift */; };
@@ -547,9 +550,12 @@
 		3293944920A4B79000A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Setup.storyboard; sourceTree = "<group>"; };
 		3293944C20A4B84C00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/ConnectedApp.storyboard; sourceTree = "<group>"; };
 		3293945220A4B9BD00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
-		32972DC520E6CE7200CD19EE /* LegendViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendViewController.swift; sourceTree = "<group>"; };
+		32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendDetailViewController.swift; sourceTree = "<group>"; };
 		32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCalloutView.swift; sourceTree = "<group>"; };
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
+		32DA7B9020F3D44400880F4E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Maps.storyboard; sourceTree = "<group>"; };
+		32DA7B9220F4146300880F4E /* LegendTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendTableViewController.swift; sourceTree = "<group>"; };
+		32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendContainerViewController.swift; sourceTree = "<group>"; };
 		32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAreaViewController.swift; sourceTree = "<group>"; };
 		32DC475420F0017B004A0560 /* NYCMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59620F00A4B005912FC /* StressMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressMapViewController.swift; sourceTree = "<group>"; };
@@ -1110,6 +1116,7 @@
 				3293945120A4B9BD00A2571B /* Settings.storyboard */,
 				84D1555B19D2733500316995 /* Main.storyboard */,
 				3293944520A4A95600A2571B /* Share.storyboard */,
+				32DA7B8F20F3D44400880F4E /* Maps.storyboard */,
 				3293944820A4B79000A2571B /* Setup.storyboard */,
 				3293944B20A4B84C00A2571B /* ConnectedApp.storyboard */,
 				84D1555E19D2733500316995 /* Images.xcassets */,
@@ -1304,12 +1311,14 @@
 				3DF08F4C1F96AFF500EC3892 /* TrophyViewController.swift */,
 				3DD15E151F97FA5700E32A0C /* TrophyCategoryViewController.swift */,
 				3DEF6A081FDF4CA600E5ABA7 /* TrophiesViewController.swift */,
-				32972DC520E6CE7200CD19EE /* LegendViewController.swift */,
+				32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */,
 				32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */,
 				84D1555919D2733500316995 /* MapViewController.swift */,
 				32DC475420F0017B004A0560 /* NYCMapViewController.swift */,
 				32F6D59620F00A4B005912FC /* StressMapViewController.swift */,
 				32F6D59820F00B36005912FC /* RouteMapViewController.swift */,
+				32DA7B9220F4146300880F4E /* LegendTableViewController.swift */,
+				32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -1890,6 +1899,7 @@
 				84D1556219D2733500316995 /* LaunchScreen.xib in Resources */,
 				849FB1F61B87F1250002306F /* ride.report.cer in Resources */,
 				3D0D8B241CE2560E0059AC6B /* bell.aiff in Resources */,
+				32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */,
 				8411B0951C20EC20002E8E80 /* instagram@3x.png in Resources */,
 				3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */,
 				3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */,
@@ -2551,6 +2561,7 @@
 				3D72BD801F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */,
 				3D72BDBB1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
 				32A597B320EC20B500F0EBE9 /* CustomCalloutView.swift in Sources */,
+				32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */,
 				3D72BD831F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */,
 				3D72BD921F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */,
 				84AFFEAB1B041462009ABC19 /* ColorPallete.swift in Sources */,
@@ -2581,7 +2592,7 @@
 				327DE5C120C85C450033C841 /* Constants.swift in Sources */,
 				84FEF0121B9F7BF000F0BB89 /* BrowserViewController.swift in Sources */,
 				3D3779A520004A7600A8B9D3 /* UIImage+HBAdditions.swift in Sources */,
-				32972DC620E6CE7200CD19EE /* LegendViewController.swift in Sources */,
+				32972DC620E6CE7200CD19EE /* LegendDetailViewController.swift in Sources */,
 				3D33035A1C6ECF3800780D76 /* NSString+HBAdditions.swift in Sources */,
 				3D72BDEE1F58B0950043ECBA /* CoreDataManager.swift in Sources */,
 				844B94A01B8BE1A3009F4E27 /* BKPasscodeInputView.m in Sources */,
@@ -2596,6 +2607,7 @@
 				3DEF6A091FDF4CA600E5ABA7 /* TrophiesViewController.swift in Sources */,
 				3D2DBC091CAC7CB800016982 /* ModeSelectorView.swift in Sources */,
 				84BD37031A706C6D0084B6AF /* SetupFinishedViewController.swift in Sources */,
+				32DA7B9520F5369500880F4E /* LegendContainerViewController.swift in Sources */,
 				3D0D56081F58C8DB00410679 /* TripsManager.swift in Sources */,
 				3D3599CA1F99763E0078E97D /* TrophyProgress.swift in Sources */,
 				3DA8C10F1F8EE0C400BE1460 /* TrophyView.swift in Sources */,
@@ -2673,6 +2685,14 @@
 				3293945220A4B9BD00A2571B /* Base */,
 			);
 			name = Settings.storyboard;
+			sourceTree = "<group>";
+		};
+		32DA7B8F20F3D44400880F4E /* Maps.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				32DA7B9020F3D44400880F4E /* Base */,
+			);
+			name = Maps.storyboard;
 			sourceTree = "<group>";
 		};
 		3D2705DF1C8785D400A96DE0 /* Main.storyboard */ = {

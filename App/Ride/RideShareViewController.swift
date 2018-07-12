@@ -38,7 +38,7 @@ class RideShareViewController : UIViewController {
     @IBOutlet weak var rideSummaryView: RideNotificationView!
     @IBOutlet weak var mapView:  MGLMapView!
     
-    weak var mapViewController: MapViewController? = nil
+    weak var mapViewController: RouteMapViewController? = nil
     
     private var activityViewController: UIActivityViewController!
     
@@ -57,7 +57,7 @@ class RideShareViewController : UIViewController {
         
         for viewController in self.childViewControllers {
             if (viewController.isKind(of: MapViewController.self)) {
-                self.mapViewController = viewController as? MapViewController
+                self.mapViewController = viewController as? RouteMapViewController
                 self.mapViewController!.insets.top = 50 + (self.rideSummaryView.frame.size.height)
             }
         }

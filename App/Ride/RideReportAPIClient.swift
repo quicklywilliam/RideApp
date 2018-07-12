@@ -528,6 +528,9 @@ class RideReportAPIClient: APIClientDelegate {
                     }
                 }
             case .failure(let error):
+                if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String {
+                    RideReportAPIClient.shared.area = .area(name: serviceAreaOverride, meters: UInt(10000), metersPerHour: UInt(1000), launched: true)
+                }
                 DDLogWarn(String(format: "Error retriving account status: %@", error as CVarArg))
             }
         }
