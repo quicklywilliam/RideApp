@@ -39,11 +39,12 @@ struct MapLegendFeature {
 class NYCMapViewController: MapViewController {
     
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
-    private var selectedMapFeature: MapLegendFeature?
+    private var selectedMapFeatures: Array<MapLegendFeature> = Array()
     private var routeOverlays: [MGLPolyline] = []
     var legendDelegate: MapLegendDelegate?
     @IBOutlet weak var legendContainerView: PassthroughView!
     var legendContainerViewController: LegendContainerViewController! = nil
+    private var currentPointAnnotation: (MGLPointAnnotation, MapFeatureType)?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -77,7 +78,9 @@ class NYCMapViewController: MapViewController {
     @objc func handleMapTap(sender: UITapGestureRecognizer) {
         // Get the CGPoint where the user tapped.
         let tapSpot = sender.location(in: mapView)
-        self.selectedMapFeature = nil
+        self.selectedMapFeatures.removeAll()
+        self.unhighlightAllRoutes()
+        self.currentPointAnnotation = nil
         
         // Access the features at that point within the citibike layer.
         let citibikeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Citibike Stations"]))
@@ -86,74 +89,106 @@ class NYCMapViewController: MapViewController {
         let routeLayers = ["Class I Green", "Class I II Green", "Class I III Green", "Class II Blue", "Class I II Blue", "Class II III Blue", "Class III Purple", "Class I III Purple", "Class II III Purple"]
         let routeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(routeLayers))
         
-        var selectedFeatures: Array<MapLegendFeature> = Array()
-        
         for bikeFeature in citibikeFeatures {
-            selectedFeatures.append(MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation))
+            let newFeature = MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation)
+            self.selectedMapFeatures.append(newFeature)
+            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
         }
         for railFeature in subwayStationFeatures {
-            selectedFeatures.append(MapLegendFeature(feature: railFeature, featureType: .railStation))
-        }
-        for routeFeature in routeFeatures {
-            selectedFeatures.append(MapLegendFeature(feature: routeFeature, featureType: .route))
+            let newFeature = MapLegendFeature(feature: railFeature, featureType: .railStation)
+            self.selectedMapFeatures.append(newFeature)
+            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
         }
         
-        
-//        if let selectedFeature = routeFeatures.first {
-//            self.selectedMapFeature = MapFeature(feature: selectedFeature, featureType: .route)
-//            // Iterate the route features and store the classes
-            for feature in routeFeatures {
-                var newFeature = MapLegendFeature(feature: feature, featureType: .route)
-                if let routeClass = feature.attributes["allclasses"] as? String{
-                    let classArray = routeClass.split(separator: ",")
-                    for classification in classArray {
-                        if let routeType = RouteClassification.init(rawValue: classification.trimmingCharacters(in: .whitespacesAndNewlines)) {
-                            newFeature.routeClasses.insert(routeType)
+        if let selectedFeature = routeFeatures.first {
+            // Get the section of route with a matching class name on the same street so we can highlight it
+            let street = selectedFeature.attribute(forKey: "street")
+            if let routeClass = selectedFeature.attributes["allclasses"] as? String{
+                let classArray = routeClass.split(separator: ",")
+                for classification in classArray {
+                    if let routeType = RouteClassification.init(rawValue: classification.trimmingCharacters(in: .whitespacesAndNewlines)) {
+                        var newLegendFeature = MapLegendFeature(feature: selectedFeature, featureType: .route)
+                        newLegendFeature.routeClasses.insert(routeType)
+                        self.selectedMapFeatures.append(newLegendFeature)
+                        
+                        // Highlight the section of route for this trip
+                        let layerName = self.layerNameForClassificationString(classification: String(classification))
+                        let lineLayer = mapView.style?.layer(withIdentifier: layerName) as? MGLLineStyleLayer
+                        
+                        if let selectedStreet = street as? String, let layer = lineLayer {
+                            let predicate = NSPredicate(format: "street == %@", selectedStreet)
+                            layer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
+//                            
+//                            let casingLayer = MGLLineStyleLayer(identifier: "polyline-case", source: (mapView.style?.sources.first!)!)
+//                            casingLayer.lineJoin = layer.lineJoin
+//                            casingLayer.lineCap = layer.lineCap
+//                            casingLayer.lineGapWidth = layer.lineWidth
+//                            casingLayer.lineColor = NSExpression(forConstantValue: UIColor.black)
+//                            // Use `NSExpression` to gradually increase the stroke width between zoom levels 14 and 18.
+//                            casingLayer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
+//                            mapView.style?.addLayer(casingLayer, below:layer)
                         }
                     }
                 }
-                selectedFeatures.append(newFeature)
             }
-//            if let polylineFeature = selectedFeature as? MGLPolylineFeature {
-//                let polylineAnnotation = MGLPolyline(coordinates: polylineFeature.coordinates, count: polylineFeature.pointCount)
-//                self.routeOverlays.append(polylineAnnotation)
-//                mapView.addOverlays(self.routeOverlays)
-//            }
-//        }
-        if selectedFeatures.count > 0 {
-            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: selectedFeatures,  animated: true)
+        }
+        if self.selectedMapFeatures.count > 0 {
+            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: self.selectedMapFeatures,  animated: true)
         }
         else {
             self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil,  animated: true)
         }
-        
+    }
+    
+    func layerNameForClassificationString(classification: String) -> String {
+        var layerName = ""
+        if classification == "I" {
+            layerName = "Class I Green"
+        }
+        else if classification == "II" {
+            layerName = "Class II Blue"
+        }
+        else if classification == "III" {
+            layerName = "Class III Purple"
+        }
+        return layerName
+    }
+    
+    func unhighlightAllRoutes() {
+        for lineLayer in (mapView.style?.layers)! {
+            if let layer = lineLayer as? MGLLineStyleLayer {
+                // Get the zoom stops back in here!
+                layer.lineWidth = NSExpression(forConstantValue: 4.0)
+            }
+        }
+    }
+    
+    func addAnnotationForFeature(feature: MapLegendFeature, tapSpot: CGPoint) {
         var annotationCoordinate = mapView.convert(tapSpot, toCoordinateFrom: self.view)
-        if let featureLatitude = self.selectedMapFeature?.feature.attribute(forKey: "latitude") as? Double, let featureLongitude = self.selectedMapFeature?.feature.attribute(forKey: "longitude") as? Double {
+        if let featureLatitude = feature.feature.attribute(forKey: "latitude") as? Double, let featureLongitude = feature.feature.attribute(forKey: "longitude") as? Double {
             annotationCoordinate = CLLocationCoordinate2DMake(CLLocationDegrees(featureLatitude), CLLocationDegrees(featureLongitude))
         }
         
         // Add a point annotation
         let annotation = MGLPointAnnotation()
         annotation.coordinate = annotationCoordinate
-        switch self.selectedMapFeature?.featureType {
-        case .bikeshareStation?:
-            if let stationName = self.selectedMapFeature?.feature.attribute(forKey: "stations__s") as? String {
+        switch feature.featureType {
+        case .bikeshareStation:
+            if let stationName = feature.feature.attribute(forKey: "stations__s") as? String {
                 annotation.title = "\(stationName) Citibike Station"
             }
-        case .railStation?:
-            if let stationName = self.selectedMapFeature?.feature.attribute(forKey: "name") as? String {
+        case .railStation:
+            if let stationName = feature.feature.attribute(forKey: "name") as? String {
                 annotation.title = "\(stationName) Station"
             }
-            if let line = self.selectedMapFeature?.feature.attribute(forKey: "line") as? String {
+            if let line = feature.feature.attribute(forKey: "line") as? String {
                 annotation.subtitle = "Lines \(line)"
             }
-        case .route?:
+        case .route:
             annotation.title = "Route"
-
-        case .none:
-            print("NONE")
         }
         
+        self.currentPointAnnotation = (annotation, feature.featureType)
         
         mapView.addAnnotation(annotation)
         mapView.selectAnnotation(annotation, animated: true)
@@ -163,44 +198,45 @@ class NYCMapViewController: MapViewController {
     // MARK: MGLMapViewDelegate methods
     //
     
+    
     func mapView(_ mapView: MGLMapView, viewFor annotation: MGLAnnotation) -> MGLAnnotationView? {
         guard annotation is MGLPointAnnotation else {
             return nil
         }
         
         var annotationView: MGLAnnotationView? = nil
-        switch self.selectedMapFeature?.featureType {
-        case .bikeshareStation?,
-             .railStation?:
-            let imageName = self.selectedMapFeature?.featureType == .bikeshareStation ? "citibike pin" : "mta pin"
-            annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: imageName)
-            
-            if annotationView == nil {
-                annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: imageName)
-                let image = UIImage(named: imageName)!
-                let imageView = UIImageView(image: image)
-                annotationView!.frame = CGRect(x: 0, y: 0, width: image.size.width, height: image.size.height)
-                annotationView?.addSubview(imageView)
-                annotationView?.centerOffset = CGVector(dx: 0, dy: -image.size.height / 2.0 - 7)
-            }
-        case .route?,
-             .none:
-            let reuseIdentifier = "\(annotation.coordinate.latitude), \(annotation.coordinate.longitude)"
-            annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: reuseIdentifier)
-            
-            if annotationView == nil {
-                annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: reuseIdentifier)
-                annotationView?.bounds = CGRect.zero
+        if let currentAnnotationType = self.currentPointAnnotation?.1 {
+            switch currentAnnotationType {
+            case .bikeshareStation,
+                 .railStation:
+                let imageName = currentAnnotationType == .bikeshareStation ? "citibike pin" : "mta pin"
+                annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: imageName)
+                
+                if annotationView == nil {
+                    annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: imageName)
+                    let image = UIImage(named: imageName)!
+                    let imageView = UIImageView(image: image)
+                    annotationView!.frame = CGRect(x: 0, y: 0, width: image.size.width, height: image.size.height)
+                    annotationView?.addSubview(imageView)
+                    annotationView?.centerOffset = CGVector(dx: 0, dy: -image.size.height / 2.0 - 7)
+                }
+            case .route:
+                let reuseIdentifier = "\(annotation.coordinate.latitude), \(annotation.coordinate.longitude)"
+                annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: reuseIdentifier)
+                
+                if annotationView == nil {
+                    annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: reuseIdentifier)
+                    annotationView?.bounds = CGRect.zero
+                }
             }
         }
+        
         return annotationView
     }
     
     func mapView(_ mapView: MGLMapView, didDeselect annotation: MGLAnnotation) {
         self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil, animated: true)
         mapView.removeAnnotation(annotation)
-        mapView.removeOverlays(self.routeOverlays)
-        self.routeOverlays.removeAll()
     }
     
     func mapView(_ mapView: MGLMapView, strokeColorForShapeAnnotation annotation: MGLShape) -> UIColor {

@@ -26,6 +26,7 @@
 		32DC475520F0017B004A0560 /* NYCMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475420F0017B004A0560 /* NYCMapViewController.swift */; };
 		32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59620F00A4B005912FC /* StressMapViewController.swift */; };
 		32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
+		32F7050E20F81C0F006BABC3 /* MapAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F7050D20F81C0F006BABC3 /* MapAnnotation.swift */; };
 		3D029A8C1E70CBAD0030397D /* RatingChoiceSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */; };
 		3D035CC71CCEBDE500444DCF /* ConnectedAppsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D035CC61CCEBDE500444DCF /* ConnectedAppsViewController.swift */; };
 		3D0D56081F58C8DB00410679 /* TripsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D56071F58C8DB00410679 /* TripsManager.swift */; };
@@ -560,6 +561,7 @@
 		32DC475420F0017B004A0560 /* NYCMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59620F00A4B005912FC /* StressMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59820F00B36005912FC /* RouteMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapViewController.swift; sourceTree = "<group>"; };
+		32F7050D20F81C0F006BABC3 /* MapAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapAnnotation.swift; sourceTree = "<group>"; };
 		395EA790ADE58FE03FF7EBCE /* Pods-Ride Report UITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report UITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report UITests/Pods-Ride Report UITests.release.xcconfig"; sourceTree = "<group>"; };
 		3982D32D2159ADBEA1888D5B /* Pods_RouteRecorder.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RouteRecorder.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = RatingChoiceSelectorView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
@@ -986,6 +988,14 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		32F7050C20F81BE6006BABC3 /* MapBox */ = {
+			isa = PBXGroup;
+			children = (
+				32F7050D20F81C0F006BABC3 /* MapAnnotation.swift */,
+			);
+			name = MapBox;
+			sourceTree = "<group>";
+		};
 		3D0D561B1F5A13A700410679 /* API */ = {
 			isa = PBXGroup;
 			children = (
@@ -1112,6 +1122,7 @@
 		3D77384C1F58A06900155DB8 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				32F7050C20F81BE6006BABC3 /* MapBox */,
 				84D1555419D2733500316995 /* AppDelegate.swift */,
 				3293945120A4B9BD00A2571B /* Settings.storyboard */,
 				84D1555B19D2733500316995 /* Main.storyboard */,
@@ -2579,6 +2590,7 @@
 				3D65E8E41F634197002D143A /* TripsListSection.swift in Sources */,
 				3D72BD8F1F58ABE80043ECBA /* Promotion.swift in Sources */,
 				3D65B9731D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift in Sources */,
+				32F7050E20F81C0F006BABC3 /* MapAnnotation.swift in Sources */,
 				3D65E8DE1F634197002D143A /* TripsListRow.swift in Sources */,
 				3D72BDE11F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
 				3D32DC96203CFB1F0092F4BE /* ConnectedAppField.swift in Sources */,

@@ -48,13 +48,20 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     
     func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeatures: Array<MapLegendFeature>?, animated: Bool) {
         let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0)
-        self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         switch collapseLevel {
         case .fullyCollapsed:
             UIView.animate(withDuration: 0.5) {
                 self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
             }
         case .partiallyCollapsed:
+            self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
+            self.legendTableViewController?.removeFromParentViewController()
+            self.legendDetailViewController?.removeFromParentViewController()
+            
+            for subview in self.legendContainerView.subviews {
+                subview.removeFromSuperview()
+            }
+            
             if let features = mapFeatures, features.count == 1 {
                 if let legendDetailVC = self.legendDetailViewController {
                     legendDetailVC.selectedMapFeature = features.first

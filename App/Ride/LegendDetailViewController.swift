@@ -20,27 +20,32 @@ class LegendDetailViewController: UIViewController {
         didSet {
             switch selectedMapFeature.featureType {
             case .route:
-                let laneColor = NYCColorPalette.shared.protectedBikeLane
-                let street = selectedMapFeature.feature.attribute(forKey: "street") ?? ""
-                self.titleLabel.text = "\(street) Bike Lane"
-//                switch routeClassForRow {
-//                case .protected:
-//                    laneColor = NYCColorPalette.shared.protectedBikeLane
-//                    cell?.textLabel?.text = "\(street) Protected Bike Lane"
-//                case .conventional:
-//                    laneColor = NYCColorPalette.shared.conventionalBikeLane
-//                    cell?.textLabel?.text = "\(street) Conventional Bicycle Lane"
-//                case .shared:
-//                    laneColor = NYCColorPalette.shared.sharedLane
-//                    cell?.textLabel?.text = "\(street) Shared Lane"
-//                }
+                var laneColor = NYCColorPalette.shared.protectedBikeLane
+                var laneDescription = "Bike Lane"
+                if let routeClass = selectedMapFeature.routeClasses.first {
+                    switch routeClass {
+                    case .protected:
+                        laneColor = NYCColorPalette.shared.protectedBikeLane
+                        laneDescription = "Protected Bike Lane"
+                    case .conventional:
+                        laneColor = NYCColorPalette.shared.conventionalBikeLane
+                        laneDescription = "Conventional Bicycle Lane"
+                    case .shared:
+                        laneColor = NYCColorPalette.shared.sharedLane
+                        laneDescription = "Shared Lane"
+                    }
+                    let street = selectedMapFeature.feature.attribute(forKey: "street") ?? ""
+                    self.titleLabel.text = "\(street) \(laneDescription)"
+                
+                    self.imageView.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
+                }
+                
                 if let comment = selectedMapFeature.feature.attribute(forKey: "comments") as? String {
                     self.detailLabel.text = comment
                 }
                 else {
                     self.detailLabel.text = nil
                 }
-                self.imageView.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
             case .bikeshareStation:
                 self.imageView.image = UIImage(named: "citibike")
                 self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "stations__s") as? String
@@ -50,7 +55,6 @@ class LegendDetailViewController: UIViewController {
                 self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "name") as? String
                 self.detailLabel.text = "Lines: \(selectedMapFeature.feature.attribute(forKey: "line") as? String ?? "")"
             }
-            self.legendContainerDelegate?.animateContainerForContent(contentHeight: self.legendContentHeight())
         }
     }
     
@@ -73,12 +77,13 @@ class LegendDetailViewController: UIViewController {
         super.viewDidAppear(animated)
     }
     
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        self.legendContainerDelegate?.animateContainerForContent(contentHeight: self.legendContentHeight())
+    }
+    
     func legendContentHeight() -> CGFloat {
-        let textHeight = self.titleLabel.frame.size.height
-        if let detailText = self.detailLabel.text, detailText.count > 0 {
-            textHeight = self.contentStackView.frame.size.height
-        }
-        return max(textHeight, self.imageView.frame.size.height)  + 8.0
+        return max(self.contentStackView.frame.size.height, self.imageView.frame.size.height)  + 8.0
     }
     
     //

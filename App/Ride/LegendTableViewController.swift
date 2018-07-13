@@ -27,6 +27,7 @@ class LegendTableViewController: UITableViewController {
     
     var selectedMapFeatures: Array<MapLegendFeature> = Array() {
         didSet {
+            self.tableRowData.removeAll()
             let routeFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
                 return feature.featureType == .route
             })
@@ -34,7 +35,7 @@ class LegendTableViewController: UITableViewController {
                 return feature.featureType == .bikeshareStation
             })
             let railStationFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
-                return feature.featureType == .bikeshareStation
+                return feature.featureType == .railStation
             })
             
             for feature: MapLegendFeature in routeFeatures {
