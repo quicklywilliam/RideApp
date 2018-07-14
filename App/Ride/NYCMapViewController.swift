@@ -17,6 +17,7 @@ enum MapFeatureType {
     case bikeshareStation
     case route
     case railStation
+    case bikeShop
 }
 
 enum RouteClassification: String {
@@ -45,6 +46,8 @@ class NYCMapViewController: MapViewController {
     @IBOutlet weak var legendContainerView: PassthroughView!
     var legendContainerViewController: LegendContainerViewController! = nil
     private var currentPointAnnotation: (MGLPointAnnotation, MapFeatureType)?
+    
+    private let bikeLaneLineWidthExpression = NSExpression(format: "mgl_interpolate:withCurveType:parameters:stops:($zoomLevel, 'linear', nil, %@)", [10: 1.0, 22: 10.0])
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -79,14 +82,15 @@ class NYCMapViewController: MapViewController {
         // Get the CGPoint where the user tapped.
         let tapSpot = sender.location(in: mapView)
         self.selectedMapFeatures.removeAll()
-        self.unhighlightAllRoutes()
+        self.deselectAllRoutes()
         self.currentPointAnnotation = nil
         
         // Access the features at that point within the citibike layer.
         let citibikeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Citibike Stations"]))
         let subwayStationFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Subway Stations"]))
+        let bikeShopFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Bike Shops"]))
         
-        let routeLayers = ["Class I Green", "Class I II Green", "Class I III Green", "Class II Blue", "Class I II Blue", "Class II III Blue", "Class III Purple", "Class I III Purple", "Class II III Purple"]
+        let routeLayers = ["Bike Route - Class III Shared", "Bike Route - Class II Conventional", "Bike Route - Class I Protected", "Bike Route - Class I II Protected", "Bike Route - Class I II Conventional", "Bike Route - Class I III Protected", "Bike Route - Class I III Shared", "Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         let routeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(routeLayers))
         
         for bikeFeature in citibikeFeatures {
@@ -96,6 +100,11 @@ class NYCMapViewController: MapViewController {
         }
         for railFeature in subwayStationFeatures {
             let newFeature = MapLegendFeature(feature: railFeature, featureType: .railStation)
+            self.selectedMapFeatures.append(newFeature)
+            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
+        }
+        for bikeShopFeature in bikeShopFeatures {
+            let newFeature = MapLegendFeature(feature: bikeShopFeature, featureType: .bikeShop)
             self.selectedMapFeatures.append(newFeature)
             self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
         }
@@ -116,17 +125,13 @@ class NYCMapViewController: MapViewController {
                         let lineLayer = mapView.style?.layer(withIdentifier: layerName) as? MGLLineStyleLayer
                         
                         if let selectedStreet = street as? String, let layer = lineLayer {
-                            let predicate = NSPredicate(format: "street == %@", selectedStreet)
+                            let predicate = NSPredicate(format: "street == %@ AND allclasses == %@", selectedStreet, routeClass)
                             layer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
-//                            
-//                            let casingLayer = MGLLineStyleLayer(identifier: "polyline-case", source: (mapView.style?.sources.first!)!)
-//                            casingLayer.lineJoin = layer.lineJoin
-//                            casingLayer.lineCap = layer.lineCap
-//                            casingLayer.lineGapWidth = layer.lineWidth
-//                            casingLayer.lineColor = NSExpression(forConstantValue: UIColor.black)
-//                            // Use `NSExpression` to gradually increase the stroke width between zoom levels 14 and 18.
-//                            casingLayer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
-//                            mapView.style?.addLayer(casingLayer, below:layer)
+                            
+                            if let casingLayer = mapView.style?.layer(withIdentifier: "Route Outline") as? MGLLineStyleLayer {
+                                casingLayer.lineGapWidth = layer.lineWidth
+                                casingLayer.lineOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+                            }
                         }
                     }
                 }
@@ -143,22 +148,26 @@ class NYCMapViewController: MapViewController {
     func layerNameForClassificationString(classification: String) -> String {
         var layerName = ""
         if classification == "I" {
-            layerName = "Class I Green"
+            layerName = "Bike Route - Class I Protected"
         }
         else if classification == "II" {
-            layerName = "Class II Blue"
+            layerName = "Bike Route - Class II Conventional"
         }
         else if classification == "III" {
-            layerName = "Class III Purple"
+            layerName = "Bike Route - Class III Shared"
         }
         return layerName
     }
     
-    func unhighlightAllRoutes() {
-        for lineLayer in (mapView.style?.layers)! {
-            if let layer = lineLayer as? MGLLineStyleLayer {
-                // Get the zoom stops back in here!
-                layer.lineWidth = NSExpression(forConstantValue: 4.0)
+    func deselectAllRoutes() {
+        for layer in (self.mapView.style?.layers)! {
+            if let lineLayer = layer as? MGLLineStyleLayer {
+                if lineLayer.identifier.contains("Bike Route") {
+                    lineLayer.lineWidth = self.bikeLaneLineWidthExpression
+                }
+                else if lineLayer.identifier == "Route Outline" {
+                    lineLayer.lineOpacity = NSExpression(forConstantValue: 0.0)
+                }
             }
         }
     }
@@ -172,21 +181,28 @@ class NYCMapViewController: MapViewController {
         // Add a point annotation
         let annotation = MGLPointAnnotation()
         annotation.coordinate = annotationCoordinate
-        switch feature.featureType {
-        case .bikeshareStation:
-            if let stationName = feature.feature.attribute(forKey: "stations__s") as? String {
-                annotation.title = "\(stationName) Citibike Station"
-            }
-        case .railStation:
-            if let stationName = feature.feature.attribute(forKey: "name") as? String {
-                annotation.title = "\(stationName) Station"
-            }
-            if let line = feature.feature.attribute(forKey: "line") as? String {
-                annotation.subtitle = "Lines \(line)"
-            }
-        case .route:
-            annotation.title = "Route"
-        }
+//        switch feature.featureType {
+//        case .bikeshareStation:
+//            if let stationName = feature.feature.attribute(forKey: "stations__s") as? String {
+//                annotation.title = "\(stationName) Citibike Station"
+//            }
+//        case .railStation:
+//            if let stationName = feature.feature.attribute(forKey: "name") as? String {
+//                annotation.title = "\(stationName) Station"
+//            }
+//            if let line = feature.feature.attribute(forKey: "line") as? String {
+//                annotation.subtitle = "Lines \(line)"
+//            }
+//        case .bikeShop:
+//            if let shopName = feature.feature.attribute(forKey: "Business_N") as? String {
+//                annotation.title = shopName
+//            }
+//            if let streetNumber = feature.feature.attribute(forKey: "Building_N") as? String, let streetName = feature.feature.attribute(forKey: "St_Name") as? String {
+//                annotation.subtitle = "\(streetNumber) \(streetName)"
+//            }
+//        case .route:
+//            annotation.title = "Route"
+//        }
         
         self.currentPointAnnotation = (annotation, feature.featureType)
         
@@ -206,20 +222,14 @@ class NYCMapViewController: MapViewController {
         
         var annotationView: MGLAnnotationView? = nil
         if let currentAnnotationType = self.currentPointAnnotation?.1 {
+            var imageName: String? = nil
             switch currentAnnotationType {
-            case .bikeshareStation,
-                 .railStation:
-                let imageName = currentAnnotationType == .bikeshareStation ? "citibike pin" : "mta pin"
-                annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: imageName)
-                
-                if annotationView == nil {
-                    annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: imageName)
-                    let image = UIImage(named: imageName)!
-                    let imageView = UIImageView(image: image)
-                    annotationView!.frame = CGRect(x: 0, y: 0, width: image.size.width, height: image.size.height)
-                    annotationView?.addSubview(imageView)
-                    annotationView?.centerOffset = CGVector(dx: 0, dy: -image.size.height / 2.0 - 7)
-                }
+            case .bikeshareStation:
+                imageName = "citibike_pin"
+            case .railStation:
+                imageName = "mta_pin"
+            case .bikeShop:
+                imageName = "bike_service_pin"
             case .route:
                 let reuseIdentifier = "\(annotation.coordinate.latitude), \(annotation.coordinate.longitude)"
                 annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: reuseIdentifier)
@@ -227,6 +237,18 @@ class NYCMapViewController: MapViewController {
                 if annotationView == nil {
                     annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: reuseIdentifier)
                     annotationView?.bounds = CGRect.zero
+                }
+            }
+            if let name = imageName {
+                annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: name)
+                
+                if annotationView == nil {
+                    annotationView = MGLAnnotationView(annotation: annotation, reuseIdentifier: name)
+                    let image = UIImage(named: name)!
+                    let imageView = UIImageView(image: image)
+                    annotationView!.frame = CGRect(x: 0, y: 0, width: image.size.width, height: image.size.height)
+                    annotationView?.addSubview(imageView)
+                    annotationView?.centerOffset = CGVector(dx: 0, dy: -image.size.height / 2.0 - 7)
                 }
             }
         }
@@ -246,10 +268,6 @@ class NYCMapViewController: MapViewController {
         return .green
     }
     
-    func mapView(_ mapView: MGLMapView, lineWidthForPolylineAnnotation annotation: MGLPolyline) -> CGFloat {
-        return 5.0
-    }
-    
     override func mapView(_ mapView: MGLMapView, annotationCanShowCallout annotation: MGLAnnotation) -> Bool {
         return false
 //        switch self.selectedMapFeature?.featureType {
@@ -265,10 +283,6 @@ class NYCMapViewController: MapViewController {
     }
     
     func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
-        if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
-            let location = CLLocation(latitude: 40.761028, longitude: -73.976807)
-            self.mapView.setCenter(location.coordinate, zoomLevel: 13, animated: false)
-        }
     }
     
     //    func mapView(_ mapView: MGLMapView, calloutViewFor annotation: MGLAnnotation) -> MGLCalloutView? {

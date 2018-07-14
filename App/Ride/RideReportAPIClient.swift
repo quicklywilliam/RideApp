@@ -32,6 +32,10 @@ class RideReportAPIClient: APIClientDelegate {
                     RideReportAPIClient.shared.syncStatus()
                 }
             })
+            
+            if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String {
+                RideReportAPIClient.shared.area = .area(name: serviceAreaOverride, meters: UInt(10000), metersPerHour: UInt(1000), launched: true)
+            }
         }
     }
     

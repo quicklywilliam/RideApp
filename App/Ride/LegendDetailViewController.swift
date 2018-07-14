@@ -14,6 +14,7 @@ class LegendDetailViewController: UIViewController {
     @IBOutlet weak var detailLabel: UILabel!
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var contentStackView: UIStackView!
+    @IBOutlet weak var imageWidthConstraint: NSLayoutConstraint!
     weak var legendContainerDelegate: LegendContainerDelegate?
     
     var selectedMapFeature: MapLegendFeature! {
@@ -38,6 +39,7 @@ class LegendDetailViewController: UIViewController {
                     self.titleLabel.text = "\(street) \(laneDescription)"
                 
                     self.imageView.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
+                    self.imageWidthConstraint.constant = (self.imageView.image?.size.width)!
                 }
                 
                 if let comment = selectedMapFeature.feature.attribute(forKey: "comments") as? String {
@@ -52,9 +54,17 @@ class LegendDetailViewController: UIViewController {
                 self.detailLabel.text = ""
             case .railStation:
                 self.imageView.image = UIImage(named: "mta")
+                
                 self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "name") as? String
                 self.detailLabel.text = "Lines: \(selectedMapFeature.feature.attribute(forKey: "line") as? String ?? "")"
+            case .bikeShop:
+                self.imageView.image = UIImage(named: "bike_service")
+                self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "Business_N") as? String
+                if let streetNumber = selectedMapFeature.feature.attribute(forKey: "Building_N") as? String, let streetName = selectedMapFeature.feature.attribute(forKey: "St_Name") as? String {
+                    self.detailLabel.text = "\(streetNumber) \(streetName)"
+                }
             }
+            self.imageWidthConstraint.constant = (self.imageView.image?.size.width)!
         }
     }
     

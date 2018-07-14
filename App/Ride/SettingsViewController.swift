@@ -21,7 +21,10 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     @IBOutlet weak var changeServiceAreaTableViewCell: UITableViewCell!
     
     var shouldShowDebugRows = false
-    let shouldShowServiceAreaOption = true
+//    var shouldShowServiceAreaOption: Bool {
+//        return Profile.profile().featureFlags.contains("service_area_override")
+//    }
+    var shouldShowServiceAreaOption: Bool = true
     
     override func viewDidLoad() {
         super.viewDidLoad()

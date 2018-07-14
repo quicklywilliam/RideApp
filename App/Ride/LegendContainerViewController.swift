@@ -34,6 +34,9 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         self.legendDetailViewController = storyboard.instantiateViewController(withIdentifier: "legendDetailViewController") as? LegendDetailViewController
         self.legendDetailViewController?.loadView()
         self.legendDetailViewController?.legendContainerDelegate = self
+
+        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0)
+        self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     
     override func viewWillAppear(_ animated: Bool) {

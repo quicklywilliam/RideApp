@@ -52,8 +52,6 @@ class LegendTableViewController: UITableViewController {
                 let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
                 self.tableRowData.append(rowData)
             }
-            
-            self.legendContainerDelegate?.animateContainerForContent(contentHeight: CGFloat(self.legendContentHeight()))
         }
     }
     
@@ -68,6 +66,11 @@ class LegendTableViewController: UITableViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        self.legendContainerDelegate?.animateContainerForContent(contentHeight: CGFloat(self.legendContentHeight()))
     }
     
     
@@ -112,6 +115,13 @@ class LegendTableViewController: UITableViewController {
             cell?.detailTextLabel?.text = "Lines: \(rowFeature.feature.attribute(forKey: "line") as? String ?? "")"
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "mta")
+        case .bikeShop:
+            cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "Business_N") as? String
+            if let streetNumber = rowFeature.feature.attribute(forKey: "Building_N") as? String, let streetName = rowFeature.feature.attribute(forKey: "St_Name") as? String {
+                cell?.detailTextLabel?.text = "\(streetNumber) \(streetName)"
+            }
+            cell?.accessoryType = .none
+            cell?.imageView?.image = UIImage(named: "bike_service")
         }
         
         cell?.textLabel?.adjustsFontSizeToFitWidth = true
