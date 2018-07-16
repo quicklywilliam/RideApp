@@ -38,12 +38,13 @@ struct MapLegendFeature {
 }
 
 class NYCMapViewController: MapViewController {
-    
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
     private var routeOverlays: [MGLPolyline] = []
     var legendDelegate: MapLegendDelegate?
-    @IBOutlet weak var legendContainerView: PassthroughView!
+    
+    //let test: UIViewController = UIViewController()
+    
     var legendContainerViewController: LegendContainerViewController! = nil
     private var currentPointAnnotation: (MGLPointAnnotation, MapFeatureType)?
     
@@ -61,12 +62,18 @@ class NYCMapViewController: MapViewController {
         }
         mapView.addGestureRecognizer(singleTap)
         
-        for viewController in self.childViewControllers {
-            if (viewController.isKind(of: LegendContainerViewController.self)) {
-                self.legendContainerViewController = viewController as! LegendContainerViewController
-                self.legendDelegate = self.legendContainerViewController
-            }
-        }
+        let storyboard = UIStoryboard(name: "Maps", bundle: nil)
+        self.legendContainerViewController = storyboard.instantiateViewController(withIdentifier: "legendContainerViewController") as! LegendContainerViewController
+        self.addChildViewController(self.legendContainerViewController)
+        self.view.addSubview(self.legendContainerViewController.view)
+        self.legendContainerViewController.didMove(toParentViewController: self)
+        self.legendDelegate = self.legendContainerViewController
+//        
+//        self.addChildViewController(test)
+//        self.view.addSubview(test.view)
+//        test.didMove(toParentViewController: self)
+//        test.view.backgroundColor = .purple
+//        test.view.frame = CGRect(x: 0, y: self.view.frame.size.height, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     
     override func viewWillAppear(_ animated: Bool) {

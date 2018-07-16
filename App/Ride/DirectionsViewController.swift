@@ -11,13 +11,6 @@ import CoreData
 import RouteRecorder
 import CoreLocation
 
-class PassthroughView: UIView {
-    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        let view = super.hitTest(point, with: event)
-        return view == self ? nil : view
-    }
-}
-
 class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     @IBOutlet weak var counter: RCounter!
     @IBOutlet weak var mapInfoToolBar: UIView!
@@ -39,7 +32,7 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let storyboard = UIStoryboard(name: "Maps", bundle: nil)
         switch RideReportAPIClient.shared.area {
         case .area(let name, _, _, _) where name == "New York Metro":
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
@@ -88,9 +81,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         blurEffectView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         statusBarView.addSubview(blurEffectView)
         view.addSubview(statusBarView)
-        
-//        let gesture = UIPanGestureRecognizer.init(target: self, action: #selector(DirectionsViewController.panGesture))
-//        self.legendViewController.view.addGestureRecognizer(gesture)
     }
     
     // Legend gesture code in the event we want to add the drawer back at some point

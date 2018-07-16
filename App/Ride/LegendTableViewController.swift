@@ -37,6 +37,9 @@ class LegendTableViewController: UITableViewController {
             let railStationFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
                 return feature.featureType == .railStation
             })
+            let bikeShopFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
+                return feature.featureType == .bikeShop
+            })
             
             for feature: MapLegendFeature in routeFeatures {
                 for routeClass in feature.routeClasses {
@@ -52,6 +55,12 @@ class LegendTableViewController: UITableViewController {
                 let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
                 self.tableRowData.append(rowData)
             }
+            for feature: MapLegendFeature in bikeShopFeatures {
+                let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
+                self.tableRowData.append(rowData)
+            }
+            
+            self.legendContainerDelegate?.animateContainerForContent(contentHeight: CGFloat(self.legendContentHeight()))
         }
     }
     
@@ -70,7 +79,6 @@ class LegendTableViewController: UITableViewController {
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        self.legendContainerDelegate?.animateContainerForContent(contentHeight: CGFloat(self.legendContentHeight()))
     }
     
     

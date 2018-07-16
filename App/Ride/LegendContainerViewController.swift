@@ -35,14 +35,23 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         self.legendDetailViewController?.loadView()
         self.legendDetailViewController?.legendContainerDelegate = self
 
-        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0)
-        self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
+        if let legendDetailVC = self.legendDetailViewController {
+            self.addChildViewController(legendDetailVC)
+            legendDetailVC.didMove(toParentViewController: self)
+        }
+         if let legendTableVC = self.legendTableViewController {
+            let navController = UINavigationController(rootViewController: legendTableVC)
+            navController.setNavigationBarHidden(true, animated: false)
+            self.addChildViewController(navController)
+            navController.didMove(toParentViewController: self)
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        let maxY = self.view.frame.size.height
+        self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         
-        self.view.frame = CGRect(x: 0, y: self.view.frame.maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     
     //
@@ -50,49 +59,35 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     //
     
     func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeatures: Array<MapLegendFeature>?, animated: Bool) {
-        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0)
+        let maxY = self.parent!.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  UIScreen.main.scale
         switch collapseLevel {
         case .fullyCollapsed:
             UIView.animate(withDuration: 0.5) {
-                self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
+                self.view.frame = CGRect(x: 0, y: self.view.frame.size.height, width: self.view.frame.size.width, height: self.view.frame.size.height)
             }
         case .partiallyCollapsed:
             self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
-            self.legendTableViewController?.removeFromParentViewController()
-            self.legendDetailViewController?.removeFromParentViewController()
-            
+
             for subview in self.legendContainerView.subviews {
                 subview.removeFromSuperview()
             }
-            
+
             if let features = mapFeatures, features.count == 1 {
                 if let legendDetailVC = self.legendDetailViewController {
                     legendDetailVC.selectedMapFeature = features.first
-                    self.addChildViewController(legendDetailVC)
                     self.legendContainerView.addSubview(legendDetailVC.view)
-                    legendDetailVC.didMove(toParentViewController: self)
+                    legendDetailVC.view.setNeedsLayout()
                 }
             }
             else if let features = mapFeatures, features.count > 1 {
                 if let legendTableVC = self.legendTableViewController {
-                    let navController = UINavigationController(rootViewController: legendTableVC)
-                    navController.setNavigationBarHidden(true, animated: false)
                     legendTableVC.selectedMapFeatures = features
                     legendTableVC.tableView.reloadData()
-                    self.addChildViewController(navController)
-                    self.legendContainerView.addSubview(navController.view)
-                    navController.didMove(toParentViewController: self)
+                    self.legendContainerView.addSubview(legendTableVC.navigationController!.view)
+                    legendTableVC.view.setNeedsLayout()
                 }
             }
-            
-            
-//            let legendContentHeight = CGFloat(self.legendContentDelegate?.legendContentHeight() ?? 0) + self.grabberBarView.frame.size.height
-//            
-//            self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
-//            UIView.animate(withDuration: 0.5) {
-//                self.view.frame = CGRect(x: 0, y: maxY - CGFloat(legendContentHeight), width: self.view.frame.size.width, height: self.view.frame.size.height)
-//            }
-            
+
         case .notCollapsed:
             print("not collapsed")
         }
@@ -102,11 +97,13 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     // MARK: Legend Container Delegate
     //
     
+    
     func animateContainerForContent(contentHeight: CGFloat) {
         let legendContentHeight = contentHeight + self.grabberBarView.frame.size.height
-        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0)
+        let maxY = self.parent!.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  UIScreen.main.scale - legendContentHeight
+       // self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         UIView.animate(withDuration: 0.5) {
-            self.view.frame = CGRect(x: 0, y: maxY - legendContentHeight, width: self.view.frame.size.width, height: self.view.frame.size.height)
+            self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         }
     }
 }
