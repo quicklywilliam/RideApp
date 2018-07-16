@@ -18,11 +18,11 @@
             <objects>
                 <viewController storyboardIdentifier="stressMapViewController" id="W0e-45-zli" customClass="StressMapViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="rUj-YL-dNv">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="736"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="s4l-my-UT6" customClass="MGLMapView">
-                                <rect key="frame" x="0.0" y="0.0" width="414" height="736"/>
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </view>
                         </subviews>
@@ -442,7 +442,6 @@
                                 <constraints>
                                     <constraint firstItem="7mA-AL-wVm" firstAttribute="centerY" secondItem="LOH-XB-yEf" secondAttribute="centerY" id="17X-AD-4cD"/>
                                     <constraint firstAttribute="height" constant="30" id="ngP-6T-6El"/>
-                                    <constraint firstItem="7mA-AL-wVm" firstAttribute="centerX" secondItem="LOH-XB-yEf" secondAttribute="centerX" id="rXR-0m-mlM"/>
                                 </constraints>
                             </view>
                             <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="meT-8Q-Iba">
@@ -455,6 +454,7 @@
                             <constraint firstItem="83w-Uu-8jc" firstAttribute="bottom" secondItem="meT-8Q-Iba" secondAttribute="bottom" id="43R-QD-cud"/>
                             <constraint firstItem="meT-8Q-Iba" firstAttribute="leading" secondItem="83w-Uu-8jc" secondAttribute="leading" id="DTV-ro-QLx"/>
                             <constraint firstItem="meT-8Q-Iba" firstAttribute="top" secondItem="LOH-XB-yEf" secondAttribute="bottom" id="EDq-gh-AL9"/>
+                            <constraint firstItem="7mA-AL-wVm" firstAttribute="centerX" secondItem="83w-Uu-8jc" secondAttribute="centerX" id="Hgl-0i-29v"/>
                             <constraint firstItem="LOH-XB-yEf" firstAttribute="leading" secondItem="83w-Uu-8jc" secondAttribute="leading" id="UK8-IZ-811"/>
                             <constraint firstItem="83w-Uu-8jc" firstAttribute="trailing" secondItem="meT-8Q-Iba" secondAttribute="trailing" id="mYb-xs-TmD"/>
                             <constraint firstItem="83w-Uu-8jc" firstAttribute="trailing" secondItem="LOH-XB-yEf" secondAttribute="trailing" id="mlW-kS-DjS"/>

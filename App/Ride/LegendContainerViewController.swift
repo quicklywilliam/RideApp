@@ -59,7 +59,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     //
     
     func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeatures: Array<MapLegendFeature>?, animated: Bool) {
-        let maxY = self.parent!.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  UIScreen.main.scale
+        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  self.traitCollection.displayScale
         switch collapseLevel {
         case .fullyCollapsed:
             UIView.animate(withDuration: 0.5) {
@@ -81,6 +81,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
             }
             else if let features = mapFeatures, features.count > 1 {
                 if let legendTableVC = self.legendTableViewController {
+                    legendTableVC.navigationController?.popToRootViewController(animated: false)
                     legendTableVC.selectedMapFeatures = features
                     legendTableVC.tableView.reloadData()
                     self.legendContainerView.addSubview(legendTableVC.navigationController!.view)
@@ -99,8 +100,12 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     
     
     func animateContainerForContent(contentHeight: CGFloat) {
-        let legendContentHeight = contentHeight + self.grabberBarView.frame.size.height
-        let maxY = self.parent!.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  UIScreen.main.scale - legendContentHeight
+        var legendContentHeight = contentHeight + self.grabberBarView.frame.size.height
+        if self.traitCollection.displayScale == 3.0 {
+            // no idea why this is required
+            legendContentHeight += UIApplication.shared.statusBarFrame.height
+        }
+        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  self.traitCollection.displayScale - legendContentHeight
        // self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         UIView.animate(withDuration: 0.5) {
             self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
