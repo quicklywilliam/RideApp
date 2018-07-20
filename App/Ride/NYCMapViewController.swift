@@ -9,8 +9,8 @@
 import Foundation
 import Mapbox
 
-protocol MapLegendDelegate {
-    func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeatures: Array<MapLegendFeature>?, animated: Bool)
+protocol MapControllerDelegate {
+    func clearAllMapAnnotations()
 }
 
 enum MapFeatureType {
@@ -37,7 +37,7 @@ struct MapLegendFeature {
     }
 }
 
-class NYCMapViewController: MapViewController {
+class NYCMapViewController: MapViewController, MapControllerDelegate {
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
     private var routeOverlays: [MGLPolyline] = []
@@ -46,7 +46,7 @@ class NYCMapViewController: MapViewController {
     //let test: UIViewController = UIViewController()
     
     var legendContainerViewController: LegendContainerViewController! = nil
-    private var currentPointAnnotation: (MGLPointAnnotation, MapFeatureType)?
+    private var currentAnnotation: (MGLAnnotation, MapFeatureType)?
     
     private let bikeLaneLineWidthExpression = NSExpression(format: "mgl_interpolate:withCurveType:parameters:stops:($zoomLevel, 'linear', nil, %@)", [10: 1.0, 22: 10.0])
     
@@ -68,6 +68,7 @@ class NYCMapViewController: MapViewController {
         self.view.addSubview(self.legendContainerViewController.view)
         self.legendContainerViewController.didMove(toParentViewController: self)
         self.legendDelegate = self.legendContainerViewController
+        self.legendContainerViewController.mapDelegate = self
 //        
 //        self.addChildViewController(test)
 //        self.view.addSubview(test.view)
@@ -88,9 +89,8 @@ class NYCMapViewController: MapViewController {
     @objc func handleMapTap(sender: UITapGestureRecognizer) {
         // Get the CGPoint where the user tapped.
         let tapSpot = sender.location(in: mapView)
-        self.selectedMapFeatures.removeAll()
-        self.deselectAllRoutes()
-        self.currentPointAnnotation = nil
+        
+        self.clearAllMapAnnotations()
         
         // Access the features at that point within the citibike layer.
         let citibikeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Citibike Stations"]))
@@ -145,10 +145,10 @@ class NYCMapViewController: MapViewController {
             }
         }
         if self.selectedMapFeatures.count > 0 {
-            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: self.selectedMapFeatures,  animated: true)
+            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: self.selectedMapFeatures)
         }
         else {
-            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil,  animated: true)
+            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
         }
     }
     
@@ -211,7 +211,7 @@ class NYCMapViewController: MapViewController {
 //            annotation.title = "Route"
 //        }
         
-        self.currentPointAnnotation = (annotation, feature.featureType)
+        self.currentAnnotation = (annotation, feature.featureType)
         
         mapView.addAnnotation(annotation)
         mapView.selectAnnotation(annotation, animated: true)
@@ -228,7 +228,7 @@ class NYCMapViewController: MapViewController {
         }
         
         var annotationView: MGLAnnotationView? = nil
-        if let currentAnnotationType = self.currentPointAnnotation?.1 {
+        if let currentAnnotationType = self.currentAnnotation?.1 {
             var imageName: String? = nil
             switch currentAnnotationType {
             case .bikeshareStation:
@@ -264,7 +264,7 @@ class NYCMapViewController: MapViewController {
     }
     
     func mapView(_ mapView: MGLMapView, didDeselect annotation: MGLAnnotation) {
-        self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil, animated: true)
+        self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
         mapView.removeAnnotation(annotation)
     }
     
@@ -277,12 +277,6 @@ class NYCMapViewController: MapViewController {
     
     override func mapView(_ mapView: MGLMapView, annotationCanShowCallout annotation: MGLAnnotation) -> Bool {
         return false
-//        switch self.selectedMapFeature?.featureType {
-//        case .route?:
-//            return false
-//        default:
-//            return true
-//        }
     }
     
     override func mapView(_ mapView: MGLMapView, rightCalloutAccessoryViewFor annotation: MGLAnnotation) -> UIView? {
@@ -292,10 +286,14 @@ class NYCMapViewController: MapViewController {
     func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
     }
     
-    //    func mapView(_ mapView: MGLMapView, calloutViewFor annotation: MGLAnnotation) -> MGLCalloutView? {
-    //        let callout = CustomCalloutView(representedObject: annotation)
-    //        callout.delegate = self
-    //        return callout
-    //    }
+    // MapControllerDelegate methods
     
+    func clearAllMapAnnotations() {
+        self.selectedMapFeatures.removeAll()
+        self.deselectAllRoutes()
+        if let annotation = self.currentAnnotation?.0 {
+            self.mapView.deselectAnnotation(annotation, animated: true)
+        }
+        self.currentAnnotation = nil
+    }
 }

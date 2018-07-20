@@ -21,7 +21,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     
     var mapInfoIsDismissed : Bool = false
     var targetLegendHeight: CGFloat = 0
-    var panThreshold: CGFloat = 0
     
     private var timeFormatter : DateFormatter!
     private var dateFormatter : DateFormatter!
@@ -82,69 +81,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         statusBarView.addSubview(blurEffectView)
         view.addSubview(statusBarView)
     }
-    
-    // Legend gesture code in the event we want to add the drawer back at some point
-    
-//    @objc func panGesture(_ recognizer: UIPanGestureRecognizer) {
-//        guard let legendContainerView = self.legendContainerView else {
-//            return
-//        }
-//
-//        let notCollapsedThreshold = self.legendViewController.expandedView.frame.height + self.legendViewController.grabberBarView.frame.size.height
-//        let partiallyCollapsedThreshold = self.legendViewController.collapsedView.frame.height + self.legendViewController.grabberBarView.frame.size.height
-//        let fullyCollapsedThreshold = self.legendViewController.grabberBarView.frame.size.height
-//
-//        let translation = recognizer.translation(in: self.view)
-//
-//        let velocity = recognizer.velocity(in: legendContainerView)
-//        let speedConst: CGFloat = 300
-//        var duration =  velocity.y < 0 ? Double(speedConst / -velocity.y) : Double(speedConst / velocity.y )
-//        duration = min(duration, 0.3)
-//        if recognizer.state == .began {
-//            if velocity.y < 0.0 && self.legendViewController.collapseLevel == .partiallyCollapsed {
-//                self.legendViewController.collapseLevel = .notCollapsed
-//                self.targetLegendHeight = notCollapsedThreshold
-//            }
-//            else if velocity.y < 0.0 && self.legendViewController.collapseLevel == .fullyCollapsed {
-//                self.legendViewController.collapseLevel = .partiallyCollapsed
-//                self.targetLegendHeight = partiallyCollapsedThreshold
-//            }
-//            else if velocity.y > 0.0 && self.legendViewController.collapseLevel == .notCollapsed {
-//                self.legendViewController.collapseLevel = .partiallyCollapsed
-//                self.targetLegendHeight = partiallyCollapsedThreshold
-//            }
-//            else if velocity.y > 0.0 && self.legendViewController.collapseLevel == .partiallyCollapsed {
-//                self.legendViewController.collapseLevel = .fullyCollapsed
-//                self.targetLegendHeight = fullyCollapsedThreshold
-//            }
-//        }
-//        else if recognizer.state == .changed {
-//            // If we've passed the mid threshold in either direction and are still panning, continue expanding/collapsing the view
-//            var minY = self.view.frame.maxY - self.targetLegendHeight - (self.tabBarController?.tabBar.frame.size.height ?? 0)
-//            if self.targetLegendHeight == partiallyCollapsedThreshold && self.legendViewController.view.frame.minY >=  minY && translation.y > 0 {
-//                self.legendViewController.collapseLevel = .fullyCollapsed
-//                self.targetLegendHeight = fullyCollapsedThreshold
-//            }
-//            else if self.targetLegendHeight == partiallyCollapsedThreshold && (self.legendViewController.view.frame.minY <=  minY && translation.y < 0) {
-//                self.legendViewController.collapseLevel = .notCollapsed
-//                self.targetLegendHeight = notCollapsedThreshold
-//            }
-//            minY = self.view.frame.maxY - self.targetLegendHeight - (self.tabBarController?.tabBar.frame.size.height ?? 0)
-//            if (self.legendViewController.view.frame.minY < minY && translation.y > 0.0) || (self.legendViewController.view.frame.minY > minY && translation.y < 0.0) {
-//                print("Translation: \(translation), minY: \(minY), view min y: \(self.legendViewController.view.frame.minY), center: \(self.legendViewController.view.center)")
-//                let currentCenter = self.legendViewController.view.center
-//                self.legendViewController.view.center = CGPoint(x: currentCenter.x, y: currentCenter.y + translation.y)
-//            }
-//            recognizer.setTranslation(CGPoint.zero, in: self.legendViewController.view)
-//        }
-//        else if recognizer.state == .ended {
-//            // If the user stopped the pan early, bring the legend up to the appropriate height
-//            let yPosition = self.view.frame.maxY - (self.tabBarController?.tabBar.frame.size.height ?? 0) - self.targetLegendHeight
-//            UIView.animate(withDuration: duration) {
-//                self.legendViewController.view.frame = CGRect(x: 0, y: yPosition, width: self.view.frame.size.width, height: self.legendViewController.view.frame.size.height)
-//            }
-//        }
-//    }
     
     //
     // MARK: - UIVIewController

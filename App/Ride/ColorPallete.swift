@@ -146,7 +146,7 @@ class NYCColorPalette: NSObject {
     
     var signedRoute: UIColor {
         get {
-            return UIColor(red: 213.0/255.0, green: 125/255.0, blue: 112.0/255.0, alpha: 1.0)
+            return UIColor(red: 199.0/255.0, green: 117/255.0, blue: 101.0/255.0, alpha: 1.0)
         }
     }
     
