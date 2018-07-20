@@ -41,6 +41,7 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         
         self.addChildViewController(self.mapViewController)
         self.mapContainerView.addSubview(self.mapViewController.view)
+        self.mapViewController.view.frame = self.mapContainerView.frame
         self.mapViewController.didMove(toParentViewController: self)
         
         self.mapViewController.mapView.userTrackingMode = .follow

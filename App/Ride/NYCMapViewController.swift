@@ -66,15 +66,10 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         self.legendContainerViewController = storyboard.instantiateViewController(withIdentifier: "legendContainerViewController") as! LegendContainerViewController
         self.addChildViewController(self.legendContainerViewController)
         self.view.addSubview(self.legendContainerViewController.view)
+        self.legendContainerViewController.view.frame = self.view.frame
         self.legendContainerViewController.didMove(toParentViewController: self)
         self.legendDelegate = self.legendContainerViewController
         self.legendContainerViewController.mapDelegate = self
-//        
-//        self.addChildViewController(test)
-//        self.view.addSubview(test.view)
-//        test.didMove(toParentViewController: self)
-//        test.view.backgroundColor = .purple
-//        test.view.frame = CGRect(x: 0, y: self.view.frame.size.height, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     
     override func viewWillAppear(_ animated: Bool) {

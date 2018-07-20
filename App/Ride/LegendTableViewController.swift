@@ -25,6 +25,10 @@ class LegendTableViewController: UITableViewController {
     weak var legendContainerDelegate: LegendContainerDelegate?
     var legendDetailViewController: LegendDetailViewController?
     
+    override var prefersStatusBarHidden: Bool {
+        return true
+    }
+    
     var selectedMapFeatures: Array<MapLegendFeature> = Array() {
         didSet {
             self.tableRowData.removeAll()
@@ -76,11 +80,6 @@ class LegendTableViewController: UITableViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
     }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-    }
-    
     
     //
     // MARK: UITableView data source and delegate methods
@@ -145,10 +144,6 @@ class LegendTableViewController: UITableViewController {
         }
     }
     
-//    override func tableView(_ tableView: UITableView, accessoryButtonTappedForRowWith indexPath: IndexPath) {
-//
-//    }
-    
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 49.0
     }
@@ -169,30 +164,4 @@ class LegendTableViewController: UITableViewController {
     func legendContentHeight() -> Int {
         return 49 * self.tableView.numberOfRows(inSection: 0)
     }
-    
-    //
-    // MARK: - Map Legend Delegate
-    //
-    
-//    func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeature: MapFeature?, animated: Bool) {
-//        self.selectedMapFeature = mapFeature
-//        self.tableView.reloadData()
-//        let maxY = self.tableView.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0)
-//        switch collapseLevel {
-//        case .fullyCollapsed:
-//            UIView.animate(withDuration: 0.5) {
-//                self.navigationController?.view.frame = CGRect(x: 0, y: maxY, width: self.tableView.frame.size.width, height: self.tableView.frame.size.height)
-//            }
-//        case .partiallyCollapsed:
-//            let partiallyCollapsedThreshold = 49.0 * CGFloat(self.tableView.numberOfRows(inSection: 0)) + self.tableView.sectionHeaderHeight
-//        
-//            self.navigationController?.view.frame = CGRect(x: 0, y: maxY, width: self.tableView.frame.size.width, height: self.tableView.frame.size.height)
-//            UIView.animate(withDuration: 0.5) {
-//                self.navigationController?.view.frame = CGRect(x: 0, y: maxY - partiallyCollapsedThreshold, width: self.tableView.frame.size.width, height: self.tableView.frame.size.height)
-//            }
-//        
-//        case .notCollapsed:
-//            print("not collapsed")
-//        }
-//    }
 }

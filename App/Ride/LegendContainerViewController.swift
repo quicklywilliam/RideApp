@@ -20,15 +20,19 @@ protocol MapLegendDelegate {
 class LegendContainerViewController: UIViewController, MapLegendDelegate, LegendContainerDelegate {
     @IBOutlet weak var grabberBarView: UIView!
     @IBOutlet weak var legendContainerView: UIView!
-    var legendTableViewController: LegendTableViewController?
-    var legendDetailViewController: LegendDetailViewController?
-    var deselectedLegendViewController: DeselectedLegendViewController?
+    private var legendTableViewController: LegendTableViewController?
+    private var legendDetailViewController: LegendDetailViewController?
+    private var deselectedLegendViewController: DeselectedLegendViewController?
     
     var mapDelegate: MapControllerDelegate?
     
     private let panGesture: UIPanGestureRecognizer = UIPanGestureRecognizer()
     
     var currentContentHeight: CGFloat = 0.0
+        
+    override var prefersStatusBarHidden: Bool {
+        return true
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -73,7 +77,11 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         super.viewWillAppear(animated)
         
         self.currentContentHeight = 0.0
-        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) - self.grabberBarView.frame.size.height
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let maxY = self.view.frame.maxY - self.grabberBarView.frame.size.height
         self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     
@@ -98,7 +106,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
                 self.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
             }
             else if endVelocity.y < 0 && self.currentContentHeight > 0 {
-                let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  self.traitCollection.displayScale - self.currentContentHeight - self.grabberBarView.frame.size.height
+                let maxY = self.view.frame.size.height - self.currentContentHeight - self.grabberBarView.frame.size.height
                 UIView.animate(withDuration: 0.5, delay: 0.0, usingSpringWithDamping: 0.65, initialSpringVelocity: 0.5, options: [], animations: {
                     self.view.frame = CGRect(x: 0.0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
                 }, completion: nil)
@@ -113,7 +121,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     //
     
     func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeatures: Array<MapLegendFeature>?) {
-        var maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  self.traitCollection.displayScale
+        var maxY = self.view.frame.size.height
         let animationDuration = 0.5
         for subview in self.legendContainerView.subviews {
             UIView.animate(withDuration: animationDuration, animations: {
@@ -128,11 +136,11 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
             self.currentContentHeight = 0.0
             UIView.animate(withDuration: animationDuration) {
                 maxY -= self.grabberBarView.frame.size.height
+                maxY -= self.currentContentHeight
                 self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
             }
             self.mapDelegate?.clearAllMapAnnotations()
         case .partiallyCollapsed:
-            
             if let selectedFeatures = mapFeatures, selectedFeatures.count > 0 {
                 if let features = mapFeatures, features.count == 1 {
                     if let legendDetailVC = self.legendDetailViewController {
@@ -172,13 +180,8 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     
     func animateContainerForContent(contentHeight: CGFloat) {
         self.currentContentHeight = contentHeight
-        var legendContentHeight = contentHeight + self.grabberBarView.frame.size.height
-        if self.traitCollection.displayScale == 3.0 {
-            // no idea why this is required
-            legendContentHeight += UIApplication.shared.statusBarFrame.height
-        }
-        let maxY = self.view.frame.size.height - (self.tabBarController?.tabBar.frame.size.height ?? 0.0) *  self.traitCollection.displayScale - legendContentHeight
-       // self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
+        let legendContentHeight = self.currentContentHeight + self.grabberBarView.frame.size.height
+        let maxY = self.view.frame.size.height - legendContentHeight
         UIView.animate(withDuration: 0.5) {
             self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         }

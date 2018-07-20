@@ -17,6 +17,10 @@ class LegendDetailViewController: UIViewController {
     @IBOutlet weak var imageWidthConstraint: NSLayoutConstraint!
     weak var legendContainerDelegate: LegendContainerDelegate?
     
+    override var prefersStatusBarHidden: Bool {
+        return true
+    }
+    
     var selectedMapFeature: MapLegendFeature! {
         didSet {
             switch selectedMapFeature.featureType {

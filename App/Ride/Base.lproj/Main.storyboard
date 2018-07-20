@@ -2188,14 +2188,6 @@ Label</string>
             </objects>
             <point key="canvasLocation" x="-514" y="1520"/>
         </scene>
-        <!--legendViewController-->
-        <scene sceneID="J4c-ea-0Nb">
-            <objects>
-                <viewControllerPlaceholder storyboardIdentifier="legendViewController" storyboardName="Maps" referencedIdentifier="legendViewController" id="gXr-ne-WT1" sceneMemberID="viewController"/>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="DD7-Cs-gLY" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-2290.4000000000001" y="1839.5802098950526"/>
-        </scene>
         <!--nycMapViewController-->
         <scene sceneID="olM-nW-N1a">
             <objects>
