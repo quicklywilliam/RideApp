@@ -21,10 +21,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     @IBOutlet weak var changeServiceAreaTableViewCell: UITableViewCell!
     
     var shouldShowDebugRows = false
-//    var shouldShowServiceAreaOption: Bool {
-//        return Profile.profile().featureFlags.contains("service_area_override")
-//    }
-    var shouldShowServiceAreaOption: Bool = true
+    var shouldShowServiceAreaOption: Bool {
+        return Profile.profile().featureFlags.contains("admin_tools") || Profile.profile().featureFlags.contains("nyc_map")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -284,7 +283,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         
         let composer = MFMailComposeViewController()
         composer.setSubject("Ride Report Bug Report " + supportId)
-        composer.setToRecipients(["logs@ride.report"])
+        if Profile.profile().featureFlags.contains("nyc_map") {
+            composer.setToRecipients(["nyc-beta@ride.report"])
+        }
+        else {
+            composer.setToRecipients(["logs@ride.report"])
+        }
         composer.mailComposeDelegate = self
         composer.setMessageBody(body as String, isHTML: false)
         
