@@ -77,11 +77,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         super.viewWillAppear(animated)
         
         self.currentContentHeight = 0.0
-    }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        let maxY = self.view.frame.maxY - self.grabberBarView.frame.size.height
+        let maxY = self.view.frame.size.height - self.grabberBarView.frame.size.height
         self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
     }
     

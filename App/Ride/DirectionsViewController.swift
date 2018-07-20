@@ -37,6 +37,7 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
         default:
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
+            self.edgesForExtendedLayout = .bottom
         }
         
         self.addChildViewController(self.mapViewController)
