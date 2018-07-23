@@ -18,7 +18,6 @@
 		3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944B20A4B84C00A2571B /* ConnectedApp.storyboard */; };
 		3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293945120A4B9BD00A2571B /* Settings.storyboard */; };
 		32972DC620E6CE7200CD19EE /* LegendDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */; };
-		32A597B320EC20B500F0EBE9 /* CustomCalloutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */; };
 		32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
 		32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32DA7B8F20F3D44400880F4E /* Maps.storyboard */; };
 		32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9220F4146300880F4E /* LegendTableViewController.swift */; };
@@ -551,7 +550,6 @@
 		3293944C20A4B84C00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/ConnectedApp.storyboard; sourceTree = "<group>"; };
 		3293945220A4B9BD00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
 		32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendDetailViewController.swift; sourceTree = "<group>"; };
-		32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCalloutView.swift; sourceTree = "<group>"; };
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
 		32DA7B9020F3D44400880F4E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Maps.storyboard; sourceTree = "<group>"; };
 		32DA7B9220F4146300880F4E /* LegendTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendTableViewController.swift; sourceTree = "<group>"; };
@@ -1287,7 +1285,6 @@
 				3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */,
 				3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */,
 				32CAA4EB20AB5A920011391C /* EmojiImageView.swift */,
-				32A597B220EC20B500F0EBE9 /* CustomCalloutView.swift */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -2568,7 +2565,6 @@
 				8451FA781B9E24FF008ACDCD /* SettingsViewController.swift in Sources */,
 				3D72BD801F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */,
 				3D72BDBB1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
-				32A597B320EC20B500F0EBE9 /* CustomCalloutView.swift in Sources */,
 				32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */,
 				3D72BD831F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */,
 				3D72BD921F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */,

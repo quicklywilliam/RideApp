@@ -40,7 +40,6 @@ struct MapLegendFeature {
 class NYCMapViewController: MapViewController, MapControllerDelegate {
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
-    private var routeOverlays: [MGLPolyline] = []
     var legendDelegate: MapLegendDelegate?
     
     //let test: UIViewController = UIViewController()
@@ -77,7 +76,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         
         if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
             let location = CLLocation(latitude: 40.7461202, longitude: -73.9640277)
-            self.mapView.setCenter(location.coordinate, zoomLevel: 14, animated: false)
+            self.mapView.setCenter(location.coordinate, zoomLevel: 13, animated: false)
         }
     }
     
@@ -239,13 +238,6 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     func mapView(_ mapView: MGLMapView, didDeselect annotation: MGLAnnotation) {
         self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
         mapView.removeAnnotation(annotation)
-    }
-    
-    func mapView(_ mapView: MGLMapView, strokeColorForShapeAnnotation annotation: MGLShape) -> UIColor {
-        guard annotation is MGLPolyline else {
-            return .clear
-        }
-        return .green
     }
     
     override func mapView(_ mapView: MGLMapView, annotationCanShowCallout annotation: MGLAnnotation) -> Bool {

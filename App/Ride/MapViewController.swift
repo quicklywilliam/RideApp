@@ -25,8 +25,6 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         
     private var dateFormatter : DateFormatter!
     
-    private var shouldReloadMapStyle: Bool = false
-    
     override func viewDidLoad() {
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current

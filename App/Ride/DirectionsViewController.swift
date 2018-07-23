@@ -9,7 +9,6 @@
 import Foundation
 import CoreData
 import RouteRecorder
-import CoreLocation
 
 class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     @IBOutlet weak var counter: RCounter!
@@ -20,7 +19,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     @IBOutlet weak var counterText: UILabel!
     
     var mapInfoIsDismissed : Bool = false
-    var targetLegendHeight: CGFloat = 0
     
     private var timeFormatter : DateFormatter!
     private var dateFormatter : DateFormatter!
@@ -35,8 +33,12 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         switch RideReportAPIClient.shared.area {
         case .area(let name, _, _, _) where name == "New York Metro":
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
+            self.mapInfoToolBar.removeFromSuperview()
         default:
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
+            
+            // not sure why this is needed
+            self.view.bringSubview(toFront: self.mapInfoToolBar)
             self.edgesForExtendedLayout = .bottom
         }
         
@@ -55,9 +57,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         self.timeFormatter = DateFormatter()
         self.timeFormatter.locale = Locale.current
         self.timeFormatter.dateFormat = "h:mm a"
-        
-        // not sure why this is needed
-        self.mapInfoToolBar.removeFromSuperview()
         
         let statusBarView = UIView(frame: CGRect(x:0, y:0, width:view.frame.size.width, height: UIApplication.shared.statusBarFrame.height))
         let blurEffect = UIBlurEffect(style: .light)
