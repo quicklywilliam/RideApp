@@ -26,7 +26,7 @@ PODS:
   - GzipSwift (4.0.4)
   - KeychainAccess (3.1.1)
   - Kingfisher (4.8.0)
-  - Mapbox-iOS-SDK (4.1.1)
+  - Mapbox-iOS-SDK (4.2.0)
   - Mixpanel-swift (2.4.3):
     - Mixpanel-swift/Complete (= 2.4.3)
   - Mixpanel-swift/Complete (2.4.3)
@@ -73,7 +73,7 @@ DEPENDENCIES:
   - WebLinking
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  https://github.com/CocoaPods/Specs.git:
     - Alamofire
     - BadgeSwift
     - Bolts
@@ -114,7 +114,7 @@ SPEC CHECKSUMS:
   GzipSwift: 1a5bc5f7827e09846b0635b5079f1224bc3b1c3a
   KeychainAccess: 7bd430028059754a3debab3cfc0bd1fc7fb85df3
   Kingfisher: 976d828df2b24834c6a3f2fc4d82cdbd26552be1
-  Mapbox-iOS-SDK: 78e66fad4085433d04fccb9364df4be08042fb82
+  Mapbox-iOS-SDK: 706d52e3ad095e16944d9643f37d5a97627f6c19
   Mixpanel-swift: 58544ba12f05cbb4da9797a9bccc41e778bc1582
   Mockingjay: 11a621880d2887f1775bdcf824341eb68f218450
   OAuthSwift: 27b34fe80b76b67cd8f45571e0be2432bc9f6de1
@@ -127,4 +127,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 5e748f8b8304cac5c34aa525bd6d496f80876bfe
 
-COCOAPODS: 1.5.3
+COCOAPODS: 1.5.0
