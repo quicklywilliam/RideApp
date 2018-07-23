@@ -337,29 +337,30 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         }
         
         let mode = self.modeSelectorView.selectedMode
-        
-        if mode != self.selectedTrip.activityType {
-            self.selectedTrip.activityType = self.modeSelectorView.selectedMode
-            RideReportAPIClient.shared.saveAndPatchTripIfNeeded(self.selectedTrip)
-            
-            self.reloadUI()
-            
-            let alertController = UIAlertController(title: "Ride Report was confused 😬", message: "Would you like to report this misclassification so that Ride Report can get better in the future?", preferredStyle: UIAlertControllerStyle.actionSheet)
-            alertController.addAction(UIAlertAction(title: "Sure", style: UIAlertActionStyle.default) { (_) in
-                let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-                let reportModeClassificationNavigationViewController = storyBoard.instantiateViewController(withIdentifier: "ReportModeClassificationNavigationViewController") as! UINavigationController
-                if let reportModeClassificationViewController = reportModeClassificationNavigationViewController.topViewController as? ReportModeClassificationViewController {
-                    reportModeClassificationViewController.trip = self.selectedTrip
-                }
-                self.present(reportModeClassificationNavigationViewController, animated: true, completion: nil)
-            })
-            alertController.addAction(UIAlertAction(title: "Nah", style: UIAlertActionStyle.cancel, handler: nil))
-            self.present(alertController, animated: true, completion: nil)
-        } else {
-            self.reloadUI()
-            self.view.layoutIfNeeded()
+        if let selectedTrip = self.selectedTrip {
+            if mode != selectedTrip.activityType {
+                selectedTrip.activityType = self.modeSelectorView.selectedMode
+                RideReportAPIClient.shared.saveAndPatchTripIfNeeded(selectedTrip)
+                
+                self.reloadUI()
+                
+                let alertController = UIAlertController(title: "Ride Report was confused 😬", message: "Would you like to report this misclassification so that Ride Report can get better in the future?", preferredStyle: UIAlertControllerStyle.actionSheet)
+                alertController.addAction(UIAlertAction(title: "Sure", style: UIAlertActionStyle.default) { (_) in
+                    let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+                    let reportModeClassificationNavigationViewController = storyBoard.instantiateViewController(withIdentifier: "ReportModeClassificationNavigationViewController") as! UINavigationController
+                    if let reportModeClassificationViewController = reportModeClassificationNavigationViewController.topViewController as? ReportModeClassificationViewController {
+                        reportModeClassificationViewController.trip = selectedTrip
+                    }
+                    self.present(reportModeClassificationNavigationViewController, animated: true, completion: nil)
+                })
+                alertController.addAction(UIAlertAction(title: "Nah", style: UIAlertActionStyle.cancel, handler: nil))
+                self.present(alertController, animated: true, completion: nil)
+            } else {
+                self.reloadUI()
+                self.view.layoutIfNeeded()
+            }
+            NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
         }
-        NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
     }
     
     func didTapReward(withAssociatedObject object: Any) {

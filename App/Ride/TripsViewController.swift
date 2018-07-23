@@ -274,7 +274,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             if let promoCell = self.tableView!.cellForRow(at: IndexPath(row: 0, section: 0)) {
                 if promoCell.reuseIdentifier == "PromoViewTableCell" {
                     self.configurePromoCell(promoCell, promotion: promo)
-                } else {
+                } else if self.tableView.numberOfRows(inSection: 0) > 0 {
                     self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .none)
                 }
             }
@@ -284,8 +284,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             if let rewardsCell = self.tableView!.cellForRow(at: IndexPath(row: 0, section: 0)) {
                 if rewardsCell.reuseIdentifier == "RewardsViewTableCell" {
                     self.configureRewardsCell(rewardsCell)
-                }
-                else {
+                } else if self.tableView.numberOfRows(inSection: 0) > 0 {
                     self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .fade)
                 }
             }

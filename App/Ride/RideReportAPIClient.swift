@@ -284,7 +284,10 @@ class RideReportAPIClient: APIClientDelegate {
     }
     
     @discardableResult func deleteTrip(_ trip: Trip)->AuthenticatedAPIRequest {
-        return AuthenticatedAPIRequest(client: APIClient.shared, method: .delete, route: "trips/" + trip.uuid, completionHandler: { (response) -> Void in
+        guard let uuid = trip.uuid else {
+            return AuthenticatedAPIRequest(clientAbortedWithResponse: AuthenticatedAPIRequest.clientAbortedResponse())
+        }
+        return AuthenticatedAPIRequest(client: APIClient.shared, method: .delete, route: "trips/" + uuid, completionHandler: { (response) -> Void in
             switch response.result {
             case .success(_),
                  .failure(_) where response.response != nil && response.response!.statusCode == 404:
