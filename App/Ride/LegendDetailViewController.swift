@@ -54,7 +54,7 @@ class LegendDetailViewController: UIViewController {
                 }
             case .bikeshareStation:
                 self.imageView.image = UIImage(named: "citibike")
-                self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "stations__s") as? String
+                self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "name") as? String
                 self.detailLabel.text = ""
             case .railStation:
                 self.imageView.image = UIImage(named: "mta")

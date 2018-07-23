@@ -15,6 +15,7 @@ import SwiftMessages
 class RouteMapViewController: MapViewController {
     
     let styleURL = URL(string: AuthenticatedAPIRequest.serverAddress + "styles/v8/trip-display-style.json")
+    let nycBaseStyleURL = URL(string: "https://ride.report/styles/v8/trip-display-style.nyc.json")
     private let tripFeatureSourceIdentifier = "trip"
     
     private var selectedTripLineFeature : MGLShapeCollectionFeature?
@@ -31,8 +32,12 @@ class RouteMapViewController: MapViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.mapView.styleURL = styleURL
-        self.mapView.isHidden = true
+        switch RideReportAPIClient.shared.area {
+        case .area(let name, _, _, _) where name == "New York Metro":
+            self.mapView.styleURL = nycBaseStyleURL
+        default:
+            self.mapView.styleURL = styleURL
+        }
         self.mapView.delegate = self
     }
     

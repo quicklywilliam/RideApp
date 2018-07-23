@@ -183,28 +183,6 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         // Add a point annotation
         let annotation = MGLPointAnnotation()
         annotation.coordinate = annotationCoordinate
-//        switch feature.featureType {
-//        case .bikeshareStation:
-//            if let stationName = feature.feature.attribute(forKey: "stations__s") as? String {
-//                annotation.title = "\(stationName) Citibike Station"
-//            }
-//        case .railStation:
-//            if let stationName = feature.feature.attribute(forKey: "name") as? String {
-//                annotation.title = "\(stationName) Station"
-//            }
-//            if let line = feature.feature.attribute(forKey: "line") as? String {
-//                annotation.subtitle = "Lines \(line)"
-//            }
-//        case .bikeShop:
-//            if let shopName = feature.feature.attribute(forKey: "Business_N") as? String {
-//                annotation.title = shopName
-//            }
-//            if let streetNumber = feature.feature.attribute(forKey: "Building_N") as? String, let streetName = feature.feature.attribute(forKey: "St_Name") as? String {
-//                annotation.subtitle = "\(streetNumber) \(streetName)"
-//            }
-//        case .route:
-//            annotation.title = "Route"
-//        }
         
         self.currentAnnotation = (annotation, feature.featureType)
         

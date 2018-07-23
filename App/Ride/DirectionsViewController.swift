@@ -48,22 +48,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         self.mapViewController.mapView.userTrackingMode = .follow
         self.mapViewController.mapView.showsUserLocation = true
         
-//        for viewController in self.childViewControllers {
-//            if (viewController.isKind(of: MapViewController.self)) {
-//                self.mapViewController = viewController as! MapViewController
-//                if let loc = RouteRecorder.shared.locationManager.location {
-//                    self.mapViewController.mapView.setCenter(loc.coordinate, zoomLevel: 14, animated: false)
-//                } else {
-//                    self.mapViewController.mapView.setCenter(CLLocationCoordinate2DMake(45.5215907, -122.654937), zoomLevel: 14, animated: false)
-//                }
-//                self.mapViewController.mapView.userTrackingMode = .follow
-//                self.mapViewController.mapView.showsUserLocation = true
-//            }
-//            else if (viewController.isKind(of: LegendViewController.self)) {
-//                self.legendViewController = viewController as! LegendViewController
-//            }
-//        }
-        
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current
         self.dateFormatter.dateFormat = "MMM d"
