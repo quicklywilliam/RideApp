@@ -21,7 +21,7 @@ class TripViewController: UIViewController {
     @IBOutlet weak var tripSummaryContainerView: UIView!
     
     weak var tripSummaryViewController: TripSummaryViewController? = nil
-    weak var mapViewController: MapViewController? = nil
+    weak var mapViewController: RouteMapViewController? = nil
     
     var selectedTrip : Trip! {
         didSet {
@@ -70,7 +70,7 @@ class TripViewController: UIViewController {
         
         for viewController in self.childViewControllers {
             if (viewController.isKind(of: MapViewController.self)) {
-                self.mapViewController = viewController as? MapViewController
+                self.mapViewController = viewController as? RouteMapViewController
             } else if (viewController.isKind(of: TripSummaryViewController.self)) {
                 self.tripSummaryViewController = viewController as? TripSummaryViewController
                 NSLayoutConstraint(item: self.tripSummaryContainerView, attribute: .height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: viewController.view.bounds.height).isActive = true

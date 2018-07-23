@@ -14,6 +14,7 @@ import Presentr
 import CocoaLumberjack
 import StoreKit
 import Alamofire
+import CoreLocation
 
 // FIXME: comparison operators with optionals were removed from the Swift Standard Libary.
 // Consider refactoring the code to use the non-optional operators.

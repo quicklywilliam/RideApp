@@ -10,6 +10,7 @@ import Foundation
 
 struct UserDefaultsConstants {
     static let HasSeenRedeemWarning = "HasSeenRedeemWarning"
+    static let ServiceAreaOverride = "ServiceAreaOverride"
 }
 
 struct NotificationConstants {

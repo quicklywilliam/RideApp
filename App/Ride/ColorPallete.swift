@@ -121,5 +121,44 @@ class ColorPallete : NSObject {
             return UIColor(red: 0.0/255.0, green: 190.0/255.0, blue: 255.0/255.0, alpha: 1.0)
         }
     }
+}
+
+class NYCColorPalette: NSObject {
+    static let shared = NYCColorPalette()
     
+    var protectedBikeLane: UIColor {
+        get {
+             return UIColor(red: 17.0/255.0, green: 132/255.0, blue: 64.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var conventionalBikeLane: UIColor {
+        get {
+            return UIColor(red: 21.0/255.0, green: 170.0/255.0, blue: 235.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var sharedLane: UIColor {
+        get {
+            return UIColor(red: 162.0/255.0, green: 69.0/255.0, blue: 151.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var signedRoute: UIColor {
+        get {
+            return UIColor(red: 199.0/255.0, green: 117/255.0, blue: 101.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var walkBike: UIColor {
+        get {
+            return UIColor(red: 148.0/255.0, green: 200.0/255.0, blue: 67.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var citiBikeLightBlue: UIColor {
+        get {
+            return UIColor(red: 1.0/255.0, green: 152.0/255.0, blue: 228.0/255.0, alpha: 1.0)
+        }
+    }
 }

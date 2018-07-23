@@ -18,8 +18,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     @IBOutlet weak var sendReportTableViewCell: UITableViewCell!
     @IBOutlet weak var debugCrazyPersonTableViewCell: UITableViewCell!
     @IBOutlet weak var debugContinousPredictionTableViewCell: UITableViewCell!
+    @IBOutlet weak var changeServiceAreaTableViewCell: UITableViewCell!
     
     var shouldShowDebugRows = false
+    var shouldShowServiceAreaOption: Bool {
+        return Profile.profile().featureFlags.contains("admin_tools") || Profile.profile().featureFlags.contains("nyc_map")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -98,7 +102,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        if indexPath.section == 0 && indexPath.row > 1 && !shouldShowDebugRows {
+        if (indexPath.section == 0 && indexPath.row > 1 && indexPath.row < 4 && !shouldShowDebugRows) || (indexPath.section == 0 && indexPath.row == 4 && !shouldShowServiceAreaOption) {
             return 0
         }
         
@@ -186,6 +190,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                 UserDefaults.standard.synchronize()
                 self.updateContinousPredictionsModeCellText()
                 self.tableView.deselectRow(at: indexPath, animated: true)
+        }  else if (cell == self.changeServiceAreaTableViewCell) {
+            let serviceAreaViewController = ServiceAreaViewController(style: .plain)
+            self.navigationController?.pushViewController(serviceAreaViewController, animated: true)
         }  else if (cell == self.accountTableViewCell) {
             if (RideReportAPIClient.shared.accountVerificationStatus == .unverified) {
                 AppDelegate.appDelegate().transitionToCreatProfile()
@@ -276,7 +283,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         
         let composer = MFMailComposeViewController()
         composer.setSubject("Ride Report Bug Report " + supportId)
-        composer.setToRecipients(["logs@ride.report"])
+        if Profile.profile().featureFlags.contains("nyc_map") {
+            composer.setToRecipients(["nyc-beta@ride.report"])
+        }
+        else {
+            composer.setToRecipients(["logs@ride.report"])
+        }
         composer.mailComposeDelegate = self
         composer.setMessageBody(body as String, isHTML: false)
         

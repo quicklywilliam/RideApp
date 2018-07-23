@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14113" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <capability name="Alignment constraints with different attributes" minToolsVersion="5.1"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="Stack View standard spacing" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Stress Map View Controller-->
+        <scene sceneID="ufZ-BU-xvF">
+            <objects>
+                <viewController storyboardIdentifier="stressMapViewController" id="W0e-45-zli" customClass="StressMapViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rUj-YL-dNv">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="s4l-my-UT6" customClass="MGLMapView">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="s4l-my-UT6" firstAttribute="width" secondItem="rUj-YL-dNv" secondAttribute="width" id="8Mo-76-Ldb"/>
+                            <constraint firstItem="s4l-my-UT6" firstAttribute="height" secondItem="rUj-YL-dNv" secondAttribute="height" id="AiG-kO-cT5"/>
+                            <constraint firstAttribute="centerY" secondItem="s4l-my-UT6" secondAttribute="centerY" id="Wx3-xE-8YB"/>
+                            <constraint firstItem="989-oQ-ffo" firstAttribute="centerX" secondItem="s4l-my-UT6" secondAttribute="centerX" id="nX8-Hc-8Dr"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="989-oQ-ffo"/>
+                    </view>
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="s16-8X-TfT"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="boolean" keyPath="showStressMap" value="YES"/>
+                    </userDefinedRuntimeAttributes>
+                    <connections>
+                        <outlet property="mapView" destination="s4l-my-UT6" id="DQE-jq-MNt"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="YMn-TK-nLl" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-514" y="1520"/>
+        </scene>
+        <!--Map View Controller-->
+        <scene sceneID="pfp-z3-agh">
+            <objects>
+                <viewController storyboardIdentifier="nycMapViewController" id="cqA-CB-skC" customClass="NYCMapViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ny6-Vf-STW">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oQb-Kc-tZo" customClass="MGLMapView">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="oQb-Kc-tZo" firstAttribute="top" secondItem="Ny6-Vf-STW" secondAttribute="top" id="C3Y-A4-ugJ"/>
+                            <constraint firstItem="oQb-Kc-tZo" firstAttribute="trailing" secondItem="Ny6-Vf-STW" secondAttribute="trailing" id="XAx-Jx-djb"/>
+                            <constraint firstItem="oQb-Kc-tZo" firstAttribute="bottom" secondItem="Ny6-Vf-STW" secondAttribute="bottom" id="paI-5K-rSx"/>
+                            <constraint firstItem="oQb-Kc-tZo" firstAttribute="leading" secondItem="Ny6-Vf-STW" secondAttribute="leading" id="rCP-ax-zmH"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="AIq-x2-yXy"/>
+                    </view>
+                    <extendedEdge key="edgesForExtendedLayout" top="YES"/>
+                    <connections>
+                        <outlet property="mapView" destination="oQb-Kc-tZo" id="V7V-2H-VsS"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fgt-Xw-JUo" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-140" y="2248.4257871064469"/>
+        </scene>
+        <!--Legend Table View Controller-->
+        <scene sceneID="wd2-jX-1C4">
+            <objects>
+                <tableViewController storyboardIdentifier="legendTableViewController" id="gzX-8o-zDS" customClass="LegendTableViewController" customModule="Ride_Report" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="fzP-FI-IQm">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="0g8-lF-zs4">
+                                <rect key="frame" x="0.0" y="28" width="375" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="0g8-lF-zs4" id="DbG-gE-1K0">
+                                    <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="gzX-8o-zDS" id="74Q-7I-nb4"/>
+                            <outlet property="delegate" destination="gzX-8o-zDS" id="SrY-nA-afI"/>
+                        </connections>
+                    </tableView>
+                    <nil key="simulatedTopBarMetrics"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ues-L3-w4y" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2201" y="2229"/>
+        </scene>
+        <!--Legend Detail View Controller-->
+        <scene sceneID="pA0-4c-oz5">
+            <objects>
+                <viewController storyboardIdentifier="legendDetailViewController" id="Poq-pR-iOY" customClass="LegendDetailViewController" customModule="Ride_Report" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Af2-jn-8jT">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" placeholderIntrinsicWidth="100" placeholderIntrinsicHeight="50" translatesAutoresizingMaskIntoConstraints="NO" id="wLr-FH-2f2">
+                                <rect key="frame" x="20" y="0.0" width="100" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="100" id="av1-bS-3pe"/>
+                                </constraints>
+                            </imageView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacingType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="xqY-cF-zWN">
+                                <rect key="frame" x="128" y="0.0" width="235" height="46.5"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="500" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="500" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DuB-QL-fEP">
+                                        <rect key="frame" x="0.0" y="0.0" width="235" height="20.5"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="750" verticalCompressionResistancePriority="1" text="Details/Comments" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="5" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aWD-nb-695">
+                                        <rect key="frame" x="0.0" y="28.5" width="235" height="18"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="xqY-cF-zWN" firstAttribute="top" secondItem="Af2-jn-8jT" secondAttribute="top" id="2A8-cm-B5t"/>
+                            <constraint firstItem="wLr-FH-2f2" firstAttribute="top" secondItem="DuB-QL-fEP" secondAttribute="top" id="6Rb-T0-xBJ"/>
+                            <constraint firstItem="wLr-FH-2f2" firstAttribute="leading" secondItem="Af2-jn-8jT" secondAttribute="leading" constant="20" symbolic="YES" id="BfN-Gj-fLz"/>
+                            <constraint firstItem="xqY-cF-zWN" firstAttribute="leading" secondItem="wLr-FH-2f2" secondAttribute="trailing" constant="8" symbolic="YES" id="PQC-dV-1S9"/>
+                            <constraint firstItem="tR8-8j-9kk" firstAttribute="trailing" secondItem="xqY-cF-zWN" secondAttribute="trailing" constant="12" id="fF8-8N-jRJ"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="tR8-8j-9kk"/>
+                    </view>
+                    <nil key="simulatedTopBarMetrics"/>
+                    <connections>
+                        <outlet property="contentStackView" destination="xqY-cF-zWN" id="p2L-uA-9wx"/>
+                        <outlet property="detailLabel" destination="aWD-nb-695" id="fcW-i3-2O5"/>
+                        <outlet property="imageView" destination="wLr-FH-2f2" id="sCw-Nv-taC"/>
+                        <outlet property="imageWidthConstraint" destination="av1-bS-3pe" id="i2o-ZO-Zdc"/>
+                        <outlet property="titleLabel" destination="DuB-QL-fEP" id="9Ll-eM-Olo"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TyW-de-jSJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3061.5999999999999" y="2228.6356821589206"/>
+        </scene>
+        <!--Deselected Legend View Controller-->
+        <scene sceneID="QDt-I9-FFe">
+            <objects>
+                <viewController storyboardIdentifier="deselectedLegendViewController" id="9Gb-DM-B15" customClass="DeselectedLegendViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="JiG-DA-dCt">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="8Nk-jN-fu5"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TGw-A0-e8L" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3857" y="2229"/>
+        </scene>
+        <!--Legend Container View Controller-->
+        <scene sceneID="799-On-54Z">
+            <objects>
+                <viewController storyboardIdentifier="legendContainerViewController" id="H6D-IN-73u" customClass="LegendContainerViewController" customModule="Ride_Report" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5nn-fA-gid">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LOH-XB-yEf">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="30"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7mA-AL-wVm">
+                                        <rect key="frame" x="168" y="12.5" width="40" height="5"/>
+                                        <color key="backgroundColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="0.40000000000000002" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="40" id="JdB-e2-TJw"/>
+                                            <constraint firstAttribute="height" constant="5" id="W4n-W9-Xjj"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="7mA-AL-wVm" firstAttribute="centerY" secondItem="LOH-XB-yEf" secondAttribute="centerY" id="17X-AD-4cD"/>
+                                    <constraint firstItem="7mA-AL-wVm" firstAttribute="centerX" secondItem="LOH-XB-yEf" secondAttribute="centerX" id="Rup-er-6kT"/>
+                                    <constraint firstAttribute="height" constant="30" id="ngP-6T-6El"/>
+                                </constraints>
+                            </view>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="meT-8Q-Iba">
+                                <rect key="frame" x="0.0" y="30" width="375" height="637"/>
+                            </containerView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="top" secondItem="LOH-XB-yEf" secondAttribute="top" id="02k-8Y-fat"/>
+                            <constraint firstItem="83w-Uu-8jc" firstAttribute="bottom" secondItem="meT-8Q-Iba" secondAttribute="bottom" id="43R-QD-cud"/>
+                            <constraint firstItem="meT-8Q-Iba" firstAttribute="leading" secondItem="83w-Uu-8jc" secondAttribute="leading" id="DTV-ro-QLx"/>
+                            <constraint firstItem="meT-8Q-Iba" firstAttribute="top" secondItem="LOH-XB-yEf" secondAttribute="bottom" id="EDq-gh-AL9"/>
+                            <constraint firstItem="LOH-XB-yEf" firstAttribute="leading" secondItem="83w-Uu-8jc" secondAttribute="leading" id="UK8-IZ-811"/>
+                            <constraint firstItem="83w-Uu-8jc" firstAttribute="trailing" secondItem="meT-8Q-Iba" secondAttribute="trailing" id="mYb-xs-TmD"/>
+                            <constraint firstItem="83w-Uu-8jc" firstAttribute="trailing" secondItem="LOH-XB-yEf" secondAttribute="trailing" id="mlW-kS-DjS"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="83w-Uu-8jc"/>
+                    </view>
+                    <extendedEdge key="edgesForExtendedLayout" top="YES"/>
+                    <connections>
+                        <outlet property="grabberBarView" destination="LOH-XB-yEf" id="haY-Lz-a5e"/>
+                        <outlet property="legendContainerView" destination="meT-8Q-Iba" id="Deh-Vc-fZR"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="QyN-1p-dM6" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1423" y="2229"/>
+        </scene>
+        <!--Comfort Map-->
+        <scene sceneID="4tC-aS-a2H">
+            <objects>
+                <viewController storyboardIdentifier="DirectionsViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="F6t-GP-FwY" customClass="DirectionsViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="XvQ-oQ-txJ">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="618"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XFN-j6-5nB">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="618"/>
+                            </containerView>
+                            <view contentMode="scaleToFill" horizontalHuggingPriority="751" verticalHuggingPriority="751" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="Ufy-in-gpd">
+                                <rect key="frame" x="0.0" y="500" width="375" height="120"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Map shows average ratings from Portland riders. Better routes are green, stressful routes are red." lineBreakMode="wordWrap" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="11" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gvM-PU-BKI">
+                                        <rect key="frame" x="13" y="8" width="330" height="31.5"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="34" id="2FO-T0-Rna"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" weight="light" pointSize="13"/>
+                                        <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                        <variation key="widthClass=compact">
+                                            <mask key="constraints">
+                                                <exclude reference="2FO-T0-Rna"/>
+                                            </mask>
+                                        </variation>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Miles Biked in Portland" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="LqR-ci-OtU">
+                                        <rect key="frame" x="198" y="50" width="169" height="70"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="56" id="6Sa-Wa-B0s"/>
+                                            <constraint firstAttribute="height" constant="42" id="GIj-n2-lfU"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                        <variation key="default">
+                                            <mask key="constraints">
+                                                <exclude reference="6Sa-Wa-B0s"/>
+                                                <exclude reference="GIj-n2-lfU"/>
+                                            </mask>
+                                        </variation>
+                                    </label>
+                                    <view autoresizesSubviews="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MF5-jO-gGh" customClass="RCounter">
+                                        <rect key="frame" x="1" y="50" width="189" height="70"/>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.73999999999999999" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="70" id="cp8-j3-r4h"/>
+                                            <constraint firstAttribute="width" constant="189" id="d9c-dn-CJ4"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="currentReading">
+                                                <integer key="value" value="0"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="numberOfDigits">
+                                                <integer key="value" value="7"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <variation key="widthClass=compact">
+                                            <mask key="constraints">
+                                                <include reference="cp8-j3-r4h"/>
+                                            </mask>
+                                        </variation>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" red="0.95683129850000004" green="1" blue="0.92369692489999999" alpha="0.84375" colorSpace="custom" customColorSpace="displayP3"/>
+                                <constraints>
+                                    <constraint firstItem="MF5-jO-gGh" firstAttribute="leading" secondItem="Ufy-in-gpd" secondAttribute="leading" constant="1" id="5aM-PG-cx5"/>
+                                    <constraint firstAttribute="height" constant="120" id="7J5-hw-TrY"/>
+                                    <constraint firstItem="LqR-ci-OtU" firstAttribute="top" secondItem="Ufy-in-gpd" secondAttribute="top" constant="50" id="8S5-jJ-lH5"/>
+                                    <constraint firstItem="gvM-PU-BKI" firstAttribute="leading" secondItem="Ufy-in-gpd" secondAttribute="leading" constant="13" id="Mqk-3y-xpO"/>
+                                    <constraint firstItem="LqR-ci-OtU" firstAttribute="leading" secondItem="MF5-jO-gGh" secondAttribute="trailing" constant="8" symbolic="YES" id="Pya-ZQ-NCL"/>
+                                    <constraint firstItem="MF5-jO-gGh" firstAttribute="top" secondItem="Ufy-in-gpd" secondAttribute="top" constant="50" id="Qie-w0-1kQ"/>
+                                    <constraint firstItem="gvM-PU-BKI" firstAttribute="top" secondItem="Ufy-in-gpd" secondAttribute="top" constant="8" id="aKw-Lc-PKz"/>
+                                    <constraint firstItem="MF5-jO-gGh" firstAttribute="height" secondItem="LqR-ci-OtU" secondAttribute="height" id="eHZ-GZ-GIK"/>
+                                    <constraint firstAttribute="trailing" secondItem="LqR-ci-OtU" secondAttribute="trailing" constant="8" id="hwb-VU-JrH"/>
+                                    <constraint firstItem="gvM-PU-BKI" firstAttribute="width" secondItem="Ufy-in-gpd" secondAttribute="width" constant="-45" id="oKp-Oj-FCl"/>
+                                </constraints>
+                                <variation key="widthClass=compact">
+                                    <mask key="constraints">
+                                        <include reference="7J5-hw-TrY"/>
+                                    </mask>
+                                </variation>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" red="0.96470588239999999" green="1" blue="0.95686274510000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="XFN-j6-5nB" firstAttribute="bottomMargin" secondItem="Ufy-in-gpd" secondAttribute="bottom" constant="-10" id="7a5-AQ-V0N"/>
+                            <constraint firstItem="Ufy-in-gpd" firstAttribute="width" secondItem="XvQ-oQ-txJ" secondAttribute="width" id="8PW-Tp-SDi"/>
+                            <constraint firstItem="XFN-j6-5nB" firstAttribute="centerX" secondItem="lf7-FO-9aT" secondAttribute="centerX" id="9p9-g6-RPX"/>
+                            <constraint firstItem="XFN-j6-5nB" firstAttribute="centerY" secondItem="XvQ-oQ-txJ" secondAttribute="centerY" id="DSq-t0-sth"/>
+                            <constraint firstItem="XFN-j6-5nB" firstAttribute="width" secondItem="XvQ-oQ-txJ" secondAttribute="width" id="Vjv-Sn-xKS"/>
+                            <constraint firstItem="Ufy-in-gpd" firstAttribute="top" secondItem="lf7-FO-9aT" secondAttribute="top" id="WBI-Cs-uCY"/>
+                            <constraint firstItem="Ufy-in-gpd" firstAttribute="centerX" secondItem="lf7-FO-9aT" secondAttribute="centerX" id="l4k-cl-oDR"/>
+                            <constraint firstItem="XFN-j6-5nB" firstAttribute="height" secondItem="XvQ-oQ-txJ" secondAttribute="height" id="tA5-Df-9qZ"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="lf7-FO-9aT"/>
+                        <variation key="default">
+                            <mask key="constraints">
+                                <exclude reference="WBI-Cs-uCY"/>
+                            </mask>
+                        </variation>
+                        <variation key="widthClass=compact">
+                            <mask key="constraints">
+                                <exclude reference="WBI-Cs-uCY"/>
+                            </mask>
+                        </variation>
+                    </view>
+                    <extendedEdge key="edgesForExtendedLayout" top="YES"/>
+                    <tabBarItem key="tabBarItem" title="Map" image="Map" id="kgv-Gf-KhA">
+                        <inset key="imageInsets" minX="0.0" minY="6" maxX="0.0" maxY="-6"/>
+                    </tabBarItem>
+                    <navigationItem key="navigationItem" title="Comfort Map" id="5bz-3M-gtr">
+                        <barButtonItem key="rightBarButtonItem" title="Done" id="WbF-4E-Mdw">
+                            <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            <connections>
+                                <action selector="showRides:" destination="F6t-GP-FwY" id="SRX-Bt-G9Z"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="lightContent"/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <simulatedTabBarMetrics key="simulatedBottomBarMetrics" translucent="NO"/>
+                    <connections>
+                        <outlet property="counter" destination="MF5-jO-gGh" id="5TL-ju-Uwe"/>
+                        <outlet property="counterText" destination="LqR-ci-OtU" id="oiP-7i-dyJ"/>
+                        <outlet property="mapContainerView" destination="XFN-j6-5nB" id="SiU-Ui-VF5"/>
+                        <outlet property="mapInfoText" destination="gvM-PU-BKI" id="ohf-9W-apU"/>
+                        <outlet property="mapInfoToolBar" destination="Ufy-in-gpd" id="buL-Ru-8Nu"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="KpN-gI-DN9" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1418" y="1536"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="Map" width="30" height="30"/>
+    </resources>
+</document>

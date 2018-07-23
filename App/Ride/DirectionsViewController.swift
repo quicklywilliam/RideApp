@@ -13,6 +13,8 @@ import RouteRecorder
 class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     @IBOutlet weak var counter: RCounter!
     @IBOutlet weak var mapInfoToolBar: UIView!
+    @IBOutlet weak var mapContainerView: UIView!
+
     @IBOutlet weak var mapInfoText: UILabel!
     @IBOutlet weak var counterText: UILabel!
     
@@ -27,18 +29,26 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        for viewController in self.childViewControllers {
-            if (viewController.isKind(of: MapViewController.self)) {
-                self.mapViewController = viewController as! MapViewController
-                if let loc = RouteRecorder.shared.locationManager.location {
-                    self.mapViewController.mapView.setCenter(loc.coordinate, zoomLevel: 14, animated: false)
-                } else {
-                    self.mapViewController.mapView.setCenter(CLLocationCoordinate2DMake(45.5215907, -122.654937), zoomLevel: 14, animated: false)
-                }
-                self.mapViewController.mapView.userTrackingMode = .follow
-                self.mapViewController.mapView.showsUserLocation = true
-            }
+        let storyboard = UIStoryboard(name: "Maps", bundle: nil)
+        switch RideReportAPIClient.shared.area {
+        case .area(let name, _, _, _) where name == "New York Metro":
+            self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
+            self.mapInfoToolBar.removeFromSuperview()
+        default:
+            self.mapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
+            
+            // not sure why this is needed
+            self.view.bringSubview(toFront: self.mapInfoToolBar)
+            self.edgesForExtendedLayout = .bottom
         }
+        
+        self.addChildViewController(self.mapViewController)
+        self.mapContainerView.addSubview(self.mapViewController.view)
+        self.mapViewController.view.frame = self.mapContainerView.frame
+        self.mapViewController.didMove(toParentViewController: self)
+        
+        self.mapViewController.mapView.userTrackingMode = .follow
+        self.mapViewController.mapView.showsUserLocation = true
         
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current
@@ -48,8 +58,13 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         self.timeFormatter.locale = Locale.current
         self.timeFormatter.dateFormat = "h:mm a"
         
-        // not sure why this is needed
-        self.view.bringSubview(toFront: self.mapInfoToolBar)
+        let statusBarView = UIView(frame: CGRect(x:0, y:0, width:view.frame.size.width, height: UIApplication.shared.statusBarFrame.height))
+        let blurEffect = UIBlurEffect(style: .light)
+        let blurEffectView = UIVisualEffectView(effect: blurEffect)
+        blurEffectView.frame = statusBarView.bounds
+        blurEffectView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        statusBarView.addSubview(blurEffectView)
+        view.addSubview(statusBarView)
     }
     
     //
@@ -67,7 +82,6 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
             }
             strongSelf.reloadMapInfoToolBar()
         }
-
     }
 
     override func viewDidDisappear(_ animated: Bool) {
