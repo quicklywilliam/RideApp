@@ -120,11 +120,11 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         var maxY = self.view.frame.size.height
         let animationDuration = 0.5
         for subview in self.legendContainerView.subviews {
-            UIView.animate(withDuration: animationDuration, animations: {
-                subview.alpha = 0.0
-            }) { (isCompleted) in
+//            UIView.animate(withDuration: animationDuration, animations: {
+//                subview.alpha = 0.0
+//            }) { (isCompleted) in
                 subview.removeFromSuperview()
-            }
+           // }
         }
         
         switch collapseLevel {
