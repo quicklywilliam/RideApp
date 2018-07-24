@@ -20,6 +20,9 @@ class RouteRecorderDatabaseManager {
     class func startup(_ useInMemoryStore: Bool = false) {
         if (RouteRecorderDatabaseManager.shared == nil) {
             RouteRecorderDatabaseManager.shared = RouteRecorderDatabaseManager(useInMemoryStore: useInMemoryStore)
+            if RouteRecorderDatabaseManager.shared.managedObjectContext == nil {
+                RouteRecorderDatabaseManager.shared.managedObjectContext = RouteRecorderDatabaseManager.shared.generateMOC()
+            }
             DispatchQueue.main.async {
                 // run async
                 RouteRecorderDatabaseManager.shared.startup()
@@ -154,7 +157,7 @@ class RouteRecorderDatabaseManager {
         return managedObjectContext
     }
     
-    lazy var managedObjectContext: NSManagedObjectContext? = self.generateMOC()
+    var managedObjectContext: NSManagedObjectContext?
 
     // MARK: - Core Data Saving support
 
