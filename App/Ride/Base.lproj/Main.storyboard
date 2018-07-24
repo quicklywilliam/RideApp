@@ -79,11 +79,11 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6aA-ck-72u">
                                 <rect key="frame" x="0.0" y="134" width="375" height="0.0"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jWq-xM-57W">
-                                        <rect key="frame" x="0.0" y="0.0" width="375" height="73.666666666666657"/>
+                                    <view contentMode="scaleToFill" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="jWq-xM-57W">
+                                        <rect key="frame" x="0.0" y="0.0" width="375" height="73.5"/>
                                         <subviews>
-                                            <view userInteractionEnabled="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2RN-ka-e5s" customClass="RideNotificationView" customModule="Ride_Report" customModuleProvider="target">
-                                                <rect key="frame" x="0.0" y="0.0" width="375" height="73.333333333333343"/>
+                                            <view userInteractionEnabled="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="2RN-ka-e5s" customClass="RideNotificationView" customModule="Ride_Report" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="0.0" width="375" height="73.5"/>
                                                 <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="string" keyPath="appName" value="Ride Report"/>
@@ -98,6 +98,7 @@
                                         <constraints>
                                             <constraint firstAttribute="height" secondItem="2RN-ka-e5s" secondAttribute="height" id="7En-1t-gT4"/>
                                             <constraint firstAttribute="trailing" secondItem="2RN-ka-e5s" secondAttribute="trailing" id="Hhd-La-As1"/>
+                                            <constraint firstAttribute="height" constant="73.666666666666657" id="pDr-7h-Gh0"/>
                                             <constraint firstItem="2RN-ka-e5s" firstAttribute="top" secondItem="jWq-xM-57W" secondAttribute="top" id="reQ-4D-RXi"/>
                                             <constraint firstItem="2RN-ka-e5s" firstAttribute="leading" secondItem="jWq-xM-57W" secondAttribute="leading" id="wvx-IQ-xpW"/>
                                         </constraints>

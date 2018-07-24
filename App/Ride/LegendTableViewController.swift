@@ -106,6 +106,15 @@ class LegendTableViewController: UITableViewController {
                 case .shared:
                     laneColor = NYCColorPalette.shared.sharedLane
                     cell?.textLabel?.text = "\(street) Shared Lane"
+                case .signed:
+                    laneColor = NYCColorPalette.shared.signedRoute
+                    cell?.textLabel?.text = "\(street) Signed Route"
+                case .dirtTrail:
+                    laneColor = NYCColorPalette.shared.dirtTrail
+                    cell?.textLabel?.text = "\(street) Dirt Trail"
+                case .futurePath:
+                    laneColor = NYCColorPalette.shared.futurePath
+                    cell?.textLabel?.text = "\(street) Future Bike Path"
                 }
                 cell?.detailTextLabel?.text = nil
             }
@@ -113,7 +122,7 @@ class LegendTableViewController: UITableViewController {
             cell?.selectionStyle = .none
             cell?.imageView?.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
         case .bikeshareStation:
-            cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "stations__s") as? String
+            cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "name") as? String
             cell?.detailTextLabel?.text = nil
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "citibike")

@@ -150,6 +150,18 @@ class NYCColorPalette: NSObject {
         }
     }
     
+    var dirtTrail: UIColor {
+        get {
+            return UIColor(red: 121.0/255.0, green: 92.0/255.0, blue: 53.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var futurePath: UIColor {
+        get {
+            return UIColor(red: 1.0/255.0, green: 152.0/255.0, blue: 228.0/255.0, alpha: 1.0)
+        }
+    }
+    
     var walkBike: UIColor {
         get {
             return UIColor(red: 148.0/255.0, green: 200.0/255.0, blue: 67.0/255.0, alpha: 1.0)
@@ -161,4 +173,6 @@ class NYCColorPalette: NSObject {
             return UIColor(red: 1.0/255.0, green: 152.0/255.0, blue: 228.0/255.0, alpha: 1.0)
         }
     }
+    
+    
 }

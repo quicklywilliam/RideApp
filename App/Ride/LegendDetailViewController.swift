@@ -38,6 +38,15 @@ class LegendDetailViewController: UIViewController {
                     case .shared:
                         laneColor = NYCColorPalette.shared.sharedLane
                         laneDescription = "Shared Lane"
+                    case .signed:
+                        laneColor = NYCColorPalette.shared.signedRoute
+                        laneDescription = "Signed Route"
+                    case .dirtTrail:
+                        laneColor = NYCColorPalette.shared.dirtTrail
+                        laneDescription = "Dirt Trail"
+                    case .futurePath:
+                        laneColor = NYCColorPalette.shared.futurePath
+                        laneDescription = "Future Bike Path"
                     }
                     let street = selectedMapFeature.feature.attribute(forKey: "street") ?? ""
                     self.titleLabel.text = "\(street) \(laneDescription)"
@@ -111,7 +120,7 @@ class LegendDetailViewController: UIViewController {
         laneColorView.clipsToBounds = true
         laneColorView.backgroundColor = laneColor
         
-        UIGraphicsBeginImageContext(laneColorView.frame.size)
+        UIGraphicsBeginImageContextWithOptions(laneColorView.frame.size, false, 0.0)
         laneColorView.layer.render(in: UIGraphicsGetCurrentContext()!)
         let image = UIGraphicsGetImageFromCurrentImageContext()
         UIGraphicsEndImageContext()

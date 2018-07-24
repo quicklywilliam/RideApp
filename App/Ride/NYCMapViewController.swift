@@ -24,6 +24,9 @@ enum RouteClassification: String {
     case protected = "I"
     case conventional = "II"
     case shared = "III"
+    case signed = "Signed Route"
+    case dirtTrail = "Dirt Trail"
+    case futurePath = "Future"
 }
 
 struct MapLegendFeature {
@@ -75,7 +78,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         super.viewWillAppear(animated)
         
         if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
-            let location = CLLocation(latitude: 40.7461202, longitude: -73.9640277)
+            let location = CLLocation(latitude: 40.7813275, longitude: -73.9676612)
             self.mapView.setCenter(location.coordinate, zoomLevel: 13, animated: false)
         }
     }
@@ -90,6 +93,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         let citibikeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Citibike Stations"]))
         let subwayStationFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Subway Stations"]))
         let bikeShopFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Bike Shops"]))
+        
+        let facilityLayers = ["Bike Route - Signed", "Bike Route - Dirt Trail", "Bike Route - Future"]
+        let facilityFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(facilityLayers))
+        let accessPointsLayers = ["Greenway Access Points"]
+        let accessPointRouteFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(accessPointsLayers))
         
         let routeLayers = ["Bike Route - Class III Shared", "Bike Route - Class II Conventional", "Bike Route - Class I Protected", "Bike Route - Class I II Protected", "Bike Route - Class I II Conventional", "Bike Route - Class I III Protected", "Bike Route - Class I III Shared", "Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         let routeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(routeLayers))
@@ -109,17 +117,40 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             self.selectedMapFeatures.append(newFeature)
             self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
         }
-        
-        if let selectedFeature = routeFeatures.first {
+        var newLegendFeature: MapLegendFeature?
+        if let facilityFeature = facilityFeatures.first {
+            let street = facilityFeature.attribute(forKey: "street")
+            let facilityType = facilityFeature.attribute(forKey: "ft_facilit") as? String ?? facilityFeature.attribute(forKey: "tf_facilit") as? String
+            if let facility = facilityType, let routeType = RouteClassification(rawValue: facility) {
+                newLegendFeature = MapLegendFeature(feature: facilityFeature, featureType: .route)
+                newLegendFeature!.routeClasses.insert(routeType)
+                self.selectedMapFeatures.append(newLegendFeature!)
+                
+                // Highlight the section of route for this trip
+                let layerName = self.layerNameForClassificationString(classification: String(facility))
+                let lineLayer = mapView.style?.layer(withIdentifier: layerName) as? MGLLineStyleLayer
+                
+                if let selectedStreet = street as? String, let layer = lineLayer {
+                    let predicate = NSPredicate(format: "street == %@ AND (ft_facilit == %@ or tf_facilit == %@)", selectedStreet, facility, facility)
+                    layer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
+                    
+                    if let casingLayer = mapView.style?.layer(withIdentifier: "Route Outline") as? MGLLineStyleLayer {
+                        casingLayer.lineGapWidth = layer.lineWidth
+                        casingLayer.lineOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+                    }
+                }
+            }
+        }
+        if newLegendFeature == nil, let selectedFeature = routeFeatures.first {
             // Get the section of route with a matching class name on the same street so we can highlight it
             let street = selectedFeature.attribute(forKey: "street")
             if let routeClass = selectedFeature.attributes["allclasses"] as? String{
                 let classArray = routeClass.split(separator: ",")
                 for classification in classArray {
-                    if let routeType = RouteClassification.init(rawValue: classification.trimmingCharacters(in: .whitespacesAndNewlines)) {
-                        var newLegendFeature = MapLegendFeature(feature: selectedFeature, featureType: .route)
-                        newLegendFeature.routeClasses.insert(routeType)
-                        self.selectedMapFeatures.append(newLegendFeature)
+                    if let routeType = RouteClassification(rawValue: classification.trimmingCharacters(in: .whitespacesAndNewlines)) {
+                        newLegendFeature = MapLegendFeature(feature: selectedFeature, featureType: .route)
+                        newLegendFeature!.routeClasses.insert(routeType)
+                        self.selectedMapFeatures.append(newLegendFeature!)
                         
                         // Highlight the section of route for this trip
                         let layerName = self.layerNameForClassificationString(classification: String(classification))
@@ -156,6 +187,15 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         }
         else if classification == "III" {
             layerName = "Bike Route - Class III Shared"
+        }
+        else if classification == "Signed Route" {
+            layerName = "Bike Route - Signed"
+        }
+        else if classification == "Dirt Trail" {
+            layerName = "Bike Route - Dirt Trail"
+        }
+        else if classification == "Future" {
+            layerName = "Bike Route - Future"
         }
         return layerName
     }
