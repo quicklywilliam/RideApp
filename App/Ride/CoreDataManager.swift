@@ -21,6 +21,9 @@ class CoreDataManager {
     class func startup(_ useInMemoryStore: Bool = false) {
         if (CoreDataManager.shared == nil) {
             CoreDataManager.shared = CoreDataManager(useInMemoryStore: useInMemoryStore)
+            if CoreDataManager.shared.managedObjectContext == nil {
+                CoreDataManager.shared.managedObjectContext = CoreDataManager.shared.generateMOC()
+            }
             DispatchQueue.main.async {
                 // run async
                 CoreDataManager.shared.startup()
@@ -203,7 +206,7 @@ class CoreDataManager {
         return managedObjectContext
     }
     
-    lazy var managedObjectContext: NSManagedObjectContext? = self.generateMOC()
+    var managedObjectContext: NSManagedObjectContext?
 
     // MARK: - Core Data Saving support
 
