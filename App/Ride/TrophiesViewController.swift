@@ -314,6 +314,13 @@ class TrophiesViewController: UITableViewController {
             
             trophiesView.addArrangedSubview(stretchingView)
         }
+//        else if trophyCategory.trophyProgresses.count >= self.trophiesPerRow {
+//            for subview in trophiesView.arrangedSubviews {
+//                if !(subview is TrophyProgressButton) {
+//                  trophiesView.removeArrangedSubview(subview)
+//                }
+//            }
+//        }
         
         while i < trophiesView.arrangedSubviews.count {
             if let trophyButon = trophiesView.arrangedSubviews[i] as? TrophyProgressButton {

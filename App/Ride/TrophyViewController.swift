@@ -160,8 +160,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.trophyProgressButton.trophyProgress = trophyProgress
         self.trophyProgressButton.showsCount = false
         
-        self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
-        
         self.miniTrophyProgressButton.trophyProgress = trophyProgress
         self.miniTrophyProgressButton.showsCount = false
         self.miniTrophyProgressButton.isHidden = true
@@ -202,9 +200,12 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.redeeemRewardButton.isHidden = true
             }
             
-            if let description = reward.description, description.count > 0 {
+            if trophyProgress.count > 0, let description = reward.description, description.count > 0 {
                 self.descriptionLabel.isHidden = false
                 self.descriptionLabel.text = description
+            }
+            else if trophyProgress.count == 0 {
+                self.descriptionLabel.text = trophyProgress.instructions ?? TrophyProgress.emptyBodyPlaceholderString
             }
             else {
                 self.descriptionLabel.isHidden = true
@@ -246,6 +247,17 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             borderLayer.removeFromSuperlayer()
         }
         
+        if trophyProgress.reward == nil, trophyProgress.count == 0 {
+            // trophy that is a reward and has not been earned
+            self.descriptionLabel.text = trophyProgress.instructions ?? TrophyProgress.emptyBodyPlaceholderString
+        }
+        else if trophyProgress.reward == nil, trophyProgress.count > 0 {
+            // trophy that is not a reward but has been earned
+            self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
+        }
+        
+        
+        
         if let _ = trophyProgress.moreInfoUrl {
             moreInfoTextView.isHidden = false
         } else {
@@ -283,7 +295,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 self.redeeemRewardButton.setTitle("VOID", for: .disabled)
                 self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
                 self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
-                
                 
                 if let expiresDate = instance.expires {
                     if expiresDate < Date() {
