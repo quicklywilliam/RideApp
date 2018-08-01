@@ -16,14 +16,15 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     private static let viewSizeHeight: CGFloat = 475
 
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
-    @IBOutlet weak var contentView: UIView!
     @IBOutlet weak var organizationNameLabel: UILabel!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var couponMessageLabel: AnimatedGradientLabel!
     @IBOutlet weak var couponTitleLabel: UILabel!
+    @IBOutlet weak var detailLabel: UILabel!
     @IBOutlet weak var expiresLabel: UILabel!
     @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
+    @IBOutlet weak var topStackView: UIStackView!
     
     private var dateFormatter : DateFormatter!
     
@@ -57,8 +58,6 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current
         self.dateFormatter.dateFormat = "MMM d ''yy"
-        
-        contentView.isHidden = true
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -96,8 +95,6 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         
         self.miniTrophyProgressButton.trophyProgress = trophyProgress
         self.miniTrophyProgressButton.showsCount = false
-        
-        self.contentView.isHidden = false
         self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
         
@@ -113,8 +110,17 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 expiresLabel.isHidden = true
             }
             
-            if let text = reward.organizationName {
-                organizationNameLabel.text = text
+            let detailText = TrophyViewController.detailStringFromTrophyProgress(trophyProgress: trophyProgress)
+            if detailText.count > 0 {
+                detailLabel.isHidden = false
+                detailLabel.text = detailText
+            } else {
+                detailLabel.isHidden = true
+            }
+            
+            if let organizationName = reward.organizationName {
+                organizationNameLabel.isHidden = false
+                organizationNameLabel.text = organizationName
             } else {
                 organizationNameLabel.isHidden = true
             }
@@ -125,13 +131,21 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 imageView.isHidden = true
             }
             
-            if let text = reward.description {
-                descriptionLabel.text = text
+            if let description = reward.description, description.count > 0 {
+                self.descriptionLabel.isHidden = false
+                self.descriptionLabel.text = description
             } else {
-                descriptionLabel.isHidden = true
+                self.descriptionLabel.isHidden = true
+            }
+            self.descriptionLabel.adjustsFontSizeToFitWidth = true
+            
+            if title.count > 0 {
+                self.couponTitleLabel.isHidden = false
+                self.couponTitleLabel.text = title
+            } else {
+                self.couponTitleLabel.isHidden = true
             }
             
-            self.couponTitleLabel.text = title
             self.couponMessageLabel.text = message
             self.couponMessageLabel.textColor = ColorPallete.shared.notificationActionGrey
             self.couponMessageLabel.adjustsFontSizeToFitWidth = true

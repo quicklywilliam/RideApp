@@ -26,8 +26,8 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     @IBOutlet weak var rewardImageView: UIImageView!
     @IBOutlet weak var rewardOrganizationName: UILabel!
     @IBOutlet weak var redeeemRewardButton: UIButton!
-    @IBOutlet weak var voidImageView: UIImageView!
     @IBOutlet weak var redeemContentView: UIView!
+    @IBOutlet weak var topStackView: UIStackView!
     
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     @IBOutlet weak var contentStackView: UIStackView!
@@ -124,7 +124,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         }
     }
     
-    private func lastEarnedSubstring(fromDate date: Date)->String{
+    static func lastEarnedSubstring(fromDate date: Date)->String{
         if date.isToday() || date.isYesterday() {
             return date.colloquialDate()
         } else {
@@ -160,8 +160,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.trophyProgressButton.trophyProgress = trophyProgress
         self.trophyProgressButton.showsCount = false
         
-        self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
-        
         self.miniTrophyProgressButton.trophyProgress = trophyProgress
         self.miniTrophyProgressButton.showsCount = false
         self.miniTrophyProgressButton.isHidden = true
@@ -169,10 +167,15 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.trophyProgressButton.isHidden = false
         self.rewardImageView.isHidden = true
         self.rewardOrganizationName.isHidden = true
+        
+        self.rewardOrganizationName.sizeToFit()
+        self.rewardOrganizationName.adjustsFontSizeToFitWidth = true
+        
+        self.descriptionLabel.sizeToFit()
+        self.descriptionLabel.adjustsFontSizeToFitWidth = true
 
         self.redeeemRewardButton.isHidden = true
         self.redeeemRewardButton.tintColor = ColorPallete.shared.goodGreen
-        self.voidImageView.isHidden = true
         
         self.shouldShowTrophyProgressView = true
         
@@ -185,7 +188,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         }
         
         if let reward = trophyProgress.reward {
-            if let orgName = reward.organizationName {
+            if let orgName = reward.organizationName, orgName.count > 0 {
                 self.rewardOrganizationName.isHidden = false
                 self.rewardOrganizationName.text = orgName
             }
@@ -195,6 +198,17 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             }
             else {
                 self.redeeemRewardButton.isHidden = true
+            }
+            
+            if trophyProgress.count > 0, let description = reward.description, description.count > 0 {
+                self.descriptionLabel.isHidden = false
+                self.descriptionLabel.text = description
+            }
+            else if trophyProgress.count == 0 {
+                self.descriptionLabel.text = trophyProgress.instructions ?? TrophyProgress.emptyBodyPlaceholderString
+            }
+            else {
+                self.descriptionLabel.isHidden = true
             }
 
             
@@ -233,68 +247,41 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             borderLayer.removeFromSuperlayer()
         }
         
+        if trophyProgress.reward == nil, trophyProgress.count == 0 {
+            // trophy that is a reward and has not been earned
+            self.descriptionLabel.text = trophyProgress.instructions ?? TrophyProgress.emptyBodyPlaceholderString
+        }
+        else if trophyProgress.reward == nil, trophyProgress.count > 0 {
+            // trophy that is not a reward but has been earned
+            self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
+        }
+        
+        
+        
         if let _ = trophyProgress.moreInfoUrl {
             moreInfoTextView.isHidden = false
         } else {
             moreInfoTextView.isHidden = true
         }
         
-        var detailString = ""
-        if trophyProgress.count < 1 {
-            if let instructions = trophyProgress.instructions {
-                self.descriptionLabel.text = instructions
-            }
+        if rewardOrganizationName.isHidden {
+            // This is a slightly weird hack, but if we don't insert these placeholder views, the icon will not be centered if there is no organization name for a trophy
+            let frontStretchingView = UIView()
+            frontStretchingView.setContentHuggingPriority(UILayoutPriority(rawValue: 1), for: .horizontal)
+            frontStretchingView.backgroundColor = .clear
+            frontStretchingView.translatesAutoresizingMaskIntoConstraints = false
             
-            if trophyProgress.progress > 0 {
-                detailString = String(format: "You are %i%% of the way to earning this trophy.", Int(trophyProgress.progress * 100))
-            } else {
-                detailString = "You have not earned this trophy."
-            }
-        } else {
-            if trophyProgress.progress > 0 && trophyProgress.progress < 1 {
-                let formatter = NumberFormatter()
-                formatter.numberStyle = .ordinal
-                guard let countOrdinal = formatter.string(from: NSNumber(value: trophyProgress.count + 1)) else {
-                    self.detailLabel.text = ""
-                    return
-                }
-                
-                detailString = String(format: "You are %i%% of the way to earning this trophy for your %@ time.", Int(trophyProgress.progress * 100), countOrdinal)
-                if let lastEarnedDate = trophyProgress.lastEarned {
-                    detailString += String(format:" You last earned this trophy %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
-                }
-            } else if trophyProgress.count == 1 {
-                if let lastEarnedDate = trophyProgress.lastEarned {
-                    detailString = String(format:"You earned this trophy %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
-                } else {
-                    detailString = "You have earned this trophy."
-                }
-            } else if trophyProgress.count == 2 {
-                detailString = String(format: "You have earned this trophy twice")
-                
-                if let lastEarnedDate = trophyProgress.lastEarned {
-                    detailString += String(format:", most recently %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
-                } else {
-                    detailString += "."
-                }
-            } else {
-                let formatter = NumberFormatter()
-                formatter.numberStyle = .spellOut
-                guard let countSpelled = formatter.string(from: NSNumber(value: trophyProgress.count)) else {
-                    self.detailLabel.text = ""
-                    return
-                }
-                
-                detailString = String(format: "You have earned this trophy %@ times", countSpelled)
-                if let lastEarnedDate = trophyProgress.lastEarned {
-                    detailString += String(format:", most recently %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
-                } else {
-                    detailString += "."
-                }
-            }
+            let rearStretchingView = UIView()
+            rearStretchingView.setContentHuggingPriority(UILayoutPriority(rawValue: 1), for: .horizontal)
+            rearStretchingView.backgroundColor = .clear
+            rearStretchingView.translatesAutoresizingMaskIntoConstraints = false
+            
+            self.topStackView.addArrangedSubview(rearStretchingView)
+            self.topStackView.insertArrangedSubview(frontStretchingView, at: 0)
+            self.topStackView.addConstraint(NSLayoutConstraint(item: frontStretchingView, attribute: .width, relatedBy: .equal, toItem: rearStretchingView, attribute: .width, multiplier: 1.0, constant: 0.0))
         }
         
-        self.detailLabel.text = detailString
+        self.detailLabel.text = TrophyViewController.detailStringFromTrophyProgress(trophyProgress: trophyProgress)
         
         if let reward = trophyProgress.reward, let instance = reward.instances.first {
             let dateFormatter = DateFormatter()
@@ -304,15 +291,10 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             self.rewardExpiresLabel.isHidden = false
 
             if instance.voided {
-                self.detailLabel.text = ""
-                // self.voidImageView.isHidden = false   < -- We could use a fancy void stamp image some day
-                //self.redeemContentView.bringSubview(toFront: self.voidImageView)
-                
                 self.redeeemRewardButton.isEnabled = false
                 self.redeeemRewardButton.setTitle("VOID", for: .disabled)
                 self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
                 self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
-                
                 
                 if let expiresDate = instance.expires {
                     if expiresDate < Date() {
@@ -330,7 +312,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                     self.rewardExpiresLabel.isHidden = true
                 }
             } else {
-                self.voidImageView.isHidden = true
                 self.redeeemRewardButton.isEnabled = true
                 self.redeemContentView.bringSubview(toFront: self.redeemContentView)
                 if let expiresDate = instance.expires {
@@ -347,7 +328,6 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             }
         } else {
             self.rewardExpiresLabel.isHidden = true
-            self.descriptionLabel.isHidden = false
         }
         
     }
@@ -394,5 +374,57 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 redeemVC.redeemReward()
             }
         }
+    }
+    
+    static func detailStringFromTrophyProgress(trophyProgress: TrophyProgress) -> String {
+        var detailString = ""
+        if trophyProgress.count < 1 {
+            if trophyProgress.progress > 0 {
+                detailString = String(format: "You are %i%% of the way to earning this trophy.", Int(trophyProgress.progress * 100))
+            } else {
+                detailString = "You have not earned this trophy."
+            }
+        } else {
+            if trophyProgress.progress > 0 && trophyProgress.progress < 1 {
+                let formatter = NumberFormatter()
+                formatter.numberStyle = .ordinal
+                guard let countOrdinal = formatter.string(from: NSNumber(value: trophyProgress.count + 1)) else {
+                    return ""
+                }
+                
+                detailString = String(format: "You are %i%% of the way to earning this trophy for your %@ time.", Int(trophyProgress.progress * 100), countOrdinal)
+                if let lastEarnedDate = trophyProgress.lastEarned {
+                    detailString += String(format:" You last earned this trophy %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
+                }
+            } else if trophyProgress.count == 1 {
+                if let lastEarnedDate = trophyProgress.lastEarned {
+                    detailString = String(format:"You earned this trophy %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
+                } else {
+                    detailString = "You have earned this trophy."
+                }
+            } else if trophyProgress.count == 2 {
+                detailString = String(format: "You have earned this trophy twice")
+                
+                if let lastEarnedDate = trophyProgress.lastEarned {
+                    detailString += String(format:", most recently %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
+                } else {
+                    detailString += "."
+                }
+            } else {
+                let formatter = NumberFormatter()
+                formatter.numberStyle = .spellOut
+                guard let countSpelled = formatter.string(from: NSNumber(value: trophyProgress.count)) else {
+                    return ""
+                }
+                
+                detailString = String(format: "You have earned this trophy %@ times", countSpelled)
+                if let lastEarnedDate = trophyProgress.lastEarned {
+                    detailString += String(format:", most recently %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
+                } else {
+                    detailString += "."
+                }
+            }
+        }
+        return detailString
     }
 }
