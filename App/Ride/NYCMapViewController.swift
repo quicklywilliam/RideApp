@@ -18,6 +18,7 @@ enum MapFeatureType {
     case route
     case railStation
     case bikeShop
+    case accessPoint
 }
 
 enum RouteClassification: String {
@@ -97,7 +98,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         let facilityLayers = ["Bike Route - Signed", "Bike Route - Dirt Trail", "Bike Route - Future"]
         let facilityFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(facilityLayers))
         let accessPointsLayers = ["Greenway Access Points"]
-        let accessPointRouteFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(accessPointsLayers))
+        let accessPointFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(accessPointsLayers))
         
         let routeLayers = ["Bike Route - Class III Shared", "Bike Route - Class II Conventional", "Bike Route - Class I Protected", "Bike Route - Class I II Protected", "Bike Route - Class I II Conventional", "Bike Route - Class I III Protected", "Bike Route - Class I III Shared", "Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         let routeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(routeLayers))
@@ -117,6 +118,21 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             self.selectedMapFeatures.append(newFeature)
             self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
         }
+        
+        if let accessPointFeature = accessPointFeatures.first {
+            // We probably just want to show one access point feature, not many if they are close together?
+            let newFeature = MapLegendFeature(feature: accessPointFeature, featureType: .accessPoint)
+            self.selectedMapFeatures.append(newFeature)
+            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
+            
+            // Make predicate with correct access point locations
+            let predicate = NSPredicate() //NSPredicate(format: "street == %@ AND (ft_facilit == %@ or tf_facilit == %@)", selectedStreet, facility, facility)
+            
+            if let casingLayer = mapView.style?.layer(withIdentifier: "Access Point Outline") as? MGLCircleStyleLayer {
+                casingLayer.circleStrokeOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+            }
+        }
+        
         var newLegendFeature: MapLegendFeature?
         if let facilityFeature = facilityFeatures.first {
             let street = facilityFeature.attribute(forKey: "street")
@@ -249,7 +265,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
                 imageName = "mta_pin"
             case .bikeShop:
                 imageName = "bike_service_pin"
-            case .route:
+            case .accessPoint, .route:
                 let reuseIdentifier = "\(annotation.coordinate.latitude), \(annotation.coordinate.longitude)"
                 annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: reuseIdentifier)
                 

@@ -131,6 +131,11 @@ class LegendTableViewController: UITableViewController {
             cell?.detailTextLabel?.text = "Lines: \(rowFeature.feature.attribute(forKey: "line") as? String ?? "")"
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "mta")
+        case .accessPoint:
+            cell?.textLabel?.text = "Test Street"
+            cell?.detailTextLabel?.text = "Greenway Access Point"
+            cell?.accessoryType = .none
+            cell?.imageView?.image = UIImage.circle(diameter: 0.5, color: NYCColorPalette.shared.accessPoint)
         case .bikeShop:
             cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "Business_N") as? String
             if let streetNumber = rowFeature.feature.attribute(forKey: "Building_N") as? String, let streetName = rowFeature.feature.attribute(forKey: "St_Name") as? String {

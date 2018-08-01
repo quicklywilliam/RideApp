@@ -76,6 +76,10 @@ class LegendDetailViewController: UIViewController {
                 if let streetNumber = selectedMapFeature.feature.attribute(forKey: "Building_N") as? String, let streetName = selectedMapFeature.feature.attribute(forKey: "St_Name") as? String {
                     self.detailLabel.text = "\(streetNumber) \(streetName)"
                 }
+            case .accessPoint:
+                self.imageView.image = UIImage.circle(diameter: 5.0, color: NYCColorPalette.shared.accessPoint)
+                self.titleLabel.text = "Test Street"
+                self.detailLabel.text = "Greenway Access Point"
             }
             self.imageWidthConstraint.constant = (self.imageView.image?.size.width)!
         }
@@ -114,7 +118,6 @@ class LegendDetailViewController: UIViewController {
     //
     
     static func laneImageWithColor(laneColor: UIColor) -> UIImage? {
-        
         let laneColorView = UIView(frame: CGRect(x: 0, y: 0, width: 50.0, height: 20.0))
         laneColorView.layer.cornerRadius = 5.0
         laneColorView.clipsToBounds = true
