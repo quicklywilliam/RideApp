@@ -359,7 +359,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     
     func redeemReward() {
         if var trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
+            self.redeeemRewardButton.isEnabled = false // disable the button until the request has completed so the user won't be able to see the alert view or trophy view multiple times
             RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
+                self.redeeemRewardButton.isEnabled = true
                 switch response.result {
                 case .success(let json):
                     rewardInstance.voided = json["voided"].boolValue
