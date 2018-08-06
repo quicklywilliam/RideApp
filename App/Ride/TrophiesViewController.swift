@@ -279,6 +279,12 @@ class TrophiesViewController: UITableViewController {
             return
         }
         
+        for subview in trophiesView.arrangedSubviews {
+            if !(subview is TrophyProgressButton) {
+                trophiesView.removeArrangedSubview(subview)
+            }
+        }
+        
         button.backgroundColor = UIColor.clear
         if let chevronImage = getDisclosureArrow(tableCell) {
             tableCell.accessoryView = nil

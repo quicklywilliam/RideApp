@@ -358,21 +358,38 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     }
     
     func redeemReward() {
-        let presentingViewController = self.presentingViewController as? RideReportTabBarController
-        self.dismiss(animated: false) { [weak self] in
-            guard let strongSelf = self else {
-                return
-            }
-            let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-            let redeemVC : RedeemRewardViewController = storyBoard.instantiateViewController(withIdentifier: "redeemRewardViewController") as! RedeemRewardViewController
-            
-            if let presentingVC = presentingViewController {
-                // Present the redeem view from the presenting view controller so when it gets dismissed we are returned back there
-                presentingVC.customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemVC, animated: true)
-                
-                redeemVC.trophyProgress = strongSelf.trophyProgress
-                redeemVC.redeemReward()
-            }
+        if var trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
+            self.redeeemRewardButton.isEnabled = false // disable the button until the request has completed so the user won't be able to see the alert view or trophy view multiple times
+            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
+                self.redeeemRewardButton.isEnabled = true
+                switch response.result {
+                case .success(let json):
+                    rewardInstance.voided = json["voided"].boolValue
+                    trophyProgress.reward?.instances.insert(rewardInstance, at: 0)
+                    NotificationCenter.default.post(name: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: ["progress" : trophyProgress, "reward" : rewardInstance])
+                    
+                    let presentingViewController = self.presentingViewController as? RideReportTabBarController
+                    self.dismiss(animated: false) { [weak self] in
+                        guard let strongSelf = self else {
+                            return
+                        }
+                        let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+                        let redeemVC : RedeemRewardViewController = storyBoard.instantiateViewController(withIdentifier: "redeemRewardViewController") as! RedeemRewardViewController
+                        
+                        if let presentingVC = presentingViewController {
+                            // Present the redeem view from the presenting view controller so when it gets dismissed we are returned back there
+                            presentingVC.customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemVC, animated: true)
+                            
+                            redeemVC.trophyProgress = strongSelf.trophyProgress
+                        }
+                    }    
+                case .failure(_):
+                    let alertController = UIAlertController(title: "Unable to Redeem Reward", message: "Your reward could not be loaded. Please check that you are connected to the internet and try again.", preferredStyle: .alert)
+                    
+                    alertController.addAction(UIAlertAction(title: "Ok", style: .cancel, handler: nil))
+                    self.present(alertController, animated: true, completion: nil)
+                }
+            })
         }
     }
     

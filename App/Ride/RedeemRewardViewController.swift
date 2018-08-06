@@ -25,6 +25,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     @IBOutlet weak var expiresLabel: UILabel!
     @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
     @IBOutlet weak var topStackView: UIStackView!
+    @IBOutlet weak var moreInfoTextView: UITextView!
     
     private var dateFormatter : DateFormatter!
     
@@ -58,6 +59,11 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         self.dateFormatter = DateFormatter()
         self.dateFormatter.locale = Locale.current
         self.dateFormatter.dateFormat = "MMM d ''yy"
+        
+        let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(TrophyViewController.didTapMoreInfo(_:)))
+        self.moreInfoTextView.addGestureRecognizer(tapRecognizer)
+        self.moreInfoTextView.isSelectable = true
+        self.moreInfoTextView.isEditable = false
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -97,6 +103,12 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         self.miniTrophyProgressButton.showsCount = false
         self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
+        
+        if let _ = trophyProgress.moreInfoUrl {
+            moreInfoTextView.isHidden = false
+        } else {
+            moreInfoTextView.isHidden = true
+        }
         
         if let reward = trophyProgress.reward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
             if let expiresDate = rewardInstance.expires  {
@@ -158,18 +170,18 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         }
     }
     
-    func redeemReward() {
-        if var trophyProgress = self.trophyProgress, let reward = trophyProgress.reward, var rewardInstance = reward.instances.first {
-            RideReportAPIClient.shared.redeemReward(uuid: rewardInstance.uuid, completionHandler: { (response) in
-                switch response.result {
-                case .success(let json):
-                    rewardInstance.voided = json["voided"].boolValue
-                    trophyProgress.reward?.instances.insert(rewardInstance, at: 0)
-                    NotificationCenter.default.post(name: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: ["progress" : trophyProgress, "reward" : rewardInstance])
-                case .failure(_):
-                    break
-                }
-            })
+    @objc func didTapMoreInfo(_ tapGesture: UIGestureRecognizer) {
+        if tapGesture.state != UIGestureRecognizerState.ended {
+            return
+        }
+        
+        if let url = trophyProgress?.moreInfoUrl {
+            if #available(iOS 10.0, *) {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            }
+            else {
+                UIApplication.shared.openURL(url)
+            }
         }
     }
     
