@@ -126,10 +126,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
             
             // Make predicate with correct access point locations
-            let predicate = NSPredicate() //NSPredicate(format: "street == %@ AND (ft_facilit == %@ or tf_facilit == %@)", selectedStreet, facility, facility)
-            
-            if let casingLayer = mapView.style?.layer(withIdentifier: "Access Point Outline") as? MGLCircleStyleLayer {
-                casingLayer.circleStrokeOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+            if let id = accessPointFeature.attribute(forKey: "Id") as? NSNumber {
+                let accessPointPredicate = NSPredicate(format: "Id = %@", id)
+                if let accessPointLayer = mapView.style?.layer(withIdentifier: "Greenway Access Points") as? MGLCircleStyleLayer {
+                    accessPointLayer.circleStrokeOpacity = NSExpression(forConditional: accessPointPredicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+                }
             }
         }
         
@@ -228,6 +229,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             }
         }
     }
+    func deselectAccessPoints() {
+        if let accessPointLayer = mapView.style?.layer(withIdentifier: "Greenway Access Points") as? MGLCircleStyleLayer {
+            accessPointLayer.circleStrokeOpacity = NSExpression(forConstantValue: 0.0)
+        }
+    }
     
     func addAnnotationForFeature(feature: MapLegendFeature, tapSpot: CGPoint) {
         var annotationCoordinate = mapView.convert(tapSpot, toCoordinateFrom: self.view)
@@ -312,6 +318,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     func clearAllMapAnnotations() {
         self.selectedMapFeatures.removeAll()
         self.deselectAllRoutes()
+        self.deselectAccessPoints()
         if let annotation = self.currentAnnotation?.0 {
             self.mapView.deselectAnnotation(annotation, animated: true)
         }

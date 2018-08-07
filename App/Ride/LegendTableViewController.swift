@@ -44,6 +44,9 @@ class LegendTableViewController: UITableViewController {
             let bikeShopFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
                 return feature.featureType == .bikeShop
             })
+            let accessPointFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
+                return feature.featureType == .accessPoint
+            })
             
             for feature: MapLegendFeature in routeFeatures {
                 for routeClass in feature.routeClasses {
@@ -60,6 +63,10 @@ class LegendTableViewController: UITableViewController {
                 self.tableRowData.append(rowData)
             }
             for feature: MapLegendFeature in bikeShopFeatures {
+                let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
+                self.tableRowData.append(rowData)
+            }
+            for feature: MapLegendFeature in accessPointFeatures {
                 let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
                 self.tableRowData.append(rowData)
             }
@@ -132,10 +139,10 @@ class LegendTableViewController: UITableViewController {
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "mta")
         case .accessPoint:
-            cell?.textLabel?.text = "Test Street"
-            cell?.detailTextLabel?.text = "Greenway Access Point"
+            cell?.textLabel?.text = "Greenway Access Point"
+            cell?.detailTextLabel?.text = ""
             cell?.accessoryType = .none
-            cell?.imageView?.image = UIImage.circle(diameter: 0.5, color: NYCColorPalette.shared.accessPoint)
+            cell?.imageView?.image = UIImage.circle(diameter: 20.0, color: NYCColorPalette.shared.accessPoint)
         case .bikeShop:
             cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "Business_N") as? String
             if let streetNumber = rowFeature.feature.attribute(forKey: "Building_N") as? String, let streetName = rowFeature.feature.attribute(forKey: "St_Name") as? String {

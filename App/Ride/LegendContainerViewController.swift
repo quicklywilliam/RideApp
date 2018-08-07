@@ -71,6 +71,8 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         
         self.panGesture.addTarget(self, action: #selector(handlePanGesture))
         self.view.addGestureRecognizer(panGesture)
+        
+        self.view.layer.cornerRadius = 10.0
     }
     
     override func viewDidAppear(_ animated: Bool) {

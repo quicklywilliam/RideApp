@@ -77,9 +77,9 @@ class LegendDetailViewController: UIViewController {
                     self.detailLabel.text = "\(streetNumber) \(streetName)"
                 }
             case .accessPoint:
-                self.imageView.image = UIImage.circle(diameter: 5.0, color: NYCColorPalette.shared.accessPoint)
-                self.titleLabel.text = "Test Street"
-                self.detailLabel.text = "Greenway Access Point"
+                self.imageView.image = UIImage.circle(diameter: 20.0, color: NYCColorPalette.shared.accessPoint)
+                self.titleLabel.text = "Greenway Access Point"
+                self.detailLabel.text = ""
             }
             self.imageWidthConstraint.constant = (self.imageView.image?.size.width)!
         }
