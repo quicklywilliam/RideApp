@@ -47,6 +47,9 @@ class LegendTableViewController: UITableViewController {
             let accessPointFeatures = selectedMapFeatures.filter( { (feature: MapLegendFeature) -> Bool in
                 return feature.featureType == .accessPoint
             })
+            let calloutFeatures = selectedMapFeatures.filter { (feature: MapLegendFeature) -> Bool in
+                return feature.featureType == .callout
+            }
             
             for feature: MapLegendFeature in routeFeatures {
                 for routeClass in feature.routeClasses {
@@ -67,6 +70,10 @@ class LegendTableViewController: UITableViewController {
                 self.tableRowData.append(rowData)
             }
             for feature: MapLegendFeature in accessPointFeatures {
+                let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
+                self.tableRowData.append(rowData)
+            }
+            for feature: MapLegendFeature in calloutFeatures {
                 let rowData = RowData(associatedMapFeature: feature, routeClass: nil)
                 self.tableRowData.append(rowData)
             }
@@ -102,28 +109,31 @@ class LegendTableViewController: UITableViewController {
         case .route:
             var laneColor: UIColor = .clear
             if let routeClassForRow = rowData.routeClass {
-                let street = rowFeature.feature.attribute(forKey: "street") ?? ""
                 switch routeClassForRow {
                 case .protected:
                     laneColor = NYCColorPalette.shared.protectedBikeLane
-                    cell?.textLabel?.text = "\(street) Protected Bike Lane"
+                    cell?.textLabel?.text = "Protected Bike Lane"
                 case .conventional:
                     laneColor = NYCColorPalette.shared.conventionalBikeLane
-                    cell?.textLabel?.text = "\(street) Conventional Bicycle Lane"
+                    cell?.textLabel?.text = "Conventional Bicycle Lane"
                 case .shared:
                     laneColor = NYCColorPalette.shared.sharedLane
-                    cell?.textLabel?.text = "\(street) Shared Lane"
+                    cell?.textLabel?.text = "Shared Lane"
                 case .signed:
                     laneColor = NYCColorPalette.shared.signedRoute
-                    cell?.textLabel?.text = "\(street) Signed Route"
+                    cell?.textLabel?.text = "Signed Route"
                 case .dirtTrail:
                     laneColor = NYCColorPalette.shared.dirtTrail
-                    cell?.textLabel?.text = "\(street) Dirt Trail"
-                case .futurePath:
-                    laneColor = NYCColorPalette.shared.futurePath
-                    cell?.textLabel?.text = "\(street) Future Bike Path"
+                    cell?.textLabel?.text = "Dirt Trail"
+                case .potentialPath:
+                    laneColor = NYCColorPalette.shared.potentialPath
+                    cell?.textLabel?.text = "Potential Bike Path"
+                case .potentialRoute:
+                    laneColor = NYCColorPalette.shared.potentialRoute
+                    cell?.textLabel?.text = "Potential Bike Route"
                 }
-                cell?.detailTextLabel?.text = nil
+                let street = rowFeature.feature.attribute(forKey: "street") as? String ?? ""
+                cell?.detailTextLabel?.text = street
             }
             cell?.accessoryType = .disclosureIndicator
             cell?.selectionStyle = .none
@@ -150,9 +160,14 @@ class LegendTableViewController: UITableViewController {
             }
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "bike_service")
+        case .callout:
+            cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "callout_comments") as? String
+            cell?.detailTextLabel?.text = ""
+            cell?.accessoryType = .disclosureIndicator
+            cell?.imageView?.image = UIImage(named: "pinRed")
         }
         
-        cell?.textLabel?.adjustsFontSizeToFitWidth = true
+        cell?.textLabel?.lineBreakMode = .byTruncatingTail
         
         return cell!
     }

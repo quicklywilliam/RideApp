@@ -15,6 +15,8 @@ class LegendDetailViewController: UIViewController {
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var contentStackView: UIStackView!
     @IBOutlet weak var imageWidthConstraint: NSLayoutConstraint!
+    @IBOutlet weak var imageHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var detailLabelHeightConstraint: NSLayoutConstraint!
     weak var legendContainerDelegate: LegendContainerDelegate?
     
     override var prefersStatusBarHidden: Bool {
@@ -44,22 +46,28 @@ class LegendDetailViewController: UIViewController {
                     case .dirtTrail:
                         laneColor = NYCColorPalette.shared.dirtTrail
                         laneDescription = "Dirt Trail"
-                    case .futurePath:
-                        laneColor = NYCColorPalette.shared.futurePath
-                        laneDescription = "Future Bike Path"
+                    case .potentialPath:
+                        laneColor = NYCColorPalette.shared.potentialPath
+                        laneDescription = "Potential Bike Path"
+                    case .potentialRoute:
+                        laneColor = NYCColorPalette.shared.potentialRoute
+                        laneDescription = "Potential Bike Route"
                     }
-                    let street = selectedMapFeature.feature.attribute(forKey: "street") ?? ""
-                    self.titleLabel.text = "\(street) \(laneDescription)"
                 
                     self.imageView.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
-                    self.imageWidthConstraint.constant = (self.imageView.image?.size.width)!
+                    self.imageWidthConstraint.constant = self.imageView.image?.size.width ?? 0
+                    self.imageHeightConstraint.constant = self.titleLabel.frame.size.height
+                    self.imageView.contentMode = .center
                 }
                 
+                let street = selectedMapFeature.feature.attribute(forKey: "street") ?? selectedMapFeature.feature.attribute(forKey: "Street") ?? ""
                 if let comment = selectedMapFeature.feature.attribute(forKey: "comments") as? String {
+                    self.titleLabel.text = "\(street) \(laneDescription)"
                     self.detailLabel.text = comment
                 }
                 else {
-                    self.detailLabel.text = nil
+                    self.titleLabel.text = "\(laneDescription)"
+                    self.detailLabel.text = "\(street)"
                 }
             case .bikeshareStation:
                 self.imageView.image = UIImage(named: "citibike")
@@ -80,8 +88,13 @@ class LegendDetailViewController: UIViewController {
                 self.imageView.image = UIImage.circle(diameter: 20.0, color: NYCColorPalette.shared.accessPoint)
                 self.titleLabel.text = "Greenway Access Point"
                 self.detailLabel.text = ""
+            case .callout:
+                self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "callout_comments") as? String
+                self.detailLabel.text = ""
+                self.detailLabelHeightConstraint.constant = 0.0
+                self.imageView.image = UIImage(named: "pinRed")
             }
-            self.imageWidthConstraint.constant = (self.imageView.image?.size.width)!
+            self.imageWidthConstraint.constant = self.imageView.image == nil ? 0.0 : (self.imageView.image?.size.width)!
         }
     }
     
@@ -93,6 +106,11 @@ class LegendDetailViewController: UIViewController {
         super.viewDidLoad()
         
         self.titleLabel.adjustsFontSizeToFitWidth = true
+        self.detailLabel.adjustsFontSizeToFitWidth = true
+        
+        self.detailLabelHeightConstraint = NSLayoutConstraint(item: self.detailLabel, attribute: .height, relatedBy: .greaterThanOrEqual, toItem: nil, attribute: .height, multiplier: 1.0, constant: 18.0)
+        self.detailLabel.numberOfLines = 0
+        self.detailLabel.lineBreakMode = .byClipping
         self.detailLabel.adjustsFontSizeToFitWidth = true
     }
     
@@ -118,7 +136,7 @@ class LegendDetailViewController: UIViewController {
     //
     
     static func laneImageWithColor(laneColor: UIColor) -> UIImage? {
-        let laneColorView = UIView(frame: CGRect(x: 0, y: 0, width: 50.0, height: 20.0))
+        let laneColorView = UIView(frame: CGRect(x: 0, y: 0, width: 50.0, height: 10.0))
         laneColorView.layer.cornerRadius = 5.0
         laneColorView.clipsToBounds = true
         laneColorView.backgroundColor = laneColor

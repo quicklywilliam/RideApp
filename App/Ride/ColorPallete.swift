@@ -162,9 +162,14 @@ class NYCColorPalette: NSObject {
         }
     }
     
-    var futurePath: UIColor {
+    var potentialPath: UIColor {
         get {
-            return UIColor(red: 1.0/255.0, green: 152.0/255.0, blue: 228.0/255.0, alpha: 1.0)
+            return UIColor(red: 174.0/255.0, green: 196.0/255.0, blue: 194.0/255.0, alpha: 1.0)
+        }
+    }
+    var potentialRoute: UIColor {
+        get {
+            return UIColor(red: 194.0/255.0, green: 215.0/255.0, blue: 183.0/255.0, alpha: 1.0)
         }
     }
     

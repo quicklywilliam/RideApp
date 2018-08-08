@@ -18,6 +18,7 @@
 		3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944B20A4B84C00A2571B /* ConnectedApp.storyboard */; };
 		3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293945120A4B9BD00A2571B /* Settings.storyboard */; };
 		32972DC620E6CE7200CD19EE /* LegendDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */; };
+		32BD7AB9211B8FAA007DCB5D /* NYCConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */; };
 		32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
 		32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32DA7B8F20F3D44400880F4E /* Maps.storyboard */; };
 		32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9220F4146300880F4E /* LegendTableViewController.swift */; };
@@ -550,6 +551,7 @@
 		3293944C20A4B84C00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/ConnectedApp.storyboard; sourceTree = "<group>"; };
 		3293945220A4B9BD00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
 		32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendDetailViewController.swift; sourceTree = "<group>"; };
+		32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCConstants.swift; sourceTree = "<group>"; };
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
 		32DA7B9020F3D44400880F4E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Maps.storyboard; sourceTree = "<group>"; };
 		32DA7B9220F4146300880F4E /* LegendTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendTableViewController.swift; sourceTree = "<group>"; };
@@ -998,6 +1000,14 @@
 				3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */,
 			);
 			name = Map;
+			sourceTree = "<group>";
+		};
+		32BD7AB7211B8F55007DCB5D /* NYC */ = {
+			isa = PBXGroup;
+			children = (
+				32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */,
+			);
+			name = NYC;
 			sourceTree = "<group>";
 		};
 		3D0D561B1F5A13A700410679 /* API */ = {
@@ -1473,6 +1483,7 @@
 		84D1555219D2733500316995 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				32BD7AB7211B8F55007DCB5D /* NYC */,
 				844531811A001DA40096F26E /* Ride-Bridging-Header.h */,
 				84D1555319D2733500316995 /* Info.plist */,
 				327DE5C020C85C450033C841 /* Constants.swift */,
@@ -2523,6 +2534,7 @@
 				848777B71A6834C300B59B06 /* UIView+HBadditions.swift in Sources */,
 				32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */,
 				3D72BE181F58C47A0043ECBA /* Profile+CoreDataProperties.swift in Sources */,
+				32BD7AB9211B8FAA007DCB5D /* NYCConstants.swift in Sources */,
 				3DA8C1091F8ECDC700BE1460 /* Encouragement+CoreDataProperties.swift in Sources */,
 				3D79FE601CBD955400EF21C5 /* HealthKitSetupViewController.swift in Sources */,
 				3D72BD861F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */,
