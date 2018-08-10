@@ -164,7 +164,7 @@ class LegendTableViewController: UITableViewController {
             cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "callout_comments") as? String
             cell?.detailTextLabel?.text = ""
             cell?.accessoryType = .disclosureIndicator
-            cell?.imageView?.image = UIImage(named: "pinRed")
+            cell?.imageView?.image = UIImage(named: "info")
         }
         
         cell?.textLabel?.lineBreakMode = .byTruncatingTail

@@ -29,5 +29,34 @@ enum RouteClassification: String {
 
 
 struct NYCConstants {
-    static let signedRouteFacilities = ["Signed Route", "Bike-Friendly Parking"]
+    static let SignedRouteFacilities = ["Signed Route", "Bike-Friendly Parking"]
+    static let MarkerLayers: Array<NYCMapLayers> = [.bikeShopLayer, .citibikeLayer, .subwayLayer, .calloutLayer]
+    static let LegendRoutes: Array<NYCLegendRouteLabels> = [.protected, .conventional, .shared, .signedRoute, .potentialPath, .potentialRoute]
+}
+
+enum NYCLegendRouteLabels: String {
+    case protected = "Protected Lane, Access Point"
+    case conventional = "Conventional Lane"
+    case shared = "Shared Lane"
+    case signedRoute = "Signed Route"
+    case potentialPath = "Potential Future Protected Lane"
+    case potentialRoute = "Potential Future Route"
+}
+
+enum NYCMapLayers: String {
+    case bikeShopLayer = "Bike Shops"
+    case citibikeLayer = "Citibike Stations"
+    case subwayLayer = "Subway Stations"
+    case calloutLayer = "Callouts"
+}
+
+enum NYCMarkerImageNames: String {
+    case bikeShopMarker = "marker_gear"
+    case bikeShopMarkerSelcted = "marker_gear--selected"
+    case subwayMarker = "marker_train"
+    case subwayMarkerSelected = "marker_train--selected"
+    case citibikeMarker = "marker_bike"
+    case citibikeMarkerSelected = "marker_bike--selected"
+    case calloutMarker = "information-11"
+    case calloutMarkerSelected = "information-15"
 }

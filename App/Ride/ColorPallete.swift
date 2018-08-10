@@ -185,5 +185,11 @@ class NYCColorPalette: NSObject {
         }
     }
     
+    var dotGreen: UIColor {
+        get {
+            return UIColor(red: 20.0/255.0, green: 151.0/255.0, blue: 61.0/255.0, alpha: 1.0)
+        }
+    }
+    
     
 }

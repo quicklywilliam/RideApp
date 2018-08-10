@@ -9,7 +9,7 @@
 import Foundation
 import Mapbox
 
-protocol MapControllerDelegate {
+protocol MapControllerDelegate: class  {
     func clearAllMapAnnotations()
 }
 
@@ -63,7 +63,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         super.viewWillAppear(animated)
         
         if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
-            let location = CLLocation(latitude: 40.588538, longitude: -73.809882)
+            let location = CLLocation(latitude: 40.7813275, longitude: -73.9676612)
             self.mapView.setCenter(location.coordinate, zoomLevel: 13, animated: false)
         }
     }
@@ -92,22 +92,46 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         for bikeFeature in citibikeFeatures {
             let newFeature = MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation)
             self.selectedMapFeatures.append(newFeature)
-            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
+            
+            if let id = bikeFeature.attribute(forKey: "station_id") as? String {
+                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.citibikeLayer.rawValue) as? MGLSymbolStyleLayer
+                let predicate = NSPredicate(format: "station_id == %@", id)
+                
+                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue))
+            }
         }
         for railFeature in subwayStationFeatures {
             let newFeature = MapLegendFeature(feature: railFeature, featureType: .railStation)
             self.selectedMapFeatures.append(newFeature)
-            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
+            
+            if let id = railFeature.attribute(forKey: "objectid") as? String {
+                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.subwayLayer.rawValue) as? MGLSymbolStyleLayer
+                let predicate = NSPredicate(format: "objectid == %@", id)
+                
+                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue))
+            }
         }
         for bikeShopFeature in bikeShopFeatures {
             let newFeature = MapLegendFeature(feature: bikeShopFeature, featureType: .bikeShop)
             self.selectedMapFeatures.append(newFeature)
-            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
+            
+            if let id = bikeShopFeature.attribute(forKey: "PID") as? Int {
+                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.bikeShopLayer.rawValue) as? MGLSymbolStyleLayer
+                let predicate = NSPredicate(format: "PID == %d", id)
+                
+                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarkerSelcted.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue))
+            }
         }
         for calloutFeature in calloutFeatures {
             let newFeature = MapLegendFeature(feature: calloutFeature, featureType: .callout)
             self.selectedMapFeatures.append(newFeature)
-            self.addAnnotationForFeature(feature: newFeature, tapSpot: tapSpot)
+            // Hide the pin in the layer
+            if let id = calloutFeature.attribute(forKey: "callout_id") as? Int {
+                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.calloutLayer.rawValue) as? MGLSymbolStyleLayer
+                let predicate = NSPredicate(format: "callout_id == %d", id)
+                
+                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.calloutMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.calloutMarker.rawValue))
+            }
         }
         
         if let accessPointFeature = accessPointFeatures.first {
@@ -125,7 +149,52 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         }
         
         var newLegendFeature: MapLegendFeature?
-        if let facilityFeature = facilityFeatures.first {
+
+        if let selectedFeature = routeFeatures.first {
+            // Get the section of route with a matching class name on the same street so we can highlight it
+            let street = selectedFeature.attribute(forKey: "street")
+            if let routeClass = selectedFeature.attributes["allclasses"] as? String{
+                let facilityType = selectedFeature.attribute(forKey: "ft_facilit") as? String ?? selectedFeature.attribute(forKey: "tf_facilit") as? String ?? ""
+                let classArray = routeClass.split(separator: ",")
+                for classification in classArray {
+                    let routeTypeString = NYCConstants.SignedRouteFacilities.contains(facilityType) ? "Signed Route" : classification.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if let routeType = RouteClassification(rawValue: routeTypeString)  {
+                        newLegendFeature = MapLegendFeature(feature: selectedFeature, featureType: .route)
+                        newLegendFeature!.routeClasses.insert(routeType)
+                        self.selectedMapFeatures.append(newLegendFeature!)
+                    }
+                }
+                if let selectedStreet = street as? String {
+                    var lineLayers: Array<MGLLineStyleLayer> = Array<MGLLineStyleLayer>()
+                    var predicate: NSPredicate!
+                    if NYCConstants.SignedRouteFacilities.contains(facilityType) {
+                        // This is a signed route, which has a class III designation, but the Signed Route layer needs to be selected/displayed when tapped
+                        if let lineLayer = mapView.style?.layer(withIdentifier: "Bike Route - Signed") as? MGLLineStyleLayer {
+                            lineLayers.append(lineLayer)
+                        }
+                        predicate = NSPredicate(format: "street == %@ AND (ft_facilit == %@ OR tf_facilit == %@)", selectedStreet, facilityType, facilityType)
+                    }
+                    else {
+                        let layerNames = self.layerNamesForClassificationString(classification: routeClass)
+                        for layerName in layerNames {
+                            if let lineLayer = mapView.style?.layer(withIdentifier: layerName) as? MGLLineStyleLayer {
+                                lineLayers.append(lineLayer)
+                            }
+                        }
+                        predicate = NSPredicate(format: "street == %@ AND allclasses == %@", selectedStreet, routeClass)
+                    }
+                    for lineLayer in lineLayers {
+                        lineLayer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
+                        
+                        if let casingLayer = mapView.style?.layer(withIdentifier: "Route Outline") as? MGLLineStyleLayer {
+                            casingLayer.lineGapWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0 * Double(lineLayers.count)), falseExpression: NSExpression(forConstantValue: 4.0))
+                            casingLayer.lineOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+                        }
+                    }
+                }
+            }
+        }
+        if newLegendFeature == nil, let facilityFeature = facilityFeatures.first {
             let street = facilityFeature.attribute(forKey: "street") ?? facilityFeature.attribute(forKey: "Street")
             var facilityType = facilityFeature.attribute(forKey: "ft_facilit") as? String ?? facilityFeature.attribute(forKey: "tf_facilit") as? String
             if facilityType == nil || facilityType?.count == 0 {
@@ -146,43 +215,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
                 }
             }
         }
-        if newLegendFeature == nil, let selectedFeature = routeFeatures.first {
-            // Get the section of route with a matching class name on the same street so we can highlight it
-            let street = selectedFeature.attribute(forKey: "street")
-            if let routeClass = selectedFeature.attributes["allclasses"] as? String{
-                let facilityType = selectedFeature.attribute(forKey: "ft_facilit") as? String ?? selectedFeature.attribute(forKey: "tf_facilit") as? String ?? ""
-                let classArray = routeClass.split(separator: ",")
-                for classification in classArray {
-                    let routeTypeString = NYCConstants.signedRouteFacilities.contains(facilityType) ? "Signed Route" : classification.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if let routeType = RouteClassification(rawValue: routeTypeString)  {
-                        newLegendFeature = MapLegendFeature(feature: selectedFeature, featureType: .route)
-                        newLegendFeature!.routeClasses.insert(routeType)
-                        self.selectedMapFeatures.append(newLegendFeature!)
-                        
-                        if let selectedStreet = street as? String {
-                            var lineLayer: MGLLineStyleLayer?
-                            var predicate: NSPredicate!
-                            if NYCConstants.signedRouteFacilities.contains(routeType.rawValue) {
-                                // This is a signed route, which has a class III designation, but the Signed Route layer needs to be selected/displayed when tapped
-                                lineLayer = mapView.style?.layer(withIdentifier: "Bike Route - Signed") as? MGLLineStyleLayer
-                                predicate = NSPredicate(format: "street == %@ AND (ft_facilit == %@ OR tf_facilit == %@)", selectedStreet, facilityType, facilityType)
-                            }
-                            else {
-                                let layerName = self.layerNameForClassificationString(classification: String(classification))
-                                lineLayer = mapView.style?.layer(withIdentifier: layerName) as? MGLLineStyleLayer
-                                predicate = NSPredicate(format: "street == %@ AND allclasses == %@", selectedStreet, routeClass)
-                            }
-                            lineLayer?.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
-                            
-                            if let casingLayer = mapView.style?.layer(withIdentifier: "Route Outline") as? MGLLineStyleLayer, let line = lineLayer {
-                                casingLayer.lineGapWidth = line.lineWidth
-                                casingLayer.lineOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        
         if self.selectedMapFeatures.count > 0 {
             self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: self.selectedMapFeatures)
         }
@@ -192,27 +225,36 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         self.tapInitiated = false
     }
     
-    func layerNameForClassificationString(classification: String) -> String {
-        var layerName = ""
+    func layerNamesForClassificationString(classification: String) -> Array<String> {
+        var layerNames: Array<String> = Array<String>()
         if classification == "I" {
-            layerName = "Bike Route - Class I Protected"
+            layerNames = ["Bike Route - Class I Protected"]
         }
         else if classification == "II" {
-            layerName = "Bike Route - Class II Conventional"
+            layerNames = ["Bike Route - Class II Conventional"]
         }
         else if classification == "III" {
-            layerName = "Bike Route - Class III Shared"
+            layerNames = ["Bike Route - Class III Shared"]
+        }
+        else if classification == "I,II" || classification == "II,I"  {
+            layerNames = ["Bike Route - Class I II Conventional", "Bike Route - Class I II Protected"]
+        }
+        else if classification == "II,III" || classification == "II,III"  {
+            layerNames = ["Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
+        }
+        else if classification == "I,III" || classification == "III,I"  {
+            layerNames = ["Bike Route - Class I III Shared", "Bike Route - Class I I    II Protected"]
         }
         else if classification == "Signed Route" {
-            layerName = "Bike Route - Signed"
+            layerNames = ["Bike Route - Signed"]
         }
         else if classification == "Dirt Trail" {
-            layerName = "Bike Route - Dirt Trail"
+            layerNames = ["Bike Route - Dirt Trail"]
         }
         else if classification == "Potential Bicycle Route" || classification == "Potential Bicycle Path" {
-            layerName = "Bike Route - Potential"
+            layerNames = ["Bike Route - Potential"]
         }
-        return layerName
+        return layerNames
     }
     
     func deselectAllRoutes() {
@@ -227,27 +269,45 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             }
         }
     }
+    
+    func deselectMarkerFeatures() {
+        for layerName in NYCConstants.MarkerLayers {
+            if let layer = mapView.style?.layer(withIdentifier: layerName.rawValue) as? MGLSymbolStyleLayer {
+                switch layerName {
+                case NYCMapLayers.bikeShopLayer:
+                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue)
+                case NYCMapLayers.subwayLayer:
+                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue)
+                case NYCMapLayers.citibikeLayer:
+                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue)
+                case NYCMapLayers.calloutLayer:
+                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.calloutMarker.rawValue)
+                }
+            }
+        }
+    }
+    
     func deselectAccessPoints() {
         if let accessPointLayer = mapView.style?.layer(withIdentifier: "Greenway Access Points") as? MGLCircleStyleLayer {
             accessPointLayer.circleStrokeOpacity = NSExpression(forConstantValue: 0.0)
         }
     }
     
-    func addAnnotationForFeature(feature: MapLegendFeature, tapSpot: CGPoint) {
-        var annotationCoordinate = mapView.convert(tapSpot, toCoordinateFrom: self.view)
-        if let featureLatitude = feature.feature.attribute(forKey: "latitude") as? Double, let featureLongitude = feature.feature.attribute(forKey: "longitude") as? Double {
-            annotationCoordinate = CLLocationCoordinate2DMake(CLLocationDegrees(featureLatitude), CLLocationDegrees(featureLongitude))
-        }
-        
-        // Add a point annotation
-        let annotation = MGLPointAnnotation()
-        annotation.coordinate = annotationCoordinate
-        
-        self.currentAnnotation = (annotation, feature.featureType)
-        
-        mapView.addAnnotation(annotation)
-        mapView.selectAnnotation(annotation, animated: true)
-    }
+//    func addAnnotationForFeature(feature: MapLegendFeature, tapSpot: CGPoint) {
+//        var annotationCoordinate = mapView.convert(tapSpot, toCoordinateFrom: self.view)
+//        if let featureLatitude = feature.feature.attribute(forKey: "latitude") as? Double, let featureLongitude = feature.feature.attribute(forKey: "longitude") as? Double {
+//            annotationCoordinate = CLLocationCoordinate2DMake(CLLocationDegrees(featureLatitude), CLLocationDegrees(featureLongitude))
+//        }
+//
+//        // Add a point annotation
+//        let annotation = MGLPointAnnotation()
+//        annotation.coordinate = annotationCoordinate
+//
+//        self.currentAnnotation = (annotation, feature.featureType)
+//
+//        mapView.addAnnotation(annotation)
+//        mapView.selectAnnotation(annotation, animated: true)
+//    }
     
     //
     // MARK: MGLMapViewDelegate methods
@@ -266,7 +326,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             case .bikeshareStation:
                 imageName = "citibike_pin"
             case .railStation:
-                imageName = "mta_pin"
+                imageName = "train_pin"
             case .bikeShop:
                 imageName = "bike_service_pin"
             case .accessPoint, .route:
@@ -297,12 +357,12 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         return annotationView
     }
     
-    func mapView(_ mapView: MGLMapView, didDeselect annotation: MGLAnnotation) {
-        if !self.tapInitiated {
-            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
-            mapView.removeAnnotation(annotation)
-        }
-    }
+//    func mapView(_ mapView: MGLMapView, didDeselect annotation: MGLAnnotation) {
+//        if !self.tapInitiated {
+//            self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
+//            mapView.removeAnnotation(annotation)
+//        }
+//    }
     
     override func mapView(_ mapView: MGLMapView, annotationCanShowCallout annotation: MGLAnnotation) -> Bool {
         return false
@@ -320,6 +380,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     func clearAllMapAnnotations() {
         self.selectedMapFeatures.removeAll()
         self.deselectAllRoutes()
+        self.deselectMarkerFeatures()
         self.deselectAccessPoints()
         if let annotation = self.currentAnnotation?.0 {
             self.mapView.deselectAnnotation(annotation, animated: true)

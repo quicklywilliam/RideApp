@@ -92,7 +92,7 @@ class LegendDetailViewController: UIViewController {
                 self.titleLabel.text = selectedMapFeature.feature.attribute(forKey: "callout_comments") as? String
                 self.detailLabel.text = ""
                 self.detailLabelHeightConstraint.constant = 0.0
-                self.imageView.image = UIImage(named: "pinRed")
+                self.imageView.image = UIImage(named: "info")
             }
             self.imageWidthConstraint.constant = self.imageView.image == nil ? 0.0 : (self.imageView.image?.size.width)!
         }

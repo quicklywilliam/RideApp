@@ -23,6 +23,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     private var legendTableViewController: LegendTableViewController?
     private var legendDetailViewController: LegendDetailViewController?
     private var deselectedLegendViewController: DeselectedLegendViewController?
+    private var currentCollapseLevel: LegendCollapseLevel = .fullyCollapsed
     
     var mapDelegate: MapControllerDelegate?
     
@@ -84,7 +85,6 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     }
     
     @objc func handlePanGesture(_ recognizer: UIPanGestureRecognizer) {
-        
         let translation = recognizer.translation(in: self.view)
         switch recognizer.state {
         case .changed:
@@ -96,14 +96,17 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
             if (endVelocity.y > 0 && self.currentContentHeight > 0) {
                 self.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
             }
-            else if endVelocity.y < 0 && self.currentContentHeight == 0 {
-                // The legend is currently fully collapsed, let's bring it up to the deselected state
-                self.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: nil)
+            else if endVelocity.y < 0 && self.currentCollapseLevel != .notCollapsed {
+                // Bring legend up to least collapsed state
+                self.displayLegendAtCollapseLevel(collapseLevel: .notCollapsed, mapFeatures: nil)
             }
             else if endVelocity.y > 0 && self.currentContentHeight == 0 {
                 self.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
             }
-            else if endVelocity.y < 0 && self.currentContentHeight > 0 {
+            else if endVelocity.y < 0 && self.currentCollapseLevel == .partiallyCollapsed {
+                self.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: nil)
+            }
+            else if endVelocity.y < 0 && self.currentCollapseLevel == .notCollapsed {
                 let maxY = self.view.frame.size.height - self.currentContentHeight - self.grabberBarView.frame.size.height
                 UIView.animate(withDuration: 0.5, delay: 0.0, usingSpringWithDamping: 0.65, initialSpringVelocity: 0.5, options: [], animations: {
                     self.view.frame = CGRect(x: 0.0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
@@ -119,14 +122,11 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     //
     
     func displayLegendAtCollapseLevel(collapseLevel: LegendCollapseLevel, mapFeatures: Array<MapLegendFeature>?) {
+        self.currentCollapseLevel = collapseLevel
         var maxY = self.view.frame.size.height
         let animationDuration = 0.5
         for subview in self.legendContainerView.subviews {
-//            UIView.animate(withDuration: animationDuration, animations: {
-//                subview.alpha = 0.0
-//            }) { (isCompleted) in
-                subview.removeFromSuperview()
-           // }
+            subview.removeFromSuperview()
         }
         
         switch collapseLevel {
@@ -159,15 +159,15 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
                     }
                 }
             }
-            else {
+        case .notCollapsed:
+            if mapFeatures == nil {
                 // There are no selected features on the map, so just show the deselected legend view
                 if let deselectedVC = self.deselectedLegendViewController {
                     deselectedVC.view.alpha = 1.0
                     self.legendContainerView.addSubview(deselectedVC.view)
                 }
             }
-        case .notCollapsed:
-            print("not collapsed")
+            self.mapDelegate?.clearAllMapAnnotations()
         }
     }
     
