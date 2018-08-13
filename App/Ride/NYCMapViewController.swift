@@ -97,40 +97,57 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         let routeLayers = ["Bike Route - Class III Shared", "Bike Route - Class II Conventional", "Bike Route - Class I Protected", "Bike Route - Class I II Protected", "Bike Route - Class I II Conventional", "Bike Route - Class I III Protected", "Bike Route - Class I III Shared", "Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         let routeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(routeLayers))
         
+        var bikeIDs = Array<String>()
         for bikeFeature in citibikeFeatures {
             let newFeature = MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation)
             self.selectedMapFeatures.append(newFeature)
-            
             if let id = bikeFeature.attribute(forKey: "station_id") as? String {
-                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.citibikeLayer.rawValue) as? MGLSymbolStyleLayer
-                let predicate = NSPredicate(format: "station_id == %@", id)
-                
-                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue))
+                bikeIDs.append(id)
             }
         }
+        if citibikeFeatures.count > 0 {
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.citibikeLayer.rawValue) as? MGLSymbolStyleLayer
+            let predicate = NSPredicate(format: "station_id IN %@", bikeIDs)
+            
+            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue))
+        }
+        
+        var railIds = Array<String>()
         for railFeature in subwayStationFeatures {
             let newFeature = MapLegendFeature(feature: railFeature, featureType: .railStation)
             self.selectedMapFeatures.append(newFeature)
             
             if let id = railFeature.attribute(forKey: "objectid") as? String {
-                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.subwayLayer.rawValue) as? MGLSymbolStyleLayer
-                let predicate = NSPredicate(format: "objectid == %@", id)
-                
-                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue))
+                railIds.append(id)
             }
         }
+        
+        if subwayStationFeatures.count > 0 {
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.subwayLayer.rawValue) as? MGLSymbolStyleLayer
+            let predicate = NSPredicate(format: "objectid IN %@", railIds)
+            
+            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue))
+        }
+        
+        var bikeShopIds = Array<Int>()
         for bikeShopFeature in bikeShopFeatures {
             let newFeature = MapLegendFeature(feature: bikeShopFeature, featureType: .bikeShop)
             self.selectedMapFeatures.append(newFeature)
             
             if let id = bikeShopFeature.attribute(forKey: "PID") as? Int {
-                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.bikeShopLayer.rawValue) as? MGLSymbolStyleLayer
-                let predicate = NSPredicate(format: "PID == %d", id)
-                
-                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarkerSelcted.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue))
+                bikeShopIds.append(id)
             }
         }
-        for calloutFeature in calloutFeatures {
+        
+        if bikeShopFeatures.count > 0 {
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.bikeShopLayer.rawValue) as? MGLSymbolStyleLayer
+            let predicate = NSPredicate(format: "PID IN %@", bikeShopIds)
+            
+            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarkerSelcted.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue))
+        }
+        
+        // let's just display the first callout since many of them can be close together and have the same text
+        if let calloutFeature = calloutFeatures.first {
             let newFeature = MapLegendFeature(feature: calloutFeature, featureType: .callout)
             self.selectedMapFeatures.append(newFeature)
             // Hide the pin in the layer

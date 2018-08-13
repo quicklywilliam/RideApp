@@ -205,6 +205,6 @@ class LegendTableViewController: UITableViewController {
     //
     
     func legendContentHeight() -> CGFloat {
-        return CGFloat(49 * self.tableView.numberOfRows(inSection: 0))
+        return CGFloat(49 * self.selectedMapFeatures.count)
     }
 }
