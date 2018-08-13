@@ -29,27 +29,38 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
         super.viewDidLoad()
         
         self.tableView.bounces = false
+        self.tableView.sizeToFit()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        let contentHeight = CGFloat(self.tableView.numberOfRows(inSection: 0)) * self.tableViewRowHeight
-        self.legendContainerDelegate?.animateContainerForContent(contentHeight: contentHeight)
     }
     
     // MARK: Table View Data Source and Delegate methods
     
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 1
+        return 2
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        // one row for each of the route types and another for the DOT logo
-        return NYCConstants.LegendRoutes.count + 1
+        // one row for each of the route types and another for the DOT logo and another for biking laws
+        if section == 0 {
+            return NYCConstants.LegendRoutes.count - 1
+        }
+        else {
+            return 2
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // link to the biking laws
+        if indexPath.section == 1 && indexPath.row == 0 {
+            UIApplication.shared.openURL(URL(string: NYCConstants.bikeSafetyLink)!)
+        }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.row < NYCConstants.LegendRoutes.count {
+        if indexPath.section == 0 {
             let legendCell: LegendTableViewCell = tableView.dequeueReusableCell(withIdentifier: "LegendCell") as! LegendTableViewCell
             if indexPath.row < NYCConstants.LegendRoutes.count {
                 legendCell.textLabel?.text = NYCConstants.LegendRoutes[indexPath.row].rawValue
@@ -75,26 +86,37 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
             legendCell.imageView?.image = LegendDetailViewController.laneImageWithColor(laneColor: imageColor!)
             return legendCell
         }
+        else if indexPath.section == 1 && indexPath.row == 0 {
+            let bikingLawsCell = UITableViewCell(style: .default, reuseIdentifier: "bikinglaws")
+            bikingLawsCell.textLabel?.text = "NYC Bike Safety"
+            bikingLawsCell.accessoryType = .disclosureIndicator
+            return bikingLawsCell
+        }
         else {
             let dotCell = tableView.dequeueReusableCell(withIdentifier: "DOTCell")
             dotCell?.textLabel?.text = ""
             dotCell?.tintColor = NYCColorPalette.shared.dotGreen
             return dotCell!
         }
-       
     }
     
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        return "Legend"
+        var headerTitle = ""
+        if section == 0 {
+            headerTitle = "Legend"
+        }
+        return headerTitle
     }
     
     func tableView(_ tableView: UITableView, accessoryButtonTappedForRowWith indexPath: IndexPath) {
         // link to the DOT website
-        if indexPath.row == NYCConstants.LegendRoutes.count {
-            UIApplication.shared.openURL(URL(string: "http://www.nyc.gov/bikesmart")!)
+        if indexPath.section == 1 && indexPath.row == 1 {
+            UIApplication.shared.openURL(URL(string: NYCConstants.dotBikingLink)!)
         }
     }
     
-    
+    func legendContentHeight() -> CGFloat {
+        return self.tableView.contentSize.height
+    }
     
 }

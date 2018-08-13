@@ -78,7 +78,7 @@ class LegendTableViewController: UITableViewController {
                 self.tableRowData.append(rowData)
             }
             
-            self.legendContainerDelegate?.animateContainerForContent(contentHeight: CGFloat(self.legendContentHeight()))
+            self.legendContainerDelegate?.animateContainerForContent(contentHeight: self.legendContentHeight())
         }
     }
     
@@ -89,6 +89,8 @@ class LegendTableViewController: UITableViewController {
         self.legendDetailViewController = storyboard.instantiateViewController(withIdentifier: "legendDetailViewController") as? LegendDetailViewController
         self.legendDetailViewController?.loadView()
         self.legendDetailViewController?.legendContainerDelegate = self.legendContainerDelegate
+        
+        self.tableView.bounces = false
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -135,7 +137,12 @@ class LegendTableViewController: UITableViewController {
                 let street = rowFeature.feature.attribute(forKey: "street") as? String ?? ""
                 cell?.detailTextLabel?.text = street
             }
-            cell?.accessoryType = .disclosureIndicator
+            if rowFeature.feature.attribute(forKey: "comments") as? String != nil {
+                cell?.accessoryType = .disclosureIndicator
+            }
+            else {
+                cell?.accessoryType = .none
+            }
             cell?.selectionStyle = .none
             cell?.imageView?.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
         case .bikeshareStation:
@@ -197,7 +204,7 @@ class LegendTableViewController: UITableViewController {
     // MARK: Helper methods
     //
     
-    func legendContentHeight() -> Int {
-        return 49 * self.tableView.numberOfRows(inSection: 0)
+    func legendContentHeight() -> CGFloat {
+        return CGFloat(49 * self.tableView.numberOfRows(inSection: 0))
     }
 }

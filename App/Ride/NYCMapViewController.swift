@@ -66,6 +66,10 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             let location = CLLocation(latitude: 40.7813275, longitude: -73.9676612)
             self.mapView.setCenter(location.coordinate, zoomLevel: 13, animated: false)
         }
+        
+        if self.mapView.style != nil {
+            self.clearAllMapAnnotations()
+        }
     }
     
     @objc func handleMapTap(sender: UITapGestureRecognizer) {
@@ -73,21 +77,25 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         
         // Get the CGPoint where the user tapped.
         let tapSpot = sender.location(in: mapView)
+        let tapRadius: CGFloat = 10.0
+        let xOrigin = tapSpot.x >= tapRadius ? tapSpot.x - tapRadius : 0
+        let yOrigin = tapSpot.y >= tapRadius ? tapSpot.y - tapRadius : 0
+        let tapRect = CGRect(x: xOrigin, y: yOrigin, width: tapRadius * 2.0, height: tapRadius * 2.0)
         
         self.clearAllMapAnnotations()
         
         // Access the features at that point within the citibike layer.
-        let citibikeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Citibike Stations"]))
-        let subwayStationFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Subway Stations"]))
-        let bikeShopFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Bike Shops"]))
-        let calloutFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Callouts"]))
-        let accessPointFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(["Greenway Access Points"]))
+        let citibikeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Citibike Stations"]))
+        let subwayStationFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Subway Stations"]))
+        let bikeShopFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Bike Shops"]))
+        let calloutFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Callouts"]))
+        let accessPointFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Greenway Access Points"]))
         
         let facilityLayers = ["Bike Route - Signed", "Bike Route - Dirt Trail", "Bike Route - Potential"]
-        let facilityFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(facilityLayers))
+        let facilityFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(facilityLayers))
         
         let routeLayers = ["Bike Route - Class III Shared", "Bike Route - Class II Conventional", "Bike Route - Class I Protected", "Bike Route - Class I II Protected", "Bike Route - Class I II Conventional", "Bike Route - Class I III Protected", "Bike Route - Class I III Shared", "Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
-        let routeFeatures = mapView.visibleFeatures(at: tapSpot, styleLayerIdentifiers: Set(routeLayers))
+        let routeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(routeLayers))
         
         for bikeFeature in citibikeFeatures {
             let newFeature = MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation)
@@ -187,7 +195,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
                         lineLayer.lineWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0), falseExpression: NSExpression(forConstantValue: 4.0))
                         
                         if let casingLayer = mapView.style?.layer(withIdentifier: "Route Outline") as? MGLLineStyleLayer {
-                            casingLayer.lineGapWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 8.0 * Double(lineLayers.count)), falseExpression: NSExpression(forConstantValue: 4.0))
+                            let offsetValue = lineLayers.count > 1 ? 5.0 : 0.0
+                            casingLayer.lineGapWidth = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: (8.0 * Double(lineLayers.count) - offsetValue)), falseExpression: NSExpression(forConstantValue: 4.0))
                             casingLayer.lineOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
                         }
                     }
@@ -243,7 +252,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             layerNames = ["Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         }
         else if classification == "I,III" || classification == "III,I"  {
-            layerNames = ["Bike Route - Class I III Shared", "Bike Route - Class I I    II Protected"]
+            layerNames = ["Bike Route - Class I III Shared", "Bike Route - Class I III Protected"]
         }
         else if classification == "Signed Route" {
             layerNames = ["Bike Route - Signed"]
