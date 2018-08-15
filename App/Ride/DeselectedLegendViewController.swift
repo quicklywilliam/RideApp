@@ -45,7 +45,7 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // one row for each of the route types and another for the DOT logo and another for biking laws
         if section == 0 {
-            return NYCConstants.LegendRoutes.count - 1
+            return NYCConstants.LegendRoutes.count
         }
         else {
             return 2
@@ -65,6 +65,7 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
             if indexPath.row < NYCConstants.LegendRoutes.count {
                 legendCell.textLabel?.text = NYCConstants.LegendRoutes[indexPath.row].rawValue
             }
+            legendCell.textLabel?.adjustsFontSizeToFitWidth = true
             legendCell.layerSwitch.isHidden = true
             legendCell.layerSwitch.tintColor = NYCColorPalette.shared.dotGreen
             legendCell.layerSwitch.onTintColor = NYCColorPalette.shared.dotGreen
@@ -108,6 +109,14 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
         return headerTitle
     }
     
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return section == 0 ? 30.0 : 20.0
+    }
+    
+    func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        return 0.0
+    }
+    
     func tableView(_ tableView: UITableView, accessoryButtonTappedForRowWith indexPath: IndexPath) {
         // link to the DOT website
         if indexPath.section == 1 && indexPath.row == 1 {
@@ -116,7 +125,7 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     }
     
     func legendContentHeight() -> CGFloat {
-        return self.tableView.contentSize.height
+        return min(self.tableView.contentSize.height, self.legendContainerDelegate?.maxContentHeight() ?? 0.0)
     }
     
 }
