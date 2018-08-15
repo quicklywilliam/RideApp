@@ -71,7 +71,7 @@ class LegendDetailViewController: UIViewController {
                 }
             case .bikeshareStation:
                 self.imageView.image = UIImage(named: "citibike")
-                self.titleLabel.text = "Citi Bike Station"
+                self.titleLabel.text = ""
                 self.detailLabel.text = selectedMapFeature.feature.attribute(forKey: "name") as? String
             case .railStation:
                 self.imageView.image = UIImage(named: "mta")
@@ -112,6 +112,7 @@ class LegendDetailViewController: UIViewController {
         self.detailLabel.numberOfLines = 0
         self.detailLabel.lineBreakMode = .byClipping
         self.detailLabel.adjustsFontSizeToFitWidth = true
+        self.detailLabel.sizeToFit()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -120,10 +121,7 @@ class LegendDetailViewController: UIViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-    }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
+        
         self.legendContainerDelegate?.animateContainerForContent(contentHeight: self.legendContentHeight())
     }
     

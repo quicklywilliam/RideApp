@@ -28,6 +28,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
     var legendDelegate: MapLegendDelegate?
+    let tapCoordinateSpan: MGLCoordinateSpan = MGLCoordinateSpan(latitudeDelta: 0.0005, longitudeDelta: 0.0005)
     
     //let test: UIViewController = UIViewController()
     
@@ -53,7 +54,6 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         self.legendContainerViewController = storyboard.instantiateViewController(withIdentifier: "legendContainerViewController") as! LegendContainerViewController
         self.addChildViewController(self.legendContainerViewController)
         self.view.addSubview(self.legendContainerViewController.view)
-        self.legendContainerViewController.view.frame = self.view.frame
         self.legendContainerViewController.didMove(toParentViewController: self)
         self.legendDelegate = self.legendContainerViewController
         self.legendContainerViewController.mapDelegate = self
@@ -77,11 +77,13 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         
         // Get the CGPoint where the user tapped.
         let tapSpot = sender.location(in: mapView)
-        let tapRadius: CGFloat = 10.0
-        let xOrigin = tapSpot.x >= tapRadius ? tapSpot.x - tapRadius : 0
-        let yOrigin = tapSpot.y >= tapRadius ? tapSpot.y - tapRadius : 0
-        let tapRect = CGRect(x: xOrigin, y: yOrigin, width: tapRadius * 2.0, height: tapRadius * 2.0)
+        let tapCoordinate: CLLocationCoordinate2D = self.mapView.convert(tapSpot, toCoordinateFrom: self.mapView)
+        let swCoordinate = CLLocationCoordinate2D(latitude: tapCoordinate.latitude - self.tapCoordinateSpan.latitudeDelta, longitude: tapCoordinate.longitude - self.tapCoordinateSpan.longitudeDelta)
+        let neCoordinate = CLLocationCoordinate2D(latitude: tapCoordinate.latitude + self.tapCoordinateSpan.latitudeDelta, longitude: tapCoordinate.longitude + self.tapCoordinateSpan.longitudeDelta)
+        let coordinateBounds = MGLCoordinateBounds(sw: swCoordinate, ne: neCoordinate)
         
+        let tapRect = self.mapView.convert(coordinateBounds, toRectTo: self.mapView)
+       
         self.clearAllMapAnnotations()
         
         let citibikeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Citibike Stations"]))
@@ -108,7 +110,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.citibikeLayer.rawValue) as? MGLSymbolStyleLayer
             let predicate = NSPredicate(format: "station_id IN %@", bikeIDs)
             
-            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue))
+            let deselectedImage = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.citibikeDot.rawValue)
+            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarkerSelected.rawValue), falseExpression: deselectedImage)
         }
         
         var railIds = Array<String>()
@@ -125,7 +128,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.subwayLayer.rawValue) as? MGLSymbolStyleLayer
             let predicate = NSPredicate(format: "objectid IN %@", railIds)
             
-            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue))
+            let deselectedImage = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.subwayDot.rawValue)
+            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarkerSelected.rawValue), falseExpression: deselectedImage)
         }
         
         var bikeShopIds = Array<Int>()
@@ -142,20 +146,14 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.bikeShopLayer.rawValue) as? MGLSymbolStyleLayer
             let predicate = NSPredicate(format: "PID IN %@", bikeShopIds)
             
-            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarkerSelcted.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue))
+            let deselectedImage = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopDot.rawValue)
+            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarkerSelcted.rawValue), falseExpression: deselectedImage)
         }
         
-        // let's just display the first callout since many of them can be close together and have the same text
         if let calloutFeature = calloutFeatures.first {
+            // Add the callout as a selected feature, but do not change its appearance on the map
             let newFeature = MapLegendFeature(feature: calloutFeature, featureType: .callout)
             self.selectedMapFeatures.append(newFeature)
-            // Hide the pin in the layer
-            if let id = calloutFeature.attribute(forKey: "callout_id") as? Int {
-                let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.calloutLayer.rawValue) as? MGLSymbolStyleLayer
-                let predicate = NSPredicate(format: "callout_id == %d", id)
-                
-                selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.calloutMarkerSelected.rawValue), falseExpression: NSExpression(forConstantValue: NYCMarkerImageNames.calloutMarker.rawValue))
-            }
         }
         
         if let accessPointFeature = accessPointFeatures.first {
@@ -283,13 +281,15 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     }
     
     func deselectAllRoutes() {
-        for layer in (self.mapView.style?.layers)! {
-            if let lineLayer = layer as? MGLLineStyleLayer {
-                if lineLayer.identifier.contains("Bike Route") {
-                    lineLayer.lineWidth = self.bikeLaneLineWidthExpression
-                }
-                else if lineLayer.identifier == "Route Outline" || lineLayer.identifier == "Potential Route Outline" {
-                    lineLayer.lineOpacity = NSExpression(forConstantValue: 0.0)
+        if let layers = self.mapView.style?.layers {
+            for layer in layers {
+                if let lineLayer = layer as? MGLLineStyleLayer {
+                    if lineLayer.identifier.contains("Bike Route") {
+                        lineLayer.lineWidth = self.bikeLaneLineWidthExpression
+                    }
+                    else if lineLayer.identifier == "Route Outline" || lineLayer.identifier == "Potential Route Outline" {
+                        lineLayer.lineOpacity = NSExpression(forConstantValue: 0.0)
+                    }
                 }
             }
         }
@@ -300,13 +300,13 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             if let layer = mapView.style?.layer(withIdentifier: layerName.rawValue) as? MGLSymbolStyleLayer {
                 switch layerName {
                 case NYCMapLayers.bikeShopLayer:
-                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue)
+                    layer.iconImageName = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopDot.rawValue)
                 case NYCMapLayers.subwayLayer:
-                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue)
+                    layer.iconImageName = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.subwayDot.rawValue)
                 case NYCMapLayers.citibikeLayer:
-                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue)
-                case NYCMapLayers.calloutLayer:
-                    layer.iconImageName = NSExpression(forConstantValue: NYCMarkerImageNames.calloutMarker.rawValue)
+                    layer.iconImageName = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.citibikeDot.rawValue)
+                default:
+                    break
                 }
             }
         }
@@ -337,6 +337,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     //
     // MARK: MGLMapViewDelegate methods
     //
+    
+    func mapView(_ mapView: MGLMapView, regionDidChangeWith reason: MGLCameraChangeReason, animated: Bool) {
+        self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
+        self.deselectMarkerFeatures()
+    }
     
     
     func mapView(_ mapView: MGLMapView, viewFor annotation: MGLAnnotation) -> MGLAnnotationView? {

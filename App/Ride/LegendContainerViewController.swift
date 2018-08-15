@@ -9,6 +9,7 @@
 import Foundation
 
 protocol LegendContainerDelegate: class {
+    func maxContentHeight() -> CGFloat
     func animateContainerForContent(contentHeight: CGFloat)
 }
 
@@ -74,14 +75,14 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         self.view.addGestureRecognizer(panGesture)
         
         self.view.layer.cornerRadius = 10.0
-    }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
         
         self.currentContentHeight = 0.0
         let maxY = self.view.frame.size.height - self.grabberBarView.frame.size.height
         self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
     }
     
     @objc func handlePanGesture(_ recognizer: UIPanGestureRecognizer) {
@@ -179,6 +180,9 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     // MARK: Legend Container Delegate
     //
     
+    func maxContentHeight() -> CGFloat {
+        return self.view.frame.size.height - self.grabberBarView.frame.size.height - self.tabBarController!.tabBar.frame.size.height
+    }
     
     func animateContainerForContent(contentHeight: CGFloat) {
         self.currentContentHeight = contentHeight

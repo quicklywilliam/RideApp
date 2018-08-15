@@ -34,6 +34,7 @@ struct NYCConstants {
     static let LegendRoutes: Array<NYCLegendRouteLabels> = [.protected, .conventional, .shared, .signedRoute, .potentialPath, .potentialRoute]
     static let DotBikingLink = "http://www.nyc.gov/html/dot/html/bicyclists/bicyclists.shtml"
     static let BikeSafetyLink = "http://www.nyc.gov/bikesmart"
+    static let MarkerZoomLevelCutoff = 13.0
 }
 
 enum NYCLegendRouteLabels: String {
@@ -54,11 +55,12 @@ enum NYCMapLayers: String {
 
 enum NYCMarkerImageNames: String {
     case bikeShopMarker = "marker_gear"
+    case bikeShopDot = "bikeshop_dot"
     case bikeShopMarkerSelcted = "marker_gear--selected"
     case subwayMarker = "marker_train"
+    case subwayDot = "subway_dot"
     case subwayMarkerSelected = "marker_train--selected"
     case citibikeMarker = "marker_bike"
     case citibikeMarkerSelected = "marker_bike--selected"
-    case calloutMarker = "information-11"
-    case calloutMarkerSelected = "information-15"
+    case citibikeDot = "citibike_dot"
 }

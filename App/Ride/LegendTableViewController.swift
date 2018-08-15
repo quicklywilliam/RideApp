@@ -150,16 +150,19 @@ class LegendTableViewController: UITableViewController {
             cell?.detailTextLabel?.text = rowFeature.feature.attribute(forKey: "name") as? String
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "citibike")
+            cell?.selectionStyle = .none
         case .railStation:
             cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "name") as? String
             cell?.detailTextLabel?.text = "Lines: \(rowFeature.feature.attribute(forKey: "line") as? String ?? "")"
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "mta")
+            cell?.selectionStyle = .none
         case .accessPoint:
             cell?.textLabel?.text = "Greenway Access Point"
             cell?.detailTextLabel?.text = ""
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage.circle(diameter: 20.0, color: NYCColorPalette.shared.accessPoint)
+            cell?.selectionStyle = .none
         case .bikeShop:
             cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "Business_N") as? String
             if let streetNumber = rowFeature.feature.attribute(forKey: "Building_N") as? String, let streetName = rowFeature.feature.attribute(forKey: "St_Name") as? String {
@@ -167,8 +170,11 @@ class LegendTableViewController: UITableViewController {
             }
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "bike_service")
+            cell?.selectionStyle = .none
         case .callout:
             cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "callout_comments") as? String
+            cell?.textLabel?.lineBreakMode = .byTruncatingTail
+            cell?.textLabel?.numberOfLines = 1
             cell?.detailTextLabel?.text = ""
             cell?.accessoryType = .disclosureIndicator
             cell?.imageView?.image = UIImage(named: "info")
@@ -182,8 +188,12 @@ class LegendTableViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let legendDetailViewController = self.legendDetailViewController {
             let mapFeature = self.tableRowData[indexPath.row].associatedMapFeature
-            legendDetailViewController.selectedMapFeature = mapFeature
-            self.navigationController?.pushViewController(legendDetailViewController, animated: true)
+            if mapFeature.featureType == .callout || (mapFeature.featureType == .route && mapFeature.feature.attribute(forKey: "comments") != nil) {
+                legendDetailViewController.selectedMapFeature = mapFeature
+                if !(self.navigationController?.topViewController is LegendDetailViewController) {
+                    self.navigationController?.pushViewController(legendDetailViewController, animated: true)
+                }
+            }
         }
     }
     
@@ -205,6 +215,7 @@ class LegendTableViewController: UITableViewController {
     //
     
     func legendContentHeight() -> CGFloat {
-        return CGFloat(49 * self.selectedMapFeatures.count)
+        let rowHeights = CGFloat(49 * self.selectedMapFeatures.count)
+        return min(rowHeights, self.legendContainerDelegate?.maxContentHeight() ?? 0.0)
     }
 }
