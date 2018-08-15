@@ -146,8 +146,8 @@ class LegendTableViewController: UITableViewController {
             cell?.selectionStyle = .none
             cell?.imageView?.image = LegendDetailViewController.laneImageWithColor(laneColor: laneColor)
         case .bikeshareStation:
-            cell?.textLabel?.text = rowFeature.feature.attribute(forKey: "name") as? String
-            cell?.detailTextLabel?.text = nil
+            cell?.textLabel?.text = "Citi Bike Station"
+            cell?.detailTextLabel?.text = rowFeature.feature.attribute(forKey: "name") as? String
             cell?.accessoryType = .none
             cell?.imageView?.image = UIImage(named: "citibike")
         case .railStation:

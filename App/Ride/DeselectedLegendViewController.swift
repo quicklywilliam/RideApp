@@ -55,7 +55,7 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // link to the biking laws
         if indexPath.section == 1 && indexPath.row == 0 {
-            UIApplication.shared.openURL(URL(string: NYCConstants.bikeSafetyLink)!)
+            UIApplication.shared.openURL(URL(string: NYCConstants.BikeSafetyLink)!)
         }
     }
     
@@ -111,7 +111,7 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     func tableView(_ tableView: UITableView, accessoryButtonTappedForRowWith indexPath: IndexPath) {
         // link to the DOT website
         if indexPath.section == 1 && indexPath.row == 1 {
-            UIApplication.shared.openURL(URL(string: NYCConstants.dotBikingLink)!)
+            UIApplication.shared.openURL(URL(string: NYCConstants.DotBikingLink)!)
         }
     }
     

@@ -32,8 +32,8 @@ struct NYCConstants {
     static let SignedRouteFacilities = ["Signed Route", "Bike-Friendly Parking"]
     static let MarkerLayers: Array<NYCMapLayers> = [.bikeShopLayer, .citibikeLayer, .subwayLayer, .calloutLayer]
     static let LegendRoutes: Array<NYCLegendRouteLabels> = [.protected, .conventional, .shared, .signedRoute, .potentialPath, .potentialRoute]
-    static let dotBikingLink = "http://www.nyc.gov/html/dot/html/bicyclists/bicyclists.shtml"
-    static let bikeSafetyLink = "http://www.nyc.gov/bikesmart"
+    static let DotBikingLink = "http://www.nyc.gov/html/dot/html/bicyclists/bicyclists.shtml"
+    static let BikeSafetyLink = "http://www.nyc.gov/bikesmart"
 }
 
 enum NYCLegendRouteLabels: String {

@@ -84,7 +84,6 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         
         self.clearAllMapAnnotations()
         
-        // Access the features at that point within the citibike layer.
         let citibikeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Citibike Stations"]))
         let subwayStationFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Subway Stations"]))
         let bikeShopFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Bike Shops"]))
