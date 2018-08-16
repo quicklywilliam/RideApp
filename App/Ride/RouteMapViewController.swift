@@ -37,6 +37,7 @@ class RouteMapViewController: MapViewController {
             self.mapView.styleURL = styleURL
         }
         self.mapView.delegate = self
+        self.mapView.isHidden = true
     }
     
     
