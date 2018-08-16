@@ -107,11 +107,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             }
         }
         if citibikeFeatures.count > 0 {
-            let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.citibikeLayer.rawValue) as? MGLSymbolStyleLayer
+            let selectedLayerName = NYCMapLayers.citibikeLayer.rawValue + " - Selected"
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: selectedLayerName) as? MGLSymbolStyleLayer
             let predicate = NSPredicate(format: "station_id IN %@", bikeIDs)
             
-            let deselectedImage = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.citibikeDot.rawValue)
-            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarkerSelected.rawValue), falseExpression: deselectedImage)
+            selectedPinLayer?.iconOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
         }
         
         var railIds = Array<String>()
@@ -125,11 +125,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         }
         
         if subwayStationFeatures.count > 0 {
-            let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.subwayLayer.rawValue) as? MGLSymbolStyleLayer
+            let selectedLayerName = NYCMapLayers.subwayLayer.rawValue + " - Selected"
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: selectedLayerName) as? MGLSymbolStyleLayer
             let predicate = NSPredicate(format: "objectid IN %@", railIds)
             
-            let deselectedImage = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.subwayDot.rawValue)
-            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarkerSelected.rawValue), falseExpression: deselectedImage)
+            selectedPinLayer?.iconOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
         }
         
         var bikeShopIds = Array<Int>()
@@ -143,11 +143,12 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         }
         
         if bikeShopFeatures.count > 0 {
-            let selectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.bikeShopLayer.rawValue) as? MGLSymbolStyleLayer
+            let selectedLayerName = NYCMapLayers.bikeShopLayer.rawValue + " - Selected"
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: selectedLayerName) as? MGLSymbolStyleLayer
             let predicate = NSPredicate(format: "PID IN %@", bikeShopIds)
             
-            let deselectedImage = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopDot.rawValue)
-            selectedPinLayer?.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarkerSelcted.rawValue), falseExpression: deselectedImage)
+            selectedPinLayer?.iconOpacity = NSExpression(forConditional
+                : predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
         }
         
         if let calloutFeature = calloutFeatures.first {
@@ -297,17 +298,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     
     func deselectMarkerFeatures() {
         for layerName in NYCConstants.MarkerLayers {
-            if let layer = mapView.style?.layer(withIdentifier: layerName.rawValue) as? MGLSymbolStyleLayer {
-                switch layerName {
-                case NYCMapLayers.bikeShopLayer:
-                    layer.iconImageName = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.bikeShopDot.rawValue)
-                case NYCMapLayers.subwayLayer:
-                    layer.iconImageName = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.subwayMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.subwayDot.rawValue)
-                case NYCMapLayers.citibikeLayer:
-                    layer.iconImageName = mapView.zoomLevel >= NYCConstants.MarkerZoomLevelCutoff ? NSExpression(forConstantValue: NYCMarkerImageNames.citibikeMarker.rawValue) : NSExpression(forConstantValue: NYCMarkerImageNames.citibikeDot.rawValue)
-                default:
-                    break
-                }
+            if let layer = mapView.style?.layer(withIdentifier: layerName.rawValue + " - Selected") as? MGLSymbolStyleLayer {
+                layer.iconOpacity = NSExpression(forConstantValue: 0.0)
             }
         }
     }
@@ -337,12 +329,6 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     //
     // MARK: MGLMapViewDelegate methods
     //
-    
-    func mapView(_ mapView: MGLMapView, regionDidChangeWith reason: MGLCameraChangeReason, animated: Bool) {
-        self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
-        self.deselectMarkerFeatures()
-    }
-    
     
     func mapView(_ mapView: MGLMapView, viewFor annotation: MGLAnnotation) -> MGLAnnotationView? {
         guard annotation is MGLPointAnnotation else {
