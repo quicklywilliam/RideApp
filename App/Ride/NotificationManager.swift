@@ -56,7 +56,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
                 switch settings.authorizationStatus {
                 case .notDetermined:
                     NotificationManager.lastAuthorizationStatus = .notDetermined
-                case .authorized:
+                case .authorized, .provisional:
                     if settings.alertSetting == .enabled {
                         NotificationManager.lastAuthorizationStatus = .authorized
                     } else {

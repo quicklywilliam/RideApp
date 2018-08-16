@@ -111,7 +111,7 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
                 }
                 
                 var nodeCount = 0
-                let shuffledEmojis = emojisSprites.shuffle()
+                let shuffledEmojis : [SKSpriteNode] = emojisSprites.shuffle()
                 for emojiSprite in shuffledEmojis  {
                     DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(Double(nodeCount)*0.85 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC)) { [weak self] in
                         guard let strongSelf = self, let strongScene = strongSelf.scene else {
