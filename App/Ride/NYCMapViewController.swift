@@ -263,7 +263,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         else if classification == "I,II" || classification == "II,I"  {
             layerNames = ["Bike Route - Class I II Conventional", "Bike Route - Class I II Protected"]
         }
-        else if classification == "II,III" || classification == "II,III"  {
+        else if classification == "II,III" || classification == "III, II"  {
             layerNames = ["Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         }
         else if classification == "I,III" || classification == "III,I"  {
