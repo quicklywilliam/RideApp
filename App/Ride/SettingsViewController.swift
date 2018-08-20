@@ -22,7 +22,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     
     var shouldShowDebugRows = false
     var shouldShowServiceAreaOption: Bool {
-        return Profile.profile().featureFlags.contains("admin_tools") || Profile.profile().featureFlags.contains("nyc_map")
+        return Profile.profile().featureFlags.contains(FeatureFlagConstants.AdminTools) || Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap)
     }
     
     override func viewDidLoad() {
@@ -283,7 +283,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         
         let composer = MFMailComposeViewController()
         composer.setSubject("Ride Report Bug Report " + supportId)
-        if Profile.profile().featureFlags.contains("nyc_map") {
+        if Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) {
             composer.setToRecipients(["nyc-beta@ride.report"])
         }
         else {

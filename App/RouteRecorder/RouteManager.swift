@@ -253,6 +253,10 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     
     // MARK: Location Processing
     
+    private func checkForGreenLightTriggers(_ locations:[CLLocation], forRoute route: Route) {
+        
+    }
+    
     private func processGPSLocations(_ locations:[CLLocation], forRoute route: Route) {
         guard let firstLocation = locations.first else {
             return
@@ -360,6 +364,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     private func processLocations(_ locations:[CLLocation]) {
         if let route = self.currentRoute, self.isLocationManagerUsingGPS {
             processGPSLocations(locations, forRoute: route)
+            checkForGreenLightTriggers(locations, route: route)
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
             // sometimes turning off GPS will continue to delvier a few locations. thus, keep track of dateOfStoppingLocationManagerGPS to avoid
             // considering these updates as significiation location changes.

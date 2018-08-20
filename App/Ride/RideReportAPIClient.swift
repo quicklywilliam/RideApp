@@ -13,11 +13,12 @@ import CocoaLumberjack
 import Crashlytics
 import Alamofire
 import WebLinking
+import SwiftyJSON
 
 class RideReportAPIClient: APIClientDelegate {
     public static private(set) var shared : RideReportAPIClient!
     fileprivate var tripRequests : [Trip: AuthenticatedAPIRequest] = [:]
-    
+    fileprivate let tripAPIURL = "https://ride.report/admin/ride/triggerzone/"
     
     public class func startup(_ useDefaultConfiguration: Bool = false) {
         if (RideReportAPIClient.shared == nil) {
@@ -423,6 +424,20 @@ class RideReportAPIClient: APIClientDelegate {
         return profileDictionary
     }
     
+    func updateLightTriggerZones(zones: [JSON]) {
+        var triggerZones = Array<Dictionary<String, Any>>()
+        for zone in zones {
+            var triggerZone = Dictionary<String, Any>()
+            if let uuid = zone["uuid"].string, let center = zone["center"].array?.map({$0.float}) as? [Float], let radius = zone["radius_meters"].float {
+                triggerZone["uuid"] = uuid
+                triggerZone["center"] = center
+                triggerZone["radius_meters"] = radius
+                
+                triggerZones.append(triggerZone)
+            }
+        }
+        UserDefaults.standard.setValue(triggerZones, forKey: UserDefaultsConstants.GreenLightTriggerZones)
+    }
     
     @discardableResult func updateAccountStatus()-> AuthenticatedAPIRequest {
         guard self.hasRegisteredForRemoteNotifications else {
@@ -462,6 +477,10 @@ class RideReportAPIClient: APIClientDelegate {
                 
                 if let featureFlags = json["feature_flags"].array?.map({$0.string}) as? [String] {
                     Profile.profile().featureFlags = featureFlags
+                    
+                    if Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights), let triggerZones = json["trigger_zones"].array {
+                        self.updateLightTriggerZones(zones: triggerZones)
+                    }
                 } else {
                     Profile.profile().featureFlags = []
                 }
