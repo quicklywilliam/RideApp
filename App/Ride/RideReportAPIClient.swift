@@ -14,6 +14,7 @@ import Crashlytics
 import Alamofire
 import WebLinking
 import SwiftyJSON
+import CoreLocation
 
 class RideReportAPIClient: APIClientDelegate {
     public static private(set) var shared : RideReportAPIClient!
@@ -428,7 +429,8 @@ class RideReportAPIClient: APIClientDelegate {
         var triggerZones = Array<Dictionary<String, Any>>()
         for zone in zones {
             var triggerZone = Dictionary<String, Any>()
-            if let uuid = zone["uuid"].string, let center = zone["center"].array?.map({$0.float}) as? [Float], let radius = zone["radius_meters"].float {
+            if let uuid = zone["uuid"].string, let center = zone["center"].array?.map({$0.double}) as? [Double], let radius = zone["radius_meters"].double {
+
                 triggerZone["uuid"] = uuid
                 triggerZone["center"] = center
                 triggerZone["radius_meters"] = radius

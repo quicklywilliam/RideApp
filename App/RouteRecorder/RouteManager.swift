@@ -49,6 +49,10 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     
     private var pendingRegistrationHandler: (()->Void)? = nil
     
+    private var regions : Array <TriggerZoneCircularRegion>? // The boolean here indicates whether the zone is eligible for light triggering. The light cannot be
+    
+    
+    
     //
     // MARK: - Initializers
     //
@@ -254,7 +258,37 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     // MARK: Location Processing
     
     private func checkForGreenLightTriggers(_ locations:[CLLocation], forRoute route: Route) {
-        
+        if let triggerZones = self.regions {
+            for zone: TriggerZoneCircularRegion in triggerZones {
+                for location in locations {
+                    if zone.contains(location.coordinate), !zone.isWithinRegion {
+                        // The user was not already in the region but now is, so trigger the green light
+                        zone.isWithinRegion = true
+                        APIClient.shared.triggerGreenLight(for: zone, locations: locations)
+                    }
+                    else if !zone.contains(location.coordinate) {
+                        zone.isWithinRegion = false
+                    }
+                }
+            }
+        }
+        else {
+            self.fetchRegions()
+        }
+    }
+    
+    private func fetchRegions() {
+        var newRegions = Array<TriggerZoneCircularRegion>()
+        if let triggerZones = UserDefaults.standard.value(forKey: "GreenLightTriggerZones") as? Array<Dictionary<String, Any>> {
+            for zone in triggerZones {
+                let center = zone["center"] as? Array<Double>
+                let centerCoord = CLLocationCoordinate2D(latitude: center![1], longitude: center![0])
+                let newRegion = TriggerZoneCircularRegion(center: centerCoord, radius: zone["radius_meters"] as! Double, identifier: zone["uuid"] as! String)
+                newRegions.append(newRegion)
+                newRegion.uuid = zone["uuid"] as? String ?? ""
+            }
+        }
+        self.regions = newRegions
     }
     
     private func processGPSLocations(_ locations:[CLLocation], forRoute route: Route) {
@@ -364,7 +398,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     private func processLocations(_ locations:[CLLocation]) {
         if let route = self.currentRoute, self.isLocationManagerUsingGPS {
             processGPSLocations(locations, forRoute: route)
-            checkForGreenLightTriggers(locations, route: route)
+            checkForGreenLightTriggers(locations, forRoute: route)
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
             // sometimes turning off GPS will continue to delvier a few locations. thus, keep track of dateOfStoppingLocationManagerGPS to avoid
             // considering these updates as significiation location changes.

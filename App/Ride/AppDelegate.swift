@@ -80,21 +80,89 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         CoreDataManager.startup()
 
 #if DEBUG
+        
     if ProcessInfo.processInfo.environment["USE_TEST_MODE"] != nil {
+        let gpxLocationManager = LocationManager(type: .gpx)
         RouteRecorder.inject(motionManager: CMMotionManager(),
-                                      locationManager: LocationManager(type: .gpx),
+                                      locationManager: gpxLocationManager,
                                       routeManager: RouteManager(),
                                       randomForestManager: RandomForestManager(),
                                       classificationManager: TestClassificationManager())
         
         RouteRecorder.shared.locationManager.secondLength = 0.4
-        RouteRecorder.shared.locationManager.setLocations(locations: GpxLocationGenerator.generate(distanceInterval: 0.1, count: 5, startingCoordinate: CLLocationCoordinate2DMake(45.5231, -122.6765), startingDate: Date()))
         
-        let predictionTemplate = PredictedActivity(activityType: .automotive, confidence: 0.4, prediction: nil)
-        let predictionTemplate2 = PredictedActivity(activityType: .automotive, confidence: 0.5, prediction: nil)
-        let predictionTemplate3 = PredictedActivity(activityType: .automotive, confidence: 0.6, prediction: nil)
-        let predictionTemplate4 = PredictedActivity(activityType: .automotive, confidence: 1.0, prediction: nil)
-        RouteRecorder.shared.classificationManager.setTestPredictionsTemplates(testPredictions: [predictionTemplate, predictionTemplate2, predictionTemplate3, predictionTemplate4])
+        if let trip = Trip.tripWithUUID("0d130d77-17e4-4b89-9473-854577bbd9b7") {
+            APIClient.shared.getRouteLocations(withUUID: trip.uuid).apiResponse({ (response) in
+                if case .success = response.result {
+                    if let route = trip.route {
+                        var routeLocations = Array<CLLocation>()
+                        for location: Location in route.locations {
+                            let nextLocation = CLLocation(coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude), altitude: location.altitude, horizontalAccuracy: location.horizontalAccuracy, verticalAccuracy: location.verticalAccuracy, course: location.course, speed: location.speed, timestamp: location.date)
+                            routeLocations.append(nextLocation)
+                        }
+                        RouteRecorder.shared.locationManager.secondLength = 0.4
+                        RouteRecorder.shared.locationManager.setLocations(locations: GpxLocationGenerator.generate(locations: routeLocations, fromOffsetDate: Date()))
+//                        RouteRecorder.shared.locationManager.setLocations(locations: GpxLocationGenerator.generate(distanceInterval: 0.1, count: 5, startingCoordinate: CLLocationCoordinate2DMake(45.5231, -122.6765), startingDate: Date()))
+                    }
+                    
+                    let predictionTemplate = PredictedActivity(activityType: .cycling, confidence: 1.0, prediction: nil)
+                    let predictionTemplate2 = PredictedActivity(activityType: .automotive, confidence: 0.5, prediction: nil)
+                    let predictionTemplate3 = PredictedActivity(activityType: .automotive, confidence: 0.6, prediction: nil)
+                    let predictionTemplate4 = PredictedActivity(activityType: .automotive, confidence: 1.0, prediction: nil)
+                    RouteRecorder.shared.classificationManager.setTestPredictionsTemplates(testPredictions: [predictionTemplate])
+                    
+                    
+                    RideReportAPIClient.startup()
+                    TripsManager.startup()
+                    
+                    if #available(iOS 10.0, *) {
+                        WatchManager.startup()
+                    }
+                    
+                    if (UserDefaults.standard.bool(forKey: "healthKitIsSetup")) {
+                        HealthKitManager.startup()
+                    }
+                    
+                    RouteRecorder.shared.randomForestManager.startup()
+                    RouteRecorder.shared.classificationManager.startup(handler: {})
+                    
+                    if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
+                        // For new users, we wait to start permission-needing managers
+                        // This avoids immediately presenting the privacy permission dialogs.
+                        
+                        NotificationManager.startup()
+                        
+                        if launchOptions?[UIApplicationLaunchOptionsKey.location] != nil {
+                            DDLogInfo("Launched in background due to location update")
+                            RouteRecorder.shared.routeManager.startup(true)
+                        } else {
+                            RouteRecorder.shared.routeManager.startup(false)
+                        }
+                        
+                        self.transitionToMainNavController()
+                    } else {
+                        // Otherwise SetupPermissionsViewController starts up the permission-needing managers
+                        self.transitionToSetup()
+                    }
+                    
+                    
+                    
+                    
+                    
+                }
+                else if case .failure = response.result {
+                    print(response)
+                }
+            })
+        }
+        
+        
+       //RouteRecorder.shared.locationManager.setLocations(locations: GpxLocationGenerator.generate(distanceInterval: 0.1, count: 5, startingCoordinate: CLLocationCoordinate2DMake(45.5231, -122.6765), startingDate: Date()))
+        
+        //let predictionTemplate = PredictedActivity(activityType: .automotive, confidence: 0.4, prediction: nil)
+
+        
+        
     }
 #endif
         
@@ -109,38 +177,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                                        classificationManager: SensorClassificationManager())
         }
         
-        RideReportAPIClient.startup()
-        TripsManager.startup()
-        
-        if #available(iOS 10.0, *) {
-            WatchManager.startup()
-        }
-        
-        if (UserDefaults.standard.bool(forKey: "healthKitIsSetup")) {
-            HealthKitManager.startup()
-        }
-        
-        RouteRecorder.shared.randomForestManager.startup()
-        RouteRecorder.shared.classificationManager.startup(handler: {})
-        
-        if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
-            // For new users, we wait to start permission-needing managers
-            // This avoids immediately presenting the privacy permission dialogs.
-            
-            NotificationManager.startup()
-            
-            if launchOptions?[UIApplicationLaunchOptionsKey.location] != nil {
-                DDLogInfo("Launched in background due to location update")
-                RouteRecorder.shared.routeManager.startup(true)
-            } else {
-                RouteRecorder.shared.routeManager.startup(false)
-            }
-            
-            self.transitionToMainNavController()
-        } else {
-            // Otherwise SetupPermissionsViewController starts up the permission-needing managers
-            self.transitionToSetup()
-        }
         
         MGLAccountManager.accessToken = "pk.eyJ1IjoicXVpY2tseXdpbGxpYW0iLCJhIjoibmZ3UkZpayJ9.8gNggPy6H5dpzf4Sph4-sA"
         
