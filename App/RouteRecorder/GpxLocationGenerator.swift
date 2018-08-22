@@ -38,12 +38,10 @@ public class GpxLocationGenerator {
         
         let timeOffset = startingDate.timeIntervalSince(startLoc.timestamp) + 1 // one second offset for the initial location
         var endDate: Date!
-        var date = startingDate
         
         for location in locations {
-            endDate = location.timestamp.addingTimeInterval(timeOffset+1.0)
-            locs.append(CLLocation(coordinate: location.coordinate, altitude: location.altitude, horizontalAccuracy: location.horizontalAccuracy, verticalAccuracy: location.verticalAccuracy, course: location.course, speed: location.speed, timestamp: date))
-            date = date.secondsFrom(1)
+            endDate = location.timestamp.addingTimeInterval(timeOffset)
+            locs.append(CLLocation(coordinate: location.coordinate, altitude: location.altitude, horizontalAccuracy: location.horizontalAccuracy, verticalAccuracy: location.verticalAccuracy, course: location.course, speed: location.speed, timestamp: endDate))
         }
         
         return locs
