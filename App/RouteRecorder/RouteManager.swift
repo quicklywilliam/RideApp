@@ -160,6 +160,21 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         }
     }
     
+    public func manuallyStartBikeTrip() {
+        if let route = self.currentRoute, !route.isClosed {
+            route.close()
+        }
+        
+        DDLogStateChange("Opening new route")
+        
+        self.currentRoute = Route()
+        self.currentRoute!.open()
+        self.currentRoute!.activityType = .cycling
+        self.currentRoute!.requiresManualStopping = true
+        
+        self.startLocationTrackingUsingGPS()
+    }
+    
     private func startLocationTrackingUsingGPS() {
         guard !self.isLocationManagerUsingGPS else {
             return
@@ -374,7 +389,11 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         _ = route.saveLocationsAndUpdateLength()
         self.beginDeferringUpdatesIfAppropriate()
         
-        if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
+        considerStoppingRoute: if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
+            guard !route.requiresManualStopping else {
+                break considerStoppingRoute
+            }
+            
             if (gotGPSSpeed == true && abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp)) > self.timeIntervalForConsideringStoppedRoute){
                 if (self.numberOfNonMovingContiguousGPSLocations >= self.minimumNumberOfNonMovingContiguousGPSLocations) {
                     if let startDate = self.startTimeOfPossibleWalkingSession, mostRecentGPSLocation.timestamp.timeIntervalSince(startDate) >= self.minimumTimeIntervalBeforeDeclaringWalkingSession {

@@ -18,11 +18,10 @@ import UserNotifications
 import CocoaLumberjack
 
 public class  Trip: NSManagedObject {
-    private var currentStateNotification : UILocalNotification? = nil
-    
     var isBeingSavedToHealthKit: Bool = false
     var workoutObject: HKWorkout? = nil
     var wasStoppedManually : Bool = false
+    
     
     public var route: Route? {
         get {
@@ -49,9 +48,21 @@ public class  Trip: NSManagedObject {
         }
     }
     
-    var notificationIdentifier : String {
+    private var tripStateNotification : UILocalNotification? = nil
+
+    var tripStateNotificationIdentifier : String {
         get {
             return self.uuid.lowercased()
+        }
+    }
+    
+    static var longTripThreshold: Float = 19312.1 // 12 miles
+    var hasCrossedLongTripThreshold : Bool = false
+    private var longTripModeNotification : UILocalNotification? = nil
+    
+    var longTripModeNotificationIdentifier : String {
+        get {
+            return self.uuid.lowercased() + "_LONG_TRIP_MODE"
         }
     }
     
@@ -604,22 +615,67 @@ public class  Trip: NSManagedObject {
         }
     }
     
-    func cancelTripStateNotificationOnLegacyDevices() {
+    func clearLongTripModeNotification() {
         if #available(iOS 10.0, *) {
-            // return
+            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [self.longTripModeNotificationIdentifier])
         } else {
-            if (self.currentStateNotification != nil) {
-                UIApplication.shared.cancelLocalNotification(self.currentStateNotification!)
-                self.currentStateNotification = nil
+            if (self.longTripModeNotification != nil) {
+                UIApplication.shared.cancelLocalNotification(self.longTripModeNotification!)
+                self.longTripModeNotification = nil
             }
+        }
+    }
+    
+    func showEnableLongTripModeNotification() {
+        guard self.activityType == .cycling else {
+            // don't show a notification for anything but bike trips
+            
+            // it's possible an in progress notification was delivered if we originally thought the trip was cycling but then changed our minds,
+            // so we need to call clearTripInProgressNotification
+            self.clearLongTripModeNotification()
+            return
+        }
+        
+        let message = "Taking an epic ride? Epic Ride Mode turns off Ride Report's automatic stop feature so your ride won't get broken up."
+        let userInfo: [String: Any] = ["uuid" : self.uuid]
+        
+        if #available(iOS 10.0, *) {
+            let content = UNMutableNotificationContent()
+            content.categoryIdentifier = "ENABLE_LONG_RIDE_MODE_CATEGORY"
+            content.sound = nil
+            content.body = message
+            content.userInfo = userInfo
+            
+            let request = UNNotificationRequest(identifier: self.longTripModeNotificationIdentifier,
+                                                content: content,
+                                                trigger: nil)
+            
+            UNUserNotificationCenter.current().add(request)
+        } else {
+            // pre iOS 10 we cannot update notifications so we must cancel and reschedule them
+            self.clearLongTripModeNotification()
+            
+            self.longTripModeNotification = UILocalNotification()
+            self.longTripModeNotification?.alertBody = message
+            self.longTripModeNotification?.soundName = nil
+            self.longTripModeNotification?.alertAction = "view"
+            self.longTripModeNotification?.category = "ENABLE_LONG_RIDE_MODE_CATEGORY"
+            self.longTripModeNotification?.userInfo = userInfo
+            
+            // 1 second delay to avoid it being cleared at the end of the run loop by cancelTripStateNotification
+            self.longTripModeNotification?.fireDate = Date().secondsFrom(1)
+            UIApplication.shared.scheduleLocalNotification(self.longTripModeNotification!)
         }
     }
     
     func clearTripInProgressNotification() {
         if #available(iOS 10.0, *) {
-            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [self.notificationIdentifier])
+            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [self.tripStateNotificationIdentifier])
         } else {
-            cancelTripStateNotificationOnLegacyDevices()
+            if (self.tripStateNotification != nil) {
+                UIApplication.shared.cancelLocalNotification(self.tripStateNotification!)
+                self.tripStateNotification = nil
+            }
         }
     }
     
@@ -634,7 +690,10 @@ public class  Trip: NSManagedObject {
         }
         
         var message = ""
-        if self.length.miles > 1 {
+        
+        if let route = self.route, route.requiresManualStopping {
+            message = String(format: "🌄%@ %@ Epic Ride in progress! Open to end your ride.", self.activityType.emoji, self.length.distanceString(suppressFractionalUnits: true, alwaysUseSingular: true))
+        } else if self.length.miles > 1 {
             message = String(format: "%@ %@ ride in progress.", self.activityType.emoji, self.length.distanceString(suppressFractionalUnits: true, alwaysUseSingular: true))
         } else {
             message = String(format: "%@ ride in progress.", self.activityType.emoji)
@@ -656,7 +715,7 @@ public class  Trip: NSManagedObject {
             content.body = message
             content.userInfo = userInfo
             
-            let request = UNNotificationRequest(identifier: self.notificationIdentifier,
+            let request = UNNotificationRequest(identifier: self.tripStateNotificationIdentifier,
                                                 content: content,
                                                 trigger: nil)
             
@@ -670,18 +729,18 @@ public class  Trip: NSManagedObject {
             }
         } else {
             // pre iOS 10 we cannot update notifications so we must cancel and reschedule them
-            self.cancelTripStateNotificationOnLegacyDevices()
+            self.clearTripInProgressNotification()
             
-            self.currentStateNotification = UILocalNotification()
-            self.currentStateNotification?.alertBody = message
-            self.currentStateNotification?.soundName = nil
-            self.currentStateNotification?.alertAction = "view"
-            self.currentStateNotification?.category = "RIDE_STARTED_CATEGORY"
-            self.currentStateNotification?.userInfo = userInfo
+            self.tripStateNotification = UILocalNotification()
+            self.tripStateNotification?.alertBody = message
+            self.tripStateNotification?.soundName = nil
+            self.tripStateNotification?.alertAction = "view"
+            self.tripStateNotification?.category = "RIDE_STARTED_CATEGORY"
+            self.tripStateNotification?.userInfo = userInfo
             
             // 1 second delay to avoid it being cleared at the end of the run loop by cancelTripStateNotification
-            self.currentStateNotification?.fireDate = Date().secondsFrom(1)
-            UIApplication.shared.scheduleLocalNotification(self.currentStateNotification!)
+            self.tripStateNotification?.fireDate = Date().secondsFrom(1)
+            UIApplication.shared.scheduleLocalNotification(self.tripStateNotification!)
         }
     }
     
@@ -727,7 +786,7 @@ public class  Trip: NSManagedObject {
             content.userInfo = userInfo
             
             let trigger: UNTimeIntervalNotificationTrigger? = (secondsFromNow <= 0) ? nil : UNTimeIntervalNotificationTrigger(timeInterval: secondsFromNow, repeats: false)
-            let request = UNNotificationRequest(identifier: self.notificationIdentifier,
+            let request = UNNotificationRequest(identifier: self.tripStateNotificationIdentifier,
                                                 content: content,
                                                 trigger: trigger)
             
@@ -741,22 +800,22 @@ public class  Trip: NSManagedObject {
             }
         } else {
             // pre iOS 10 we cannot update notifications so we must cancel and reschedule them
-            self.cancelTripStateNotificationOnLegacyDevices()
+            self.clearTripInProgressNotification()
             
-            self.currentStateNotification = UILocalNotification()
-            self.currentStateNotification?.alertBody = self.notificationString()
-            self.currentStateNotification?.soundName = silent ? nil : "bell.aiff"
-            self.currentStateNotification?.alertAction = "rate"
-            self.currentStateNotification?.category = "RIDE_COMPLETION_CATEGORY"
-            self.currentStateNotification?.userInfo = userInfo
+            self.tripStateNotification = UILocalNotification()
+            self.tripStateNotification?.alertBody = self.notificationString()
+            self.tripStateNotification?.soundName = silent ? nil : "bell.aiff"
+            self.tripStateNotification?.alertAction = "rate"
+            self.tripStateNotification?.category = "RIDE_COMPLETION_CATEGORY"
+            self.tripStateNotification?.userInfo = userInfo
             
             if secondsFromNow > 0 {
-                self.currentStateNotification?.fireDate = Date().secondsFrom(Int(secondsFromNow))
-                UIApplication.shared.scheduleLocalNotification(self.currentStateNotification!)
+                self.tripStateNotification?.fireDate = Date().secondsFrom(Int(secondsFromNow))
+                UIApplication.shared.scheduleLocalNotification(self.tripStateNotification!)
             } else {
                 // 1 second delay to avoid it being cleared at the end of the run loop by cancelTripStateNotification
-                self.currentStateNotification?.fireDate = Date().secondsFrom(1)
-                UIApplication.shared.scheduleLocalNotification(self.currentStateNotification!)
+                self.tripStateNotification?.fireDate = Date().secondsFrom(1)
+                UIApplication.shared.scheduleLocalNotification(self.tripStateNotification!)
             }
         }
     }
