@@ -49,8 +49,10 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     
     private var pendingRegistrationHandler: (()->Void)? = nil
     
-    private var regions : Array <TriggerZoneCircularRegion>? // The boolean here indicates whether the zone is eligible for light triggering. The light cannot be
-    
+    private var regions : [TriggerZoneCircularRegion]?
+    private var mostRecentRouteLocations : [Location] = [] // We don't want to have to sort all the route locations every time we check for a trigger zone,
+    //so we'll just store the most recent ones here
+    private let numLocationsUploadedWithLightTrigger = 5 // We can adjust this if we decide we need more locations to determine the course or speed or gps accuracy of a trigger request
     
     
     //
@@ -257,16 +259,18 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     
     // MARK: Location Processing
     
-    private func checkForGreenLightTriggers(_ locations:[CLLocation], forRoute route: Route) {
+    private func checkForGreenLightTriggers(_ locations: [Location], forRoute route: Route) {
         if let triggerZones = self.regions {
+            self.updateRecentLocations(with: locations)
             for zone: TriggerZoneCircularRegion in triggerZones {
                 for location in locations {
-                    if zone.contains(location.coordinate), !zone.isWithinRegion {
+                    let coordinate = CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude)
+                    if zone.contains(coordinate), !zone.isWithinRegion {
                         // The user was not already in the region but now is, so trigger the green light
                         zone.isWithinRegion = true
-                        APIClient.shared.triggerGreenLight(for: zone, locations: locations)
+                        APIClient.shared.triggerGreenLight(for: zone, locations: self.mostRecentRouteLocations)
                     }
-                    else if !zone.contains(location.coordinate) {
+                    else if !zone.contains(coordinate) {
                         zone.isWithinRegion = false
                     }
                 }
@@ -274,6 +278,17 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         }
         else {
             self.fetchRegions()
+        }
+    }
+    
+    private func updateRecentLocations(with newLocations: [Location]) {
+        self.mostRecentRouteLocations.sort(by: { (lhs, rhs) in lhs.date < rhs.date })
+        
+        for newLocation in newLocations {
+            self.mostRecentRouteLocations.insert(newLocation, at: self.mostRecentRouteLocations.index(where: {$0.date > newLocation.date}) ?? self.mostRecentRouteLocations.endIndex)
+            if self.mostRecentRouteLocations.count > self.numLocationsUploadedWithLightTrigger {
+                self.mostRecentRouteLocations.remove(at: 0)
+            }
         }
     }
     
@@ -398,7 +413,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     private func processLocations(_ locations:[CLLocation]) {
         if let route = self.currentRoute, self.isLocationManagerUsingGPS {
             processGPSLocations(locations, forRoute: route)
-            checkForGreenLightTriggers(locations, forRoute: route)
+            
+            var locs: [Location] = []
+            for location in locations {
+                let loc = Location(recordedLocation: location, isActiveGPS: true)
+                locs.append(loc)
+            }
+            checkForGreenLightTriggers(locs, forRoute: route)
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
             // sometimes turning off GPS will continue to delvier a few locations. thus, keep track of dateOfStoppingLocationManagerGPS to avoid
             // considering these updates as significiation location changes.

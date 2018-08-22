@@ -485,32 +485,31 @@ public class APIClient {
         return self.routeRequests[route]!
     }
     
-    func triggerGreenLight(for zone: TriggerZoneCircularRegion, locations: [CLLocation]) {
+    func triggerGreenLight(for zone: TriggerZoneCircularRegion, locations: [Location]) {
         let greenLightRouteURL = "trigger_zones/" + zone.uuid + "/hit"
-        var currentLocations: [[Double]] = []
-        for location: CLLocation in locations {
-            let nextLocation = [location.coordinate.latitude, location.coordinate.longitude]
-            currentLocations.append(nextLocation)
-        }
         var params: [String : Any] = [:]
-        params["locations"] = currentLocations
-       // params["direction"] = locations[0].course
+        
+        var jsonLocations : [Any?] = []
+        for location in locations {
+            jsonLocations.append((location).jsonDictionary())
+        }
+        params["locations"] = jsonLocations
+        params["request_date"] = Date().JSONString(includingMilliseconds: true)
         
         _ = AuthenticatedAPIRequest(client: self, method: .post, route: greenLightRouteURL, parameters:params , authenticated: true) { (response) in
             switch response.result {
             case .success(_):
-                DDLogWarn("Yep")
+                // For testing, trigger a local notification that the API was hit
+                let notif = UILocalNotification()
+                notif.alertTitle = "🚦 Green Light Triggered!"
+                notif.alertBody = "Trigger zone id: " + zone.uuid
+                notif.category = "DEBUG_CATEGORY"
+                notif.soundName = "bell.aiff"
+                UIApplication.shared.presentLocalNotificationNow(notif)
             case .failure(_):
-                DDLogWarn("Nope!")
+                DDLogWarn("Failed to post green light trigger")
             }
         }
-        
-        // For testing, trigger a local notification that the API was hit
-        let notif = UILocalNotification()
-        notif.alertBody = "🚦 Green Light Triggered!"
-        notif.category = "DEBUG_CATEGORY"
-        notif.soundName = "bell.aiff"
-        UIApplication.shared.presentLocalNotificationNow(notif)
     }
 
     //
