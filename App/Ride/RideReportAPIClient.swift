@@ -14,12 +14,10 @@ import Crashlytics
 import Alamofire
 import WebLinking
 import SwiftyJSON
-import CoreLocation
 
 class RideReportAPIClient: APIClientDelegate {
     public static private(set) var shared : RideReportAPIClient!
     fileprivate var tripRequests : [Trip: AuthenticatedAPIRequest] = [:]
-    fileprivate let tripAPIURL = "https://ride.report/admin/ride/triggerzone/"
     
     public class func startup(_ useDefaultConfiguration: Bool = false) {
         if (RideReportAPIClient.shared == nil) {

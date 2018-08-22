@@ -9,7 +9,7 @@
 import Foundation
 import CoreLocation
 
-class TriggerZoneCircularRegion : CLCircularRegion {
+public class TriggerZoneCircularRegion : CLCircularRegion {
     var isWithinRegion : Bool = false
     var uuid : String = ""
 }

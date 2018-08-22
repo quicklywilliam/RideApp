@@ -296,7 +296,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             
             let resumeAction = UIMutableUserNotificationAction()
             resumeAction.identifier = "RESUME_IDENTIFIER"
-            resumeAction.title = "Resume Ride"
+            resumeAction.title = "Resume"
             resumeAction.activationMode = UIUserNotificationActivationMode.background
             resumeAction.isDestructive = false
             resumeAction.isAuthenticationRequired = false

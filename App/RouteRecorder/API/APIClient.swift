@@ -485,7 +485,7 @@ public class APIClient {
         return self.routeRequests[route]!
     }
     
-    func triggerGreenLight(for zone: TriggerZoneCircularRegion, locations: [Location]) {
+    public func triggerGreenLight(for zone: TriggerZoneCircularRegion, locations: [Location]) {
         let greenLightRouteURL = "trigger_zones/" + zone.uuid + "/hit"
         var params: [String : Any] = [:]
         
