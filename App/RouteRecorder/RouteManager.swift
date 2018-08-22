@@ -160,6 +160,15 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         }
     }
     
+    public func isBikeTripInProgress() -> Bool {
+        if let route = self.currentRoute {
+            return (!route.isClosed && route.activityType == .cycling)
+        }
+        else {
+            return false
+        }
+    }
+    
     public func manuallyStartBikeTrip() {
         if let route = self.currentRoute, !route.isClosed {
             route.close()
@@ -438,7 +447,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 let loc = Location(recordedLocation: location, isActiveGPS: true)
                 locs.append(loc)
             }
-            checkForGreenLightTriggers(locs, forRoute: route)
+            checkForGreenLightTriggers(locs, forRoute: route) // If the user doesn't have the greens light feature flag this won't check anything since there won't be any regions
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
             // sometimes turning off GPS will continue to delvier a few locations. thus, keep track of dateOfStoppingLocationManagerGPS to avoid
             // considering these updates as significiation location changes.

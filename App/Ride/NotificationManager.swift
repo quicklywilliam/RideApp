@@ -183,13 +183,6 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
                 RouteRecorder.shared.routeManager.stopRoute()
             }
             
-            if identifier == "ENABLE_LONG_RIDE_MODE_ACTION" {
-                if let route = trip.route {
-                    route.requiresManualStopping = true
-                    trip.updateTripInProgressNotification()
-                }
-            }
-            
             completionHandler()
         } else if (identifier == "RESUME_IDENTIFIER") {
             RouteRecorder.shared.routeManager.resumeTracking()
@@ -239,9 +232,6 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             let rideStartedAction = UNNotificationAction(identifier: "END_RIDE_IDENTIFIER", title:  "End Ride", options: UNNotificationActionOptions.destructive)
             let rideStartedCategory = UNNotificationCategory(identifier: "RIDE_STARTED_CATEGORY", actions: [rideStartedAction], intentIdentifiers: [], options: UNNotificationCategoryOptions(rawValue: 0))
             
-            let enableLongRideModeAction = UNNotificationAction(identifier: "ENABLE_LONG_RIDE_MODE_ACTION", title:  "Enable Epic Ride Mode", options: UNNotificationActionOptions(rawValue: 0))
-            let enableLongRideModeCategory = UNNotificationCategory(identifier: "ENABLE_LONG_RIDE_MODE_CATEGORY", actions: [enableLongRideModeAction], intentIdentifiers: [], options: UNNotificationCategoryOptions(rawValue: 0))
-            
             #if DEBUG
                 let debugCategory = UNNotificationCategory(identifier: "DEBUG_CATEGORY", actions: [], intentIdentifiers: [], options: UNNotificationCategoryOptions(rawValue: 0))
             #endif
@@ -250,7 +240,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             
             let appPausedCategory = UNNotificationCategory(identifier: "APP_PAUSED_CATEGORY", actions: [resumeAction], intentIdentifiers: [], options: UNNotificationCategoryOptions(rawValue: 0))
             
-            var notificationCategories = Set([rideCompleteCategory, enableLongRideModeCategory, rideStartedCategory, appPausedCategory])
+            var notificationCategories = Set([rideCompleteCategory, rideStartedCategory, appPausedCategory])
             #if DEBUG
                 notificationCategories.insert(debugCategory)
             #endif
@@ -299,17 +289,6 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             rideCompleteCategory.setActions([rideStartedAction], for: UIUserNotificationActionContext.minimal)
             rideCompleteCategory.setActions([rideStartedAction], for: UIUserNotificationActionContext.default)
             
-            let enableLongRideModeAction = UIMutableUserNotificationAction()
-            enableLongRideModeAction.identifier = "ENABLE_LONG_RIDE_MODE_ACTION"
-            enableLongRideModeAction.title = "End Ride"
-            enableLongRideModeAction.activationMode = UIUserNotificationActivationMode.background
-            enableLongRideModeAction.isDestructive = false
-            enableLongRideModeAction.isAuthenticationRequired = false
-            let enableLongRideModeCategory = UIMutableUserNotificationCategory()
-            enableLongRideModeCategory.identifier = "ENABLE_LONG_RIDE_MODE_CATEGORY"
-            enableLongRideModeCategory.setActions([enableLongRideModeAction], for: UIUserNotificationActionContext.minimal)
-            enableLongRideModeCategory.setActions([enableLongRideModeAction], for: UIUserNotificationActionContext.default)
-            
             #if DEBUG
                 let debugCategory = UIMutableUserNotificationCategory()
                 debugCategory.identifier = "DEBUG_CATEGORY"
@@ -317,7 +296,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             
             let resumeAction = UIMutableUserNotificationAction()
             resumeAction.identifier = "RESUME_IDENTIFIER"
-            resumeAction.title = "Enable Epic Ride Mode"
+            resumeAction.title = "Resume Ride"
             resumeAction.activationMode = UIUserNotificationActivationMode.background
             resumeAction.isDestructive = false
             resumeAction.isAuthenticationRequired = false
@@ -327,7 +306,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             appPausedCategory.setActions([resumeAction], for: UIUserNotificationActionContext.minimal)
             appPausedCategory.setActions([resumeAction], for: UIUserNotificationActionContext.default)
             
-            var notificationCategories : Set<UIUserNotificationCategory> = Set([rideCompleteCategory, enableLongRideModeCategory, rideStartedCategory, appPausedCategory])
+            var notificationCategories : Set<UIUserNotificationCategory> = Set([rideCompleteCategory, rideStartedCategory, appPausedCategory])
             #if DEBUG
                 notificationCategories.insert(debugCategory)
             #endif

@@ -56,16 +56,6 @@ public class  Trip: NSManagedObject {
         }
     }
     
-    static var longTripThreshold: Float = 19312.1 // 12 miles
-    var hasCrossedLongTripThreshold : Bool = false
-    private var longTripModeNotification : UILocalNotification? = nil
-    
-    var longTripModeNotificationIdentifier : String {
-        get {
-            return self.uuid.lowercased() + "_LONG_TRIP_MODE"
-        }
-    }
-    
     var startDate : Date {
         get {
             return self.primitiveValue(forKey: "startDate") as! Date
@@ -615,59 +605,6 @@ public class  Trip: NSManagedObject {
         }
     }
     
-    func clearLongTripModeNotification() {
-        if #available(iOS 10.0, *) {
-            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [self.longTripModeNotificationIdentifier])
-        } else {
-            if (self.longTripModeNotification != nil) {
-                UIApplication.shared.cancelLocalNotification(self.longTripModeNotification!)
-                self.longTripModeNotification = nil
-            }
-        }
-    }
-    
-    func showEnableLongTripModeNotification() {
-        guard self.activityType == .cycling else {
-            // don't show a notification for anything but bike trips
-            
-            // it's possible an in progress notification was delivered if we originally thought the trip was cycling but then changed our minds,
-            // so we need to call clearTripInProgressNotification
-            self.clearLongTripModeNotification()
-            return
-        }
-        
-        let message = "Taking an epic ride? Epic Ride Mode turns off Ride Report's automatic stop feature so your ride won't get broken up."
-        let userInfo: [String: Any] = ["uuid" : self.uuid]
-        
-        if #available(iOS 10.0, *) {
-            let content = UNMutableNotificationContent()
-            content.categoryIdentifier = "ENABLE_LONG_RIDE_MODE_CATEGORY"
-            content.sound = nil
-            content.body = message
-            content.userInfo = userInfo
-            
-            let request = UNNotificationRequest(identifier: self.longTripModeNotificationIdentifier,
-                                                content: content,
-                                                trigger: nil)
-            
-            UNUserNotificationCenter.current().add(request)
-        } else {
-            // pre iOS 10 we cannot update notifications so we must cancel and reschedule them
-            self.clearLongTripModeNotification()
-            
-            self.longTripModeNotification = UILocalNotification()
-            self.longTripModeNotification?.alertBody = message
-            self.longTripModeNotification?.soundName = nil
-            self.longTripModeNotification?.alertAction = "view"
-            self.longTripModeNotification?.category = "ENABLE_LONG_RIDE_MODE_CATEGORY"
-            self.longTripModeNotification?.userInfo = userInfo
-            
-            // 1 second delay to avoid it being cleared at the end of the run loop by cancelTripStateNotification
-            self.longTripModeNotification?.fireDate = Date().secondsFrom(1)
-            UIApplication.shared.scheduleLocalNotification(self.longTripModeNotification!)
-        }
-    }
-    
     func clearTripInProgressNotification() {
         if #available(iOS 10.0, *) {
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [self.tripStateNotificationIdentifier])
@@ -692,9 +629,7 @@ public class  Trip: NSManagedObject {
         var message = ""
         
         if let route = self.route, route.requiresManualStopping {
-            message = String(format: "🌄%@ %@ Epic Ride in progress! Open to end your ride.", self.activityType.emoji, self.length.distanceString(suppressFractionalUnits: true, alwaysUseSingular: true))
-        } else if self.length.miles > 1 {
-            message = String(format: "%@ %@ ride in progress.", self.activityType.emoji, self.length.distanceString(suppressFractionalUnits: true, alwaysUseSingular: true))
+            message = String(format: "🌄%@ Ride in progress! Open to end your ride.", self.activityType.emoji)
         } else {
             message = String(format: "%@ ride in progress.", self.activityType.emoji)
         }

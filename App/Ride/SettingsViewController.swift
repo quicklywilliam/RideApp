@@ -19,10 +19,15 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     @IBOutlet weak var debugCrazyPersonTableViewCell: UITableViewCell!
     @IBOutlet weak var debugContinousPredictionTableViewCell: UITableViewCell!
     @IBOutlet weak var changeServiceAreaTableViewCell: UITableViewCell!
+    @IBOutlet weak var manuallyStartRideTableViewCell: UITableViewCell!
     
     var shouldShowDebugRows = false
     var shouldShowServiceAreaOption: Bool {
         return Profile.profile().featureFlags.contains(FeatureFlagConstants.AdminTools) || Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap)
+    }
+    
+    var shouldShowManualStartOption: Bool {
+        return Profile.profile().featureFlags.contains(FeatureFlagConstants.AdminTools) || Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights)
     }
     
     override func viewDidLoad() {
@@ -101,8 +106,18 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         }
     }
     
+    func updateManualStartText() {
+        self.manuallyStartRideTableViewCell.isSelected = false
+         if RouteRecorder.shared.routeManager.isBikeTripInProgress() {
+            self.manuallyStartRideTableViewCell.textLabel?.text = "🛑 Manually Stop Bike Ride"
+        }
+         else {
+            self.manuallyStartRideTableViewCell.textLabel?.text = "🚲 Manually Start Bike Ride"
+        }
+    }
+    
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        if (indexPath.section == 0 && indexPath.row > 1 && indexPath.row < 4 && !shouldShowDebugRows) || (indexPath.section == 0 && indexPath.row == 4 && !shouldShowServiceAreaOption) {
+        if (indexPath.section == 0 && indexPath.row > 1 && indexPath.row < 4 && !shouldShowDebugRows) || (indexPath.section == 0 && indexPath.row == 4 && !shouldShowServiceAreaOption || (indexPath.section == 0 && indexPath.row == 5 && !shouldShowManualStartOption)) {
             return 0
         }
         
@@ -193,7 +208,16 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         }  else if (cell == self.changeServiceAreaTableViewCell) {
             let serviceAreaViewController = ServiceAreaViewController(style: .plain)
             self.navigationController?.pushViewController(serviceAreaViewController, animated: true)
-        }  else if (cell == self.accountTableViewCell) {
+        } else if (cell == self.manuallyStartRideTableViewCell) {
+            if RouteRecorder.shared.routeManager.isBikeTripInProgress() {
+                RouteRecorder.shared.routeManager.stopRoute()
+            }
+            else {
+                RouteRecorder.shared.routeManager.manuallyStartBikeTrip()
+                
+            }
+            self.updateManualStartText()
+        } else if (cell == self.accountTableViewCell) {
             if (RideReportAPIClient.shared.accountVerificationStatus == .unverified) {
                 AppDelegate.appDelegate().transitionToCreatProfile()
             } else if (RideReportAPIClient.shared.accountVerificationStatus == .verified){

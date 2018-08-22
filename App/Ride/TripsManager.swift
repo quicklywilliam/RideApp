@@ -41,14 +41,10 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     
     func didUpdateInProgressRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
-        
-        if (!trip.hasCrossedLongTripThreshold && trip.length > Trip.longTripThreshold) {
-            trip.hasCrossedLongTripThreshold = true
-            trip.showEnableLongTripModeNotification()
-        }
-        
-        if let route = trip.route, route.requiresManualStopping {
-            // currently we only show the in progress notification for Epic Trips
+
+        if trip.activityType == .cycling && Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights) {
+            // currently we only show the in progress notification for users testing the green lights feature
+            // TODO: TURN THIS OFF WHEN WE GO TO PRODUCTION!
             trip.updateTripInProgressNotification()
         }
         
@@ -60,7 +56,6 @@ class TripsManager : NSObject, RouteRecorderDelegate {
             return
         }
         
-        trip.clearLongTripModeNotification()
         trip.clearTripInProgressNotification()
         
         CoreDataManager.shared.currentManagedObjectContext().delete(trip)
@@ -72,7 +67,6 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         trip.isInProgress = false
         CoreDataManager.shared.saveContext()
         
-        trip.clearLongTripModeNotification()
         trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
     }
 

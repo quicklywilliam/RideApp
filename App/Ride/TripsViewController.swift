@@ -921,10 +921,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             
             let alertController = UIAlertController(title: "🐞 Tools", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
             if let route = trip.route {
-                alertController.addAction(UIAlertAction(title: "🤖 Manually Start Bike Trip", style: UIAlertActionStyle.default, handler: { (_) in
-                    RouteRecorder.shared.routeManager.manuallyStartBikeTrip()
-                }))
-                
                 alertController.addAction(UIAlertAction(title: "⬆️ Upload Prediction Aggregators", style: UIAlertActionStyle.default, handler: { (_) in
                     APIClient.shared.uploadPredictionAggregators(forRoute: route)
                 }))

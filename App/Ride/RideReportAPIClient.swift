@@ -483,6 +483,9 @@ class RideReportAPIClient: APIClientDelegate {
                     if Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights), let triggerZones = json["trigger_zones"].array {
                         self.updateLightTriggerZones(zones: triggerZones)
                     }
+                    else {
+                        UserDefaults.standard.setValue(nil, forKey: UserDefaultsConstants.GreenLightTriggerZones)
+                    }
                 } else {
                     Profile.profile().featureFlags = []
                 }
