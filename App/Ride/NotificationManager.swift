@@ -56,7 +56,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
                 switch settings.authorizationStatus {
                 case .notDetermined:
                     NotificationManager.lastAuthorizationStatus = .notDetermined
-                case .authorized, .provisional:
+                case .authorized:
                     if settings.alertSetting == .enabled {
                         NotificationManager.lastAuthorizationStatus = .authorized
                     } else {
@@ -64,6 +64,16 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
                     }
                 case .denied:
                     NotificationManager.lastAuthorizationStatus = .denied
+                default:
+                    if #available(iOS 12.0, *) {
+                        if settings.authorizationStatus == .provisional {
+                            if settings.alertSetting == .enabled {
+                                NotificationManager.lastAuthorizationStatus = .authorized
+                            } else {
+                                NotificationManager.lastAuthorizationStatus = .authorizedAlertsDenied
+                            }
+                        }
+                    }
                 }
                 
                 handler()
