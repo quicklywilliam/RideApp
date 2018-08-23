@@ -414,12 +414,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         if let route = self.currentRoute, self.isLocationManagerUsingGPS {
             processGPSLocations(locations, forRoute: route)
             
-            var locs: [Location] = []
-            for location in locations {
-                let loc = Location(recordedLocation: location, isActiveGPS: true)
-                locs.append(loc)
-            }
             if RouteRecorderStore.store().supportsGreenLights {
+                var locs: [Location] = []
+                for location in locations {
+                    let loc = Location(recordedLocation: location, isActiveGPS: true)
+                    locs.append(loc)
+                }
+            
                 checkForGreenLightTriggers(locs, forRoute: route)
             }
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
