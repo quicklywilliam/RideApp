@@ -647,6 +647,28 @@ public class  Route: NSManagedObject {
         return loc
     }
     
+    func mostRecentLocationsForLightTrigger()-> [Location]? {
+        let context = RouteRecorderDatabaseManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Location")
+        fetchedRequest.predicate = NSPredicate(format: "route == %@", self)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
+        fetchedRequest.fetchLimit = 5 // This number is somewhat arbitrary and can be adjusted if we want to send more or fewer
+        
+        let results: [AnyObject]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        
+        guard let locations = results as? [Location] else {
+            return nil
+        }
+        
+        return locations
+    }
+    
     func addPredictionAggregator(_ predictionAggregator: PredictionAggregator) {
         predictionAggregator.route = self
         

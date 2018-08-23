@@ -9,6 +9,7 @@
 import Foundation
 import CoreData
 import CocoaLumberjack
+import CoreLocation
 
 public class RouteRecorderStore: NSManagedObject {
     struct Static {
@@ -18,6 +19,24 @@ public class RouteRecorderStore: NSManagedObject {
     
     class func resetRouteRecorderStore() {
         Static.store = nil
+    }
+    
+    private var greenlightTriggerRegions: [TriggerZoneCircularRegion]?
+    func fetchGreenLightTriggerRegions() -> [TriggerZoneCircularRegion]? {
+        if self.greenlightTriggerRegions == nil {
+            var newRegions = Array<TriggerZoneCircularRegion>()
+            if let triggerZones = UserDefaults.standard.value(forKey: "GreenLightTriggerZones") as? Array<Dictionary<String, Any>> {
+                for zone in triggerZones {
+                    let center = zone["center"] as? Array<Double>
+                    let centerCoord = CLLocationCoordinate2D(latitude: center![1], longitude: center![0])
+                    let newRegion = TriggerZoneCircularRegion(center: centerCoord, radius: zone["radius_meters"] as! Double, identifier: zone["uuid"] as! String)
+                    newRegions.append(newRegion)
+                    newRegion.uuid = zone["uuid"] as? String ?? ""
+                }
+            }
+            self.greenlightTriggerRegions = newRegions
+        }
+        return self.greenlightTriggerRegions
     }
     
     class func store() -> RouteRecorderStore {
@@ -45,5 +64,4 @@ public class RouteRecorderStore: NSManagedObject {
         
         return Static.store
     }
-
 }

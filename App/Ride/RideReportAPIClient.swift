@@ -423,9 +423,13 @@ class RideReportAPIClient: APIClientDelegate {
         return profileDictionary
     }
     
-    func updateLightTriggerZones(zones: [JSON]) {
+    func updateLightTriggerZones(zones: [JSON]?) {
+        guard let jsonTriggerZones = zones else {
+            UserDefaults.standard.setValue(nil, forKey: UserDefaultsConstants.GreenLightTriggerZones)
+            return
+        }
         var triggerZones = Array<Dictionary<String, Any>>()
-        for zone in zones {
+        for zone in jsonTriggerZones {
             var triggerZone = Dictionary<String, Any>()
             if let uuid = zone["uuid"].string, let center = zone["center"].array?.map({$0.double}) as? [Double], let radius = zone["radius_meters"].double {
 
@@ -478,12 +482,10 @@ class RideReportAPIClient: APIClientDelegate {
                 if let featureFlags = json["feature_flags"].array?.map({$0.string}) as? [String] {
                     Profile.profile().featureFlags = featureFlags
                     
-                    if Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights), let triggerZones = json["trigger_zones"].array {
-                        self.updateLightTriggerZones(zones: triggerZones)
-                    }
-                    else {
-                        UserDefaults.standard.setValue(nil, forKey: UserDefaultsConstants.GreenLightTriggerZones)
-                    }
+                    let triggerZones: [JSON]? = json["trigger_zones"].array
+                    let allowGreenLights: Bool = Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights)
+                    RouteRecorder.shared.routeManager.setShouldSupportGreenLights(allowGreenLights)
+                    self.updateLightTriggerZones(zones: triggerZones)
                 } else {
                     Profile.profile().featureFlags = []
                 }
