@@ -291,7 +291,11 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                         }
                     }
                     else if !zone.contains(coordinate) {
-                        zone.isWithinRegion = false
+                        // Only count a zone exit if the user has left the zone by more than the horizontal accuracy of the location
+                        let exitZoneWithAccuracyPadding = CLCircularRegion(center: zone.center, radius: zone.radius + location.horizontalAccuracy, identifier: zone.uuid)
+                        if !exitZoneWithAccuracyPadding.contains(coordinate) {
+                            zone.isWithinRegion = false
+                        }
                     }
                 }
             }
