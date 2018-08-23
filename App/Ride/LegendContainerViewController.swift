@@ -75,16 +75,14 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         self.view.addGestureRecognizer(panGesture)
         
         self.view.layer.cornerRadius = 10.0
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
         
         self.currentContentHeight = 0.0
         let maxY = self.view.frame.size.height - self.grabberBarView.frame.size.height
         self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
-    }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        self.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
     }
     
     @objc func handlePanGesture(_ recognizer: UIPanGestureRecognizer) {

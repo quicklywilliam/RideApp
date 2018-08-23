@@ -57,6 +57,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         self.legendContainerViewController.didMove(toParentViewController: self)
         self.legendDelegate = self.legendContainerViewController
         self.legendContainerViewController.mapDelegate = self
+        
+        self.mapView.isHidden = true
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -329,6 +331,10 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     //
     // MARK: MGLMapViewDelegate methods
     //
+    
+    func mapView(_ mapView: MGLMapView, didFinishLoading style: MGLStyle) {
+        self.mapView.fadeIn()
+    }
     
     func mapView(_ mapView: MGLMapView, viewFor annotation: MGLAnnotation) -> MGLAnnotationView? {
         guard annotation is MGLPointAnnotation else {
