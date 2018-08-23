@@ -12,6 +12,7 @@ import Alamofire
 import OAuthSwift
 import CocoaLumberjack
 import SwiftMessages
+import CoreLocation
 
 public let AuthenticatedAPIRequestErrorDomain = "com.Knock.RideReport.error"
 let APIRequestBaseHeaders = ["Content-Type": "application/json", "Accept": "application/json, text/plain"]
@@ -482,6 +483,33 @@ public class APIClient {
         }
         
         return self.routeRequests[route]!
+    }
+    
+    public func triggerGreenLight(for zone: TriggerZoneCircularRegion, locations: [Location]) {
+        let greenLightRouteURL = "trigger_zones/" + zone.uuid + "/hit"
+        var params: [String : Any] = [:]
+        
+        var jsonLocations : [Any?] = []
+        for location in locations {
+            jsonLocations.append((location).jsonDictionary())
+        }
+        params["locations"] = jsonLocations
+        params["request_date"] = Date().JSONString(includingMilliseconds: true)
+        
+        _ = AuthenticatedAPIRequest(client: self, method: .post, route: greenLightRouteURL, parameters:params , authenticated: true) { (response) in
+            switch response.result {
+            case .success(_):
+                // For testing, trigger a local notification that the API was hit
+                let notif = UILocalNotification()
+                notif.alertTitle = "🚦 Green Light Triggered!"
+                notif.alertBody = "Trigger zone id: " + zone.uuid
+                notif.category = "DEBUG_CATEGORY"
+                notif.soundName = "bell.aiff"
+                UIApplication.shared.presentLocalNotificationNow(notif)
+            case .failure(_):
+                DDLogWarn("Failed to post green light trigger")
+            }
+        }
     }
 
     //

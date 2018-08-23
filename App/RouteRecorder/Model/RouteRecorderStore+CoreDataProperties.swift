@@ -12,4 +12,5 @@ import CoreData
 
 extension RouteRecorderStore {
     @NSManaged public internal(set)var lastArrivalLocation: Location?
+    @NSManaged public internal(set)var supportsGreenLights: Bool
 }

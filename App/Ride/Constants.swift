@@ -11,6 +11,13 @@ import Foundation
 struct UserDefaultsConstants {
     static let HasSeenRedeemWarning = "HasSeenRedeemWarning"
     static let ServiceAreaOverride = "ServiceAreaOverride"
+    static let GreenLightTriggerZones = "GreenLightTriggerZones"
+}
+
+struct FeatureFlagConstants {
+    static let GreenLights = "greenlight_triggers"
+    static let NYCMap = "nyc_map"
+    static let AdminTools = "admin_tools"
 }
 
 struct NotificationConstants {

@@ -39,15 +39,16 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     // Constants
     let minimumSpeedToContinueMonitoring : CLLocationSpeed = 2 // ~5mph
     
-    let minimumSpeedForPostRouteWalkingAround : CLLocationSpeed = 0.2
-    let minimumTimeIntervalBeforeDeclaringWalkingSession : TimeInterval = 10
-    let timeIntervalForConsideringStoppedRoute : TimeInterval = 60
+    let minimumSpeedForPostRouteWalkingAround: CLLocationSpeed = 0.2
+    let minimumTimeIntervalBeforeDeclaringWalkingSession: TimeInterval = 10
+    let timeIntervalForConsideringStoppedRoute: TimeInterval = 60
     
-    let timeIntervalBeforeStoppedRouteDueToUsuableSpeedReadings : TimeInterval = 240
-    let timeIntervalForStoppingRouteWithoutSubsequentWalking : TimeInterval = 200
-    let timeIntervalForLocationTrackingDeferral : TimeInterval = 120
+    let timeIntervalBeforeStoppedRouteDueToUsuableSpeedReadings: TimeInterval = 240
+    let timeIntervalForStoppingRouteWithoutSubsequentWalking: TimeInterval = 200
+    let timeIntervalForLocationTrackingDeferral: TimeInterval = 120
     
     private var pendingRegistrationHandler: (()->Void)? = nil
+    
     
     //
     // MARK: - Initializers
@@ -154,6 +155,30 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         }
     }
     
+    public func isBikeTripInProgress() -> Bool {
+        if let route = self.currentRoute {
+            return (!route.isClosed && route.activityType == .cycling)
+        }
+        else {
+            return false
+        }
+    }
+    
+    public func manuallyStartBikeTrip() {
+        if let route = self.currentRoute, !route.isClosed {
+            route.close()
+        }
+        
+        DDLogStateChange("Opening new route")
+        
+        self.currentRoute = Route()
+        self.currentRoute!.open()
+        self.currentRoute!.activityType = .cycling
+        self.currentRoute!.requiresManualStopping = true
+        
+        self.startLocationTrackingUsingGPS()
+    }
+    
     private func startLocationTrackingUsingGPS() {
         guard !self.isLocationManagerUsingGPS else {
             return
@@ -253,6 +278,30 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     
     // MARK: Location Processing
     
+    private func checkForGreenLightTriggers(_ locations: [Location], forRoute route: Route) {
+        if let triggerZones = RouteRecorderStore.store().fetchGreenLightTriggerRegions() {
+            for zone: TriggerZoneCircularRegion in triggerZones {
+                for location in locations {
+                    let coordinate = CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude)
+                    if zone.contains(coordinate), !zone.isWithinRegion {
+                        // The user was not already in the region but now is, so trigger the green light
+                        zone.isWithinRegion = true
+                        if let mostRecentLocations = route.mostRecentLocationsForLightTrigger() {
+                            APIClient.shared.triggerGreenLight(for: zone, locations: mostRecentLocations)
+                        }
+                    }
+                    else if !zone.contains(coordinate) {
+                        zone.isWithinRegion = false
+                    }
+                }
+            }
+        }
+    }
+    
+    public func setShouldSupportGreenLights(_ supportsLights: Bool) {
+        RouteRecorderStore.store().supportsGreenLights = supportsLights
+    }
+    
     private func processGPSLocations(_ locations:[CLLocation], forRoute route: Route) {
         guard let firstLocation = locations.first else {
             return
@@ -321,7 +370,11 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         _ = route.saveLocationsAndUpdateLength()
         self.beginDeferringUpdatesIfAppropriate()
         
-        if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
+        considerStoppingRoute: if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
+            guard !route.requiresManualStopping else {
+                break considerStoppingRoute
+            }
+            
             if (gotGPSSpeed == true && abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp)) > self.timeIntervalForConsideringStoppedRoute){
                 if (self.numberOfNonMovingContiguousGPSLocations >= self.minimumNumberOfNonMovingContiguousGPSLocations) {
                     if let startDate = self.startTimeOfPossibleWalkingSession, mostRecentGPSLocation.timestamp.timeIntervalSince(startDate) >= self.minimumTimeIntervalBeforeDeclaringWalkingSession {
@@ -360,6 +413,16 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     private func processLocations(_ locations:[CLLocation]) {
         if let route = self.currentRoute, self.isLocationManagerUsingGPS {
             processGPSLocations(locations, forRoute: route)
+            
+            if RouteRecorderStore.store().supportsGreenLights {
+                var locs: [Location] = []
+                for location in locations {
+                    let loc = Location(recordedLocation: location, isActiveGPS: true)
+                    locs.append(loc)
+                }
+            
+                checkForGreenLightTriggers(locs, forRoute: route)
+            }
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
             // sometimes turning off GPS will continue to delvier a few locations. thus, keep track of dateOfStoppingLocationManagerGPS to avoid
             // considering these updates as significiation location changes.
