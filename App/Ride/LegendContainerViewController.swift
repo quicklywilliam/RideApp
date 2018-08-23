@@ -83,6 +83,8 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        
+        self.displayLegendAtCollapseLevel(collapseLevel: .fullyCollapsed, mapFeatures: nil)
     }
     
     @objc func handlePanGesture(_ recognizer: UIPanGestureRecognizer) {

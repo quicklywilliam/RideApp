@@ -34,6 +34,7 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        self.tableView.reloadData()
     }
     
     // MARK: Table View Data Source and Delegate methods
@@ -53,9 +54,11 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // link to the biking laws
         if indexPath.section == 1 && indexPath.row == 0 {
-            UIApplication.shared.openURL(URL(string: NYCConstants.BikeSafetyLink)!)
+            UIApplication.shared.openURL(URL(string: NYCConstants.BikeSafetyLink)!) // link to the biking laws
+        }
+        else if indexPath.section == 1 && indexPath.row == 1 {
+            UIApplication.shared.openURL(URL(string: NYCConstants.DotBikingLink)!) // link to the DOT website
         }
     }
     
@@ -90,13 +93,16 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
         else if indexPath.section == 1 && indexPath.row == 0 {
             let bikingLawsCell = UITableViewCell(style: .default, reuseIdentifier: "bikinglaws")
             bikingLawsCell.textLabel?.text = "NYC Bike Safety"
-            bikingLawsCell.accessoryType = .disclosureIndicator
+            bikingLawsCell.accessoryView = UIImageView(image: UIImage(named: "safari"))
+            bikingLawsCell.isSelected = false
             return bikingLawsCell
         }
         else {
             let dotCell = tableView.dequeueReusableCell(withIdentifier: "DOTCell")
             dotCell?.textLabel?.text = ""
             dotCell?.tintColor = NYCColorPalette.shared.dotGreen
+            dotCell?.accessoryView = UIImageView(image: UIImage(named: "safari"))
+            dotCell?.isSelected = false
             return dotCell!
         }
     }
@@ -115,13 +121,6 @@ class DeselectedLegendViewController : UIViewController, UITableViewDelegate, UI
     
     func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
         return 0.0
-    }
-    
-    func tableView(_ tableView: UITableView, accessoryButtonTappedForRowWith indexPath: IndexPath) {
-        // link to the DOT website
-        if indexPath.section == 1 && indexPath.row == 1 {
-            UIApplication.shared.openURL(URL(string: NYCConstants.DotBikingLink)!)
-        }
     }
     
     func legendContentHeight() -> CGFloat {
