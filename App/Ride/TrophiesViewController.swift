@@ -93,8 +93,8 @@ class TrophiesViewController: UITableViewController {
         let json = try? JSON(data: jsonData)
         
         guard let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, let version = Int(versionString), let requiredVersion = json?["requiredIOSClientVersion"].int, version >= requiredVersion else {
-            let alertController = UIAlertController(title: "Ride Report needs to be updated", message: "Please update your Ride Report app to view your trophies.", preferredStyle: UIAlertControllerStyle.alert)
-            alertController.addAction(UIAlertAction(title: "Update Ride Report", style: UIAlertActionStyle.default) { _ in
+            let alertController = UIAlertController(title: "Ride needs to be updated", message: "Please update your Ride app to view your trophies.", preferredStyle: UIAlertControllerStyle.alert)
+            alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertActionStyle.default) { _ in
                 if let appURL = URL(string: "itms://itunes.apple.com/us/app/ride-report-automatic-gps-bike-ride-tracker/id1053230099") {
                     UIApplication.shared.openURL(appURL)
                 }

@@ -158,7 +158,7 @@ public class AuthenticatedAPIRequest {
                     if let json = json, let title = json["display_title"].string, let body = json["display_body"].string {
                         view.configureContent(title: title, body: body, iconText: "🤖")
                     } else {
-                        view.configureContent(title: "App Update Required", body: "Please update the app to keep using Ride Report!", iconText: "🤖")
+                        view.configureContent(title: "App Update Required", body: "Please update the app to keep using Ride!", iconText: "🤖")
                     }
                     
                     view.titleLabel?.numberOfLines = 1
@@ -182,7 +182,7 @@ public class AuthenticatedAPIRequest {
                     if let json = json, let title = json["display_title"].string, let body = json["display_body"].string {
                         view.configureContent(title: title, body: body, iconText: iconText)
                     } else {
-                        view.configureContent(title: "Ride Report is having trouble", body: "There was a problem talking to the server. We're working on it!", iconText: iconText)
+                        view.configureContent(title: "Ride is having trouble", body: "There was a problem talking to the server. We're working on it!", iconText: iconText)
                     }
                     
                     view.titleLabel?.numberOfLines = 1

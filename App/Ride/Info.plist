@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Ride</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -66,7 +68,7 @@
 	<key>FacebookAppID</key>
 	<string>1628624720751248</string>
 	<key>FacebookDisplayName</key>
-	<string>Ride Report</string>
+	<string>Ride</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
@@ -132,12 +134,12 @@
 	<string>$(PRODUCT_NAME) uses your gender, birthdate, weight and heart rate data to make energy burned calculations more accurate.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>$(PRODUCT_NAME) saves workouts, energy burned and cycling distance to the Health App.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Tap 'Always Allow' to log your bike rides automatically!</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Tap &apos;Always Allow&apos; to log your bike rides automatically!</string>
+	<string>Tap 'Always Allow' to log your bike rides automatically!</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) uses your location information to log your bike rides.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Tap &apos;Always Allow&apos; to log your bike rides automatically!</string>
 	<key>NSMotionUsageDescription</key>
 	<string>$(PRODUCT_NAME) uses your motion activity to automatically log your bike rides.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

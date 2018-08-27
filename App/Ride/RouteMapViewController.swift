@@ -88,7 +88,7 @@ class RouteMapViewController: MapViewController {
                         
                         let iconText = ["😓", "😥", "😳", "🙄", "😭"].sm_random()!
                         
-                        view.configureContent(title: "Could not load map", body: "Ride Report can't download the map for this trip. Please try again later.", iconText: iconText)
+                        view.configureContent(title: "Could not load map", body: "Ride can't download the map for this trip. Please try again later.", iconText: iconText)
                         
                         view.titleLabel?.numberOfLines = 1
                         view.titleLabel?.adjustsFontSizeToFitWidth = true

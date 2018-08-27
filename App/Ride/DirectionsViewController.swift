@@ -135,12 +135,12 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
                 self.counter.isHidden = true
                 self.counterText.isHidden = true
                 
-                self.mapInfoText.text = String(format: "Ride Report doesn't have enough trips to show a map in your area. Every ride you take get us closer!")
+                self.mapInfoText.text = String(format: "Ride doesn't have enough trips to show a map in your area. Every ride you take get us closer!")
             case .area(let name, let count, _, let launched) where count < 1000 && !launched:
                 self.counter.isHidden = true
                 self.counterText.isHidden = true
                 
-                self.mapInfoText.text = String(format: "Ride Report doesn't have enough trips to show a map in %@. Every ride you take get us closer!", name)
+                self.mapInfoText.text = String(format: "Ride doesn't have enough trips to show a map in %@. Every ride you take get us closer!", name)
             case .area(let name, let meters, let metersPerHour, let launched):
                 self.counter.isHidden = false
                 self.counterText.isHidden = false
@@ -166,7 +166,7 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
                 if (launched) {
                     self.mapInfoText.text = String(format: "Map shows average ratings from %@ riders. Comfortable routes are green, stressful routes are red.", name)
                 }  else {
-                    self.mapInfoText.text = String(format: "Ride Report doesn't have enough trips to show a map in %@. Every ride you take get us closer!", name)
+                    self.mapInfoText.text = String(format: "Ride doesn't have enough trips to show a map in %@. Every ride you take get us closer!", name)
                 }
             }
         } else {

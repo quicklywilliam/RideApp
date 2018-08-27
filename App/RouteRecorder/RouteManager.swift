@@ -636,7 +636,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             UserDefaults.standard.set(untilDate, forKey: "RouteManagerIsPausedUntilDate")
         } else {
             let reminderNotification = UILocalNotification()
-            reminderNotification.alertBody = "Ride Report is paused! Would you like to resume logging your bike rides?"
+            reminderNotification.alertBody = "Trip tracking is paused! Would you like to resume logging your bike rides?"
             reminderNotification.category = "APP_PAUSED_CATEGORY"
             reminderNotification.fireDate = Date.tomorrow()
             UIApplication.shared.scheduleLocalNotification(reminderNotification)
@@ -660,7 +660,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 #if DEBUG
                     if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
                         let notif = UILocalNotification()
-                        notif.alertBody = "🐞 Automatically unpausing Ride Report!"
+                        notif.alertBody = "🐞 Automatically unpausing trip tracking!"
                         notif.category = "DEBUG_CATEGORY"
                         UIApplication.shared.presentLocalNotificationNow(notif)
                     }

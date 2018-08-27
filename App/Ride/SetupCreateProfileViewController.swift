@@ -44,7 +44,7 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
     
     func reloadUI() {
         if (isInAlreadyHaveAccountState) {
-            self.helperTextLabel.markdownStringValue = "Log in to my Ride Report account"
+            self.helperTextLabel.markdownStringValue = "Log in to my Ride account"
             self.haveAccountButton.setTitle("I don't have an account", for: UIControlState())
             
             self.facebookContainerView.isHidden = false
@@ -53,9 +53,9 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
         } else {
             if let _ = self.parentSetupViewController, (parentSetupViewController?.hasAddedWatchkitToSetup)! {
                 // it's not the last step
-                self.helperTextLabel.markdownStringValue = "Ok, now let's create your **free Ride Report account**."
+                self.helperTextLabel.markdownStringValue = "Ok, now let's create your **free Ride account**."
             } else {
-                self.helperTextLabel.markdownStringValue = "Ok, last step!\n Let's create your **free Ride Report account**."
+                self.helperTextLabel.markdownStringValue = "Ok, last step!\n Let's create your **free Ride account**."
             }
             self.haveAccountButton.setTitle("I already have an account", for: UIControlState())
             
