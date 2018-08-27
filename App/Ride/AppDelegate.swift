@@ -69,7 +69,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as! String
-        DDLogInfo(String(format: "========================STARTING RIDE REPORT APP v%@========================", versionString))
+        DDLogInfo(String(format: "========================STARTING RIDE APP v%@========================", versionString))
         
         self.window = UIWindow(frame: UIScreen.main.bounds)
         
@@ -400,7 +400,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func applicationWillTerminate(_ application: UIApplication) {
         let notif = UILocalNotification()
-        notif.alertBody = "Hey, you quit Ride Report! That's cool, but if you want to pause it you can use the compass button in the app."
+        notif.alertBody = "Hey, you quit Ride! That's cool, but if you want to pause it you can use the compass button in the app."
         UIApplication.shared.presentLocalNotificationNow(notif)
     }
 

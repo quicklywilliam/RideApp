@@ -100,9 +100,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     
     func updatePauseResumeText() {
         if (RouteRecorder.shared.routeManager.isPaused()) {
-            self.pauseResueTableViewCell.textLabel?.text = "▶️ Resume Ride Report"
+            self.pauseResueTableViewCell.textLabel?.text = "▶️ Resume Trip Tracking"
         } else {
-            self.pauseResueTableViewCell.textLabel?.text = "⏸ Pause Ride Report"
+            self.pauseResueTableViewCell.textLabel?.text = "⏸ Pause Trip Tracking"
         }
     }
     
@@ -242,7 +242,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                     self.updatePauseResumeText()
                 }
                 
-                let alertController = UIAlertController(title: "How Long Would You Like to Pause Ride Report?", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
+                let alertController = UIAlertController(title: "How Long Would You Like to Pause Trip Tracking?", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
                 alertController.addAction(UIAlertAction(title: "Pause For an Hour", style: UIAlertActionStyle.default, handler: { (_) in
                     Mixpanel.mainInstance().track(
                         event: "pausedTracking",

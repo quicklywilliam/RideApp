@@ -98,7 +98,7 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
     }
     
     @IBAction func disconnect(_ sender: AnyObject) {
-        var confirmationText = String(format: "Your Ride Report account will no longer be connected with %@.", self.connectingApp.name ?? "App")
+        var confirmationText = String(format: "Your Ride account will no longer be connected with %@.", self.connectingApp.name ?? "App")
         if let text = self.connectingApp.disconnectConfirmationText {
             confirmationText = text
         }
@@ -124,7 +124,7 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
                         disconnectTitle = title.lowercased()
                     }
                     
-                    let alertController = UIAlertController(title:nil, message: String(format: "Ride Report cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertControllerStyle.actionSheet)
+                    let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertControllerStyle.actionSheet)
                     alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
                         strongSelf.navigationController?.popViewController(animated: true)
                     }))
@@ -142,7 +142,7 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
             disconnectTitle = title.lowercased()
         }
         
-        let alertController = UIAlertController(title:nil, message: String(format: "Ride Report cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertControllerStyle.actionSheet)
+        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertControllerStyle.actionSheet)
         alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
             _ = self.navigationController?.popViewController(animated: true)
         }))

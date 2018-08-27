@@ -50,7 +50,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                     }
                     
                     if (status == .denied) {
-                        let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride Report needs permission to send notifications to deliver Ride reports to your lock screen.", preferredStyle: UIAlertControllerStyle.alert)
+                        let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride needs permission to send notifications to deliver trip reports to your lock screen.", preferredStyle: UIAlertControllerStyle.alert)
                         alertController.addAction(UIAlertAction(title: "Go to Notification Settings", style: UIAlertActionStyle.default) { (_) in
                             let url = URL(string: UIApplicationOpenSettingsURLString)
                             if url != nil && UIApplication.shared.canOpenURL(url!) {
@@ -86,7 +86,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                 }
                 
                 if (RouteManager.authorizationStatus() == .denied || RouteManager.authorizationStatus() == .restricted) {
-                    let alertController = UIAlertController(title: "Location Services are disabled", message: "In order to log your bike trips automatically, Ride Report needs permission to use your locations. We promise not to drain your battery!", preferredStyle: UIAlertControllerStyle.alert)
+                    let alertController = UIAlertController(title: "Location Services are disabled", message: "In order to log your bike trips automatically, Ride needs permission to use your locations. We promise not to drain your battery!", preferredStyle: UIAlertControllerStyle.alert)
                     alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertActionStyle.default) { (_) in
                         let url = URL(string: UIApplicationOpenSettingsURLString)
                         if url != nil && UIApplication.shared.canOpenURL(url!) {
@@ -96,12 +96,12 @@ class SetupPermissionsViewController: SetupChildViewController {
                             completionBlock()
                         }
                     })
-                    alertController.addAction(UIAlertAction(title: "Enable Ride Report Later", style: UIAlertActionStyle.destructive) { (_) in
+                    alertController.addAction(UIAlertAction(title: "Enable Ride Later", style: UIAlertActionStyle.destructive) { (_) in
                         completionBlock()
                     })
                     self.present(alertController, animated: true, completion: nil)
                 } else if (RouteManager.authorizationStatus() == .authorizedWhenInUse ){
-                    let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride Report needs permission to use your locations always. We promise not to drain your battery!", preferredStyle: UIAlertControllerStyle.alert)
+                    let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride needs permission to use your locations always. We promise not to drain your battery!", preferredStyle: UIAlertControllerStyle.alert)
                     alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertActionStyle.default) { (_) in
                         let url = URL(string: UIApplicationOpenSettingsURLString)
                         if url != nil && UIApplication.shared.canOpenURL(url!) {
@@ -111,7 +111,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                             completionBlock()
                         }
                     })
-                    alertController.addAction(UIAlertAction(title: "Enable Ride Report Later", style: UIAlertActionStyle.destructive) { (_) in
+                    alertController.addAction(UIAlertAction(title: "Enable Ride Later", style: UIAlertActionStyle.destructive) { (_) in
                         completionBlock()
                     })
                     self.present(alertController, animated: true, completion: nil)
@@ -146,7 +146,7 @@ class SetupPermissionsViewController: SetupChildViewController {
 
             if RouteManager.authorizationStatus() != .authorizedAlways {
                 self.notificationDetailsLabel.delay(0.5) {
-                    self.notificationDetailsLabel.text = "2️⃣ Use your location when Ride Report is in the background"
+                    self.notificationDetailsLabel.text = "2️⃣ Use your location when Ride is in the background"
                     self.notificationDetailsLabel.popIn()
                 }
                 

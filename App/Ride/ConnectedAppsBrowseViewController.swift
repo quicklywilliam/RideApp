@@ -303,7 +303,7 @@ class ConnectedAppsBrowseViewController: UIViewController, UITableViewDelegate, 
     }
     
     @objc private func showPageLoadError() {
-        let alertController = UIAlertController(title:nil, message: String(format: "Ride Report cannot connect to %@. Please try again later.", self.selectedConnectedApp?.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
+        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot connect to %@. Please try again later.", self.selectedConnectedApp?.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
         alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
             self.navigationController?.popViewController(animated: true)
             self.navigationController?.isNavigationBarHidden = false

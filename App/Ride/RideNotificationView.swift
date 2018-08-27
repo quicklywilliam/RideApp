@@ -33,7 +33,7 @@ import AudioToolbox
         }
     }
     
-    @IBInspectable var appName: String = "Ride Report" {
+    @IBInspectable var appName: String = "Ride" {
         didSet {
             reloadUI()
         }

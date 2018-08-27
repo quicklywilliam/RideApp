@@ -344,7 +344,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 
                 self.reloadUI()
                 
-                let alertController = UIAlertController(title: "Ride Report was confused 😬", message: "Would you like to report this misclassification so that Ride Report can get better in the future?", preferredStyle: UIAlertControllerStyle.actionSheet)
+                let alertController = UIAlertController(title: "Ride was confused 😬", message: "Would you like to report this misclassification so that Ride can get better in the future?", preferredStyle: UIAlertControllerStyle.actionSheet)
                 alertController.addAction(UIAlertAction(title: "Sure", style: UIAlertActionStyle.default) { (_) in
                     let storyBoard = UIStoryboard(name: "Main", bundle: nil)
                     let reportModeClassificationNavigationViewController = storyBoard.instantiateViewController(withIdentifier: "ReportModeClassificationNavigationViewController") as! UINavigationController

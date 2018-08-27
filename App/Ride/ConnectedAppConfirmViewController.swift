@@ -224,7 +224,7 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
             }
 
             let connectActionString = self.connectingApp.connectButtonTitleText ?? "Connect"
-            form +++ Section(footer: String(format: "By tapping '%@', you are allowing Ride Report to share the above data with %@.", connectActionString, self.connectingApp.companyName ?? self.connectingApp.name ?? "this App"))
+            form +++ Section(footer: String(format: "By tapping '%@', you are allowing Ride to share the above data with %@.", connectActionString, self.connectingApp.companyName ?? self.connectingApp.name ?? "this App"))
             <<< ButtonRow(connectActionString) {
                 $0.title = connectActionString
                 $0.cell.tintColor = ColorPallete.shared.primaryDark
@@ -313,7 +313,7 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
                     strongSelf.perform(#selector(ConnectedAppConfirmViewController.postConnectApplication), with: nil, afterDelay: 2.0)
                 }
             case .failure(_):
-                let alertController = UIAlertController(title:nil, message: String(format: "Your Ride Report account could not be connected to %@. Please try again later.", strongSelf.connectingApp.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
+                let alertController = UIAlertController(title:nil, message: String(format: "Your Ride account could not be connected to %@. Please try again later.", strongSelf.connectingApp.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
                 alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
                     strongSelf.dismiss(animated: true, completion: nil)
                 }))
@@ -331,7 +331,7 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
     }
     
     @objc private func showPageLoadError() {
-        let alertController = UIAlertController(title:nil, message: String(format: "Ride Report cannot connect to %@. Please try again later.", self.connectingApp?.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
+        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot connect to %@. Please try again later.", self.connectingApp?.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
         alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
             _ = self.navigationController?.popViewController(animated: true)
         }))

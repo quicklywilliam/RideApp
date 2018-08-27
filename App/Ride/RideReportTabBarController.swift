@@ -101,18 +101,18 @@ class RideReportTabBarController : UITabBarController {
                 self.popupView.popIn()
             }
             if (RouteManager.authorizationStatus() == .authorizedWhenInUse) {
-                self.popupView.text = "Ride Report needs permission to run in the background"
+                self.popupView.text = "Ride needs permission to run in the background"
                 popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControlEvents.touchUpInside)
             } else if (RouteManager.authorizationStatus() != .authorizedAlways) {
-                self.popupView.text = "Ride Report needs permission to run"
+                self.popupView.text = "Ride needs permission to run"
                 popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControlEvents.touchUpInside)
             } else {
                 popupView.addTarget(self, action: #selector(RideReportTabBarController.resumeRideReport), for: UIControlEvents.touchUpInside)
                 
                 if let pausedUntilDate = RouteRecorder.shared.routeManager.pausedUntilDate() {
-                    self.popupView.text = "Ride Report is paused until " + pausedUntilDate.colloquialDate()
+                    self.popupView.text = "Ride is paused until " + pausedUntilDate.colloquialDate()
                 } else {
-                    self.popupView.text = "Ride Report is paused"
+                    self.popupView.text = "Ride is paused"
                 }
             }
         } else {
@@ -120,7 +120,7 @@ class RideReportTabBarController : UITabBarController {
                 if (self.popupView.isHidden) {
                     self.popupView.popIn()
                 }
-                self.popupView.text = "Ride Report works best when Wi-Fi is on"
+                self.popupView.text = "Ride works best when Wi-Fi is on"
             } else if (!self.popupView.isHidden) {
                 self.popupView.fadeOut()
             }

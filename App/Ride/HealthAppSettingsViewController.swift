@@ -19,7 +19,7 @@ class HealthAppSettingsViewController : UIViewController{
         if #available(iOS 10.0, *) {
             if WatchManager.shared.paired {
                 // if a watch is paired
-                self.detailLabel.text = "Ride Report automatically saves all your rides to your Apple Watch and the Health App."
+                self.detailLabel.text = "Ride automatically saves all your rides to your Apple Watch and the Health App."
             }
         }
     }

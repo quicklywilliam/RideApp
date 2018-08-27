@@ -36,7 +36,7 @@ class HealthKitSetupViewController : UIViewController {
             if WatchManager.shared.paired {
                 // if a watch is paired
                 self.titleLabel.text = "Save Rides to Apple Watch"
-                self.detailLabel.text = "Trying to fill your rings? Ride Report can automatically log your rides as exercise on your Apple Watch and the Health App."
+                self.detailLabel.text = "Trying to fill your rings? Ride can automatically log your rides as exercise on your Apple Watch and the Health App."
             }
         }
     }
