@@ -63,4 +63,7 @@ enum NYCMarkerImageNames: String {
     case citibikeMarker = "marker_bike"
     case citibikeMarkerSelected = "marker_bike--selected"
     case citibikeDot = "citibike_dot"
+    case calloutMarker = "marker_info"
+    case calloutMarkerSelected = "marker_info--selected"
+    case calloutDot = "info_dot"
 }

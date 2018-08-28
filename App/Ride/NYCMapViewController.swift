@@ -153,10 +153,20 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
                 : predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
         }
         
-        if let calloutFeature = calloutFeatures.first {
-            // Add the callout as a selected feature, but do not change its appearance on the map
+        var calloutIDs = Array<String>()
+        for calloutFeature in calloutFeatures {
             let newFeature = MapLegendFeature(feature: calloutFeature, featureType: .callout)
             self.selectedMapFeatures.append(newFeature)
+            if let id = calloutFeature.attribute(forKey: "callout_id") as? String {
+                calloutIDs.append(id)
+            }
+        }
+        if calloutFeatures.count > 0 {
+            let selectedLayerName = NYCMapLayers.calloutLayer.rawValue + " - Selected"
+            let selectedPinLayer = mapView.style?.layer(withIdentifier: selectedLayerName) as? MGLSymbolStyleLayer
+            let predicate = NSPredicate(format: "callout_id IN %@", calloutIDs)
+            
+            selectedPinLayer?.iconOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
         }
         
         if let accessPointFeature = accessPointFeatures.first {

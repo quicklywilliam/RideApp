@@ -77,8 +77,8 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         self.view.layer.cornerRadius = 10.0
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         
         self.currentContentHeight = 0.0
         let maxY = self.view.frame.size.height - self.grabberBarView.frame.size.height
