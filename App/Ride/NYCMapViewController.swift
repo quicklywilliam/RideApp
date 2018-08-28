@@ -51,7 +51,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         mapView.addGestureRecognizer(singleTap)
         
         let storyboard = UIStoryboard(name: "Maps", bundle: nil)
-        self.legendContainerViewController = storyboard.instantiateViewController(withIdentifier: "legendContainerViewController") as! LegendContainerViewController
+        self.legendContainerViewController = storyboard.instantiateViewController(withIdentifier: "legendContainerViewController") as? LegendContainerViewController
         self.addChildViewController(self.legendContainerViewController)
         self.view.addSubview(self.legendContainerViewController.view)
         self.legendContainerViewController.didMove(toParentViewController: self)

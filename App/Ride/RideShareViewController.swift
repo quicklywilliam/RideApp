@@ -56,9 +56,11 @@ class RideShareViewController : UIViewController {
         self.updateRideSummaryView()
         
         for viewController in self.childViewControllers {
-            if (viewController.isKind(of: MapViewController.self)) {
-                self.mapViewController = viewController as? RouteMapViewController
-                self.mapViewController!.insets.top = 50 + (self.rideSummaryView.frame.size.height)
+            if (viewController.isKind(of: RouteMapViewController.self)) {
+                if let map = viewController as? RouteMapViewController {
+                    map.insets.top = 50 + (self.rideSummaryView.frame.size.height)
+                    self.mapViewController = map
+                }
             }
         }
     }

@@ -144,10 +144,10 @@
             </objects>
             <point key="canvasLocation" x="-12940" y="1487"/>
         </scene>
-        <!--Map View Controller-->
+        <!--Route Map View Controller-->
         <scene sceneID="ZBy-Ro-dTZ">
             <objects>
-                <viewController id="3Dc-gi-inb" customClass="MapViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="3Dc-gi-inb" customClass="RouteMapViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="PTJ-n6-U1q">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="375"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

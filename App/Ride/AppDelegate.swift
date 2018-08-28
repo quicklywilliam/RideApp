@@ -32,7 +32,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let delegate = UIApplication.shared.delegate
         
         if (delegate!.isKind(of: AppDelegate.self)) {
-            return delegate as! AppDelegate
+            return delegate as? AppDelegate
         }
         
         return nil

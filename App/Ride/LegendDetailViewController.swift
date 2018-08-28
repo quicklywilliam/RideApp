@@ -16,7 +16,7 @@ class LegendDetailViewController: UIViewController {
     @IBOutlet weak var contentStackView: UIStackView!
     @IBOutlet weak var imageWidthConstraint: NSLayoutConstraint!
     @IBOutlet weak var imageHeightConstraint: NSLayoutConstraint!
-    @IBOutlet weak var detailLabelHeightConstraint: NSLayoutConstraint!
+    @IBOutlet var detailLabelHeightConstraint: NSLayoutConstraint!
     weak var legendContainerDelegate: LegendContainerDelegate?
     
     override var prefersStatusBarHidden: Bool {
