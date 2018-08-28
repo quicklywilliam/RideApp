@@ -159,13 +159,10 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
             
             let selectedLayerName = NYCMapLayers.calloutLayer.rawValue + " - Selected"
             let selectedPinLayer = mapView.style?.layer(withIdentifier: selectedLayerName) as? MGLSymbolStyleLayer
-            let deselectedPinLayer = mapView.style?.layer(withIdentifier: NYCMapLayers.calloutLayer.rawValue) as? MGLSymbolStyleLayer
             if let id = calloutFeature.attribute(forKey: "callout_id") as? String {
                 let predicate = NSPredicate(format: "callout_id = %@", id)
     
-                // for callouts, we have to also hide the deselected layer because of weird clustering issues
                 selectedPinLayer?.iconOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
-                deselectedPinLayer?.iconOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 0.0), falseExpression: NSExpression(forConstantValue: 1.0))
             }
         }
         if let accessPointFeature = accessPointFeatures.first {
@@ -311,11 +308,6 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         for layerName in NYCConstants.MarkerLayers {
             if let layer = mapView.style?.layer(withIdentifier: layerName.rawValue + " - Selected") as? MGLSymbolStyleLayer {
                 layer.iconOpacity = NSExpression(forConstantValue: 0.0)
-                if layerName == NYCMapLayers.calloutLayer {
-                    if let deselectedLayer = mapView.style?.layer(withIdentifier: layerName.rawValue) as? MGLSymbolStyleLayer {
-                        deselectedLayer.iconOpacity = NSExpression(forConstantValue: 1.0)
-                    }
-                }
             }
         }
     }
