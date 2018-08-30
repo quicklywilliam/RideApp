@@ -28,10 +28,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
     var legendDelegate: MapLegendDelegate?
-    let tapCoordinateSpan: MGLCoordinateSpan = MGLCoordinateSpan(latitudeDelta: 0.0005, longitudeDelta: 0.0005)
-    
-    //let test: UIViewController = UIViewController()
-    
+       
     var legendContainerViewController: LegendContainerViewController! = nil
     private var currentAnnotation: (MGLAnnotation, MapFeatureType)?
     
@@ -78,13 +75,9 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         self.tapInitiated = true
         
         // Get the CGPoint where the user tapped.
-        let tapSpot = sender.location(in: mapView)
-        let tapCoordinate: CLLocationCoordinate2D = self.mapView.convert(tapSpot, toCoordinateFrom: self.mapView)
-        let swCoordinate = CLLocationCoordinate2D(latitude: tapCoordinate.latitude - self.tapCoordinateSpan.latitudeDelta, longitude: tapCoordinate.longitude - self.tapCoordinateSpan.longitudeDelta)
-        let neCoordinate = CLLocationCoordinate2D(latitude: tapCoordinate.latitude + self.tapCoordinateSpan.latitudeDelta, longitude: tapCoordinate.longitude + self.tapCoordinateSpan.longitudeDelta)
-        let coordinateBounds = MGLCoordinateBounds(sw: swCoordinate, ne: neCoordinate)
         
-        let tapRect = self.mapView.convert(coordinateBounds, toRectTo: self.mapView)
+        let tapPoint = sender.location(in: self.mapView)
+        let tapRect = CGRect(x: tapPoint.x - 15, y: tapPoint.y - 15, width: 30, height: 30)
        
         self.clearAllMapAnnotations()
         
