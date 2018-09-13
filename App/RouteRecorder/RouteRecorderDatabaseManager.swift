@@ -143,17 +143,20 @@ class RouteRecorderDatabaseManager {
         self.managedObjectContext = self.generateMOC()
     }
 
-    lazy var persistentStoreCoordinator: NSPersistentStoreCoordinator? = self.generatePSC()
+    var persistentStoreCoordinator: NSPersistentStoreCoordinator?
 
     private func generateMOC()->NSManagedObjectContext? {
         // Returns the managed object context for the application (which is already bound to the persistent store coordinator for the application.) This property is optional since there are legitimate error conditions that could cause the creation of the context to fail.
-        let coordinator = self.persistentStoreCoordinator
-        if coordinator == nil {
-            return nil
+        
+        if self.persistentStoreCoordinator == nil {
+            self.persistentStoreCoordinator = self.generatePSC()
+            guard self.persistentStoreCoordinator != nil else {
+                return nil
+            }
         }
         let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
         managedObjectContext.mergePolicy = NSMergePolicy(merge: NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType)
-        managedObjectContext.persistentStoreCoordinator = coordinator
+        managedObjectContext.persistentStoreCoordinator = self.persistentStoreCoordinator
         return managedObjectContext
     }
     

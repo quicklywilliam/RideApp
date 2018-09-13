@@ -589,7 +589,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                             newConstraint.isActive = true
                             
                             bannerImageView.setNeedsLayout()
+                            self.tableView.beginUpdates()
                             self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .fade)
+                            self.tableView.endUpdates()
                         }
                         
                         if (tableCell.contentView.isHidden) {
