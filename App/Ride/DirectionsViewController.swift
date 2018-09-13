@@ -30,11 +30,15 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         super.viewDidLoad()
         
         let storyboard = UIStoryboard(name: "Maps", bundle: nil)
-        switch RideReportAPIClient.shared.area {
-        case .area(let name, _, _, _) where name == "New York Metro":
+        var nycServiceAreaOverride = false
+        if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
+            nycServiceAreaOverride = true
+        }
+        if( Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) || nycServiceAreaOverride ) {
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
             self.mapInfoToolBar.removeFromSuperview()
-        default:
+        }
+        else {
             self.mapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
             
             // not sure why this is needed

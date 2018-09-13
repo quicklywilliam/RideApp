@@ -13,6 +13,7 @@ import HealthKit
 import CocoaLumberjack
 
 public class Profile: NSManagedObject {
+    
     public var weightKilograms: Double? {
         get {
             willAccessValue(forKey: "weightKilograms")
@@ -68,18 +69,18 @@ public class Profile: NSManagedObject {
         }
     }
     
-    var featureFlags : [String] = [] {
-        didSet {
-            if featureFlags.contains("rating_version_2") {
-                DispatchQueue.main.async {
-                    self.ratingVersion = RatingVersion.v2beta
-                    CoreDataManager.shared.saveContext()
-                }
-            } else {
-                self.ratingVersion = RatingVersion.v1
-            }
-        }
-    }
+//    var featureFlags : [String] = [] {
+//        didSet {
+//            if featureFlags.contains("rating_version_2") {
+//                DispatchQueue.main.async {
+//                    self.ratingVersion = RatingVersion.v2beta
+//                    CoreDataManager.shared.saveContext()
+//                }
+//            } else {
+//                self.ratingVersion = RatingVersion.v1
+//            }
+//        }
+//    }
 
     struct Static {
         static var onceToken : Int = 0
@@ -109,6 +110,9 @@ public class Profile: NSManagedObject {
         Static.profile = nil
     }
     
+    
+    private var featureFlagObservation: NSKeyValueObservation?
+    
     class func profile() -> Profile {
         if (Static.profile == nil) {
             let context = CoreDataManager.shared.currentManagedObjectContext()
@@ -129,6 +133,19 @@ public class Profile: NSManagedObject {
                 let context = CoreDataManager.shared.currentManagedObjectContext()
                 Static.profile = Profile(entity: NSEntityDescription.entity(forEntityName: "Profile", in: context)!, insertInto:context)
                 CoreDataManager.shared.saveContext()
+            }
+            
+            Static.profile.featureFlagObservation = Static.profile.observe(\.featureFlags, options: [.initial, .new]) { (model, change) in
+                if let flags = change.newValue {
+                    if flags.contains("rating_version_2") {
+                        DispatchQueue.main.async {
+                            Static.profile.ratingVersion = RatingVersion.v2beta
+                            CoreDataManager.shared.saveContext()
+                        }
+                    } else {
+                        Static.profile.ratingVersion = RatingVersion.v1
+                    }
+                }
             }
         }
         

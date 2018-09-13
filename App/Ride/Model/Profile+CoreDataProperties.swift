@@ -14,6 +14,7 @@ extension Profile {
     @NSManaged public var dateOfBirth: Date?
     @NSManaged public var supportId: String?
     @NSManaged public var uuid: String?
+    @NSManaged public var featureFlags: [String]
     @NSManaged public var connectedApps: Set<ConnectedApp>?
     @NSManaged public var promotions: NSOrderedSet
     @NSManaged public var encouragements: NSOrderedSet

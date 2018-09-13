@@ -61,7 +61,21 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        // If the user is not in NYC but has the NYC map feature flag, let's center them in NYC even if they didn't turn on the service area override
+        var featureFlagEnabledButNotInNYC: Bool = false, nycServiceAreaOverride: Bool = false
+        switch RideReportAPIClient.shared.area {
+        case .area(let name, _, _, _) where name != "New York Metro":
+            featureFlagEnabledButNotInNYC = Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap)
+        case .unknown:
+            featureFlagEnabledButNotInNYC = Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap)
+        default:
+            break
+        }
+        
         if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
+            nycServiceAreaOverride = true
+        }
+        if nycServiceAreaOverride || featureFlagEnabledButNotInNYC {
             let location = CLLocation(latitude: 40.7813275, longitude: -73.9676612)
             self.mapView.setCenter(location.coordinate, zoomLevel: 13, animated: false)
         }

@@ -30,10 +30,15 @@ class RouteMapViewController: MapViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        switch RideReportAPIClient.shared.area {
-        case .area(let name, _, _, _) where name == "New York Metro":
+        var nycServiceAreaOverride = false
+        if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
+            nycServiceAreaOverride = true
+        }
+        
+        if( Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) || nycServiceAreaOverride) {
             self.mapView.styleURL = nycBaseStyleURL
-        default:
+        }
+        else {
             self.mapView.styleURL = styleURL
         }
         self.mapView.delegate = self

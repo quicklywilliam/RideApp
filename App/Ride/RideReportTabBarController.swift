@@ -52,11 +52,8 @@ class RideReportTabBarController : UITabBarController {
         }
         
         if let secondVC = self.viewControllers?[1], !(secondVC is MapViewController) {
-            switch RideReportAPIClient.shared.area {
-            case .area(let name, _, _, _) where name == "New York Metro":
+            if( Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap)) {
                 self.viewControllers?.swapAt(1,2) // If the user is in nyc or has the service area override turned on, make the map the second tab
-            default:
-                break
             }
         }
     }

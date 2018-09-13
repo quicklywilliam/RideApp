@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="14133" systemVersion="17E199" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="26">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="14315.12.1" systemVersion="17G65" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="26">
     <entity name="ConnectedApp" representedClassName=".ConnectedApp" syncable="YES">
         <attribute name="appSettingsText" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="appSettingsUrl" optional="YES" attributeType="String" syncable="YES"/>
@@ -51,6 +51,7 @@
     <entity name="Profile" representedClassName=".Profile" syncable="YES">
         <attribute name="currentRatingVersion" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES" syncable="YES"/>
         <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO" syncable="YES"/>
+        <attribute name="featureFlags" optional="YES" attributeType="Transformable" syncable="YES"/>
         <attribute name="gender" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES" syncable="YES"/>
         <attribute name="nextPageURLString" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="nextSyncURLString" optional="YES" attributeType="String" syncable="YES"/>
@@ -141,7 +142,7 @@
         <element name="ConnectedAppField" positionX="-27" positionY="153" width="128" height="165"/>
         <element name="ConnectedAppScope" positionX="-45" positionY="81" width="128" height="135"/>
         <element name="Encouragement" positionX="-45" positionY="135" width="128" height="90"/>
-        <element name="Profile" positionX="-63" positionY="-18" width="128" height="210"/>
+        <element name="Profile" positionX="-63" positionY="-18" width="128" height="225"/>
         <element name="Promotion" positionX="-45" positionY="135" width="128" height="180"/>
         <element name="Trip" positionX="-9" positionY="99" width="128" height="375"/>
         <element name="TripReward" positionX="-27" positionY="90" width="128" height="150"/>
