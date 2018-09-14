@@ -20,6 +20,7 @@ import Mapbox
 
 class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecognizerDelegate {
     @IBOutlet weak var mapView:  MGLMapView!
+    @IBOutlet weak var centerMapButton: UIButton?
     
     var insets = UIEdgeInsetsMake(50, 20, 20, 20)
         
@@ -46,6 +47,13 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     
     deinit {
         NotificationCenter.default.removeObserver(self)
+    }
+    
+    
+    @IBAction func centerMap(_ sender: AnyObject) {
+        if let loc = RouteRecorder.shared.locationManager.location {
+            self.mapView.setCenter(loc.coordinate, animated: true)
+        }
     }
     
     //

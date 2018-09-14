@@ -43,6 +43,8 @@ class RouteMapViewController: MapViewController {
         }
         self.mapView.delegate = self
         self.mapView.isHidden = true
+        
+        self.centerMapButton?.isHidden = true
     }
     
     
