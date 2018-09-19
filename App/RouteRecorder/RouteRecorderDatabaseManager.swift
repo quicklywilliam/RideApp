@@ -11,16 +11,17 @@ import CoreData
 import EventKit
 import CocoaLumberjack
 
-class RouteRecorderDatabaseManager {
+public class RouteRecorderDatabaseManager {
     var isStartingUp : Bool = true
     private var usesInMemoryStore: Bool
 
     static private(set) var shared : RouteRecorderDatabaseManager!
     
-    class func startup(_ useInMemoryStore: Bool = false) {
+    public class func startup(_ useInMemoryStore: Bool = false) {
         if (RouteRecorderDatabaseManager.shared == nil) {
             RouteRecorderDatabaseManager.shared = RouteRecorderDatabaseManager(useInMemoryStore: useInMemoryStore)
             if RouteRecorderDatabaseManager.shared.managedObjectContext == nil {
+                RouteRecorderDatabaseManager.shared.persistentStoreCoordinator = RouteRecorderDatabaseManager.shared.generatePSC()
                 RouteRecorderDatabaseManager.shared.managedObjectContext = RouteRecorderDatabaseManager.shared.generateMOC()
             }
             DispatchQueue.main.async {

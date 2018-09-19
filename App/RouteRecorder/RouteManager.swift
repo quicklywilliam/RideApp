@@ -250,13 +250,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 stoppedRoute.wasStoppedManually = true
             }
             
-            if stoppedRoute.averageMovingSpeed >= 0 && stoppedRoute.averageMovingSpeed < 2 {
-                // identify short walking trips that were mistaken for bike trips
-                DDLogInfo("Re-classifiying bike trip as walking trip due to low speed.")
-                stoppedRoute.activityType = .walking
+            stoppedRoute.close()
+            
+            if ProcessInfo.processInfo.environment["IS_TEST_SCHEME"] != nil {
+                let routeClosedNotification = Notification(name: Notification.Name(rawValue: "TestRouteClosed"), object: stoppedRoute, userInfo: nil)
+                NotificationCenter.default.post(routeClosedNotification)
             }
             
-            stoppedRoute.close()
             APIClient.shared.uploadRoute(stoppedRoute, includeFullLocations: false).apiResponse() { (response) -> Void in
                 switch response.result {
                 case .success(_):

@@ -12,6 +12,7 @@ def shared_pods
 end
 
 def app_pods
+    pod 'OHHTTPStubs/Swift'
     pod 'Eureka'
     pod 'Fabric'
     pod 'Crashlytics'
@@ -38,9 +39,11 @@ target 'Ride Report' do
     pod 'Mockingjay/Core', :configurations => ['Debug']
 end
 
-target 'Ride Report Tests' do
+target 'Ride Report Tests' do 
+    app_pods
     shared_pods
     pod 'Mockingjay'
+    inherit! :search_paths
 end
 
 target 'Ride Report UITests' do

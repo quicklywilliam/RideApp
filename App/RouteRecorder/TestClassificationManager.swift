@@ -47,9 +47,7 @@ public class TestClassificationManager : ClassificationManager {
         
         predictionAggregator.updateAggregatePredictedActivity()
         
-        DispatchQueue.main.async {
-            handler(predictionAggregator)
-        }
+        handler(predictionAggregator)
         
         testPredictionsIndex += 1
         if (testPredictionsIndex >= testPredictionsTemplates.count) {

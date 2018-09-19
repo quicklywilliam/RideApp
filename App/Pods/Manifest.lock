@@ -38,6 +38,19 @@ PODS:
   - Mockingjay/XCTest (2.0.1):
     - Mockingjay/Core
   - OAuthSwift (1.2.2)
+  - OHHTTPStubs/Core (6.1.0)
+  - OHHTTPStubs/Default (6.1.0):
+    - OHHTTPStubs/Core
+    - OHHTTPStubs/JSON
+    - OHHTTPStubs/NSURLSession
+    - OHHTTPStubs/OHPathHelpers
+  - OHHTTPStubs/JSON (6.1.0):
+    - OHHTTPStubs/Core
+  - OHHTTPStubs/NSURLSession (6.1.0):
+    - OHHTTPStubs/Core
+  - OHHTTPStubs/OHPathHelpers (6.1.0)
+  - OHHTTPStubs/Swift (6.1.0):
+    - OHHTTPStubs/Default
   - Presentr (1.3.2)
   - SwiftMessages (4.1.4):
     - SwiftMessages/App (= 4.1.4)
@@ -66,6 +79,7 @@ DEPENDENCIES:
   - Mockingjay
   - Mockingjay/Core
   - OAuthSwift
+  - OHHTTPStubs/Swift
   - Presentr
   - SwiftMessages
   - SwiftyJSON
@@ -92,6 +106,7 @@ SPEC REPOS:
     - Mixpanel-swift
     - Mockingjay
     - OAuthSwift
+    - OHHTTPStubs
     - Presentr
     - SwiftMessages
     - SwiftyJSON
@@ -118,6 +133,7 @@ SPEC CHECKSUMS:
   Mixpanel-swift: 58544ba12f05cbb4da9797a9bccc41e778bc1582
   Mockingjay: 11a621880d2887f1775bdcf824341eb68f218450
   OAuthSwift: 27b34fe80b76b67cd8f45571e0be2432bc9f6de1
+  OHHTTPStubs: 1e21c7d2c084b8153fc53d48400d8919d2d432d0
   Presentr: 797ae6ec8904eaba4ec58a4c2065bd66e31569ea
   SwiftMessages: 2c33fdee8b8f38dfc7e1036684456b505891da8c
   SwiftyJSON: c29297daf073d2aa016295d5809cdd68045c39b3
@@ -125,6 +141,6 @@ SPEC CHECKSUMS:
   URITemplate: ace0c4c46dcf8afe6e89b4060621852886b15c3b
   WebLinking: b476999d59f78bd6649e6754d60693a7d147b00c
 
-PODFILE CHECKSUM: 5e748f8b8304cac5c34aa525bd6d496f80876bfe
+PODFILE CHECKSUM: 1e017cef609d06d4805159c37aee665ff4c9e513
 
 COCOAPODS: 1.5.0

@@ -399,16 +399,36 @@ public class  Route: NSManagedObject {
             if distance/time > twoHundredMilesPerHour && time > oneHour && distance > oneHundredMiles {
                 // special case for air travel. including copied locs because it is likely that is all we have if the user enabled airplane mode.
                 DDLogInfo("Re-classifiying trip as aviation trip due to very high speed.")
-                
                 self.activityType = .aviation
             }
         }
         
-        if self.activityType == .cycling && self.averageMovingSpeed > 11.176 { // 25 mph
+        let avgSpeed = self.averageMovingSpeed
+        if self.activityType == .cycling && avgSpeed > 11.176 { // 25 mph
             if self.locationCount() > 20 { // make sure we have enough locations to ensure some confidence in the speed
                 DDLogInfo("Re-classifiying trip as car trip due to high average moving speed.")
 
                 self.activityType = .automotive
+            }
+        }
+        else if self.activityType == .cycling && avgSpeed >= 0 && avgSpeed < 2 {
+            // identify short walking trips that were mistaken for bike trips
+            DDLogInfo("Re-classifiying bike trip as walking trip due to low speed.")
+            self.activityType = .walking
+        }
+        else if self.activityType == .cycling && avgSpeed == -1 {
+            // We were unable to get a gps fix for any locations in the entire trip - if this was a sufficiently short trip, reclassify it as walking
+            // We'll use the distance between the endpoints and subtract the horizontal accuracies
+            let halfMile = 804.67
+            var endpointDistance = Double(self.length)
+            if let startLoc = self.firstLocation(includeCopied: true), let endLoc = self.mostRecentLocation() {
+                endpointDistance = startLoc.clLocation().distance(from: endLoc.clLocation())
+                endpointDistance -= startLoc.horizontalAccuracy
+                endpointDistance -= endLoc.horizontalAccuracy
+            }
+            if endpointDistance < halfMile {
+                DDLogInfo("Re-classifying trip as walking due to unusable speeds")
+                self.activityType = .walking
             }
         }
         

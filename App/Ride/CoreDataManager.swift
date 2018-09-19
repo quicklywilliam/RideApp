@@ -22,6 +22,7 @@ class CoreDataManager {
         if (CoreDataManager.shared == nil) {
             CoreDataManager.shared = CoreDataManager(useInMemoryStore: useInMemoryStore)
             if CoreDataManager.shared.managedObjectContext == nil {
+                CoreDataManager.shared.persistentStoreCoordinator = CoreDataManager.shared.generatePSC()
                 CoreDataManager.shared.managedObjectContext = CoreDataManager.shared.generateMOC()
             }
             DispatchQueue.main.async {
