@@ -90,6 +90,7 @@ class LegendTableViewController: UITableViewController {
         self.legendDetailViewController?.loadView()
         self.legendDetailViewController?.legendContainerDelegate = self.legendContainerDelegate
         
+        self.tableView.tableFooterView = UIView()
         self.tableView.bounces = false
     }
     

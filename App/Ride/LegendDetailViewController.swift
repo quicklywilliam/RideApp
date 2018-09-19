@@ -134,7 +134,7 @@ class LegendDetailViewController: UIViewController {
     //
     
     static func laneImageWithColor(laneColor: UIColor) -> UIImage? {
-        let laneColorView = UIView(frame: CGRect(x: 0, y: 0, width: 50.0, height: 10.0))
+        let laneColorView = UIView(frame: CGRect(x: 0, y: 0, width: 24.0, height: 10.0))
         laneColorView.layer.cornerRadius = 5.0
         laneColorView.clipsToBounds = true
         laneColorView.backgroundColor = laneColor
