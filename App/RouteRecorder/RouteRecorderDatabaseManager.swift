@@ -11,13 +11,13 @@ import CoreData
 import EventKit
 import CocoaLumberjack
 
-public class RouteRecorderDatabaseManager {
+class RouteRecorderDatabaseManager {
     var isStartingUp : Bool = true
     private var usesInMemoryStore: Bool
 
     static private(set) var shared : RouteRecorderDatabaseManager!
     
-    public class func startup(_ useInMemoryStore: Bool = false) {
+    class func startup(_ useInMemoryStore: Bool = false) {
         if (RouteRecorderDatabaseManager.shared == nil) {
             RouteRecorderDatabaseManager.shared = RouteRecorderDatabaseManager(useInMemoryStore: useInMemoryStore)
             if RouteRecorderDatabaseManager.shared.managedObjectContext == nil {

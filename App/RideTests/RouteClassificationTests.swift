@@ -12,6 +12,8 @@ import CoreMotion
 import CoreLocation
 import CocoaLumberjack
 
+@testable import RouteRecorder
+
 class RouteClassificationTests: XCTestCase {
     
     override func setUp() {
@@ -32,7 +34,6 @@ class RouteClassificationTests: XCTestCase {
     }
     
     func testMisclassifiedWalkingTrips() {
-        var routeClosedExpectationWaiter: XCTWaiter
         if let path = Bundle.init(for: type(of: self)).path(forResource: "Misclassified Walking Trips", ofType: nil) {
             do {
                 let files = try FileManager.default.contentsOfDirectory(atPath: path)

@@ -58,6 +58,7 @@
 		322C4D522135F53E0018E5C1 /* ServiceAreaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */; };
 		322C4D532135FEDE0018E5C1 /* DMActivityInstagram.m in Sources */ = {isa = PBXBuildFile; fileRef = 8411B0611C20EC20002E8E80 /* DMActivityInstagram.m */; };
 		32468204212C8CF800EA2901 /* TriggerZoneCircularRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */; };
+		327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327215BD2152F5DD007A315F /* StopRouteTests.swift */; };
 		327DE5C120C85C450033C841 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DE5C020C85C450033C841 /* Constants.swift */; };
 		3293944720A4A95600A2571B /* Share.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944520A4A95600A2571B /* Share.storyboard */; };
 		3293944A20A4B79000A2571B /* Setup.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944820A4B79000A2571B /* Setup.storyboard */; };
@@ -600,6 +601,7 @@
 		3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeselectedLegendViewController.swift; sourceTree = "<group>"; };
 		322C4D272135E8720018E5C1 /* Pods_Ride_Report_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Pods_Ride_Report_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerZoneCircularRegion.swift; sourceTree = "<group>"; };
+		327215BD2152F5DD007A315F /* StopRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopRouteTests.swift; sourceTree = "<group>"; };
 		327DE5C020C85C450033C841 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		3293944620A4A95600A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Share.storyboard; sourceTree = "<group>"; };
 		3293944920A4B79000A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Setup.storyboard; sourceTree = "<group>"; };
@@ -1555,6 +1557,7 @@
 			children = (
 				329F77D721502EFE00B04D34 /* Misclassified Walking Trips */,
 				3DD08EE41ECCFB3000246B78 /* RouteManagerTests.swift */,
+				327215BD2152F5DD007A315F /* StopRouteTests.swift */,
 				32BE67F32135BE6400E1D2C0 /* RouteClassificationTests.swift */,
 				8478621F1A267BB600176500 /* Info.plist */,
 				8492BCA91C34A72E006BDDB8 /* ride_response_json */,
@@ -2651,6 +2654,7 @@
 				322C4D412135F2590018E5C1 /* LegendTableViewController.swift in Sources */,
 				322C4D3D2135F2250018E5C1 /* LegendContainerViewController.swift in Sources */,
 				3D634F751ECCEEB2008B1894 /* BalloonMarker.swift in Sources */,
+				327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */,
 				322C4D452135F2BB0018E5C1 /* TrophyReward.swift in Sources */,
 				3D634F781ECCEEB2008B1894 /* ClearButton.swift in Sources */,
 				3D72BD961F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,

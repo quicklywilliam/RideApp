@@ -33,7 +33,7 @@ public class  Location: NSManagedObject {
         return kCLLocationAccuracyNearestTenMeters * 3
     }
     
-    convenience init?(JSON locationJson: JSON) {
+    public convenience init?(JSON locationJson: JSON) {
         if let dateString = locationJson["date"].string, let date = Date.dateFromJSONString(dateString),
             let latitude = locationJson["latitude"].double,
             let longitude = locationJson["longitude"].double,

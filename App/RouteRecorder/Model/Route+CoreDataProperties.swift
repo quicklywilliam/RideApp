@@ -19,7 +19,7 @@ extension Route {
     @NSManaged public internal(set) var isSummaryUploaded: Bool
     @NSManaged public internal(set) var length: Float
     @NSManaged public internal(set) var uuid: String!
-    @NSManaged internal var locations: Set<Location>
+    @NSManaged public internal(set) var locations: Set<Location>
     @NSManaged public internal(set) var predictionAggregators: Set<PredictionAggregator>
     @NSManaged internal var simplifiedLocations: Set<Location>
 }

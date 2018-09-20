@@ -459,6 +459,13 @@ public class  Route: NSManagedObject {
                     delegate.didCloseRoute(route: strongSelf)
                 })
             }
+            if ProcessInfo.processInfo.environment["IS_TEST_SCHEME"] != nil {
+                let routeClosedNotification = Notification(name: Notification.Name(rawValue: "TestRouteClosed"), object: self, userInfo: nil)
+                DispatchQueue.main.async {
+                    NotificationCenter.default.post(routeClosedNotification)
+                }
+                
+            }
         })
     }
     

@@ -252,11 +252,6 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             
             stoppedRoute.close()
             
-            if ProcessInfo.processInfo.environment["IS_TEST_SCHEME"] != nil {
-                let routeClosedNotification = Notification(name: Notification.Name(rawValue: "TestRouteClosed"), object: stoppedRoute, userInfo: nil)
-                NotificationCenter.default.post(routeClosedNotification)
-            }
-            
             APIClient.shared.uploadRoute(stoppedRoute, includeFullLocations: false).apiResponse() { (response) -> Void in
                 switch response.result {
                 case .success(_):
