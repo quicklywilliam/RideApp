@@ -21,6 +21,17 @@
                BlueprintName = "Ride Report Tests"
                ReferencedContainer = "container:Ride.xcodeproj">
             </BuildableReference>
+            <SkippedTests>
+               <Test
+                  Identifier = "APIClientTests">
+               </Test>
+               <Test
+                  Identifier = "RouteClassificationTests">
+               </Test>
+               <Test
+                  Identifier = "RouteManagerTests">
+               </Test>
+            </SkippedTests>
          </TestableReference>
       </Testables>
       <AdditionalOptions>
