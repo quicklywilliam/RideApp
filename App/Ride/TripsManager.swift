@@ -42,12 +42,6 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     func didUpdateInProgressRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
 
-        if trip.activityType == .cycling && Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights) {
-            // currently we only show the in progress notification for users testing the green lights feature
-            // TODO: TURN THIS OFF WHEN WE GO TO PRODUCTION!
-            trip.updateTripInProgressNotification()
-        }
-        
         CoreDataManager.shared.saveContext()
     }
     
