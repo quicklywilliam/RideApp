@@ -117,18 +117,18 @@ public class RouteRecorder {
         RouteRecorderDatabaseManager.shared.saveContext()
     }
     
-    private func syncUnsyncedRoutes() {
+    private func syncUnsyncedRoutes(includePredictionAggregators: Bool = false) {
         if (UIApplication.shared.applicationState == UIApplicationState.active) {
-            self.uploadRoutes(includeFullLocations: UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full)
+            self.uploadRoutes(includeFullLocations: UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full, includePredictionAggregators: includePredictionAggregators)
         }
     }
     
-    public func uploadRoutes(includeFullLocations: Bool = false, completionBlock: @escaping ()->Void = {}) {
+    public func uploadRoutes(includeFullLocations: Bool = false, includePredictionAggregators: Bool = false, completionBlock: @escaping ()->Void = {}) {
         self.didEncounterUnrecoverableErrorUploadingRoutes = false
-        self.uploadNextRoute(includeFullLocations: includeFullLocations, completionBlock: completionBlock)
+        self.uploadNextRoute(includeFullLocations: includeFullLocations, includePredictionAggregators: includePredictionAggregators, completionBlock: completionBlock)
     }
     
-    private func uploadNextRoute(includeFullLocations: Bool, completionBlock: @escaping ()->Void = {}) {
+    private func uploadNextRoute(includeFullLocations: Bool, includePredictionAggregators: Bool = false, completionBlock: @escaping ()->Void = {}) {
         if let route = (includeFullLocations ? Route.nextClosedUnuploadedRoute() : Route.nextUnuploadedSummaryRoute()), !self.didEncounterUnrecoverableErrorUploadingRoutes {
             APIClient.shared.uploadRoute(route, includeFullLocations: includeFullLocations).apiResponse({ (response) -> Void in
                 switch response.result {
@@ -142,6 +142,10 @@ public class RouteRecorder {
                         return
                     }
                 }
+                if includePredictionAggregators == true {
+                   APIClient.shared.uploadPredictionAggregators(forRoute: route)
+                }
+            
                 DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.6 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
                     self.uploadNextRoute(includeFullLocations: includeFullLocations, completionBlock: completionBlock)
                 })

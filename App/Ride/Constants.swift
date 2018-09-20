@@ -18,6 +18,7 @@ struct FeatureFlagConstants {
     static let GreenLights = "greenlight_triggers"
     static let NYCMap = "nyc_map"
     static let AdminTools = "admin_tools"
+    static let UploadPredictions = "upload_predictions"
 }
 
 struct NotificationConstants {

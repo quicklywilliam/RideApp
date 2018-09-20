@@ -101,7 +101,13 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
             DDLogInfo("Received sync trips notification in foreground")
             if UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full {
                 // if the user is plugged in, go ahead and sync all unsynced trips.
-                RouteRecorder.shared.uploadRoutes(includeFullLocations: true)
+                // only upload prediction aggregators if the user has the feature flag
+                if Profile.profile().featureFlags.contains(FeatureFlagConstants.UploadPredictions) {
+                    RouteRecorder.shared.uploadRoutes(includeFullLocations: true, includePredictionAggregators: true)
+                }
+                else {
+                    RouteRecorder.shared.uploadRoutes(includeFullLocations: true)
+                }
             }
         } else if let tripUpdatesAvailable = userInfo["tripUpdatesAvailable"] as? Bool, tripUpdatesAvailable {
             RideReportAPIClient.shared.syncTrips()

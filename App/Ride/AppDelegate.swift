@@ -296,7 +296,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             DDLogInfo("Received sync trips notification")
             if UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full {
                 // if the user is plugged in, go ahead and sync all unsynced trips.
-                RouteRecorder.shared.uploadRoutes(includeFullLocations: true, completionBlock: completionBlock)
+                if Profile.profile().featureFlags.contains(FeatureFlagConstants.UploadPredictions) {
+                    RouteRecorder.shared.uploadRoutes(includeFullLocations: true, includePredictionAggregators: true, completionBlock: completionBlock)
+                }
+                else {
+                    RouteRecorder.shared.uploadRoutes(includeFullLocations: true, completionBlock: completionBlock)
+                }
             } else {
                 completionBlock()
             }
