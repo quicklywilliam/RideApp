@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14313.13.2" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14313.18" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina4_7" orientation="portrait">
         <adaptation id="fullscreen"/>
     </device>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14283.9"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14283.14"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -835,11 +835,10 @@ All the Apps</string>
                                 <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AppIcon40x40.png" translatesAutoresizingMaskIntoConstraints="NO" id="K6g-wP-E6m">
-                                <rect key="frame" x="97.5" y="125" width="180" height="180"/>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AppIcon40x40.png" translatesAutoresizingMaskIntoConstraints="NO" id="K6g-wP-E6m">
+                                <rect key="frame" x="16" y="125" width="343" height="180"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="180" id="0yI-o4-ljZ"/>
-                                    <constraint firstAttribute="width" constant="180" id="oGG-DP-03X"/>
                                 </constraints>
                             </imageView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cUD-Rz-l9F">
@@ -892,10 +891,12 @@ All the Apps</string>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="1DT-ep-oLE" firstAttribute="trailing" secondItem="cUD-Rz-l9F" secondAttribute="trailing" constant="12" id="0Pd-ys-lk3"/>
+                            <constraint firstItem="1DT-ep-oLE" firstAttribute="trailing" secondItem="K6g-wP-E6m" secondAttribute="trailing" constant="16" id="BkF-QW-8NP"/>
                             <constraint firstItem="K6g-wP-E6m" firstAttribute="centerX" secondItem="1DT-ep-oLE" secondAttribute="centerX" id="GfG-Zo-WBT"/>
                             <constraint firstItem="K6g-wP-E6m" firstAttribute="top" secondItem="1DT-ep-oLE" secondAttribute="top" constant="17" id="NY7-Eh-kTT"/>
                             <constraint firstItem="xtt-QA-4oP" firstAttribute="centerX" secondItem="1DT-ep-oLE" secondAttribute="centerX" id="TCV-mP-OWJ"/>
                             <constraint firstItem="KEX-Ud-VM8" firstAttribute="top" secondItem="K6g-wP-E6m" secondAttribute="bottom" constant="18" id="Vqy-Ag-pyX"/>
+                            <constraint firstItem="K6g-wP-E6m" firstAttribute="leading" secondItem="1DT-ep-oLE" secondAttribute="leading" constant="16" id="WvD-im-7zr"/>
                             <constraint firstAttribute="centerY" secondItem="KEX-Ud-VM8" secondAttribute="centerY" id="ai4-qB-Ji2"/>
                             <constraint firstItem="1DT-ep-oLE" firstAttribute="centerX" secondItem="KEX-Ud-VM8" secondAttribute="centerX" id="dKl-1b-8qK"/>
                             <constraint firstItem="KEX-Ud-VM8" firstAttribute="width" secondItem="5mC-sM-3MI" secondAttribute="width" multiplier="4:5" id="dk5-ZF-L79"/>
@@ -926,7 +927,7 @@ All the Apps</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="8sJ-XL-daI" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2428" y="-2532"/>
+            <point key="canvasLocation" x="2428" y="-2532.6836581709149"/>
         </scene>
         <!--Health App Settings View Controller-->
         <scene sceneID="zbF-z6-lmR">
