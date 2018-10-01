@@ -499,7 +499,13 @@ public class APIClient {
         _ = AuthenticatedAPIRequest(client: self, method: .post, route: greenLightRouteURL, parameters:params , authenticated: true) { (response) in
             switch response.result {
             case .success(_):
-                DDLogInfo("Successfully triggered green light!")
+                // For testing, trigger a local notification that the API was hit
+                let notif = UILocalNotification()
+                notif.alertTitle = "🚦 Green Light Triggered!"
+                notif.alertBody = "Trigger zone id: " + zone.uuid
+                notif.category = "DEBUG_CATEGORY"
+                notif.soundName = "bell.aiff"
+                UIApplication.shared.presentLocalNotificationNow(notif)
             case .failure(_):
                 DDLogWarn("Failed to post green light trigger")
             }
