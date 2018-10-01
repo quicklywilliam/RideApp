@@ -94,7 +94,9 @@ public class Profile: NSManagedObject {
         set {
             self.currentRatingVersion = newValue.rawValue
             // reregister for notifications
-            NotificationManager.shared.registerNotifications()
+            if NotificationManager.shared != nil {
+                NotificationManager.shared.registerNotifications()
+            }
         }
     }
     
