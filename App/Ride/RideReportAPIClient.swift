@@ -484,7 +484,7 @@ class RideReportAPIClient: APIClientDelegate {
                     
                     let triggerZones: [JSON]? = json["trigger_zones"].array
                     let allowGreenLights: Bool = Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights)
-                    RouteRecorder.shared.routeManager.setShouldSupportGreenLights(allowGreenLights)
+                    UserDefaults.standard.set(allowGreenLights, forKey: "GreenLightsEnabled")
                     self.updateLightTriggerZones(zones: triggerZones)
                 } else {
                     Profile.profile().featureFlags = []

@@ -297,10 +297,6 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         }
     }
     
-    public func setShouldSupportGreenLights(_ supportsLights: Bool) {
-        RouteRecorderStore.store().supportsGreenLights = supportsLights
-    }
-    
     private func processGPSLocations(_ locations:[CLLocation], forRoute route: Route) {
         guard let firstLocation = locations.first else {
             return
@@ -413,7 +409,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         if let route = self.currentRoute, self.isLocationManagerUsingGPS {
             processGPSLocations(locations, forRoute: route)
             
-            if RouteRecorderStore.store().supportsGreenLights {
+            if UserDefaults.standard.bool(forKey: "GreenLightsEnabled") {
                 var locs: [Location] = []
                 for location in locations {
                     let loc = Location(recordedLocation: location, isActiveGPS: true)
