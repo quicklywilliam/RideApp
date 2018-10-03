@@ -25,7 +25,7 @@ def app_pods
     pod 'FBSDKLoginKit'
     pod 'FBSDKShareKit'
     pod 'Mapbox-iOS-SDK'
-    pod 'Mixpanel-swift'
+    pod 'Mixpanel-swift', '2.4.1'
     pod 'BadgeSwift'
 end
 

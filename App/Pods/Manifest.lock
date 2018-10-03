@@ -27,9 +27,9 @@ PODS:
   - KeychainAccess (3.1.1)
   - Kingfisher (4.8.0)
   - Mapbox-iOS-SDK (4.2.0)
-  - Mixpanel-swift (2.4.3):
-    - Mixpanel-swift/Complete (= 2.4.3)
-  - Mixpanel-swift/Complete (2.4.3)
+  - Mixpanel-swift (2.4.1):
+    - Mixpanel-swift/Complete (= 2.4.1)
+  - Mixpanel-swift/Complete (2.4.1)
   - Mockingjay (2.0.1):
     - Mockingjay/Core (= 2.0.1)
     - Mockingjay/XCTest (= 2.0.1)
@@ -75,7 +75,7 @@ DEPENDENCIES:
   - KeychainAccess
   - Kingfisher
   - Mapbox-iOS-SDK
-  - Mixpanel-swift
+  - Mixpanel-swift (= 2.4.1)
   - Mockingjay
   - Mockingjay/Core
   - OAuthSwift
@@ -130,7 +130,7 @@ SPEC CHECKSUMS:
   KeychainAccess: 7bd430028059754a3debab3cfc0bd1fc7fb85df3
   Kingfisher: 976d828df2b24834c6a3f2fc4d82cdbd26552be1
   Mapbox-iOS-SDK: 706d52e3ad095e16944d9643f37d5a97627f6c19
-  Mixpanel-swift: 58544ba12f05cbb4da9797a9bccc41e778bc1582
+  Mixpanel-swift: f70ce852e1b246ca524ac4bc2db384e7186dcd2a
   Mockingjay: 11a621880d2887f1775bdcf824341eb68f218450
   OAuthSwift: 27b34fe80b76b67cd8f45571e0be2432bc9f6de1
   OHHTTPStubs: 1e21c7d2c084b8153fc53d48400d8919d2d432d0
@@ -141,6 +141,6 @@ SPEC CHECKSUMS:
   URITemplate: ace0c4c46dcf8afe6e89b4060621852886b15c3b
   WebLinking: b476999d59f78bd6649e6754d60693a7d147b00c
 
-PODFILE CHECKSUM: 1e017cef609d06d4805159c37aee665ff4c9e513
+PODFILE CHECKSUM: 102535f8c25ab718bd748d42e8b1bd8426a38ad4
 
 COCOAPODS: 1.5.0
