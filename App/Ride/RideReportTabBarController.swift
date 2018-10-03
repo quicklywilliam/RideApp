@@ -52,7 +52,7 @@ class RideReportTabBarController : UITabBarController {
         }
         
         if let secondVC = self.viewControllers?[1], !(secondVC is MapViewController) {
-            self.viewControllers?.swapAt(1,2) // If the user is in nyc or has the service area override turned on, make the map the second tab
+            self.viewControllers?.swapAt(1,2) // make the map the second tab post-nyc map rollout
         }
     }
     
