@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import Mixpanel
 import MessageUI
 import RouteRecorder
 
@@ -236,9 +235,6 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             }
         } else if (cell == self.pauseResueTableViewCell) {
             if (RouteRecorder.shared.routeManager.isPaused()) {
-                Mixpanel.mainInstance().track(
-                    event: "resumedTracking"
-                )
                 RouteRecorder.shared.routeManager.resumeTracking()
                 self.updatePauseResumeText()
             } else {
@@ -248,34 +244,18 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                 
                 let alertController = UIAlertController(title: "How Long Would You Like to Pause Trip Tracking?", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
                 alertController.addAction(UIAlertAction(title: "Pause For an Hour", style: UIAlertActionStyle.default, handler: { (_) in
-                    Mixpanel.mainInstance().track(
-                        event: "pausedTracking",
-                        properties: ["duration": "hour"]
-                    )
                     RouteRecorder.shared.routeManager.pauseTracking(Date().hoursFrom(1))
                     updateUIBlock()
                 }))
                 alertController.addAction(UIAlertAction(title: "Pause Until Tomorrow", style: UIAlertActionStyle.default, handler: { (_) in
-                    Mixpanel.mainInstance().track(
-                        event: "pausedTracking",
-                        properties: ["duration": "day"]
-                    )
                     RouteRecorder.shared.routeManager.pauseTracking(Date.tomorrow())
                     updateUIBlock()
                 }))
                 alertController.addAction(UIAlertAction(title: "Pause For a Week", style: UIAlertActionStyle.default, handler: { (_) in
-                    Mixpanel.mainInstance().track(
-                        event: "pausedTracking",
-                        properties: ["duration": "week"]
-                    )
                     RouteRecorder.shared.routeManager.pauseTracking(Date.nextWeek())
                     updateUIBlock()
                 }))
                 alertController.addAction(UIAlertAction(title: "Pause For Now", style: UIAlertActionStyle.default, handler: { (_) in
-                    Mixpanel.mainInstance().track(
-                        event: "pausedTracking",
-                        properties: ["duration": "indefinite"]
-                    )
                     RouteRecorder.shared.routeManager.pauseTracking()
                     updateUIBlock()
                 }))

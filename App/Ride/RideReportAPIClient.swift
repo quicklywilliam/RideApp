@@ -8,7 +8,6 @@
 
 import Foundation
 import RouteRecorder
-import Mixpanel
 import CocoaLumberjack
 import Crashlytics
 import Alamofire
@@ -537,10 +536,6 @@ class RideReportAPIClient: APIClientDelegate {
                 
                 CoreDataManager.shared.saveContext()
                 NotificationCenter.default.post(name: NSNotification.Name(rawValue: "RideReportAPIClientStatusTextDidChange"), object: nil)
-                
-                if let mixPanelID = json["mixpanel_id"].string {
-                    Mixpanel.mainInstance().identify(distinctId: mixPanelID)
-                }
                 
                 if let account_verified = json["account_verified"].bool {
                     if (account_verified) {

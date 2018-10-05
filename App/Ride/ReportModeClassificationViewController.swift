@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import Mixpanel
 import RouteRecorder
 import Mapbox
 

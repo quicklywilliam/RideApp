@@ -14,7 +14,6 @@ import CoreMotion
 import Crashlytics
 import OAuthSwift
 import FBSDKCoreKit
-import Mixpanel
 import CocoaLumberjack
 import Mapbox
 
@@ -76,7 +75,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(AppDelegate.transitionToCreatProfile), name: Notification.Name(rawValue:"CoreDataManagerDidHardResetWithReadError"), object: nil)
         
         // Start Managers. The order matters!
-        Mixpanel.initialize(token: "30ec76ef2bd713e7672d39b5e718a3af")
         CoreDataManager.startup()
 
 #if DEBUG
@@ -195,10 +193,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func transitionToConnectApp(_ app: ConnectedApp) {
-        Mixpanel.mainInstance().track(
-            event: "tappedConnectApp",
-            properties: ["connected_app_id": app.uuid]
-        )
         
         let storyBoard = UIStoryboard(name: "Main", bundle: nil)
         let navVC = storyBoard.instantiateViewController(withIdentifier: "ConnectedAppSetupNavController") as! UINavigationController

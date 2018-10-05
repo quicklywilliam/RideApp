@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import Mixpanel
 import Mapbox
 
 class RideShareViewController : UIViewController {
@@ -97,10 +96,6 @@ class RideShareViewController : UIViewController {
         self.activityViewController.excludedActivityTypes = excludedActivityTypes
         self.activityViewController.completionWithItemsHandler = { (activityType, completed, _, _) -> Void in
             if completed {
-                Mixpanel.mainInstance().track(
-                    event: "sharedTrip",
-                    properties: ["Type": "Unknown"]
-                )
                 self.dismiss(animated: true, completion: nil)
             }
         }

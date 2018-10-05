@@ -25,7 +25,6 @@ def app_pods
     pod 'FBSDKLoginKit'
     pod 'FBSDKShareKit'
     pod 'Mapbox-iOS-SDK'
-    pod 'Mixpanel-swift', '2.4.1'
     pod 'BadgeSwift'
 end
 
@@ -64,7 +63,7 @@ target 'Ride Report Notification Content' do
     pod 'CocoaLumberjack/Swift'
 end
 
-swift4Targets = ['Eureka', 'Charts', 'Mixpanel-swift', 'Presentr']
+swift4Targets = ['Eureka', 'Charts', 'Presentr']
 
 post_install do |installer|
     installer.pods_project.targets.each do |target|
