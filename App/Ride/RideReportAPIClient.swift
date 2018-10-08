@@ -485,6 +485,9 @@ class RideReportAPIClient: APIClientDelegate {
                     let allowGreenLights: Bool = Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights)
                     UserDefaults.standard.set(allowGreenLights, forKey: "GreenLightsEnabled")
                     self.updateLightTriggerZones(zones: triggerZones)
+                    
+                    NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationConstants.ReloadMap), object: nil) // reload map when feature flags change
+                    
                 } else {
                     Profile.profile().featureFlags = []
                 }

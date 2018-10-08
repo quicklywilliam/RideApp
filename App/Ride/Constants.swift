@@ -23,4 +23,5 @@ struct FeatureFlagConstants {
 
 struct NotificationConstants {
     static let RewardRedeemed = "RewardRedeemed"
+    static let ReloadMap = "RideReportAPIClientShouldReloadMap"
 }

@@ -29,27 +29,7 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let storyboard = UIStoryboard(name: "Maps", bundle: nil)
-        var nycServiceAreaOverride = false
-        if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
-            nycServiceAreaOverride = true
-        }
-        if( Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) || nycServiceAreaOverride ) {
-            self.mapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
-            self.mapInfoToolBar.removeFromSuperview()
-        }
-        else {
-            self.mapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
-            
-            // not sure why this is needed
-            self.view.bringSubview(toFront: self.mapInfoToolBar)
-            self.edgesForExtendedLayout = .bottom
-        }
-        
-        self.addChildViewController(self.mapViewController)
-        self.mapContainerView.addSubview(self.mapViewController.view)
-        self.mapViewController.view.frame = self.mapContainerView.frame
-        self.mapViewController.didMove(toParentViewController: self)
+        self.reloadMap()
         
         self.mapViewController.mapView.userTrackingMode = .follow
         self.mapViewController.mapView.showsUserLocation = true
@@ -69,6 +49,10 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
         blurEffectView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         statusBarView.addSubview(blurEffectView)
         view.addSubview(statusBarView)
+        
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: NotificationConstants.ReloadMap), object: nil, queue: nil) {[weak self] (notif) -> Void in
+            self?.reloadMap()
+        }
     }
     
     //
@@ -120,6 +104,42 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     
     @IBAction func showRides(_ sender: AnyObject) {
         self.navigationController?.dismiss(animated: true, completion: nil)
+    }
+    
+    private func reloadMap() {
+        if self.mapViewController != nil && self.mapViewController.childViewControllers.contains(self.mapViewController) {
+            self.mapViewController.removeFromParentViewController()
+            self.mapViewController.view.removeFromSuperview()
+        }
+        
+        var newMapViewController: MapViewController?
+        let storyboard = UIStoryboard(name: "Maps", bundle: nil)
+        var nycServiceAreaOverride = false
+        if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
+            nycServiceAreaOverride = true
+        }
+        if( Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) || nycServiceAreaOverride ) {
+            newMapViewController = storyboard.instantiateViewController(withIdentifier: "nycMapViewController") as? NYCMapViewController
+            self.mapInfoIsDismissed = true
+            self.edgesForExtendedLayout = []
+            
+        }
+        else {
+            newMapViewController = storyboard.instantiateViewController(withIdentifier: "stressMapViewController") as? StressMapViewController
+            self.mapInfoIsDismissed = false
+        
+            // not sure why this is needed
+            self.view.bringSubview(toFront: self.mapInfoToolBar)
+            self.edgesForExtendedLayout = .bottom
+        }
+        if let newMap = newMapViewController, (self.mapViewController == nil || newMap.classForCoder != self.mapViewController.classForCoder) {
+            self.mapViewController = newMap
+            self.addChildViewController(self.mapViewController)
+            self.mapContainerView.addSubview(self.mapViewController.view)
+            self.mapViewController.view.frame = self.mapContainerView.frame
+            self.mapViewController.didMove(toParentViewController: self)
+            self.reloadMapInfoToolBar()
+        }
     }
     
     

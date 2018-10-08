@@ -74,5 +74,6 @@ class ServiceAreaViewController: UITableViewController {
             RideReportAPIClient.shared.area = .area(name: selectedServiceArea, meters: UInt(10000), metersPerHour: UInt(1000), launched: true)
         }
         tableView.reloadData()
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationConstants.ReloadMap), object: nil)
     }
 }
