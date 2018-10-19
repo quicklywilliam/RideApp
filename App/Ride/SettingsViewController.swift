@@ -292,7 +292,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         let composer = MFMailComposeViewController()
         composer.setSubject("Ride Report Bug Report " + supportId)
         if Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) {
-            composer.setToRecipients(["nyc-beta@ride.report"])
+            composer.setToRecipients(["nyc-feedback@ridereportapp.com"])
         }
         else {
             composer.setToRecipients(["logs@ride.report"])
