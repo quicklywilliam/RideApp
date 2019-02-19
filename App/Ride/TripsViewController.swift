@@ -53,7 +53,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         self.navigationItem.backBarButtonItem = UIBarButtonItem(title: "Rides", style: .plain, target: nil, action: nil)
         
         self.tableView.layoutMargins = UIEdgeInsets.zero
-        self.tableView.rowHeight = UITableViewAutomaticDimension
+        self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 48
         
         self.tableView.register(RoutesTableViewHeaderCell.self, forHeaderFooterViewReuseIdentifier: "RoutesViewTableSectionHeaderCell")
@@ -121,7 +121,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         
         self.tableView.reloadData()
         
-        NotificationCenter.default.addObserver(forName: NSNotification.Name.UIApplicationDidBecomeActive, object: nil, queue: nil) {[weak self] (_) in
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: nil) {[weak self] (_) in
             guard let strongSelf = self else {
                 return
             }
@@ -145,7 +145,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             }
         }
         
-        NotificationCenter.default.addObserver(forName: NSNotification.Name.UIApplicationWillResignActive, object: nil, queue: nil) { [weak self] (_) in
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: nil) { [weak self] (_) in
             guard let strongSelf = self else {
                 return
             }
@@ -184,7 +184,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.4 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
-            NotificationCenter.default.addObserver(forName: NSNotification.Name.UIApplicationDidBecomeActive, object: nil, queue: nil) { [weak self] _ in
+            NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: nil) { [weak self] _ in
                 guard let strongSelf = self else {
                     return
                 }
@@ -214,12 +214,12 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             if (Trip.numberOfCycledTrips > 10 && !UserDefaults.standard.bool(forKey: "hasBeenOfferedCreateAccountAfter10Trips")) {
                 UserDefaults.standard.set(true, forKey: "hasBeenOfferedCreateAccountAfter10Trips")
                 UserDefaults.standard.synchronize()
-                let alertController = UIAlertController(title: "Don't lose your rides!", message: "Create an account so you can recover your rides if your phone is lost.", preferredStyle: UIAlertControllerStyle.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Create Account", style: UIAlertActionStyle.default, handler: { (_) in
+                let alertController = UIAlertController(title: "Don't lose your rides!", message: "Create an account so you can recover your rides if your phone is lost.", preferredStyle: UIAlertController.Style.actionSheet)
+                alertController.addAction(UIAlertAction(title: "Create Account", style: UIAlertAction.Style.default, handler: { (_) in
                     AppDelegate.appDelegate().transitionToCreatProfile()
                 }))
                 
-                alertController.addAction(UIAlertAction(title: "Nope", style: UIAlertActionStyle.cancel, handler: nil))
+                alertController.addAction(UIAlertAction(title: "Nope", style: UIAlertAction.Style.cancel, handler: nil))
                 self.present(alertController, animated: true, completion: nil)
             }
         }
@@ -512,7 +512,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 let reuseID = "PromoViewTableCell"
                 
                 tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
-                tableCell.separatorInset = UIEdgeInsetsMake(0, -8, 0, -8)
+                tableCell.separatorInset = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: -8)
                 tableCell.layoutMargins = UIEdgeInsets.zero
                 
                 configurePromoCell(tableCell, promotion: promo)
@@ -520,7 +520,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 let reuseID = "RewardsViewTableCell"
                 
                 tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
-                tableCell.separatorInset = UIEdgeInsetsMake(0, -8, 0, -8)
+                tableCell.separatorInset = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: -8)
                 tableCell.layoutMargins = UIEdgeInsets.zero
                 if #available(iOS 9.0, *) {} else {
                     // ios 8 devices crash the trophy room due to a bug in sprite kit, so we disable it.
@@ -543,7 +543,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             
             tableCell.layoutMargins = UIEdgeInsets.zero
 
-            tableCell.separatorInset = UIEdgeInsetsMake(0, 20, 0, 0)
+            tableCell.separatorInset = UIEdgeInsets(top: 0, left: 20, bottom: 0, right: 0)
         }
         
         return tableCell
@@ -551,7 +551,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     
     func configureLoadMoreCell(_ tableCell: UITableViewCell) {
          // hide the separator
-        tableCell.separatorInset = UIEdgeInsetsMake(0, tableCell.bounds.size.width, 0, 0)
+        tableCell.separatorInset = UIEdgeInsets(top: 0, left: tableCell.bounds.size.width, bottom: 0, right: 0)
         
         if RideReportAPIClient.shared.hasMoreTripsRemaining {
             tableCell.contentView.isHidden = false
@@ -584,7 +584,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
 
                         if constraint.firstAttribute == .height && fabs(aspectRatio - constraint.multiplier) > 0.001 { // if the aspect ratio needs change (minus any rounding error)
                             bannerImageView.removeConstraint(constraint)
-                            let newConstraint = NSLayoutConstraint(item: bannerImageView, attribute: .height, relatedBy: NSLayoutRelation.equal, toItem: bannerImageView, attribute: .width, multiplier: aspectRatio, constant: 0)
+                            let newConstraint = NSLayoutConstraint(item: bannerImageView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: bannerImageView, attribute: .width, multiplier: aspectRatio, constant: 0)
                             bannerImageView.addConstraint(newConstraint)
                             newConstraint.isActive = true
                             
@@ -830,8 +830,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func presentFailureAlert(message: String = "Your reward could not be loaded. Please check that you are connected to the internet and try again") {
-        let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertControllerStyle.alert)
-        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+        let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertController.Style.alert)
+        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
     
@@ -892,19 +892,19 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return nil
         }
         if trip.isInProgress {
-            return [UITableViewRowAction(style: UITableViewRowActionStyle.default, title: "End Ride") { (action, indexPath) -> Void in
+            return [UITableViewRowAction(style: UITableViewRowAction.Style.default, title: "End Ride") { (action, indexPath) -> Void in
                 RouteRecorder.shared.routeManager.stopRoute()
             }]
         }
         
-        let deleteAction = UITableViewRowAction(style: UITableViewRowActionStyle.default, title: "Delete") { (action, indexPath) -> Void in
+        let deleteAction = UITableViewRowAction(style: UITableViewRowAction.Style.default, title: "Delete") { (action, indexPath) -> Void in
             let alertController = UIAlertController(title: "Delete Ride?", message: "This will permanently delete your ride", preferredStyle: .actionSheet)
             
             let deleteAlertAction = UIAlertAction(title: "Delete", style: .destructive) { (_) in
                 RideReportAPIClient.shared.deleteTrip(trip).apiResponse({ (response) in
                     if case .failure = response.result {
-                        let alertController = UIAlertController(title: "There was an error deleting that ride. Please try again later.!", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
-                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+                        let alertController = UIAlertController(title: "There was an error deleting that ride. Please try again later.!", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
                         self.present(alertController, animated: true, completion: nil)
                     }
                 })
@@ -918,44 +918,44 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
         
     #if DEBUG
-        let toolsAction = UITableViewRowAction(style: UITableViewRowActionStyle.normal, title: "🐞 Tools") { (action, indexPath) -> Void in
+        let toolsAction = UITableViewRowAction(style: UITableViewRowAction.Style.normal, title: "🐞 Tools") { (action, indexPath) -> Void in
             self.tableView.setEditing(false, animated: true)
             
-            let alertController = UIAlertController(title: "🐞 Tools", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
+            let alertController = UIAlertController(title: "🐞 Tools", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
             if let route = trip.route {
-                alertController.addAction(UIAlertAction(title: "⬆️ Upload Prediction Aggregators", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "⬆️ Upload Prediction Aggregators", style: UIAlertAction.Style.default, handler: { (_) in
                     APIClient.shared.uploadPredictionAggregators(forRoute: route)
                 }))
-                alertController.addAction(UIAlertAction(title: "🔃 Re-Close", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "🔃 Re-Close", style: UIAlertAction.Style.default, handler: { (_) in
                     route.reclose()
                     trip.activityType = route.activityType
                     RideReportAPIClient.shared.saveAndPatchTripIfNeeded(trip)
                 }))
-                alertController.addAction(UIAlertAction(title: "〰 Re-simplifiy", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "〰 Re-simplifiy", style: UIAlertAction.Style.default, handler: { (_) in
                     route.resimplify()
                 }))
-                alertController.addAction(UIAlertAction(title: "🏁 Simulate Ride End", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "🏁 Simulate Ride End", style: UIAlertAction.Style.default, handler: { (_) in
                     trip.sendTripCompletionNotificationLocally(secondsFromNow:5.0)
                 }))
-                alertController.addAction(UIAlertAction(title: "⚙️ Re-Classify", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "⚙️ Re-Classify", style: UIAlertAction.Style.default, handler: { (_) in
 //                    for prediction in route.predictionAggregators {
 //                        RouteRecorder.shared.randomForestManager.classify(prediction)
 //                    }
 //                    route.calculateAggregatePredictedActivityType()
                 }))
                 
-                alertController.addAction(UIAlertAction(title: "❤️ Sync to Health App", style: UIAlertActionStyle.default, handler: { (_) in
-                    var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+                alertController.addAction(UIAlertAction(title: "❤️ Sync to Health App", style: UIAlertAction.Style.default, handler: { (_) in
+                    var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
                     backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                         UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                        backgroundTaskID = UIBackgroundTaskInvalid
+                        backgroundTaskID = UIBackgroundTaskIdentifier.invalid
                     })
                     
                     DispatchQueue.main.asyncAfter(deadline: .now() + 30.0) { () -> Void in
                         trip.isSavedToHealthKit = false
                         CoreDataManager.shared.saveContext()
                         HealthKitManager.shared.saveOrUpdateTrip(trip) {_ in
-                            if (backgroundTaskID != UIBackgroundTaskInvalid) {
+                            if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                                 
                                 UIApplication.shared.endBackgroundTask(backgroundTaskID)
                             }
@@ -984,12 +984,12 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                     let path = url + "/" + route.uuid + ".archive"
                     if NSKeyedArchiver.archiveRootObject(cllocs, toFile: path) {
                         UIPasteboard.general.string = path
-                        let alertController = UIAlertController(title: "Save Location Copied to Clipboard.", message: path, preferredStyle: UIAlertControllerStyle.actionSheet)
-                        alertController.addAction(UIAlertAction(title: "k", style: UIAlertActionStyle.cancel, handler: nil))
+                        let alertController = UIAlertController(title: "Save Location Copied to Clipboard.", message: path, preferredStyle: UIAlertController.Style.actionSheet)
+                        alertController.addAction(UIAlertAction(title: "k", style: UIAlertAction.Style.cancel, handler: nil))
                         self.present(alertController, animated: true, completion: nil)
                     } else {
-                        let alertController = UIAlertController(title: "Failed to save file!", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
-                        alertController.addAction(UIAlertAction(title: "k", style: UIAlertActionStyle.cancel, handler: nil))
+                        let alertController = UIAlertController(title: "Failed to save file!", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+                        alertController.addAction(UIAlertAction(title: "k", style: UIAlertAction.Style.cancel, handler: nil))
                         self.present(alertController, animated: true, completion: nil)
                     }
                 }))
@@ -999,7 +999,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 })
             }
             
-            alertController.addAction(UIAlertAction(title: "Dismiss", style: UIAlertActionStyle.cancel, handler: nil))
+            alertController.addAction(UIAlertAction(title: "Dismiss", style: UIAlertAction.Style.cancel, handler: nil))
             self.present(alertController, animated: true, completion: nil)
         }
         return [deleteAction, toolsAction]
@@ -1065,8 +1065,8 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         self.dateLabel.translatesAutoresizingMaskIntoConstraints = false
         self.dateLabel.numberOfLines = 1
         self.contentView.addSubview(self.dateLabel)
-        NSLayoutConstraint(item: self.dateLabel, attribute: .leading, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .leadingMargin, multiplier: 1, constant: -6).isActive = true
-        NSLayoutConstraint(item: self.dateLabel, attribute: .lastBaseline, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -4).isActive = true
+        NSLayoutConstraint(item: self.dateLabel, attribute: .leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .leadingMargin, multiplier: 1, constant: -6).isActive = true
+        NSLayoutConstraint(item: self.dateLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -4).isActive = true
         
         self.milesLabel = UILabel()
         self.milesLabel.font = UIFont.systemFont(ofSize: 16.0)
@@ -1075,16 +1075,16 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         self.milesLabel.numberOfLines = 1
         self.milesLabel.textAlignment = .right
         self.contentView.addSubview(self.milesLabel)
-        NSLayoutConstraint(item: self.milesLabel, attribute: .trailing, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .trailingMargin, multiplier: 1, constant: -10).isActive = true
-        NSLayoutConstraint(item: self.milesLabel, attribute: .lastBaseline, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -4).isActive = true
+        NSLayoutConstraint(item: self.milesLabel, attribute: .trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .trailingMargin, multiplier: 1, constant: -10).isActive = true
+        NSLayoutConstraint(item: self.milesLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -4).isActive = true
         
         self.separatorView = UIView()
         self.separatorView.backgroundColor = ColorPallete.shared.unknownGrey
         self.separatorView.translatesAutoresizingMaskIntoConstraints = false
         self.contentView.addSubview(self.separatorView)
-        NSLayoutConstraint(item: self.separatorView, attribute: .width, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .width, multiplier: 1, constant: 0).isActive = true
-        NSLayoutConstraint(item: self.separatorView, attribute: .height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 1/UIScreen.main.scale).isActive = true
-        NSLayoutConstraint(item: self.separatorView, attribute: .leading, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .leadingMargin, multiplier: 1, constant: -8).isActive = true
-        NSLayoutConstraint(item: self.separatorView, attribute: .top, relatedBy: NSLayoutRelation.equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: -1).isActive = true
+        NSLayoutConstraint(item: self.separatorView, attribute: .width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .width, multiplier: 1, constant: 0).isActive = true
+        NSLayoutConstraint(item: self.separatorView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 1/UIScreen.main.scale).isActive = true
+        NSLayoutConstraint(item: self.separatorView, attribute: .leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .leadingMargin, multiplier: 1, constant: -8).isActive = true
+        NSLayoutConstraint(item: self.separatorView, attribute: .top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: -1).isActive = true
     }
 }

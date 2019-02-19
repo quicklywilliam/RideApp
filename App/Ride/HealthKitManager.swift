@@ -86,7 +86,7 @@ class HealthKitManager {
                 self.getGender()
                 self.getAge()
                 DispatchQueue.main.async {
-                    NotificationCenter.default.addObserver(self, selector: #selector(HealthKitManager.saveUnsavedTrips), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
+                    NotificationCenter.default.addObserver(self, selector: #selector(HealthKitManager.saveUnsavedTrips), name: UIApplication.didBecomeActiveNotification, object: nil)
                     self.saveUnsavedTrips()
                     authorizationHandler(true)
                 }
@@ -99,7 +99,7 @@ class HealthKitManager {
     }
     
     @objc private func saveUnsavedTrips() {
-        if (UIApplication.shared.applicationState == UIApplicationState.active) {
+        if (UIApplication.shared.applicationState == UIApplication.State.active) {
             DispatchQueue.main.async {
                 let context = CoreDataManager.shared.currentManagedObjectContext()
                 let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")

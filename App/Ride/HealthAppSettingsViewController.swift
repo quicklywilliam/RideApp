@@ -56,14 +56,14 @@ class HealthAppSettingsViewController : UIViewController{
                 message = "Your rides will no longer automatically saved to your Apple Watch."
             }
         }
-        let alertController = UIAlertController(title:nil, message: message, preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: "Disconnect", style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title:nil, message: message, preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: "Disconnect", style: UIAlertAction.Style.destructive, handler: { (_) in
             HealthKitManager.shutdown()
             UserDefaults.standard.set(false, forKey: "healthKitIsSetup")
             UserDefaults.standard.synchronize()
             self.navigationController?.popViewController(animated: true)
         }))
-        alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
 }

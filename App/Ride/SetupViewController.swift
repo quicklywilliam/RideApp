@@ -112,7 +112,7 @@ class SetupViewController: UINavigationController {
             nextPage.childViewControllerWillPresent(userInfo)
             let transition = CATransition()
             transition.duration = 0.6
-            transition.type = kCATransitionFade
+            transition.type = CATransitionType.fade
             self.view.layer.add(transition, forKey: nil)
             self.setViewControllers([nextPage], animated: false)
             if let button = sender as? UIControl { button.isUserInteractionEnabled = true }
@@ -130,7 +130,7 @@ class SetupViewController: UINavigationController {
             let prevPage = self.myViewControllers[pageNumber! - 1]
             let transition = CATransition()
             transition.duration = 0.6
-            transition.type = kCATransitionFade
+            transition.type = CATransitionType.fade
             self.view.layer.add(transition, forKey: nil)
             self.setViewControllers([prevPage], animated: false)
             if let button = sender as? UIControl { button.isUserInteractionEnabled = true }
@@ -146,7 +146,7 @@ class SetupViewController: UINavigationController {
 
         let transition = CATransition()
         transition.duration = 0.6
-        transition.type = kCATransitionFade
+        transition.type = CATransitionType.fade
         self.view.layer.add(transition, forKey: nil)
         self.setViewControllers([lastPage], animated: false)        
     }

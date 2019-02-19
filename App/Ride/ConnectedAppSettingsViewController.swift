@@ -54,7 +54,7 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
         self.title = self.connectingApp.name ?? "App"
         
         if let title = self.connectingApp.disconnectButtonTitleText {
-            self.disconnectedAppButton.setTitle(title, for: UIControlState())
+            self.disconnectedAppButton.setTitle(title, for: UIControl.State())
         }
         
         self.connectedAppDetailText.text = self.connectingApp.descriptionText
@@ -65,7 +65,7 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
         
         if let settingsText = self.connectingApp.appSettingsText {
             self.connectedAppSettingsButton.isHidden = false
-            self.connectedAppSettingsButton.setTitle(settingsText, for: UIControlState())
+            self.connectedAppSettingsButton.setTitle(settingsText, for: UIControl.State())
         } else {
             self.connectedAppSettingsButton.isHidden = true
         }
@@ -81,13 +81,13 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
                 if let coordinator = transitionCoordinator {
                     coordinator.animate(alongsideTransition: nil, completion: { (context) in
                         let targetSubview = sfvc.view
-                        let loadingIndicator = UIActivityIndicatorView(activityIndicatorStyle: .whiteLarge)
+                        let loadingIndicator = UIActivityIndicatorView(style: .whiteLarge)
                         loadingIndicator.color = ColorPallete.shared.darkGrey
                         self.safariViewControllerActivityIndicator = loadingIndicator
                         loadingIndicator.translatesAutoresizingMaskIntoConstraints = false
                         targetSubview?.addSubview(loadingIndicator)
-                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerY, relatedBy: NSLayoutRelation.equal, toItem: targetSubview, attribute: .centerY, multiplier: 1, constant: 0).isActive = true
-                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerX, relatedBy: NSLayoutRelation.equal, toItem: targetSubview, attribute: .centerX, multiplier: 1, constant: 0).isActive = true
+                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerY, relatedBy: NSLayoutConstraint.Relation.equal, toItem: targetSubview, attribute: .centerY, multiplier: 1, constant: 0).isActive = true
+                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerX, relatedBy: NSLayoutConstraint.Relation.equal, toItem: targetSubview, attribute: .centerX, multiplier: 1, constant: 0).isActive = true
                         loadingIndicator.startAnimating()
                     })
                 }
@@ -108,8 +108,8 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
             disconnectTitle = title
         }
         
-        let alertController = UIAlertController(title: nil, message: confirmationText, preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: disconnectTitle, style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title: nil, message: confirmationText, preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: disconnectTitle, style: UIAlertAction.Style.destructive, handler: { (_) in
             RideReportAPIClient.shared.disconnectApplication(self.connectingApp).apiResponse{ [weak self] (response) in
                 guard let strongSelf = self else {
                     return
@@ -124,15 +124,15 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
                         disconnectTitle = title.lowercased()
                     }
                     
-                    let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertControllerStyle.actionSheet)
-                    alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
+                    let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertController.Style.actionSheet)
+                    alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertAction.Style.destructive, handler: { (_) in
                         strongSelf.navigationController?.popViewController(animated: true)
                     }))
                     strongSelf.present(alertController, animated: true, completion: nil)
                 }
             }
         }))
-        alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
     
@@ -142,8 +142,8 @@ class ConnectedAppSettingsViewController : UIViewController, SFSafariViewControl
             disconnectTitle = title.lowercased()
         }
         
-        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot %@. Please try again later.", disconnectTitle), preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertAction.Style.destructive, handler: { (_) in
             _ = self.navigationController?.popViewController(animated: true)
         }))
         self.present(alertController, animated: true, completion: nil)

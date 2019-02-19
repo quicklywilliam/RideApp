@@ -637,11 +637,11 @@ public class  Trip: NSManagedObject {
         let userInfo: [String: Any] = ["uuid" : self.uuid]
         
         if #available(iOS 10.0, *) {
-            var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+            var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
             backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                 DDLogInfo("Schedule trip notification background task expired!")
                 UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                backgroundTaskID = UIBackgroundTaskInvalid
+                backgroundTaskID = UIBackgroundTaskIdentifier.invalid
             })
             
             let content = UNMutableNotificationContent()
@@ -656,7 +656,7 @@ public class  Trip: NSManagedObject {
             
             UNUserNotificationCenter.current().add(request) { (error) in
                 DispatchQueue.main.async {
-                    if (backgroundTaskID != UIBackgroundTaskInvalid) {
+                    if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                         DDLogInfo("Ending trip notification background task!")
                         UIApplication.shared.endBackgroundTask(backgroundTaskID)
                     }
@@ -707,16 +707,16 @@ public class  Trip: NSManagedObject {
         userInfo["rewards"] = rewardDicts
         
         if #available(iOS 10.0, *) {
-            var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+            var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
             backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                 DDLogInfo("Schedule trip notification background task expired!")
                 UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                backgroundTaskID = UIBackgroundTaskInvalid
+                backgroundTaskID = UIBackgroundTaskIdentifier.invalid
             })
             
             let content = UNMutableNotificationContent()
             content.categoryIdentifier = "RIDE_COMPLETION_CATEGORY"
-            content.sound = silent ? nil : UNNotificationSound(named: "bell.aiff")
+            content.sound = silent ? nil : UNNotificationSound(named: UNNotificationSoundName(rawValue: "bell.aiff"))
             content.body = self.notificationString()
             content.userInfo = userInfo
             
@@ -727,7 +727,7 @@ public class  Trip: NSManagedObject {
             
             UNUserNotificationCenter.current().add(request) { (error) in
                 DispatchQueue.main.async {
-                    if (backgroundTaskID != UIBackgroundTaskInvalid) {
+                    if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                         DDLogInfo("Ending trip notification background task!")
                         UIApplication.shared.endBackgroundTask(backgroundTaskID)
                     }

@@ -35,17 +35,17 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
         
         if let isCreatingProfileOutsideGettingStarted = userInfo?["isCreatingProfileOutsideGettingStarted"] as! Bool?, isCreatingProfileOutsideGettingStarted {
             self.isCreatingProfileOutsideGettingStarted = true
-            self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Later", style: UIBarButtonItemStyle.plain, target: self, action: #selector(SetupCreateProfileViewController.skip))
+            self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Later", style: UIBarButtonItem.Style.plain, target: self, action: #selector(SetupCreateProfileViewController.skip))
         } else {
             self.isCreatingProfileOutsideGettingStarted = false
-            self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Skip", style: UIBarButtonItemStyle.plain, target: self, action: #selector(SetupCreateProfileViewController.skip))
+            self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Skip", style: UIBarButtonItem.Style.plain, target: self, action: #selector(SetupCreateProfileViewController.skip))
         }
     }
     
     func reloadUI() {
         if (isInAlreadyHaveAccountState) {
             self.helperTextLabel.markdownStringValue = "Log in to my Ride account"
-            self.haveAccountButton.setTitle("I don't have an account", for: UIControlState())
+            self.haveAccountButton.setTitle("I don't have an account", for: UIControl.State())
             
             self.facebookContainerView.isHidden = false
             self.facebookContainerViewHeightConstraint.constant = 66.0
@@ -57,7 +57,7 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
             } else {
                 self.helperTextLabel.markdownStringValue = "Ok, last step!\n Let's create your **free Ride account**."
             }
-            self.haveAccountButton.setTitle("I already have an account", for: UIControlState())
+            self.haveAccountButton.setTitle("I already have an account", for: UIControl.State())
             
             // Hide facebook option for account creation
             self.facebookContainerView.isHidden = true
@@ -87,8 +87,8 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
             case .failure:
                 self.emailTextField.becomeFirstResponder()
                 if let httpResponse = response.response, httpResponse.statusCode == 400 {
-                    let alertController = UIAlertController(title: nil, message: "That doesn't look like a valid email address. Please double-check your typing and try again.", preferredStyle: UIAlertControllerStyle.actionSheet)
-                    alertController.addAction(UIAlertAction(title: "On it", style: UIAlertActionStyle.cancel, handler: nil))
+                    let alertController = UIAlertController(title: nil, message: "That doesn't look like a valid email address. Please double-check your typing and try again.", preferredStyle: UIAlertController.Style.actionSheet)
+                    alertController.addAction(UIAlertAction(title: "On it", style: UIAlertAction.Style.cancel, handler: nil))
                     self.present(alertController, animated: true, completion: nil)
                 }
             }
@@ -112,7 +112,7 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
         self.navigationController?.isNavigationBarHidden = false
         self.navigationItem.rightBarButtonItem = nil
         
-        NotificationCenter.default.addObserver(forName: NSNotification.Name.UITextFieldTextDidChange, object: nil, queue: nil) {[weak self] (notif) -> Void in
+        NotificationCenter.default.addObserver(forName: UITextField.textDidChangeNotification, object: nil, queue: nil) {[weak self] (notif) -> Void in
             guard let strongSelf = self else {
                 return
             }
@@ -146,7 +146,7 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
     }
     
     @objc func didTap(_ tapGesture: UIGestureRecognizer) {
-        if tapGesture.state != UIGestureRecognizerState.ended {
+        if tapGesture.state != UIGestureRecognizer.State.ended {
             return
         }
         
@@ -179,9 +179,9 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
     
     func updateNavBarContinueButton() {
         if (isInAlreadyHaveAccountState) {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Log in", style: UIBarButtonItemStyle.done, target: self, action: #selector(SetupCreateProfileViewController.create))
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Log in", style: UIBarButtonItem.Style.done, target: self, action: #selector(SetupCreateProfileViewController.create))
         } else {
-            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Create", style: UIBarButtonItemStyle.done, target: self, action: #selector(SetupCreateProfileViewController.create))
+            self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Create", style: UIBarButtonItem.Style.done, target: self, action: #selector(SetupCreateProfileViewController.create))
         }
     }
     
@@ -209,8 +209,8 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
                             case .success(let json):
                                 self.verifyEmailWithJson(json)
                             case .failure:
-                                let alertController = UIAlertController(title: nil, message: "There was an error validating your email from Facebook. Please try signing up using your email address instead.", preferredStyle: UIAlertControllerStyle.alert)
-                                alertController.addAction(UIAlertAction(title: "On it", style: UIAlertActionStyle.cancel, handler: nil))
+                                let alertController = UIAlertController(title: nil, message: "There was an error validating your email from Facebook. Please try signing up using your email address instead.", preferredStyle: UIAlertController.Style.alert)
+                                alertController.addAction(UIAlertAction(title: "On it", style: UIAlertAction.Style.cancel, handler: nil))
                                 self.present(alertController, animated: true, completion: nil)
                       
                                 self.emailTextField.becomeFirstResponder()
@@ -226,8 +226,8 @@ class SetupCreateProfileViewController: SetupChildViewController, UITextFieldDel
                     self.emailTextField.isEnabled = true
                     
                     if let httpResponse = response.response, httpResponse.statusCode == 400 {
-                        let alertController = UIAlertController(title: nil, message: "There was an error communicating with Facebook. Please try again later or use sign up using your email address instead.", preferredStyle: UIAlertControllerStyle.alert)
-                        alertController.addAction(UIAlertAction(title: "On it", style: UIAlertActionStyle.cancel, handler: nil))
+                        let alertController = UIAlertController(title: nil, message: "There was an error communicating with Facebook. Please try again later or use sign up using your email address instead.", preferredStyle: UIAlertController.Style.alert)
+                        alertController.addAction(UIAlertAction(title: "On it", style: UIAlertAction.Style.cancel, handler: nil))
                         self.present(alertController, animated: true, completion: nil)
                     }
                 }

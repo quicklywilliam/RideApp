@@ -23,7 +23,7 @@ class NotificationViewController: UIViewController, UNNotificationContentExtensi
         super.viewDidLoad()
         
         self.mapImageView.removeConstraint(mapImageHeightConstraint)
-        mapImageHeightConstraint = NSLayoutConstraint(item: self.mapImageView, attribute: .height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant:UIScreen.main.bounds.height - 370) // hard coded because notification content is super crazy about autolayout
+        mapImageHeightConstraint = NSLayoutConstraint(item: self.mapImageView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant:UIScreen.main.bounds.height - 370) // hard coded because notification content is super crazy about autolayout
         self.mapImageView.addConstraint(mapImageHeightConstraint)
         mapImageHeightConstraint.isActive = true
 

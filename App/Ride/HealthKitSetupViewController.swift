@@ -57,7 +57,7 @@ class HealthKitSetupViewController : UIViewController {
             }
         }
         
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Cancel", style: UIBarButtonItemStyle.plain, target: self, action: #selector(HealthKitSetupViewController.cancel))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Cancel", style: UIBarButtonItem.Style.plain, target: self, action: #selector(HealthKitSetupViewController.cancel))
         
         self.startBeatingHeart()
         
@@ -96,8 +96,8 @@ class HealthKitSetupViewController : UIViewController {
                 message = "Future rides will not be automatically saved to your Apple Watch."
             }
         }
-        let alertController = UIAlertController(title:nil, message: message, preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: "Cancel Saving", style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title:nil, message: message, preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: "Cancel Saving", style: UIAlertAction.Style.destructive, handler: { (_) in
             self.didCancel = true
             HealthKitManager.shutdown()
             UserDefaults.standard.set(false, forKey: "healthKitIsSetup")
@@ -105,7 +105,7 @@ class HealthKitSetupViewController : UIViewController {
             
             self.dismiss(animated: true, completion: nil)
         }))
-        alertController.addAction(UIAlertAction(title: "Keep Saving", style: UIAlertActionStyle.cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: "Keep Saving", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
     

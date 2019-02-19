@@ -41,8 +41,8 @@ class SetupWatchActivitySyncingViewController : SetupChildViewController {
         ringsView = HKActivityRingView()
         ringsView.translatesAutoresizingMaskIntoConstraints = false
         self.ringsContainerView.addSubview(ringsView)
-        self.ringsContainerView.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|-0-[subview]-0-|", options: NSLayoutFormatOptions(), metrics: nil, views: ["subview": ringsView]))
-        self.ringsContainerView.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|-0-[subview]-0-|", options: NSLayoutFormatOptions(), metrics: nil, views: ["subview": ringsView]))
+        self.ringsContainerView.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "H:|-0-[subview]-0-|", options: NSLayoutConstraint.FormatOptions(), metrics: nil, views: ["subview": ringsView]))
+        self.ringsContainerView.addConstraints(NSLayoutConstraint.constraints(withVisualFormat: "V:|-0-[subview]-0-|", options: NSLayoutConstraint.FormatOptions(), metrics: nil, views: ["subview": ringsView]))
 
         
         self.progressView.isHidden = true
@@ -121,8 +121,8 @@ class SetupWatchActivitySyncingViewController : SetupChildViewController {
     }
     
     @IBAction func cancel(_ sender: AnyObject) {
-        let alertController = UIAlertController(title:nil, message: "Future rides will not be automatically saved to to your Apple Watch.", preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: "Cancel Saving", style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title:nil, message: "Future rides will not be automatically saved to to your Apple Watch.", preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: "Cancel Saving", style: UIAlertAction.Style.destructive, handler: { (_) in
             self.didCancel = true
             HealthKitManager.shutdown()
             UserDefaults.standard.set(false, forKey: "healthKitIsSetup")
@@ -130,7 +130,7 @@ class SetupWatchActivitySyncingViewController : SetupChildViewController {
             
             self.next(sender)
         }))
-        alertController.addAction(UIAlertAction(title: "Keep Saving", style: UIAlertActionStyle.cancel, handler: nil))
+        alertController.addAction(UIAlertAction(title: "Keep Saving", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
     

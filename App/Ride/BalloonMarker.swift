@@ -191,8 +191,8 @@ open class BalloonMarker: MarkerImage
     {
         labelns = NSMutableAttributedString(string: "")
         
-        let valueAttributes: [NSAttributedStringKey: Any] = [NSAttributedStringKey.foregroundColor: self.textColor, NSAttributedStringKey.font: self.valuesFont, NSAttributedStringKey.paragraphStyle: _paragraphStyle]
-        let unitAttributes: [NSAttributedStringKey: Any] = [NSAttributedStringKey.foregroundColor: self.textColor, NSAttributedStringKey.font: self.font, NSAttributedStringKey.paragraphStyle: _paragraphStyle]
+        let valueAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: self.textColor, NSAttributedString.Key.font: self.valuesFont, NSAttributedString.Key.paragraphStyle: _paragraphStyle]
+        let unitAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: self.textColor, NSAttributedString.Key.font: self.font, NSAttributedString.Key.paragraphStyle: _paragraphStyle]
         
         let data = JSON(entry.data as Any)
         if let weatherEmoji = data["weather_emoji"].string{

@@ -98,7 +98,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
     public func didReceiveNotification(userInfo: [AnyHashable: Any]) {
         if let syncTrips = userInfo["syncTrips"] as? Bool, syncTrips {
             DDLogInfo("Received sync trips notification in foreground")
-            if UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full {
+            if UIDevice.current.batteryState == UIDevice.BatteryState.charging || UIDevice.current.batteryState == UIDevice.BatteryState.full {
                 // if the user is plugged in, go ahead and sync all unsynced trips.
                 // only upload prediction aggregators if the user has the feature flag
                 if Profile.profile().featureFlags.contains(FeatureFlagConstants.UploadPredictions) {
@@ -155,12 +155,12 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
                     let notif = self.postTripRatedThanksNotification(ratingChoice: rating.choice)
                     
                     DDLogInfo("Beginning post trip rating background task!")
-                    var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+                    var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
                     backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                         DDLogInfo("Post trip notification background task expired!")
                         UIApplication.shared.cancelLocalNotification(notif)
                         UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                        backgroundTaskID = UIBackgroundTaskInvalid
+                        backgroundTaskID = UIBackgroundTaskIdentifier.invalid
                     })
                     DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(2 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
                         UIApplication.shared.cancelLocalNotification(notif)
@@ -169,7 +169,7 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
                     trip.rating = rating
                     
                     RideReportAPIClient.shared.saveAndPatchTripIfNeeded(trip).apiResponse({ (_) -> Void in
-                        if (backgroundTaskID != UIBackgroundTaskInvalid) {
+                        if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                             DDLogInfo("Ending post trip rating background task!")
                             
                             UIApplication.shared.endBackgroundTask(backgroundTaskID)

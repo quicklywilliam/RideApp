@@ -48,7 +48,7 @@ class AnimatedGradientLabel : UILabel {
         }
     }
     
-    var timingFunction: CAMediaTimingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseIn) {
+    var timingFunction: CAMediaTimingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeIn) {
         didSet {
             self.reloadAnimations()
         }

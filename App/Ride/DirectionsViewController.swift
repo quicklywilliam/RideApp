@@ -89,7 +89,7 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
                 return
             }
             
-            strongSelf.mapViewController.mapView.attributionButton.sendActions(for: UIControlEvents.touchUpInside)
+            strongSelf.mapViewController.mapView.attributionButton.sendActions(for: UIControl.Event.touchUpInside)
         }
     }
     
@@ -107,8 +107,8 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
     }
     
     private func reloadMap() {
-        if self.mapViewController != nil && self.mapViewController.childViewControllers.contains(self.mapViewController) {
-            self.mapViewController.removeFromParentViewController()
+        if self.mapViewController != nil && self.mapViewController.children.contains(self.mapViewController) {
+            self.mapViewController.removeFromParent()
             self.mapViewController.view.removeFromSuperview()
         }
         
@@ -129,15 +129,15 @@ class DirectionsViewController: UIViewController, RideNotificationViewDelegate {
             self.mapInfoIsDismissed = false
         
             // not sure why this is needed
-            self.view.bringSubview(toFront: self.mapInfoToolBar)
+            self.view.bringSubviewToFront(self.mapInfoToolBar)
             self.edgesForExtendedLayout = .bottom
         }
         if let newMap = newMapViewController, (self.mapViewController == nil || newMap.classForCoder != self.mapViewController.classForCoder) {
             self.mapViewController = newMap
-            self.addChildViewController(self.mapViewController)
+            self.addChild(self.mapViewController)
             self.mapContainerView.addSubview(self.mapViewController.view)
             self.mapViewController.view.frame = self.mapContainerView.frame
-            self.mapViewController.didMove(toParentViewController: self)
+            self.mapViewController.didMove(toParent: self)
             self.reloadMapInfoToolBar()
         }
     }

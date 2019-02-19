@@ -31,7 +31,7 @@ class TrophiesViewController: UITableViewController {
     override func viewDidLoad() {
         self.title = "Achievements"
         
-        self.tableView.rowHeight = UITableViewAutomaticDimension
+        self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 136
         
         reachabilityManager = NetworkReachabilityManager()
@@ -40,7 +40,7 @@ class TrophiesViewController: UITableViewController {
     override func viewWillAppear(_ animated: Bool) {
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
-            NotificationCenter.default.addObserver(self, selector: #selector(TrophiesViewController.updateData), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(TrophiesViewController.updateData), name:UIApplication.didBecomeActiveNotification, object: nil)
         })
         
         NotificationCenter.default.addObserver(forName: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: nil, queue: nil) { [weak self] (notification) in
@@ -93,13 +93,13 @@ class TrophiesViewController: UITableViewController {
         let json = try? JSON(data: jsonData)
         
         guard let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, let version = Int(versionString), let requiredVersion = json?["requiredIOSClientVersion"].int, version >= requiredVersion else {
-            let alertController = UIAlertController(title: "Ride needs to be updated", message: "Please update your Ride app to view your trophies.", preferredStyle: UIAlertControllerStyle.alert)
-            alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertActionStyle.default) { _ in
+            let alertController = UIAlertController(title: "Ride needs to be updated", message: "Please update your Ride app to view your trophies.", preferredStyle: UIAlertController.Style.alert)
+            alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertAction.Style.default) { _ in
                 if let appURL = URL(string: "itms://itunes.apple.com/us/app/ride-report-automatic-gps-bike-ride-tracker/id1053230099") {
                     UIApplication.shared.openURL(appURL)
                 }
             })
-            alertController.addAction(UIAlertAction(title: "mm… mb later", style: UIAlertActionStyle.cancel) { _ in
+            alertController.addAction(UIAlertAction(title: "mm… mb later", style: UIAlertAction.Style.cancel) { _ in
                 self.navigationController?.popViewController(animated: true)
             })
             self.present(alertController, animated: true, completion: nil)
@@ -166,7 +166,7 @@ class TrophiesViewController: UITableViewController {
                     return tableCell
                 } else if type == "encouragements" {
                     let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
-                    tableCell.selectionStyle = UITableViewCellSelectionStyle.none
+                    tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
                     self.configureEncouragementsCell(tableCell, json: jsonRow)
                     return tableCell
                 }
@@ -502,7 +502,7 @@ class TrophiesViewController: UITableViewController {
         return true
     }
     
-    override func motionEnded(_ motion: UIEventSubtype, with event: UIEvent?) {
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         if motion == .motionShake {
             self.performSegue(withIdentifier: "showTrophySnowGlobe", sender: self)
         }

@@ -103,7 +103,7 @@ class EmojiImageView: ImageView {
             return nil
         }
         
-        return saturatedGradientEmoji.withRenderingMode(UIImageRenderingMode.alwaysOriginal)
+        return saturatedGradientEmoji.withRenderingMode(UIImage.RenderingMode.alwaysOriginal)
     }
     
     private func renderDesaturatedImage(withComputedData imageData: ComputedImageData, iconImage: Image, colors: UIImageColors) -> Image? {
@@ -116,7 +116,7 @@ class EmojiImageView: ImageView {
         guard let pixellateOutput = pixellateFilter.outputImage, let pixellateCGImage = context.createCGImage(pixellateOutput, from:pixellateOutput.extent) else {
             return nil
         }
-        let pixellateImage = UIImage(cgImage: pixellateCGImage, scale: UIScreen.main.scale, orientation: UIImageOrientation.up)
+        let pixellateImage = UIImage(cgImage: pixellateCGImage, scale: UIScreen.main.scale, orientation: UIImage.Orientation.up)
         
         guard let saturatedGradientPixellatedEmoji = renderGradientImage(withComputedData:imageData, emojiImage: pixellateImage, colors: colors) else {
             return nil
@@ -129,7 +129,7 @@ class EmojiImageView: ImageView {
         guard let desaturateOutput = desaturateFilter.outputImage, let desaturateCGImage = context.createCGImage(desaturateOutput, from:desaturateOutput.extent) else {
             return nil
         }
-        let desaturedImage = UIImage(cgImage: desaturateCGImage, scale: UIScreen.main.scale, orientation: UIImageOrientation.up)
+        let desaturedImage = UIImage(cgImage: desaturateCGImage, scale: UIScreen.main.scale, orientation: UIImage.Orientation.up)
         
         return desaturedImage
     }
@@ -242,7 +242,7 @@ class EmojiImageView: ImageView {
                 paragraphStyle.alignment = .center
                 
                 UIGraphicsBeginImageContextWithOptions(imageData.imageSize, false , 0.0)
-                let attributedEmojiString = NSAttributedString(string: emoji, attributes: [NSAttributedStringKey.font: UIFont.systemFont(ofSize: imageData.emojiFontSize), NSAttributedStringKey.foregroundColor: UIColor.black, NSAttributedStringKey.paragraphStyle: paragraphStyle])
+                let attributedEmojiString = NSAttributedString(string: emoji, attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: imageData.emojiFontSize), NSAttributedString.Key.foregroundColor: UIColor.black, NSAttributedString.Key.paragraphStyle: paragraphStyle])
                 let boundingRect = attributedEmojiString.boundingRect(with: imageData.imageSize, options:[.usesLineFragmentOrigin, .usesFontLeading, .usesDeviceMetrics], context: nil)
                 let xOffset: CGFloat = 1 // dont know why, but emoji refuse to draw centered
                 attributedEmojiString.draw(with: CGRect(x: (imageData.imageSize.width - boundingRect.width)/2 + xOffset, y: (imageData.imageSize.height - boundingRect.height)/2, width: boundingRect.width, height: boundingRect.height),  options:[.usesLineFragmentOrigin, .usesFontLeading, .usesDeviceMetrics], context: nil)

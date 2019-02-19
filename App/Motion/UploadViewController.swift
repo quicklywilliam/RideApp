@@ -44,7 +44,9 @@ class UploadViewController: FormViewController {
                     metadata["identifier"] = identifier.uuidString
                 }
                 
-                APIClient.shared.upload(predictionAggregator: aggregator, withMetadata: metadata)
+                // NOTE: .upload(predictionAggregator: withMetadata:) no longer exists
+//                APIClient.shared.upload(predictionAggregator: aggregator, withMetadata: metadata)
+                APIClient.shared.uploadPredictionAggregators([aggregator])
                 
                 strongSelf.navigationController?.popToRootViewController(animated: true)
             }

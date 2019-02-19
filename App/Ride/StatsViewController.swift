@@ -111,7 +111,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
-            NotificationCenter.default.addObserver(self, selector: #selector(StatsViewController.updateData), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(StatsViewController.updateData), name: UIApplication.didBecomeActiveNotification, object: nil)
         })
         
         updateData()
@@ -150,13 +150,13 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         }
         
         guard let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, let version = Int(versionString), let requiredVersion = json["requiredIOSClientVersion"].int, version >= requiredVersion else {
-            let alertController = UIAlertController(title: "Ride needs to be updated", message: "Please update your Ride app to view your achievements.", preferredStyle: UIAlertControllerStyle.alert)
-            alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertActionStyle.default) { _ in
+            let alertController = UIAlertController(title: "Ride needs to be updated", message: "Please update your Ride app to view your achievements.", preferredStyle: UIAlertController.Style.alert)
+            alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertAction.Style.default) { _ in
                 if let appURL = URL(string: "itms://itunes.apple.com/us/app/ride-report-automatic-gps-bike-ride-tracker/id1053230099") {
                     UIApplication.shared.openURL(appURL)
                 }
             })
-            alertController.addAction(UIAlertAction(title: "mm… mb later", style: UIAlertActionStyle.cancel) { _ in
+            alertController.addAction(UIAlertAction(title: "mm… mb later", style: UIAlertAction.Style.cancel) { _ in
                 self.navigationController?.popViewController(animated: true)
             })
             self.present(alertController, animated: true, completion: nil)
@@ -278,7 +278,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             
             lineChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
             lineChartView.xAxis.granularityEnabled = true
-            lineChartView.marker = BalloonMarker(chartView: lineChartView, period: .month, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsetsMake(8.0, 8.0, 8.0, 8.0))
+            lineChartView.marker = BalloonMarker(chartView: lineChartView, period: .month, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
         } else {
             var entryData: [BarChartDataEntry] = []
             
@@ -319,12 +319,12 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 barChartView.xAxis.granularityEnabled = true
                 barChartView.xAxis.granularity = 4 // at most a label every 4 weeks
                 barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
-                barChartView.marker = BalloonMarker(chartView: barChartView, period: .week, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsetsMake(8.0, 12.0, 14.0, 12.0))
+                barChartView.marker = BalloonMarker(chartView: barChartView, period: .week, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 12.0, bottom: 14.0, right: 12.0))
             } else {
                 barChartView.xAxis.granularityEnabled = true
                 barChartView.xAxis.granularity = 5 // at most a label every 5 days. For some reason >5 rounds up to 10 =/.
                 barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM d")
-                barChartView.marker = BalloonMarker(chartView: barChartView, period: .day, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsetsMake(8.0, 8.0, 8.0, 8.0))
+                barChartView.marker = BalloonMarker(chartView: barChartView, period: .day, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
             }
 
         }
@@ -418,8 +418,8 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         let font: UIFont = UIFont.boldSystemFont(ofSize: 18)
         let unitsFont: UIFont = UIFont.systemFont(ofSize: 18)
         
-        let valueAttributes: [NSAttributedStringKey: Any] = [NSAttributedStringKey.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedStringKey.font: font, NSAttributedStringKey.paragraphStyle: paragraphStyle]
-        let unitAttributes: [NSAttributedStringKey: Any] = [NSAttributedStringKey.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedStringKey.font: unitsFont, NSAttributedStringKey.paragraphStyle: paragraphStyle]
+        let valueAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: font, NSAttributedString.Key.paragraphStyle: paragraphStyle]
+        let unitAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: unitsFont, NSAttributedString.Key.paragraphStyle: paragraphStyle]
         
         if let impressiveArray = statsDict["impressive"]?.array, impressiveArray.count == 2 {
             if let emoji = impressiveArray[0].string, let stat = impressiveArray[1].string {
@@ -599,7 +599,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 paragraphStyle.alignment = .center
                 
                 let magicalScalingFactor: CGFloat = 0.063
-                pieView.centerAttributedText = NSAttributedString(string: string, attributes: [NSAttributedStringKey.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedStringKey.font: UIFont.boldSystemFont(ofSize: pieView.frame.width * magicalScalingFactor), NSAttributedStringKey.paragraphStyle: paragraphStyle])
+                pieView.centerAttributedText = NSAttributedString(string: string, attributes: [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: pieView.frame.width * magicalScalingFactor), NSAttributedString.Key.paragraphStyle: paragraphStyle])
             } else {
                 pieView.centerText = nil
             }

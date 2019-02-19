@@ -133,7 +133,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     }
     
     @objc func didTapMoreInfo(_ tapGesture: UIGestureRecognizer) {
-        if tapGesture.state != UIGestureRecognizerState.ended {
+        if tapGesture.state != UIGestureRecognizer.State.ended {
             return
         }
         
@@ -219,7 +219,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 borderLayer.fillColor = UIColor.clear.cgColor
                 borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
                 borderLayer.lineWidth = borderWidth
-                borderLayer.lineJoin = kCALineJoinRound
+                borderLayer.lineJoin = CAShapeLayerLineJoin.round
                 borderLayer.lineDashPattern = [10,6]
                 
                 self.view.clipsToBounds = false
@@ -313,7 +313,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
                 }
             } else {
                 self.redeeemRewardButton.isEnabled = true
-                self.redeemContentView.bringSubview(toFront: self.redeemContentView)
+                self.redeemContentView.bringSubviewToFront(self.redeemContentView)
                 if let expiresDate = instance.expires {
 
                     if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {

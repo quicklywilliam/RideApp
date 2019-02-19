@@ -17,8 +17,8 @@ private func DDLogStateChange(_ logMessage: String) {
 public class RouteManager : NSObject, CLLocationManagerDelegate {
     var routeRecorder: RouteRecorder!
     
-    var stopRouteAndDeliverNotificationBackgroundTaskID : UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
-    var locationUpdateBackgroundTaskID : UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+    var stopRouteAndDeliverNotificationBackgroundTaskID : UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
+    var locationUpdateBackgroundTaskID : UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
     
     private var didStartFromBackground : Bool = false
     private var isDefferringLocationUpdates : Bool = false
@@ -61,13 +61,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             self.didStartFromBackground = true
             
             // launch a background task to be sure we dont get killed until we get our first location update!
-            if (self.locationUpdateBackgroundTaskID == UIBackgroundTaskInvalid) {
+            if (self.locationUpdateBackgroundTaskID == UIBackgroundTaskIdentifier.invalid) {
                 DDLogInfo(String(format: "Launched in background, beginning Route Manager Location Update Background task! Time remaining: %@", UIApplication.shared.backgroundTimeRemaining.debugDescription()))
                 self.locationUpdateBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                     DDLogInfo("Route Manager Location Update Background task expired!")
 
                     UIApplication.shared.endBackgroundTask(self.locationUpdateBackgroundTaskID)
-                    self.locationUpdateBackgroundTaskID = UIBackgroundTaskInvalid
+                    self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
                 })
             }
         }
@@ -147,11 +147,11 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         
         self.routeRecorder.locationManager.disallowDeferredLocationUpdates()
         
-        if (self.locationUpdateBackgroundTaskID != UIBackgroundTaskInvalid) {
+        if (self.locationUpdateBackgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
             DDLogInfo("Ending Route Manager Location Update Background task!")
             
             UIApplication.shared.endBackgroundTask(self.locationUpdateBackgroundTaskID)
-            self.locationUpdateBackgroundTaskID = UIBackgroundTaskInvalid
+            self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
         }
     }
     
@@ -188,13 +188,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         self.routeRecorder.locationManager.distanceFilter = kCLDistanceFilterNone
         self.routeRecorder.locationManager.desiredAccuracy = kCLLocationAccuracyBest
         
-        if (self.locationUpdateBackgroundTaskID == UIBackgroundTaskInvalid) {
+        if (self.locationUpdateBackgroundTaskID == UIBackgroundTaskIdentifier.invalid) {
             DDLogInfo(String(format: "Beginning Route Manager Location Update Background task! Time remaining: %@", UIApplication.shared.backgroundTimeRemaining.debugDescription()))
             self.locationUpdateBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                 DDLogInfo("Route Manager Location Update Background task expired!")
 
                 UIApplication.shared.endBackgroundTask(self.locationUpdateBackgroundTaskID)
-                self.locationUpdateBackgroundTaskID = UIBackgroundTaskInvalid
+                self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
             })
         }
     }
@@ -236,13 +236,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             #endif
             stoppedRoute.cancel()
         } else {
-            if (self.stopRouteAndDeliverNotificationBackgroundTaskID == UIBackgroundTaskInvalid) {
+            if (self.stopRouteAndDeliverNotificationBackgroundTaskID == UIBackgroundTaskIdentifier.invalid) {
                 DDLogInfo("Beginning Route Manager Stop Route Background task!")
                 self.stopRouteAndDeliverNotificationBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                     DDLogInfo("Route Manager Background task expired!")
 
                     UIApplication.shared.endBackgroundTask(self.stopRouteAndDeliverNotificationBackgroundTaskID)
-                    self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskInvalid
+                    self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
                 })
             }
             
@@ -260,11 +260,11 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                     DDLogInfo("Route summary failed to sync.")
                 }
                 
-                if (self.stopRouteAndDeliverNotificationBackgroundTaskID != UIBackgroundTaskInvalid) {
+                if (self.stopRouteAndDeliverNotificationBackgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                     DDLogInfo("Ending Route Manager Stop Route Background task!")
                     
                     UIApplication.shared.endBackgroundTask(self.stopRouteAndDeliverNotificationBackgroundTaskID)
-                    self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskInvalid
+                    self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
                 }
             }
             
@@ -755,10 +755,10 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         
         DDLogVerbose("Received location updates.")
         defer {
-            var oldBackgroundTaskID = UIBackgroundTaskInvalid
-            if (self.locationUpdateBackgroundTaskID != UIBackgroundTaskInvalid) {
+            var oldBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
+            if (self.locationUpdateBackgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                 oldBackgroundTaskID = self.locationUpdateBackgroundTaskID
-                self.locationUpdateBackgroundTaskID = UIBackgroundTaskInvalid
+                self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
             }
             
             #if DEBUG
@@ -770,13 +770,13 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                     DDLogInfo("Route Manager Location Update Background task expired!")
                     
                     UIApplication.shared.endBackgroundTask(self.locationUpdateBackgroundTaskID)
-                    self.locationUpdateBackgroundTaskID = UIBackgroundTaskInvalid
+                    self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
                 })
             } else {
                 DDLogInfo("Did not reschedule Route Manager Location Update Background task!")
             }
             
-            if (oldBackgroundTaskID != UIBackgroundTaskInvalid) {
+            if (oldBackgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                 UIApplication.shared.endBackgroundTask(oldBackgroundTaskID)
             }
         }

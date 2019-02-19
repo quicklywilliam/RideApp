@@ -49,9 +49,9 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         
         let storyboard = UIStoryboard(name: "Maps", bundle: nil)
         self.legendContainerViewController = storyboard.instantiateViewController(withIdentifier: "legendContainerViewController") as? LegendContainerViewController
-        self.addChildViewController(self.legendContainerViewController)
+        self.addChild(self.legendContainerViewController)
         self.view.addSubview(self.legendContainerViewController.view)
-        self.legendContainerViewController.didMove(toParentViewController: self)
+        self.legendContainerViewController.didMove(toParent: self)
         self.legendDelegate = self.legendContainerViewController
         self.legendContainerViewController.mapDelegate = self
         

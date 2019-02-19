@@ -51,7 +51,7 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
         self.navigationItem.backBarButtonItem = UIBarButtonItem(title: "Other Trips", style: .plain, target: nil, action: nil)
         
         self.tableView.layoutMargins = UIEdgeInsets.zero
-        self.tableView.rowHeight = UITableViewAutomaticDimension
+        self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 48
         
         // get rid of empty table view seperators
@@ -139,9 +139,9 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
     func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange sectionInfo: NSFetchedResultsSectionInfo, atSectionIndex sectionIndex: Int, for type: NSFetchedResultsChangeType) {
         switch type {
         case .insert:
-            self.tableView!.insertSections(IndexSet(integer: sectionIndex), with: UITableViewRowAnimation.fade)
+            self.tableView!.insertSections(IndexSet(integer: sectionIndex), with: UITableView.RowAnimation.fade)
         case .delete:
-            self.tableView!.deleteSections(IndexSet(integer: sectionIndex), with: UITableViewRowAnimation.fade)
+            self.tableView!.deleteSections(IndexSet(integer: sectionIndex), with: UITableView.RowAnimation.fade)
         case .move, .update:
             // do nothing
             
@@ -165,14 +165,14 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
             }
             
         case .insert:
-            self.tableView!.insertRows(at: [newIndexPath!], with: UITableViewRowAnimation.fade)
+            self.tableView!.insertRows(at: [newIndexPath!], with: UITableView.RowAnimation.fade)
         case .delete:
-            self.tableView!.deleteRows(at: [indexPath!], with: UITableViewRowAnimation.fade)
+            self.tableView!.deleteRows(at: [indexPath!], with: UITableView.RowAnimation.fade)
         case .move:
             self.tableView!.deleteRows(at: [indexPath!],
-                                       with: UITableViewRowAnimation.fade)
+                                       with: UITableView.RowAnimation.fade)
             self.tableView!.insertRows(at: [newIndexPath!],
-                                       with: UITableViewRowAnimation.fade)
+                                       with: UITableView.RowAnimation.fade)
         }
     }
     
@@ -201,8 +201,8 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
     
     func setDisclosureArrowColor(_ tableCell: UITableViewCell) {
         for case let button as UIButton in tableCell.subviews {
-            let image = button.backgroundImage(for: UIControlState())?.withRenderingMode(.alwaysTemplate)
-            button.setBackgroundImage(image, for: UIControlState())
+            let image = button.backgroundImage(for: UIControl.State())?.withRenderingMode(.alwaysTemplate)
+            button.setBackgroundImage(image, for: UIControl.State())
         }
     }
     
@@ -244,19 +244,19 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
     func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
         let trip : Trip = self.fetchedResultsController.object(at: indexPath) as! Trip
         if trip.isInProgress {
-            return [UITableViewRowAction(style: UITableViewRowActionStyle.default, title: "End Trip") { (action, indexPath) -> Void in
+            return [UITableViewRowAction(style: UITableViewRowAction.Style.default, title: "End Trip") { (action, indexPath) -> Void in
                 RouteRecorder.shared.routeManager.stopRoute()
                 }]
         }
         
-        let deleteAction = UITableViewRowAction(style: UITableViewRowActionStyle.default, title: "Delete") { (action, indexPath) -> Void in
+        let deleteAction = UITableViewRowAction(style: UITableViewRowAction.Style.default, title: "Delete") { (action, indexPath) -> Void in
             let alertController = UIAlertController(title: "Delete Trip?", message: "This will permanently delete your trip", preferredStyle: .actionSheet)
             
             let deleteAlertAction = UIAlertAction(title: "Delete", style: .destructive) { (_) in
                 RideReportAPIClient.shared.deleteTrip(trip).apiResponse({ (response) in
                     if case .failure = response.result {
-                        let alertController = UIAlertController(title: "There was an error deleting that trip. Please try again later.!", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
-                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+                        let alertController = UIAlertController(title: "There was an error deleting that trip. Please try again later.!", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
                         self.present(alertController, animated: true, completion: nil)
                     }
                 })
@@ -270,11 +270,11 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
         }
         
         #if DEBUG
-            let toolsAction = UITableViewRowAction(style: UITableViewRowActionStyle.normal, title: "🐞 Tools") { (action, indexPath) -> Void in
+        let toolsAction = UITableViewRowAction(style: UITableViewRowAction.Style.normal, title: "🐞 Tools") { (action, indexPath) -> Void in
                 let trip : Trip = self.fetchedResultsController.object(at: indexPath) as! Trip
                 self.tableView.setEditing(false, animated: true)
                 
-                let alertController = UIAlertController(title: "🐞 Tools", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
+            let alertController = UIAlertController(title: "🐞 Tools", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
 //                alertController.addAction(UIAlertAction(title: "Close", style: UIAlertActionStyle.default, handler: { (_) in
 //                    trip.isClosed = false
 //                    trip.close()
@@ -288,11 +288,11 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
 //                    }
 //                    //trip.calculateAggregatePredictedActivityType()
 //                }))
-                alertController.addAction(UIAlertAction(title: "Sync to Health App", style: UIAlertActionStyle.default, handler: { (_) in
-                    var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+            alertController.addAction(UIAlertAction(title: "Sync to Health App", style: UIAlertAction.Style.default, handler: { (_) in
+                var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
                     backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                         UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                        backgroundTaskID = UIBackgroundTaskInvalid
+                        backgroundTaskID = UIBackgroundTaskIdentifier.invalid
 
                     })
                     
@@ -301,7 +301,7 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
                         trip.isSavedToHealthKit = false
                         CoreDataManager.shared.saveContext()
                         HealthKitManager.shared.saveOrUpdateTrip(trip) {_ in
-                            if (backgroundTaskID != UIBackgroundTaskInvalid) {
+                            if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                                 
                                 UIApplication.shared.endBackgroundTask(backgroundTaskID)
                             }
@@ -309,7 +309,7 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
                     }
                 }))
                 
-                alertController.addAction(UIAlertAction(title: "Dismiss", style: UIAlertActionStyle.cancel, handler: nil))
+            alertController.addAction(UIAlertAction(title: "Dismiss", style: UIAlertAction.Style.cancel, handler: nil))
                 self.present(alertController, animated: true, completion: nil)
             }
             return [deleteAction, toolsAction]

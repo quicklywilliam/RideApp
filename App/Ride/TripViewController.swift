@@ -64,16 +64,16 @@ class TripViewController: UIViewController {
         super.viewDidLoad()
         
         if #available(iOS 10.0, *) {
-            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackStyle.medium)
+            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle.medium)
             (self.feedbackGenerator as! UIImpactFeedbackGenerator).prepare()
         }
         
-        for viewController in self.childViewControllers {
+        for viewController in self.children {
             if (viewController.isKind(of: MapViewController.self)) {
                 self.mapViewController = viewController as? RouteMapViewController
             } else if (viewController.isKind(of: TripSummaryViewController.self)) {
                 self.tripSummaryViewController = viewController as? TripSummaryViewController
-                NSLayoutConstraint(item: self.tripSummaryContainerView, attribute: .height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: viewController.view.bounds.height).isActive = true
+                NSLayoutConstraint(item: self.tripSummaryContainerView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: viewController.view.bounds.height).isActive = true
             }
         }
     }
@@ -213,7 +213,7 @@ class TripViewController: UIViewController {
             
             let maskLayer = CAShapeLayer()
             maskLayer.frame = frame
-            maskLayer.fillRule = kCAFillRuleEvenOdd
+            maskLayer.fillRule = CAShapeLayerFillRule.evenOdd
             maskLayer.path = path
             
             shadowLayer.mask = maskLayer

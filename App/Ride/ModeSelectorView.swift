@@ -31,9 +31,9 @@ import RouteRecorder
     
     func commonInit() {
         self.backgroundColor = UIColor.clear
-        self.setBackgroundImage(imageWithColor(UIColor.clear), for: UIControlState(), barMetrics: .default)
+        self.setBackgroundImage(imageWithColor(UIColor.clear), for: UIControl.State(), barMetrics: .default)
         self.setBackgroundImage(imageWithColor(ColorPallete.shared.unknownGrey), for: .selected, barMetrics: .default)
-        self.setDividerImage(imageWithColor(UIColor.clear), forLeftSegmentState: UIControlState(), rightSegmentState: UIControlState(), barMetrics: .default)
+        self.setDividerImage(imageWithColor(UIColor.clear), forLeftSegmentState: UIControl.State(), rightSegmentState: UIControl.State(), barMetrics: .default)
         self.isMomentary = true
         self.apportionsSegmentWidthsByContent = true
         
@@ -45,7 +45,7 @@ import RouteRecorder
         
         self.addTarget(self, action: #selector(ModeSelectorView.valueChanged(_:)), for: .valueChanged)
         if #available(iOS 10.0, *) {
-            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackStyle.medium)
+            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle.medium)
             (self.feedbackGenerator as! UIImpactFeedbackGenerator).prepare()
         }
         
@@ -57,15 +57,15 @@ import RouteRecorder
         
         self.fontSize = self.frame.width / CGFloat(self.shownModes.count) - 30.0
         
-        self.setTitleTextAttributes([NSAttributedStringKey.font: UIFont.systemFont(ofSize: self.fontSize)], for: UIControlState())
-        self.setTitleTextAttributes([NSAttributedStringKey.font: UIFont.systemFont(ofSize: self.fontSize), NSAttributedStringKey.foregroundColor:UIColor.black], for: .selected)
+        self.setTitleTextAttributes([NSAttributedString.Key.font: UIFont.systemFont(ofSize: self.fontSize)], for: UIControl.State())
+        self.setTitleTextAttributes([NSAttributedString.Key.font: UIFont.systemFont(ofSize: self.fontSize), NSAttributedString.Key.foregroundColor:UIColor.black], for: .selected)
     }
     
     @objc func valueChanged(_ sender:UIButton)
     {
         if self.selectedSegmentIndex == self.numberOfSegments - 1 {
             // if they select the other segment, nothing has been selected
-            self.selectedSegmentIndex = UISegmentedControlNoSegment
+            self.selectedSegmentIndex = UISegmentedControl.noSegment
             self.selectedMode = .unknown
         } else {
             if #available(iOS 10.0, *) {

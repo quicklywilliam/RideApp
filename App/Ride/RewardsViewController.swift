@@ -32,10 +32,10 @@ class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKScene
         super.viewDidLoad()
         
         if #available(iOS 10.0, *) {
-            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackStyle.light)
+            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle.light)
             (self.feedbackGenerator as! UIImpactFeedbackGenerator).prepare()
             
-            self.inflateFeedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackStyle.heavy)
+            self.inflateFeedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle.heavy)
             (self.inflateFeedbackGenerator as! UIImpactFeedbackGenerator).prepare()
         }
         
@@ -101,7 +101,7 @@ class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKScene
         self.scene!.physicsWorld.contactDelegate = self
         
         let bikeTripEmojiCounts = TripReward.tripRewardCountsGroupedByAttribute("emoji", additionalAttributes: ["descriptionText"])
-        let fontAttributes = [NSAttributedStringKey.font: UIFont(name: "Helvetica", size: 48)!]
+        let fontAttributes = [NSAttributedString.Key.font: UIFont(name: "Helvetica", size: 48)!]
         
         let imageSize = CGSize(width: 52.0, height: 52.0) // upscale so we can grow it
         let emojiSpriteSize = CGSize(width: 30.0, height: 30.0)

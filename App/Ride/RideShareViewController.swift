@@ -54,7 +54,7 @@ class RideShareViewController : UIViewController {
         
         self.updateRideSummaryView()
         
-        for viewController in self.childViewControllers {
+        for viewController in self.children {
             if (viewController.isKind(of: RouteMapViewController.self)) {
                 if let map = viewController as? RouteMapViewController {
                     map.insets.top = 50 + (self.rideSummaryView.frame.size.height)
@@ -87,9 +87,9 @@ class RideShareViewController : UIViewController {
         instagramActivity.presentingView = self.view
         instagramActivity.includeURL = false
         
-        var excludedActivityTypes = [UIActivityType.print, UIActivityType.assignToContact, UIActivityType.airDrop, UIActivityType.addToReadingList]
+        var excludedActivityTypes = [UIActivity.ActivityType.print, UIActivity.ActivityType.assignToContact, UIActivity.ActivityType.airDrop, UIActivity.ActivityType.addToReadingList]
         if #available(iOS 9.0, *) {
-            excludedActivityTypes.append(UIActivityType.openInIBooks)
+            excludedActivityTypes.append(UIActivity.ActivityType.openInIBooks)
         }
         
         self.activityViewController = UIActivityViewController(activityItems: [image, trip.shareString()], applicationActivities: [instagramActivity])

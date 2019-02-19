@@ -172,14 +172,14 @@ public protocol TrophyProgressButtonDelegate: class {
                 borderLayer.fillColor = UIColor.clear.cgColor
                 borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
                 borderLayer.lineWidth = self.rewardBorderWidth
-                borderLayer.lineJoin = kCALineJoinRound
+                borderLayer.lineJoin = CAShapeLayerLineJoin.round
                 borderLayer.lineDashPattern = [8,5]
                 
                 self.layer.addSublayer(borderLayer)
                 self.borderLayer = borderLayer
             }
             self.repostionBorderLayer()
-            self.bringSubview(toFront: self.badgeView)
+            self.bringSubviewToFront(self.badgeView)
         } else {
             if let layer = self.borderLayer {
                 layer.removeFromSuperlayer()
@@ -231,21 +231,21 @@ public protocol TrophyProgressButtonDelegate: class {
             super.updateConstraints()
             NSLayoutConstraint.activate(currentConstraints)
         }
-        let widthConstraint = NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.badgeDimension)
+        let widthConstraint = NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: self.badgeDimension)
         widthConstraint.priority = .required
         currentConstraints.append(widthConstraint)
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.badgeDimension))
-        self.setContentHuggingPriority(.defaultHigh, for: UILayoutConstraintAxis.horizontal)
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: self.badgeDimension))
+        self.setContentHuggingPriority(.defaultHigh, for: NSLayoutConstraint.Axis.horizontal)
 
         for view in [emojiImageView, emojiProgressImageView] {
-            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant:0))
-            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant:0))
-            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.top, multiplier: 1.0, constant:0))
-            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.bottom, relatedBy: NSLayoutRelation.equal, toItem: view, attribute: NSLayoutAttribute.bottom, multiplier:   1.0, constant:0))
+            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: view, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant:0))
+            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: view, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant:0))
+            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: view, attribute: NSLayoutConstraint.Attribute.top, multiplier: 1.0, constant:0))
+            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: view, attribute: NSLayoutConstraint.Attribute.bottom, multiplier:   1.0, constant:0))
         }
         
-        currentConstraints.append(NSLayoutConstraint(item: emojiImageView, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: badgeView, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:-3))
-        currentConstraints.append(NSLayoutConstraint(item: emojiImageView, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: badgeView, attribute: NSLayoutAttribute.centerX, multiplier: 1.0, constant: 3))
+        currentConstraints.append(NSLayoutConstraint(item: emojiImageView, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: badgeView, attribute: NSLayoutConstraint.Attribute.centerY, multiplier: 1.0, constant:-3))
+        currentConstraints.append(NSLayoutConstraint(item: emojiImageView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: badgeView, attribute: NSLayoutConstraint.Attribute.centerX, multiplier: 1.0, constant: 3))
         
         
         // re-center the progress wheel

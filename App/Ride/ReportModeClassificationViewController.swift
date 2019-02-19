@@ -45,7 +45,7 @@ class ReportModeClassificationViewController : UIViewController, MGLMapViewDeleg
         self.dateTimeFormatter.locale = Locale.current
         self.dateTimeFormatter.dateFormat = "MMM d 'at' h:mm a"
         
-        for viewController in self.childViewControllers {
+        for viewController in self.children {
             if (viewController.isKind(of: MapViewController.self)) {
                 self.mapViewController = viewController as? RouteMapViewController
             }

@@ -91,14 +91,14 @@ class ConnectedAppsViewController: UITableViewController, NSFetchedResultsContro
                 configureCell(cell, app:app)
             }
         case .insert:
-            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: 0)], with: UITableViewRowAnimation.fade)
+            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: 0)], with: UITableView.RowAnimation.fade)
         case .delete:
-            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: 0)], with: UITableViewRowAnimation.fade)
+            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: 0)], with: UITableView.RowAnimation.fade)
         case .move:
             self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: 0)],
-                                                   with: UITableViewRowAnimation.fade)
+                                       with: UITableView.RowAnimation.fade)
             self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: 0)],
-                                                   with: UITableViewRowAnimation.fade)
+                                       with: UITableView.RowAnimation.fade)
         }
     }
     

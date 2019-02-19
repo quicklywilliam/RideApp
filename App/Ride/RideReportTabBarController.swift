@@ -23,8 +23,8 @@ class RideReportTabBarController : UITabBarController {
         self.popupView.isHidden = true
         self.view.addSubview(self.popupView)
 
-        self.popupView.addConstraint(NSLayoutConstraint(item: self.popupView, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.greaterThanOrEqual, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: 45.0))
-        self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.bottomMargin, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant: self.tabBar.frame.size.height + 8))
+        self.popupView.addConstraint(NSLayoutConstraint(item: self.popupView, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.greaterThanOrEqual, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: 45.0))
+        self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutConstraint.Attribute.bottomMargin, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.popupView, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant: self.tabBar.frame.size.height + 8))
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -44,7 +44,7 @@ class RideReportTabBarController : UITabBarController {
             strongSelf.refreshHelperPopupUI()
         }
         
-        NotificationCenter.default.addObserver(forName: NSNotification.Name.UIApplicationDidBecomeActive, object: nil, queue: nil) {[weak self] (_) in
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: nil) {[weak self] (_) in
             guard let strongSelf = self else {
                 return
             }
@@ -62,7 +62,7 @@ class RideReportTabBarController : UITabBarController {
     }
     
     @objc func launchPermissions() {
-        if let appSettings = URL(string: UIApplicationOpenSettingsURLString) {
+        if let appSettings = URL(string: UIApplication.openSettingsURLString) {
             UIApplication.shared.openURL(appSettings)
         }
     }
@@ -86,10 +86,10 @@ class RideReportTabBarController : UITabBarController {
         if let lastView = furthestRightBarButtonView {
             tabBarPositionX += lastView.frame.origin.y
         }
-        xPositionConstraint = NSLayoutConstraint(item: self.view, attribute: NSLayoutAttribute.rightMargin, relatedBy: NSLayoutRelation.equal, toItem: self.popupView, attribute: NSLayoutAttribute.right, multiplier: 1.0, constant: tabBarPositionX)
+        xPositionConstraint = NSLayoutConstraint(item: self.view, attribute: NSLayoutConstraint.Attribute.rightMargin, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.popupView, attribute: NSLayoutConstraint.Attribute.right, multiplier: 1.0, constant: tabBarPositionX)
         self.view.addConstraint(xPositionConstraint!)
         
-        popupView.removeTarget(self, action: nil, for: UIControlEvents.allEvents)
+        popupView.removeTarget(self, action: nil, for: UIControl.Event.allEvents)
         
         if (RouteRecorder.shared.routeManager.isPaused()) {
             if (self.popupView.isHidden) {
@@ -97,12 +97,12 @@ class RideReportTabBarController : UITabBarController {
             }
             if (RouteManager.authorizationStatus() == .authorizedWhenInUse) {
                 self.popupView.text = "Ride needs permission to run in the background"
-                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControlEvents.touchUpInside)
+                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControl.Event.touchUpInside)
             } else if (RouteManager.authorizationStatus() != .authorizedAlways) {
                 self.popupView.text = "Ride needs permission to run"
-                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControlEvents.touchUpInside)
+                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControl.Event.touchUpInside)
             } else {
-                popupView.addTarget(self, action: #selector(RideReportTabBarController.resumeRideReport), for: UIControlEvents.touchUpInside)
+                popupView.addTarget(self, action: #selector(RideReportTabBarController.resumeRideReport), for: UIControl.Event.touchUpInside)
                 
                 if let pausedUntilDate = RouteRecorder.shared.routeManager.pausedUntilDate() {
                     self.popupView.text = "Ride is paused until " + pausedUntilDate.colloquialDate()

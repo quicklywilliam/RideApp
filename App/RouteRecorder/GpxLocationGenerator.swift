@@ -11,7 +11,7 @@ import MapKit
 
 extension CLLocationCoordinate2D {
     public func transform(using latitudinalMeters: CLLocationDistance, longitudinalMeters: CLLocationDistance) -> CLLocationCoordinate2D {
-        let region = MKCoordinateRegionMakeWithDistance(self, latitudinalMeters, longitudinalMeters)
+        let region = MKCoordinateRegion(center: self, latitudinalMeters: latitudinalMeters, longitudinalMeters: longitudinalMeters)
         return CLLocationCoordinate2D(latitude: latitude + region.span.latitudeDelta, longitude: longitude + region.span.longitudeDelta)
     }
 }

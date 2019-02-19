@@ -66,13 +66,13 @@ public class RouteRecorder {
         KeychainManager.startup()
         APIClient.startup()
                 
-        if (UIApplication.shared.applicationState == UIApplicationState.active) {
+        if (UIApplication.shared.applicationState == UIApplication.State.active) {
             self.syncUnsyncedRoutes()
         }
         
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
-            NotificationCenter.default.addObserver(self, selector: #selector(RouteRecorder.appDidBecomeActive), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(RouteRecorder.appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
         })
     }
     
@@ -118,8 +118,8 @@ public class RouteRecorder {
     }
     
     private func syncUnsyncedRoutes(includePredictionAggregators: Bool = false) {
-        if (UIApplication.shared.applicationState == UIApplicationState.active) {
-            self.uploadRoutes(includeFullLocations: UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full, includePredictionAggregators: includePredictionAggregators)
+        if (UIApplication.shared.applicationState == UIApplication.State.active) {
+            self.uploadRoutes(includeFullLocations: UIDevice.current.batteryState == UIDevice.BatteryState.charging || UIDevice.current.batteryState == UIDevice.BatteryState.full, includePredictionAggregators: includePredictionAggregators)
         }
     }
     

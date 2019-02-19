@@ -57,7 +57,7 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
             
             
             let emojis = "🙌 🌂 🌤 🌧 ⛄️ 💧 🚴 🚲 🌈 🌠 ❤️ 💙 💜 💚 💛 🎖 🏅 🏆 🎗 💫 🍁 🎩 👒".components(separatedBy: " ")
-            let fontAttributes = [NSAttributedStringKey.font: UIFont(name: "Helvetica", size: 56)!]
+            let fontAttributes = [NSAttributedString.Key.font: UIFont(name: "Helvetica", size: 56)!]
             
             for emoji in emojis {
                 if emoji.containsUnsupportEmoji() {
@@ -155,15 +155,15 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
     }
     
     @objc func didTapLink(_ tapGesture: UIGestureRecognizer) {
-        if tapGesture.state != UIGestureRecognizerState.ended {
+        if tapGesture.state != UIGestureRecognizer.State.ended {
             return
         }
         
         let tapLocation = tapGesture.location(in: self.termsTextView)
         let textPosition = self.termsTextView.closestPosition(to: tapLocation)
         if let attributes = self.termsTextView.textStyling(at: textPosition!, in: UITextStorageDirection.forward) {
-            let underline = attributes[NSAttributedStringKey.underlineStyle.rawValue] as! NSNumber?
-            if (underline?.intValue == NSUnderlineStyle.styleSingle.rawValue) {
+            let underline = attributes[.underlineStyle] as! NSNumber
+            if (underline.intValue == NSUnderlineStyle.single.rawValue) {
                 UIApplication.shared.openURL(URL(string: "https://ride.report/legal")!)
 
             }

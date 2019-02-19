@@ -60,7 +60,7 @@ class ConnectedAppTitleView: UIView {
         moreInfoButton = UIButton()
         moreInfoButton.translatesAutoresizingMaskIntoConstraints = false
         moreInfoButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
-        moreInfoButton.setTitleColor(ColorPallete.shared.primaryDark, for: UIControlState())
+        moreInfoButton.setTitleColor(ColorPallete.shared.primaryDark, for: UIControl.State())
 
         stackview.addArrangedSubview(titleView)
         stackview.addArrangedSubview(moreInfoButton)
@@ -119,11 +119,11 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
             if let descriptionText = self.connectingApp.descriptionText {
                 form +++ Section() {
                     var header = HeaderFooterView<ConnectedAppTitleView>(.class)
-                    header.height = { UITableViewAutomaticDimension }
+                    header.height = { UITableView.automaticDimension }
                     header.onSetupView = { (view, section) -> () in
                         view.titleView.text = descriptionText
                         if let _ = self.connectingApp.moreInfoUrl {
-                            view.moreInfoButton.setTitle(self.connectingApp.moreInfoText ?? "Learn More", for: UIControlState())
+                            view.moreInfoButton.setTitle(self.connectingApp.moreInfoText ?? "Learn More", for: UIControl.State())
                             view.moreInfoButton.addTarget(self, action: #selector(ConnectedAppConfirmViewController.moreInfo), for: .touchUpInside)
                         } else {
                             view.moreInfoButton.isHidden = true
@@ -260,13 +260,13 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
                 if let coordinator = transitionCoordinator {
                     coordinator.animate(alongsideTransition: nil, completion: { (context) in
                         let targetSubview = sfvc.view
-                        let loadingIndicator = UIActivityIndicatorView(activityIndicatorStyle: .whiteLarge)
+                        let loadingIndicator = UIActivityIndicatorView(style: .whiteLarge)
                         loadingIndicator.color = ColorPallete.shared.darkGrey
                         self.safariViewControllerActivityIndicator = loadingIndicator
                         loadingIndicator.translatesAutoresizingMaskIntoConstraints = false
                         targetSubview?.addSubview(loadingIndicator)
-                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerY, relatedBy: NSLayoutRelation.equal, toItem: targetSubview, attribute: .centerY, multiplier: 1, constant: 0).isActive = true
-                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerX, relatedBy: NSLayoutRelation.equal, toItem: targetSubview, attribute: .centerX, multiplier: 1, constant: 0).isActive = true
+                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerY, relatedBy: NSLayoutConstraint.Relation.equal, toItem: targetSubview, attribute: .centerY, multiplier: 1, constant: 0).isActive = true
+                        NSLayoutConstraint(item: loadingIndicator, attribute: .centerX, relatedBy: NSLayoutConstraint.Relation.equal, toItem: targetSubview, attribute: .centerX, multiplier: 1, constant: 0).isActive = true
                         loadingIndicator.startAnimating()
                     })
                 }
@@ -278,7 +278,7 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
     
     func connect() {
         if let superview = self.connectionActivityContainerView.superview {
-            superview.bringSubview(toFront: self.connectionActivityContainerView)
+            superview.bringSubviewToFront(self.connectionActivityContainerView)
         }
         self.connectionActivityContainerView.isHidden = false
         
@@ -313,8 +313,8 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
                     strongSelf.perform(#selector(ConnectedAppConfirmViewController.postConnectApplication), with: nil, afterDelay: 2.0)
                 }
             case .failure(_):
-                let alertController = UIAlertController(title:nil, message: String(format: "Your Ride account could not be connected to %@. Please try again later.", strongSelf.connectingApp.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
+                let alertController = UIAlertController(title:nil, message: String(format: "Your Ride account could not be connected to %@. Please try again later.", strongSelf.connectingApp.name ?? "App"), preferredStyle: UIAlertController.Style.actionSheet)
+                alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertAction.Style.destructive, handler: { (_) in
                     strongSelf.dismiss(animated: true, completion: nil)
                 }))
                 strongSelf.present(alertController, animated: true, completion: nil)
@@ -331,8 +331,8 @@ class ConnectedAppConfirmViewController : FormViewController, SFSafariViewContro
     }
     
     @objc private func showPageLoadError() {
-        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot connect to %@. Please try again later.", self.connectingApp?.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot connect to %@. Please try again later.", self.connectingApp?.name ?? "App"), preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertAction.Style.destructive, handler: { (_) in
             _ = self.navigationController?.popViewController(animated: true)
         }))
         self.present(alertController, animated: true, completion: nil)

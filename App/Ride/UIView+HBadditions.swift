@@ -106,10 +106,10 @@ extension UIView {
         }
         
         let particleEmitter = CAEmitterLayer()
-        particleEmitter.renderMode = kCAEmitterLayerAdditive
+        particleEmitter.renderMode = CAEmitterLayerRenderMode.additive
         
         particleEmitter.emitterPosition = CGPoint(x: rect.origin.x + rect.size.width / 2, y: rect.origin.y + rect.size.height / 2)
-        particleEmitter.emitterShape = kCAEmitterLayerRectangle
+        particleEmitter.emitterShape = CAEmitterLayerEmitterShape.rectangle
         particleEmitter.emitterSize = CGSize(width: rect.size.width, height: rect.size.height/2)
         particleEmitter.emitterCells = [emitterMaker(baseColor)]
         

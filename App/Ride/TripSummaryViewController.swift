@@ -180,7 +180,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             let vowels: [Character] = ["a", "e", "i", "o", "u"]
             let prefixString = vowels.contains(noun.lowercased().first ?? Character("")) ? "Not an " : "Not a "
             
-            self.changeModeButton.setTitle(prefixString + noun, for: UIControlState())
+            self.changeModeButton.setTitle(prefixString + noun, for: UIControl.State())
         }
     }
     
@@ -267,9 +267,9 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         CATransaction.begin()
         let transition = CATransition()
         transition.duration = 0.5
-        transition.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseInEaseOut)
-        transition.type = kCATransitionReveal
-        transition.subtype = kCATransitionFromRight
+        transition.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
+        transition.type = CATransitionType.reveal
+        transition.subtype = CATransitionSubtype.fromRight
         
         self.buttonsView.layer.add(transition, forKey: "transition")
         
@@ -278,7 +278,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         UIView.animate(withDuration: 0.25, animations: {
             self.ratingChoiceSelector.layoutIfNeeded()
         })
-        self.modeSelectorView.selectedSegmentIndex = UISegmentedControlNoSegment
+        self.modeSelectorView.selectedSegmentIndex = UISegmentedControl.noSegment
         self.modeSelectorView.isHidden = false
         self.ratingChoiceSelector.isHidden = true
         self.changeModeButton.isHidden = true
@@ -291,16 +291,16 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     @IBAction func selectedNewMode(_: AnyObject) {
         let mode = self.modeSelectorView.selectedMode
         if mode == .unknown {
-            let alertController = UIAlertController(title: nil, message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
+            let alertController = UIAlertController(title: nil, message: nil, preferredStyle: UIAlertController.Style.actionSheet)
             for type in ActivityType.userSelectableValues {
                 if !self.modeSelectorView.shownModes.contains(type) {
-                    alertController.addAction(UIAlertAction(title: type.emoji + " " + type.noun, style: UIAlertActionStyle.default) { (_) in
+                    alertController.addAction(UIAlertAction(title: type.emoji + " " + type.noun, style: UIAlertAction.Style.default) { (_) in
                         self.modeSelectorView.selectedMode = type
                         self.didSelectMode()
                     })
                 }
             }
-            alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.cancel) { (_) in
+            alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel) { (_) in
                 self.modeSelectorView.selectedMode = self.selectedTrip.activityType
                 self.didSelectMode()
             })
@@ -318,9 +318,9 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             CATransaction.begin()
             let transition = CATransition()
             transition.duration = timingDuration
-            transition.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseInEaseOut)
-            transition.type = kCATransitionPush
-            transition.subtype = kCATransitionFromLeft
+            transition.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
+            transition.type = CATransitionType.push
+            transition.subtype = CATransitionSubtype.fromLeft
             self.modeSelectorView.layer.add(transition, forKey: "transition")
             self.ratingChoiceSelector.layer.add(transition, forKey: "transition")
             self.modeSelectorView.isHidden = true
@@ -344,8 +344,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 
                 self.reloadUI()
                 
-                let alertController = UIAlertController(title: "Ride was confused 😬", message: "Would you like to report this misclassification so that Ride can get better in the future?", preferredStyle: UIAlertControllerStyle.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Sure", style: UIAlertActionStyle.default) { (_) in
+                let alertController = UIAlertController(title: "Ride was confused 😬", message: "Would you like to report this misclassification so that Ride can get better in the future?", preferredStyle: UIAlertController.Style.actionSheet)
+                alertController.addAction(UIAlertAction(title: "Sure", style: UIAlertAction.Style.default) { (_) in
                     let storyBoard = UIStoryboard(name: "Main", bundle: nil)
                     let reportModeClassificationNavigationViewController = storyBoard.instantiateViewController(withIdentifier: "ReportModeClassificationNavigationViewController") as! UINavigationController
                     if let reportModeClassificationViewController = reportModeClassificationNavigationViewController.topViewController as? ReportModeClassificationViewController {
@@ -353,7 +353,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                     }
                     self.present(reportModeClassificationNavigationViewController, animated: true, completion: nil)
                 })
-                alertController.addAction(UIAlertAction(title: "Nah", style: UIAlertActionStyle.cancel, handler: nil))
+                alertController.addAction(UIAlertAction(title: "Nah", style: UIAlertAction.Style.cancel, handler: nil))
                 self.present(alertController, animated: true, completion: nil)
             } else {
                 self.reloadUI()
@@ -397,8 +397,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     }
     
     func presentFailureAlert(message: String = "Your reward could not be loaded. Please check that you are connected to the internet and try again.") {
-        let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertControllerStyle.alert)
-        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertActionStyle.cancel, handler: nil))
+        let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertController.Style.alert)
+        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
     

@@ -233,7 +233,7 @@ protocol RideSummaryViewDelegate: class {
         textLayer.foregroundColor = ColorPallete.shared.almostWhite.cgColor
         textLayer.font = CTFontCreateWithName("Helvetica-Bold" as CFString, 18.0, nil)
         textLayer.fontSize = fontSize
-        textLayer.alignmentMode = kCAAlignmentCenter
+        textLayer.alignmentMode = CATextLayerAlignmentMode.center
         textLayer.bounds = CGRect(x: 0, y: 0, width: badgeSize, height: fontSize)
         textLayer.position = CGPoint(x: borderFrame.size.width/2, y: borderFrame.size.height/2 - (fontSize - badgeSize/2))
         textLayer.string = String(format: "%iX", multiplier + 1)
@@ -247,14 +247,14 @@ protocol RideSummaryViewDelegate: class {
         
         let scaleAnimation = CAKeyframeAnimation(keyPath: "transform")
         //scaleAnimation.timingFunction = CAMediaTimingFunction(controlPoints: 0.18, 0.71, 0.8, 1.01)
-        scaleAnimation.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseOut)
+        scaleAnimation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeOut)
         scaleAnimation.duration = duration
         scaleAnimation.values = [NSValue(caTransform3D: CATransform3DMakeScale(CGFloat(pow(Double(multiplier), 3)) * 2.0, CGFloat(pow(Double(multiplier), 3)) * 2.0, CGFloat(pow(Double(multiplier), 3)) * 2.0)),
                                  NSValue(caTransform3D: CATransform3DMakeScale(1.0, 1.0, 1.0))]
         animationLayer.add(scaleAnimation, forKey:"scaleAnimation")
         
         let opacityAnimation = CAKeyframeAnimation(keyPath: "opacity")
-        opacityAnimation.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseInEaseOut)
+        opacityAnimation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
         opacityAnimation.duration = 1.5
         opacityAnimation.values = [NSNumber(value: 1.0 as Float),
                                    NSNumber(value: 0.0 as Float)]
@@ -394,7 +394,7 @@ fileprivate class RideSummaryComponentView : UIView {
         }
         
         if (bodyLabel.text == "") {
-            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: 0))
+            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: 0))
             return
         }
         
@@ -402,7 +402,7 @@ fileprivate class RideSummaryComponentView : UIView {
         let widthConstraints = NSLayoutConstraint.constraints(withVisualFormat: String(format:"H:|[distanceView(%f)]-6-[bodyLabel]|", RideSummaryComponentView.distanceViewDimensions), options: [.alignAllCenterY], metrics: nil, views: ["distanceView": distanceView, "bodyLabel": bodyLabel])
         currentConstraints.append(contentsOf: widthConstraints)
         
-        currentConstraints.append(NSLayoutConstraint(item: distanceView, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: RideSummaryComponentView.distanceViewDimensions))
+        currentConstraints.append(NSLayoutConstraint(item: distanceView, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: RideSummaryComponentView.distanceViewDimensions))
         
         let yConstraints = NSLayoutConstraint.constraints(withVisualFormat: "V:|-(>=8)-[bodyLabel]-(>=8)-|", options: [], metrics: nil, views: ["bodyLabel": bodyLabel])
         currentConstraints.append(contentsOf: yConstraints)

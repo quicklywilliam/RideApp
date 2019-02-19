@@ -38,7 +38,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         Crashlytics.start(withAPIKey: "e04ad6106ec507d40d90a52437cc374949ab924e")
 
 #if DEBUG
@@ -58,8 +58,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         UINavigationBar.appearance().tintColor = ColorPallete.shared.primary
         UISwitch.appearance().onTintColor = ColorPallete.shared.goodGreen
         UISegmentedControl.appearance().tintColor = ColorPallete.shared.primary
-        UITabBarItem.appearance().setTitleTextAttributes([NSAttributedStringKey.foregroundColor:UIColor.clear], for: .selected)
-        UITabBarItem.appearance().setTitleTextAttributes([NSAttributedStringKey.foregroundColor:UIColor.clear], for: .normal)
+        UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor:UIColor.clear], for: .selected)
+        UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor:UIColor.clear], for: .normal)
         UITabBar.appearance().tintColor = ColorPallete.shared.primary
         UIApplication.shared.statusBarStyle = .lightContent
         
@@ -127,7 +127,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             
             NotificationManager.startup()
             
-            if launchOptions?[UIApplicationLaunchOptionsKey.location] != nil {
+            if launchOptions?[UIApplication.LaunchOptionsKey.location] != nil {
                 DDLogInfo("Launched in background due to location update")
                 RouteRecorder.shared.routeManager.startup(true)
             } else {
@@ -153,7 +153,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let transition = CATransition()
         transition.duration = 0.6
-        transition.type = kCATransitionFade
+        transition.type = CATransitionType.fade
         self.window?.rootViewController?.view.layer.add(transition, forKey: nil)
         
         self.window?.rootViewController = setupVC
@@ -185,7 +185,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let transition = CATransition()
         transition.duration = 0.6
-        transition.type = kCATransitionFade
+        transition.type = CATransitionType.fade
         self.window?.rootViewController?.view.layer.add(transition, forKey: nil)
         
         self.window?.rootViewController = setupVC
@@ -240,7 +240,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let transition = CATransition()
         transition.duration = 0.6
-        transition.type = kCATransitionFade
+        transition.type = CATransitionType.fade
         self.window?.rootViewController?.view.layer.add(transition, forKey: nil)
         
         self.window?.rootViewController = viewController
@@ -265,12 +265,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         DDLogInfo("Beginning remote notification background task!")
-        var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskInvalid
+        var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
         backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
             DDLogInfo("Received remote notification background task expired!")
             completionHandler(.newData)
             UIApplication.shared.endBackgroundTask(backgroundTaskID)
-            backgroundTaskID = UIBackgroundTaskInvalid
+            backgroundTaskID = UIBackgroundTaskIdentifier.invalid
 
         })
         
@@ -278,7 +278,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             DispatchQueue.main.async(execute: { () -> Void in
                 completionHandler(.newData)
                 
-                if (backgroundTaskID != UIBackgroundTaskInvalid) {
+                if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
                     DDLogInfo("Ending remote notification background task!")
 
                     UIApplication.shared.endBackgroundTask(backgroundTaskID)
@@ -288,7 +288,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         if let syncTrips = userInfo["syncTrips"] as? Bool, syncTrips {
             DDLogInfo("Received sync trips notification")
-            if UIDevice.current.batteryState == UIDeviceBatteryState.charging || UIDevice.current.batteryState == UIDeviceBatteryState.full {
+            if UIDevice.current.batteryState == UIDevice.BatteryState.charging || UIDevice.current.batteryState == UIDevice.BatteryState.full {
                 // if the user is plugged in, go ahead and sync all unsynced trips.
                 if Profile.profile().featureFlags.contains(FeatureFlagConstants.UploadPredictions) {
                     RouteRecorder.shared.uploadRoutes(includeFullLocations: true, includePredictionAggregators: true, completionBlock: completionBlock)
@@ -323,7 +323,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
     }
     
-    func application(_ application: UIApplication, open url: URL, options: [UIApplicationOpenURLOptionsKey : Any] = [:]) -> Bool {
+    func application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         self.handleApplication(application, open: url)
         
         return FBSDKApplicationDelegate.sharedInstance().application(application, open: url, options: options)

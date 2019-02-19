@@ -75,7 +75,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         borderLayer.fillColor = UIColor.clear.cgColor
         borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
         borderLayer.lineWidth = borderWidth
-        borderLayer.lineJoin = kCALineJoinRound
+        borderLayer.lineJoin = CAShapeLayerLineJoin.round
         borderLayer.lineDashPattern = [10,6]
         
         self.view.clipsToBounds = false
@@ -162,7 +162,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             self.couponMessageLabel.textColor = ColorPallete.shared.notificationActionGrey
             self.couponMessageLabel.adjustsFontSizeToFitWidth = true
             self.couponMessageLabel.minimumScaleFactor = 0.5
-            self.couponMessageLabel.attributedText = NSAttributedString(string: message, attributes: [NSAttributedStringKey.font : UIFont.systemFont(ofSize: 80)])
+            self.couponMessageLabel.attributedText = NSAttributedString(string: message, attributes: [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 80)])
             self.couponMessageLabel.direction = .leftToRight
             self.couponMessageLabel.shouldAnimateContinuously = true
             self.couponMessageLabel.gradientColor = ColorPallete.shared.brightBlue
@@ -171,7 +171,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     }
     
     @objc func didTapMoreInfo(_ tapGesture: UIGestureRecognizer) {
-        if tapGesture.state != UIGestureRecognizerState.ended {
+        if tapGesture.state != UIGestureRecognizer.State.ended {
             return
         }
         

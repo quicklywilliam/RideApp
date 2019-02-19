@@ -106,14 +106,14 @@ class ConnectedAppsBrowseViewController: UIViewController, UITableViewDelegate, 
                 configureCell(cell, app:app)
             }
         case .insert:
-            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section + 1)], with: UITableViewRowAnimation.fade)
+            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section + 1)], with: UITableView.RowAnimation.fade)
         case .delete:
-            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section + 1)], with: UITableViewRowAnimation.fade)
+            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section + 1)], with: UITableView.RowAnimation.fade)
         case .move:
             self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section + 1)],
-                                                   with: UITableViewRowAnimation.fade)
+                                       with: UITableView.RowAnimation.fade)
             self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section + 1)],
-                                                   with: UITableViewRowAnimation.fade)
+                                       with: UITableView.RowAnimation.fade)
         }
     }
     
@@ -214,13 +214,13 @@ class ConnectedAppsBrowseViewController: UIViewController, UITableViewDelegate, 
                         return
                     }
                     
-                    let loadingIndicator = UIActivityIndicatorView(activityIndicatorStyle: .whiteLarge)
+                    let loadingIndicator = UIActivityIndicatorView(style: .whiteLarge)
                     loadingIndicator.color = ColorPallete.shared.darkGrey
                     loadingIndicator.translatesAutoresizingMaskIntoConstraints = false
                     targetSubview.addSubview(loadingIndicator)
                     self.safariViewControllerActivityIndicator = loadingIndicator
-                    NSLayoutConstraint(item: loadingIndicator, attribute: .centerY, relatedBy: NSLayoutRelation.equal, toItem: targetSubview, attribute: .centerY, multiplier: 1, constant: 0).isActive = true
-                    NSLayoutConstraint(item: loadingIndicator, attribute: .centerX, relatedBy: NSLayoutRelation.equal, toItem: targetSubview, attribute: .centerX, multiplier: 1, constant: 0).isActive = true
+                    NSLayoutConstraint(item: loadingIndicator, attribute: .centerY, relatedBy: NSLayoutConstraint.Relation.equal, toItem: targetSubview, attribute: .centerY, multiplier: 1, constant: 0).isActive = true
+                    NSLayoutConstraint(item: loadingIndicator, attribute: .centerX, relatedBy: NSLayoutConstraint.Relation.equal, toItem: targetSubview, attribute: .centerX, multiplier: 1, constant: 0).isActive = true
                     loadingIndicator.startAnimating()
                 })
             }
@@ -303,8 +303,8 @@ class ConnectedAppsBrowseViewController: UIViewController, UITableViewDelegate, 
     }
     
     @objc private func showPageLoadError() {
-        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot connect to %@. Please try again later.", self.selectedConnectedApp?.name ?? "App"), preferredStyle: UIAlertControllerStyle.actionSheet)
-        alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertActionStyle.destructive, handler: { (_) in
+        let alertController = UIAlertController(title:nil, message: String(format: "Ride cannot connect to %@. Please try again later.", self.selectedConnectedApp?.name ?? "App"), preferredStyle: UIAlertController.Style.actionSheet)
+        alertController.addAction(UIAlertAction(title: "Shucks", style: UIAlertAction.Style.destructive, handler: { (_) in
             self.navigationController?.popViewController(animated: true)
             self.navigationController?.isNavigationBarHidden = false
         }))

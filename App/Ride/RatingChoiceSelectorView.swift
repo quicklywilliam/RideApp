@@ -104,16 +104,16 @@ import Foundation
     
     
     func commonInit() {
-        self.addTarget(self, action: #selector(RatingChoiceSelectorView.selectionDidChange), for: UIControlEvents.valueChanged)
+        self.addTarget(self, action: #selector(RatingChoiceSelectorView.selectionDidChange), for: UIControl.Event.valueChanged)
         self.translatesAutoresizingMaskIntoConstraints = false
         
         self.backgroundColor = UIColor.clear
 
         
         for (i, _) in ratingVersion.availableRatings.enumerated() {
-            let choiceButton = UIButton(type: UIButtonType.custom)
+            let choiceButton = UIButton(type: UIButton.ButtonType.custom)
             
-            choiceButton.addTarget(self, action: #selector(RatingChoiceSelectorView.buttonTapped(_:)), for: UIControlEvents.touchUpInside)
+            choiceButton.addTarget(self, action: #selector(RatingChoiceSelectorView.buttonTapped(_:)), for: UIControl.Event.touchUpInside)
             
             choiceButton.backgroundColor = UIColor.clear
             self.addSubview(choiceButton)
@@ -146,7 +146,7 @@ import Foundation
         }
         
         if #available(iOS 10.0, *) {
-            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackStyle.heavy)
+            self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle.heavy)
             (self.feedbackGenerator as! UIImpactFeedbackGenerator).prepare()
         }
         
@@ -241,8 +241,8 @@ import Foundation
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.alignment = .center
         
-        let attributedEmojiString = NSAttributedString(string: rating.emoji, attributes: [NSAttributedStringKey.font: UIFont.systemFont(ofSize: self.emojiFontSize), NSAttributedStringKey.foregroundColor: UIColor.black, NSAttributedStringKey.paragraphStyle: paragraphStyle])
-        let attributedDescriptionString = NSAttributedString(string: rating.noun, attributes: [NSAttributedStringKey.font: UIFont.systemFont(ofSize: self.descriptionFontSize), NSAttributedStringKey.foregroundColor: (selected ? ColorPallete.shared.darkGrey : ColorPallete.shared.unknownGrey), NSAttributedStringKey.paragraphStyle: paragraphStyle])
+        let attributedEmojiString = NSAttributedString(string: rating.emoji, attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: self.emojiFontSize), NSAttributedString.Key.foregroundColor: UIColor.black, NSAttributedString.Key.paragraphStyle: paragraphStyle])
+        let attributedDescriptionString = NSAttributedString(string: rating.noun, attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: self.descriptionFontSize), NSAttributedString.Key.foregroundColor: (selected ? ColorPallete.shared.darkGrey : ColorPallete.shared.unknownGrey), NSAttributedString.Key.paragraphStyle: paragraphStyle])
         
         let emojiSize = attributedEmojiString.boundingRect(with: CGSize(width: imageWidth, height: CGFloat.greatestFiniteMagnitude), options:[NSStringDrawingOptions.usesLineFragmentOrigin, NSStringDrawingOptions.usesFontLeading], context:nil).size
         let descriptionSize = attributedDescriptionString.boundingRect(with: CGSize(width: imageWidth, height: CGFloat.greatestFiniteMagnitude), options:(NSStringDrawingOptions.usesLineFragmentOrigin), context:nil).size
@@ -273,7 +273,7 @@ import Foundation
         }
         
         if (selected) {
-            return renderedImage!.withRenderingMode(UIImageRenderingMode.alwaysOriginal)
+            return renderedImage!.withRenderingMode(UIImage.RenderingMode.alwaysOriginal)
         }
         
         let context = CIContext(options: nil)
@@ -281,9 +281,9 @@ import Foundation
         currentFilter!.setValue(CIImage(image: renderedImage!), forKey: kCIInputImageKey)
         let output = currentFilter!.outputImage
         let cgImage = context.createCGImage(output!,from:output!.extent)
-        let processedImage = UIImage(cgImage: cgImage!, scale: UIScreen.main.scale, orientation: UIImageOrientation.up)
+        let processedImage = UIImage(cgImage: cgImage!, scale: UIScreen.main.scale, orientation: UIImage.Orientation.up)
         
-        return processedImage.withRenderingMode(UIImageRenderingMode.alwaysOriginal)
+        return processedImage.withRenderingMode(UIImage.RenderingMode.alwaysOriginal)
     }
     
     func reloadUI() {

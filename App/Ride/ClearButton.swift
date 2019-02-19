@@ -11,10 +11,10 @@ import Foundation
 @IBDesignable class ClearButton : UIButton {
     var effectsView : UIView!
     
-    private var style: UIBlurEffectStyle = UIBlurEffectStyle.extraLight
-    @IBInspectable var effectsStyle: NSInteger = UIBlurEffectStyle.extraLight.rawValue {
+    private var style: UIBlurEffect.Style = UIBlurEffect.Style.extraLight
+    @IBInspectable var effectsStyle: NSInteger = UIBlurEffect.Style.extraLight.rawValue {
         didSet {
-            if let newStyle = UIBlurEffectStyle(rawValue: self.effectsStyle) {
+            if let newStyle = UIBlurEffect.Style(rawValue: self.effectsStyle) {
                 self.style = newStyle
                 reloadUI()
             }
@@ -58,7 +58,7 @@ import Foundation
         ctx!.setBlendMode(CGBlendMode.destinationOut)
         line1.stroke()
         line2.stroke()
-        let maskImage = UIGraphicsGetImageFromCurrentImageContext()!.withRenderingMode(UIImageRenderingMode.alwaysOriginal)
+        let maskImage = UIGraphicsGetImageFromCurrentImageContext()!.withRenderingMode(UIImage.RenderingMode.alwaysOriginal)
         UIGraphicsEndImageContext()
         let maskLayer = CALayer()
         maskLayer.contentsScale = maskImage.scale

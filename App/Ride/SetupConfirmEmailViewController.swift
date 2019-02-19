@@ -25,7 +25,7 @@ class SetupConfirmEmailViewController: SetupChildViewController, BKPasscodeInput
         self.passcodeInputView.keyboardAppearance = UIKeyboardAppearance.light
         self.passcodeInputView.delegate = self
         
-        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: UIBarButtonItemStyle.plain, target: self, action: #selector(SetupConfirmEmailViewController.back))
+        self.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: UIBarButtonItem.Style.plain, target: self, action: #selector(SetupConfirmEmailViewController.back))
     }
     
     @objc func back() {
@@ -49,13 +49,13 @@ class SetupConfirmEmailViewController: SetupChildViewController, BKPasscodeInput
         
             // make sure the keyboard does not animate in initially.
             UIView.setAnimationsEnabled(false)
-            NotificationCenter.default.addObserver(forName: NSNotification.Name.UIKeyboardDidShow, object: nil, queue: nil) {[weak self] (notif) -> Void in
+            NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidShowNotification, object: nil, queue: nil) {[weak self] (notif) -> Void in
                 UIView.setAnimationsEnabled(true)
 
                 guard let strongSelf = self else {
                     return
                 }
-                NotificationCenter.default.removeObserver(strongSelf, name: NSNotification.Name.UIKeyboardDidShow, object: nil)
+                NotificationCenter.default.removeObserver(strongSelf, name: UIResponder.keyboardDidShowNotification, object: nil)
             }
             self.passcodeInputView.becomeFirstResponder()
         } else {
@@ -64,9 +64,9 @@ class SetupConfirmEmailViewController: SetupChildViewController, BKPasscodeInput
     }
 
     override func viewWillAppear(_ animated: Bool) {
-        NotificationCenter.default.addObserver(self, selector: #selector(SetupConfirmEmailViewController.layoutPasscodeInputViewBottomContraints(_:)), name: NSNotification.Name.UIKeyboardWillShow, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(SetupConfirmEmailViewController.layoutPasscodeInputViewBottomContraints(_:)), name: NSNotification.Name.UIKeyboardWillHide, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(SetupConfirmEmailViewController.hidePINUIIfExpired), name: NSNotification.Name.UIApplicationDidBecomeActive, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(SetupConfirmEmailViewController.layoutPasscodeInputViewBottomContraints(_:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(SetupConfirmEmailViewController.layoutPasscodeInputViewBottomContraints(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(SetupConfirmEmailViewController.hidePINUIIfExpired), name: UIApplication.didBecomeActiveNotification, object: nil)
 
         self.pollTimer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(SetupConfirmEmailViewController.pollAccountStatus), userInfo: nil, repeats: true)
         
@@ -107,17 +107,17 @@ class SetupConfirmEmailViewController: SetupChildViewController, BKPasscodeInput
     @objc func layoutPasscodeInputViewBottomContraints(_ notification: Notification) {
         let userInfo = notification.userInfo!
         
-        let animationDuration = (userInfo[UIKeyboardAnimationDurationUserInfoKey] as! NSNumber).doubleValue
-        let keyboardEndFrame = (userInfo[UIKeyboardFrameEndUserInfoKey] as! NSValue).cgRectValue
+        let animationDuration = (userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as! NSNumber).doubleValue
+        let keyboardEndFrame = (userInfo[UIResponder.keyboardFrameEndUserInfoKey] as! NSValue).cgRectValue
         let convertedKeyboardEndFrame = view.convert(keyboardEndFrame, from: view.window)
-        let rawAnimationCurve = (notification.userInfo![UIKeyboardAnimationCurveUserInfoKey] as! NSNumber).uint32Value << 16
-        let animationCurve = UIViewAnimationOptions(rawValue: UInt(rawAnimationCurve))
+        let rawAnimationCurve = (notification.userInfo![UIResponder.keyboardAnimationCurveUserInfoKey] as! NSNumber).uint32Value << 16
+        let animationCurve = UIView.AnimationOptions(rawValue: UInt(rawAnimationCurve))
         
         let margin : CGFloat = 30
         
         passcodeInputViewBottomLayoutConstraint.constant = view.bounds.maxY - convertedKeyboardEndFrame.minY + margin
         
-        UIView.animate(withDuration: animationDuration, delay: 0.0, options: UIViewAnimationOptions.beginFromCurrentState.union(animationCurve), animations: {
+        UIView.animate(withDuration: animationDuration, delay: 0.0, options: UIView.AnimationOptions.beginFromCurrentState.union(animationCurve), animations: {
             self.view.layoutIfNeeded()
         }, completion: nil)
     }
@@ -131,7 +131,7 @@ class SetupConfirmEmailViewController: SetupChildViewController, BKPasscodeInput
                 if let httpResponse = response.response, httpResponse.statusCode == 404 {
                     passcodeInputView.errorMessage = "That's not it."
                     passcodeInputView.passcodeField.shake() {
-                        UIView.transition(with: passcodeInputView, duration: 0.3, options: [UIViewAnimationOptions.overrideInheritedDuration, UIViewAnimationOptions.transitionCrossDissolve], animations: { () -> Void in
+                        UIView.transition(with: passcodeInputView, duration: 0.3, options: [UIView.AnimationOptions.overrideInheritedDuration, UIView.AnimationOptions.transitionCrossDissolve], animations: { () -> Void in
                             passcodeInputView.passcode = nil
                             }, completion: nil)
                     }

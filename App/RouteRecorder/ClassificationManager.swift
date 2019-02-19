@@ -41,7 +41,7 @@ public class SensorClassificationManager : ClassificationManager {
     
     public static var authorizationStatus : ClassificationManagerAuthorizationStatus = .notDetermined
     
-    private var backgroundTaskID = UIBackgroundTaskInvalid
+    private var backgroundTaskID = UIBackgroundTaskIdentifier.invalid
     var cancelTimedoutPredictionBlock: DispatchWorkItem?
 
 
@@ -61,21 +61,21 @@ public class SensorClassificationManager : ClassificationManager {
         self.isGatheringMotionData = false
         self.stopMotionUpdates()
         
-        if (self.backgroundTaskID != UIBackgroundTaskInvalid) {
+        if (self.backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
             DDLogInfo("Ending GatherSensorData background task!")
             
             UIApplication.shared.endBackgroundTask(self.backgroundTaskID)
-            self.backgroundTaskID = UIBackgroundTaskInvalid
+            self.backgroundTaskID = UIBackgroundTaskIdentifier.invalid
         }
     }
     
     public func gatherSensorData(predictionAggregator: PredictionAggregator) {
-        if (self.backgroundTaskID == UIBackgroundTaskInvalid) {
+        if (self.backgroundTaskID == UIBackgroundTaskIdentifier.invalid) {
             DDLogInfo("Beginning GatherSensorData background task!")
             self.backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                 DDLogInfo("GatherSensorData Background task expired!")
                 UIApplication.shared.endBackgroundTask(self.backgroundTaskID)
-                self.backgroundTaskID = UIBackgroundTaskInvalid
+                self.backgroundTaskID = UIBackgroundTaskIdentifier.invalid
             })
         }
         
@@ -101,14 +101,14 @@ public class SensorClassificationManager : ClassificationManager {
             return
         }
         
-        if (self.backgroundTaskID == UIBackgroundTaskInvalid) {
+        if (self.backgroundTaskID == UIBackgroundTaskIdentifier.invalid) {
             DDLogInfo("Beginning Query Activity Type background task!")
             self.backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                 DDLogInfo("Query Activity Type Background task expired!")
                 predictionAggregator.addUnknownTypePrediction()
                 handler(predictionAggregator)
                 UIApplication.shared.endBackgroundTask(self.backgroundTaskID)
-                self.backgroundTaskID = UIBackgroundTaskInvalid
+                self.backgroundTaskID = UIBackgroundTaskIdentifier.invalid
             })
             
             // schedule an early bailer if we're not done yet
@@ -168,11 +168,11 @@ public class SensorClassificationManager : ClassificationManager {
             self.cancelTimedoutPredictionBlock = nil
         }
         
-        if (self.backgroundTaskID != UIBackgroundTaskInvalid) {
+        if (self.backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
             DDLogInfo("Ending background task with Stop Motion Updates!")
             
             UIApplication.shared.endBackgroundTask(self.backgroundTaskID)
-            self.backgroundTaskID = UIBackgroundTaskInvalid
+            self.backgroundTaskID = UIBackgroundTaskIdentifier.invalid
         }
     }
     

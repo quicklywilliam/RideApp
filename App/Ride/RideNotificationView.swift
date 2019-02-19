@@ -200,14 +200,14 @@ import AudioToolbox
         contentView.addSubview(slideLabel)
         
         clearButton = ClearButton(frame: CGRect(x: 0, y: 0, width: 18, height: 18))
-        clearButton.addTarget(self, action: #selector(RideNotificationView.pressedClearButton), for: UIControlEvents.touchUpInside)
+        clearButton.addTarget(self, action: #selector(RideNotificationView.pressedClearButton), for: UIControl.Event.touchUpInside)
         contentView.addSubview(clearButton)
         
-        let shareImage = UIImage(named: "Action")?.withRenderingMode(UIImageRenderingMode.alwaysTemplate)
+        let shareImage = UIImage(named: "Action")?.withRenderingMode(UIImage.RenderingMode.alwaysTemplate)
         shareButton = UIButton(frame: CGRect(x: 0,y: 0,width: 47,height: 87))
         shareButton.backgroundColor = UIColor.white.withAlphaComponent(0.01)
-        shareButton.setImage(shareImage, for: UIControlState())
-        shareButton.addTarget(self, action: #selector(RideNotificationView.pressedShareButton), for: UIControlEvents.touchUpInside)
+        shareButton.setImage(shareImage, for: UIControl.State())
+        shareButton.addTarget(self, action: #selector(RideNotificationView.pressedShareButton), for: UIControl.Event.touchUpInside)
         contentView.addSubview(shareButton)
         
         controlsView = UIView()
@@ -218,24 +218,24 @@ import AudioToolbox
         editButton = UIButton()
         editButton.titleLabel?.lineBreakMode = NSLineBreakMode.byWordWrapping
         editButton.titleLabel?.textAlignment = NSTextAlignment.center
-        editButton.setTitleColor(UIColor.white, for: UIControlState())
-        editButton.addTarget(self, action: #selector(RideNotificationView.pressedEditButton), for: UIControlEvents.touchUpInside)
+        editButton.setTitleColor(UIColor.white, for: UIControl.State())
+        editButton.addTarget(self, action: #selector(RideNotificationView.pressedEditButton), for: UIControl.Event.touchUpInside)
         controlsView.addSubview(editButton)
         
         destructiveButton = UIButton()
         destructiveButton.titleLabel?.lineBreakMode = NSLineBreakMode.byWordWrapping
         destructiveButton.titleLabel?.textAlignment = NSTextAlignment.center
         destructiveButton.backgroundColor = ColorPallete.shared.badRed
-        destructiveButton.setTitleColor(UIColor.white, for: UIControlState())
-        destructiveButton.addTarget(self, action: #selector(RideNotificationView.pressedDestructiveButton), for: UIControlEvents.touchUpInside)
+        destructiveButton.setTitleColor(UIColor.white, for: UIControl.State())
+        destructiveButton.addTarget(self, action: #selector(RideNotificationView.pressedDestructiveButton), for: UIControl.Event.touchUpInside)
         controlsView.addSubview(destructiveButton)
         
         actionButton = UIButton()
         actionButton.titleLabel?.lineBreakMode = NSLineBreakMode.byWordWrapping
         actionButton.titleLabel?.textAlignment = NSTextAlignment.center
         actionButton.backgroundColor = ColorPallete.shared.transitBlue
-        actionButton.setTitleColor(UIColor.white, for: UIControlState())
-        actionButton.addTarget(self, action: #selector(RideNotificationView.pressedActionButton), for: UIControlEvents.touchUpInside)
+        actionButton.setTitleColor(UIColor.white, for: UIControl.State())
+        actionButton.addTarget(self, action: #selector(RideNotificationView.pressedActionButton), for: UIControl.Event.touchUpInside)
         controlsView.addSubview(actionButton)
         
         reloadUI()
@@ -347,9 +347,9 @@ import AudioToolbox
         slideLabel.textColor = textColor.withAlphaComponent(0.4)
         shareButton.tintColor = textColor
         
-        destructiveButton.setTitle(self.desturctiveActionTitle, for: UIControlState())
-        actionButton.setTitle(self.actionTitle, for: UIControlState())
-        editButton.setTitle(self.editTitle, for: UIControlState())
+        destructiveButton.setTitle(self.desturctiveActionTitle, for: UIControl.State())
+        actionButton.setTitle(self.actionTitle, for: UIControl.State())
+        editButton.setTitle(self.editTitle, for: UIControl.State())
         editButton.backgroundColor = ColorPallete.shared.darkGrey
         
         appNameLabel.text = self.appName
@@ -392,7 +392,7 @@ import AudioToolbox
         var insetY : CGFloat = 8
         var bodySpacingY : CGFloat = 0
         
-        var appNameSize = appNameLabel.text!.size(withAttributes: [NSAttributedStringKey.font: appNameLabel.font])
+        var appNameSize = appNameLabel.text!.size(withAttributes: [NSAttributedString.Key.font: appNameLabel.font])
         var bodySizeOffset: CGFloat = 0
         var dateLabelOffsetX: CGFloat = 0
         var dateLabelOffsetY: CGFloat = 0
@@ -456,8 +456,8 @@ import AudioToolbox
             dateLabelOffsetY = 1
         }
         
-        let dateLabelSize = dateLabel.text!.size(withAttributes: [NSAttributedStringKey.font: dateLabel.font])
-        let bodySize = bodyLabel.text!.boundingRect(with: CGSize(width: self.bounds.width - insetLeftBody - insetRight - bodySizeOffset, height: self.bounds.height - insetY - appNameSize.height), options: [NSStringDrawingOptions.usesLineFragmentOrigin, NSStringDrawingOptions.truncatesLastVisibleLine], attributes:[NSAttributedStringKey.font: bodyLabel.font], context: nil).size
+        let dateLabelSize = dateLabel.text!.size(withAttributes: [NSAttributedString.Key.font: dateLabel.font])
+        let bodySize = bodyLabel.text!.boundingRect(with: CGSize(width: self.bounds.width - insetLeftBody - insetRight - bodySizeOffset, height: self.bounds.height - insetY - appNameSize.height), options: [NSStringDrawingOptions.usesLineFragmentOrigin, NSStringDrawingOptions.truncatesLastVisibleLine], attributes:[NSAttributedString.Key.font: bodyLabel.font], context: nil).size
         
         appIconView.frame = CGRect(x: insetX, y: insetY, width: 20, height: 20)
         appNameLabel.frame = CGRect(x: insetLeft, y: insetY, width: appNameSize.width, height: appNameSize.height)
@@ -480,7 +480,7 @@ import AudioToolbox
             let newHeight = self.bodyLabel.frame.height + self.bodyLabel.frame.origin.y + 5
             self.frame = CGRect(x: self.frame.origin.x, y: self.frame.origin.y, width: self.frame.size.width, height: newHeight)
             
-            self.heightConstraint = NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: newHeight)
+            self.heightConstraint = NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: newHeight)
             self.addConstraint(self.heightConstraint)
             self.setNeedsDisplay()
         }

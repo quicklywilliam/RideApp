@@ -172,20 +172,20 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     func updateDebugCrazyPersonModeCellText() {
         if (UserDefaults.standard.bool(forKey: "DebugVerbosityMode")) {
             self.debugCrazyPersonTableViewCell.textLabel?.textColor = self.pauseResueTableViewCell.textLabel?.textColor
-            self.debugCrazyPersonTableViewCell.accessoryType = UITableViewCellAccessoryType.checkmark
+            self.debugCrazyPersonTableViewCell.accessoryType = UITableViewCell.AccessoryType.checkmark
         } else {
             self.debugCrazyPersonTableViewCell.textLabel?.textColor = self.pauseResueTableViewCell.textLabel?.textColor
-            self.debugCrazyPersonTableViewCell.accessoryType = UITableViewCellAccessoryType.none
+            self.debugCrazyPersonTableViewCell.accessoryType = UITableViewCell.AccessoryType.none
         }
     }
 
     func updateContinousPredictionsModeCellText() {
         if (UserDefaults.standard.bool(forKey: "DebugContinousMode")) {
             self.debugContinousPredictionTableViewCell.textLabel?.textColor = self.pauseResueTableViewCell.textLabel?.textColor
-            self.debugContinousPredictionTableViewCell.accessoryType = UITableViewCellAccessoryType.checkmark
+            self.debugContinousPredictionTableViewCell.accessoryType = UITableViewCell.AccessoryType.checkmark
         } else {
             self.debugContinousPredictionTableViewCell.textLabel?.textColor = self.pauseResueTableViewCell.textLabel?.textColor
-            self.debugContinousPredictionTableViewCell.accessoryType = UITableViewCellAccessoryType.none
+            self.debugContinousPredictionTableViewCell.accessoryType = UITableViewCell.AccessoryType.none
         }
     }
 
@@ -224,12 +224,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             if (RideReportAPIClient.shared.accountVerificationStatus == .unverified) {
                 AppDelegate.appDelegate().transitionToCreatProfile()
             } else if (RideReportAPIClient.shared.accountVerificationStatus == .verified){
-                let alertController = UIAlertController(title: nil, message: "Your trips and other data will be removed from this iPhone but remain backed up in the cloud. You can log back in later to retrieve your data.", preferredStyle: UIAlertControllerStyle.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Log Out and Delete Data", style: UIAlertActionStyle.destructive, handler: { (_) in
+                let alertController = UIAlertController(title: nil, message: "Your trips and other data will be removed from this iPhone but remain backed up in the cloud. You can log back in later to retrieve your data.", preferredStyle: UIAlertController.Style.actionSheet)
+                alertController.addAction(UIAlertAction(title: "Log Out and Delete Data", style: UIAlertAction.Style.destructive, handler: { (_) in
                     RouteRecorder.shared.logout()
                     AppDelegate.appDelegate().logout()
                 }))
-                alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.cancel, handler: nil))
+                alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
                 self.present(alertController, animated: true, completion: nil)
                 self.tableView.deselectRow(at: indexPath, animated: true)
             }
@@ -242,25 +242,25 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                     self.updatePauseResumeText()
                 }
                 
-                let alertController = UIAlertController(title: "How Long Would You Like to Pause Trip Tracking?", message: nil, preferredStyle: UIAlertControllerStyle.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Pause For an Hour", style: UIAlertActionStyle.default, handler: { (_) in
+                let alertController = UIAlertController(title: "How Long Would You Like to Pause Trip Tracking?", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+                alertController.addAction(UIAlertAction(title: "Pause For an Hour", style: UIAlertAction.Style.default, handler: { (_) in
                     RouteRecorder.shared.routeManager.pauseTracking(Date().hoursFrom(1))
                     updateUIBlock()
                 }))
-                alertController.addAction(UIAlertAction(title: "Pause Until Tomorrow", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "Pause Until Tomorrow", style: UIAlertAction.Style.default, handler: { (_) in
                     RouteRecorder.shared.routeManager.pauseTracking(Date.tomorrow())
                     updateUIBlock()
                 }))
-                alertController.addAction(UIAlertAction(title: "Pause For a Week", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "Pause For a Week", style: UIAlertAction.Style.default, handler: { (_) in
                     RouteRecorder.shared.routeManager.pauseTracking(Date.nextWeek())
                     updateUIBlock()
                 }))
-                alertController.addAction(UIAlertAction(title: "Pause For Now", style: UIAlertActionStyle.default, handler: { (_) in
+                alertController.addAction(UIAlertAction(title: "Pause For Now", style: UIAlertAction.Style.default, handler: { (_) in
                     RouteRecorder.shared.routeManager.pauseTracking()
                     updateUIBlock()
                 }))
                 
-                alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertActionStyle.cancel, handler: nil))
+                alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
                 self.present(alertController, animated: true, completion: nil)
             }
             
@@ -270,15 +270,15 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     
     func sendLogFile() {
         guard MFMailComposeViewController.canSendMail() else {
-            let alertController = UIAlertController(title: "No email account", message: "Whoops, it looks like you don't have an email account configured on this iPhone. Please add one and try again.", preferredStyle: UIAlertControllerStyle.alert)
-            alertController.addAction(UIAlertAction(title: "On it", style: UIAlertActionStyle.cancel, handler: nil))
+            let alertController = UIAlertController(title: "No email account", message: "Whoops, it looks like you don't have an email account configured on this iPhone. Please add one and try again.", preferredStyle: UIAlertController.Style.alert)
+            alertController.addAction(UIAlertAction(title: "On it", style: UIAlertAction.Style.cancel, handler: nil))
             self.present(alertController, animated: true, completion: nil)
             
             return
         }
         
         let fileInfos = AppDelegate.appDelegate().fileLogger.logFileManager.sortedLogFileInfos
-        if (fileInfos == nil || fileInfos?.count == 0) {
+        if (fileInfos == nil || fileInfos.count == 0) {
             return
         }
         
@@ -300,8 +300,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         composer.mailComposeDelegate = self
         composer.setMessageBody(body as String, isHTML: false)
         
-        for fileInfo in fileInfos! {
-            if let filePath = fileInfo.filePath, let fileData = NSData(contentsOf: NSURL(fileURLWithPath: filePath) as URL) {
+        for fileInfo in fileInfos {
+            let filePath = fileInfo.filePath
+            if let fileData = NSData(contentsOf: NSURL(fileURLWithPath: filePath) as URL) {
                 composer.addAttachmentData(fileData as Data, mimeType: "text/plain", fileName: fileInfo.fileName)
             }
         }

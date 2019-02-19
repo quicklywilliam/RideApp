@@ -22,7 +22,7 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     @IBOutlet weak var mapView:  MGLMapView!
     @IBOutlet weak var centerMapButton: UIButton?
     
-    var insets = UIEdgeInsetsMake(50, 20, 20, 20)
+    var insets = UIEdgeInsets(top: 50, left: 20, bottom: 20, right: 20)
         
     private var dateFormatter : DateFormatter!
     
@@ -66,7 +66,7 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
     }
     
     func mapView(_ mapView: MGLMapView, rightCalloutAccessoryViewFor annotation: MGLAnnotation) -> UIView? {
-        let view = UIButton(type: UIButtonType.detailDisclosure)
+        let view = UIButton(type: UIButton.ButtonType.detailDisclosure)
         
         return view
     }

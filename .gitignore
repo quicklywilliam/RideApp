@@ -22,3 +22,6 @@ xcuserdata
 *.xccheckout
 *.moved-aside
 *.xcuserstate
+
+## Pods
+App/Pods

@@ -102,7 +102,7 @@ import BadgeSwift
                 borderLayer.fillColor = UIColor.clear.cgColor
                 borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
                 borderLayer.lineWidth = borderWidth
-                borderLayer.lineJoin = kCALineJoinRound
+                borderLayer.lineJoin = CAShapeLayerLineJoin.round
                 borderLayer.lineDashPattern = [6,3]
                 
                 self.layer.addSublayer(borderLayer)
@@ -191,45 +191,45 @@ import BadgeSwift
         NSLayoutConstraint.deactivate(currentConstraints)
         currentConstraints = []
         
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.frame.width))
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.frame.height))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: self.frame.width))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: self.frame.height))
         
         
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: backgroundImageView, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant:0))
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: backgroundImageView, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant:0))
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: backgroundImageView, attribute: NSLayoutAttribute.height, multiplier: 1.0, constant: 0))
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.centerY, relatedBy: NSLayoutRelation.equal, toItem: backgroundImageView, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:0))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: backgroundImageView, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant:0))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: backgroundImageView, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant:0))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: backgroundImageView, attribute: NSLayoutConstraint.Attribute.height, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.centerY, relatedBy: NSLayoutConstraint.Relation.equal, toItem: backgroundImageView, attribute: NSLayoutConstraint.Attribute.centerY, multiplier: 1.0, constant:0))
         
-        currentConstraints.append(NSLayoutConstraint(item: emojiView as Any, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.emojiImageSize))
-        currentConstraints.append(NSLayoutConstraint(item: emojiView as Any, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: self.emojiImageSize))
+        currentConstraints.append(NSLayoutConstraint(item: emojiView as Any, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: self.emojiImageSize))
+        currentConstraints.append(NSLayoutConstraint(item: emojiView as Any, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: self.emojiImageSize))
         
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.centerY, relatedBy: NSLayoutRelation.equal, toItem: emojiView, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:12))
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: emojiView, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant: -10))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.centerY, relatedBy: NSLayoutConstraint.Relation.equal, toItem: emojiView, attribute: NSLayoutConstraint.Attribute.centerY, multiplier: 1.0, constant:12))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: emojiView, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: -10))
         
-        let headerLabelBottomConstraint = NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutAttribute.bottom, relatedBy: NSLayoutRelation.equal, toItem: headerLabel, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant:4)
+        let headerLabelBottomConstraint = NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: headerLabel, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant:4)
         headerLabelBottomConstraint.priority = .required
         currentConstraints.append(headerLabelBottomConstraint)
         
-        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: headerLabel, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant: -10))
+        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: headerLabel, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: -10))
         
-        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.centerY, relatedBy: NSLayoutRelation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutAttribute.centerY, multiplier: 1.0, constant:40))
-        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant: 18))
-        currentConstraints.append(NSLayoutConstraint(item: self.emojiView, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant: -14))
+        currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.centerY, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.centerY, multiplier: 1.0, constant:40))
+        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant: 18))
+        currentConstraints.append(NSLayoutConstraint(item: self.emojiView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: -14))
         
-        currentConstraints.append(NSLayoutConstraint(item: subtitleLabel, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutAttribute.lastBaseline, multiplier: 1.0, constant:0))
+        currentConstraints.append(NSLayoutConstraint(item: subtitleLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.lastBaseline, multiplier: 1.0, constant:0))
         
-        let subtitleBottomConstraint = NSLayoutConstraint(item: headerLabel, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: subtitleLabel, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant:8)
+        let subtitleBottomConstraint = NSLayoutConstraint(item: headerLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subtitleLabel, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant:8)
         subtitleBottomConstraint.priority = .required
         currentConstraints.append(subtitleBottomConstraint)
         
-        currentConstraints.append(NSLayoutConstraint(item: headerLabel, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant:headerLabel.font.pointSize + 2))
+        currentConstraints.append(NSLayoutConstraint(item: headerLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant:headerLabel.font.pointSize + 2))
         
-         currentConstraints.append(NSLayoutConstraint(item: subtitleLabel, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: subtitleLabel.font.pointSize * CGFloat(subtitleLabel.numberOfLines) + 2))
+         currentConstraints.append(NSLayoutConstraint(item: subtitleLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: subtitleLabel.font.pointSize * CGFloat(subtitleLabel.numberOfLines) + 2))
         
-        currentConstraints.append(NSLayoutConstraint(item: encouragementTitleLabel, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant:encouragementTitleLabel.font.pointSize * CGFloat(encouragementTitleLabel.numberOfLines)))
+        currentConstraints.append(NSLayoutConstraint(item: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant:encouragementTitleLabel.font.pointSize * CGFloat(encouragementTitleLabel.numberOfLines)))
         
-        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: subtitleLabel, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant: 18))
-        currentConstraints.append(NSLayoutConstraint(item: self.encouragementTitleLabel, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: subtitleLabel, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subtitleLabel, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant: 18))
+        currentConstraints.append(NSLayoutConstraint(item: self.encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subtitleLabel, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: 0))
     }
     
     override public func layoutSubviews() {

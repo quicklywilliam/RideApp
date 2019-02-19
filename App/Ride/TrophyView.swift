@@ -106,7 +106,7 @@ import Kingfisher
                 borderLayer.fillColor = UIColor.clear.cgColor
                 borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
                 borderLayer.lineWidth = borderWidth
-                borderLayer.lineJoin = kCALineJoinRound
+                borderLayer.lineJoin = CAShapeLayerLineJoin.round
                 borderLayer.lineDashPattern = [6,3]
                 
                 self.layer.addSublayer(borderLayer)
@@ -176,19 +176,19 @@ import Kingfisher
         }
         
         if (emojiLabel.text == "" && bodyLabel.text == "") {
-            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1.0, constant: 0))
+            currentConstraints.append(NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: 0))
             return
         }
         
         let widthConstraints = NSLayoutConstraint.constraints(withVisualFormat: String(format:"H:|-[emojiLabel(%f)]-12-[bodyLabel]|", self.emojiFont.pointSize*1.1), options: [.alignAllCenterY], metrics: nil, views: ["emojiLabel": emojiLabel, "bodyLabel": bodyLabel])
         currentConstraints.append(contentsOf: widthConstraints)
         
-        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.height, multiplier: 1.0, constant: 0))
-        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.width, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.width, multiplier: 1.0, constant: 0))
-        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.leading, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.leading, multiplier: 1.0, constant: 0))
-        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.trailing, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.trailing, multiplier: 1.0, constant: 0))
-        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.top, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.top, multiplier: 1.0, constant: 0))
-        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutAttribute.bottom, relatedBy: NSLayoutRelation.equal, toItem: iconImageView, attribute: NSLayoutAttribute.bottom, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: iconImageView, attribute: NSLayoutConstraint.Attribute.height, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: iconImageView, attribute: NSLayoutConstraint.Attribute.width, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: iconImageView, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: iconImageView, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: iconImageView, attribute: NSLayoutConstraint.Attribute.top, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: emojiLabel, attribute: NSLayoutConstraint.Attribute.bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: iconImageView, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant: 0))
         
         var heightConstraints = NSLayoutConstraint.constraints(withVisualFormat: "V:|-4-[bodyLabel(>=emojiLabel)]-4-|", options: [], metrics: nil, views: ["emojiLabel": emojiLabel, "bodyLabel": bodyLabel])
         if (drawsDottedOutline) {

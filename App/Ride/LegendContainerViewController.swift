@@ -57,18 +57,18 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
 
         // Add all these view controllers as children, but do not add views as subviews yet
         if let legendDetailVC = self.legendDetailViewController {
-            self.addChildViewController(legendDetailVC)
-            legendDetailVC.didMove(toParentViewController: self)
+            self.addChild(legendDetailVC)
+            legendDetailVC.didMove(toParent: self)
         }
          if let legendTableVC = self.legendTableViewController {
             let navController = UINavigationController(rootViewController: legendTableVC)
             navController.setNavigationBarHidden(true, animated: false)
-            self.addChildViewController(navController)
-            navController.didMove(toParentViewController: self)
+            self.addChild(navController)
+            navController.didMove(toParent: self)
         }
         if let deselectedVC = self.deselectedLegendViewController {
-            self.addChildViewController(deselectedVC)
-            deselectedVC.didMove(toParentViewController: self)
+            self.addChild(deselectedVC)
+            deselectedVC.didMove(toParent: self)
         }
         
         self.panGesture.addTarget(self, action: #selector(handlePanGesture))

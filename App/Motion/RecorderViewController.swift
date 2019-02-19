@@ -13,7 +13,7 @@ import MediaPlayer
 import RouteRecorder
 
 class RecorderViewController: UIViewController, CLLocationManagerDelegate {
-    fileprivate var backgroundTaskID = UIBackgroundTaskInvalid
+    fileprivate var backgroundTaskID = UIBackgroundTaskIdentifier.invalid
     public var formData : [String: Any]!
 
     fileprivate var isRecording: Bool = false
@@ -54,7 +54,11 @@ class RecorderViewController: UIViewController, CLLocationManagerDelegate {
                 player.play()
             }
             
-            try! AVAudioSession.sharedInstance().setCategory(AVAudioSessionCategoryPlayback)
+            if #available(iOS 10.0, *) {
+                try! AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: AVAudioSession.CategoryOptions.defaultToSpeaker)
+            } else {
+                // Fallback on earlier versions
+            }
             try! AVAudioSession.sharedInstance().setActive(true)
             
             MPRemoteCommandCenter.shared().togglePlayPauseCommand.addTarget (handler: { (event) -> MPRemoteCommandHandlerStatus in
