@@ -6,6 +6,7 @@
 //  Copyright © 2018 Knock Softwae, Inc. All rights reserved.
 //
 
+import CocoaLumberjack
 import Foundation
 import Mapbox
 
@@ -25,7 +26,7 @@ struct MapLegendFeature {
 }
 
 class NYCMapViewController: MapViewController, MapControllerDelegate {
-    private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjj8pon5k0ttw2rl33jm3hjqs")
+    private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjsvb6wdk73hh1fliwaftzvdl")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
     var legendDelegate: MapLegendDelegate?
        
@@ -34,6 +35,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     
     private let bikeLaneLineWidthExpression = NSExpression(format: "mgl_interpolate:withCurveType:parameters:stops:($zoomLevel, 'linear', nil, %@)", [10: 1.0, 22: 10.0])
     private var tapInitiated = false
+    
+    private let nycBikeManager = NYCBikeManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,6 +57,8 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         self.legendContainerViewController.didMove(toParent: self)
         self.legendDelegate = self.legendContainerViewController
         self.legendContainerViewController.mapDelegate = self
+        
+        loadBikeStations()
         
         self.mapView.isHidden = true
     }
@@ -85,6 +90,50 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         }
     }
     
+    private func loadBikeStations() {
+        nycBikeManager.getNYCBikeStations { [weak self] stations, error in
+            if let error = error {
+                DDLogWarn("Error loading Bike Stations: \(error.localizedDescription)")
+                return
+            }
+            
+            if let stations = stations {
+                self?.addCitiBikeStationsToMapAsFeatures(stations: stations)
+            }
+        }
+    }
+    
+    func addCitiBikeStationsToMapAsFeatures(stations: [NYCBikeStation]) {
+        
+        // Create MGLPointFeatures
+        let pointFeatures: [MGLPointFeature] = stations.map { station in
+            let point = MGLPointFeature()
+            point.identifier = station.station_id
+            point.title = station.name
+            point.coordinate = CLLocationCoordinate2D(latitude: station.lat, longitude: station.lon)
+            point.attributes = ["station_id": station.station_id, "name": station.name]
+            return point
+        }
+        
+        guard let style = mapView.style else {
+            return
+        }
+
+        // Add The POIs
+        let source = MGLShapeSource(identifier: "nyc-citibike-stations", features: pointFeatures, options: nil)
+        style.addSource(source)
+        
+        // Set Marker Image options
+        style.setImage(UIImage(named: "marker_bike_selected")!, forName: "selected_marker")
+        style.setImage(UIImage(named: "marker_bike")!, forName: "unselected_marker")
+
+        // Enable default item image for POIs
+        let symbolLayer = MGLSymbolStyleLayer(identifier: "citibike-locations", source: source)
+        symbolLayer.iconImageName = NSExpression(forConstantValue: "unselected_marker")
+        symbolLayer.iconAllowsOverlap = NSExpression(forConstantValue: 1)
+        style.addLayer(symbolLayer)
+    }
+    
     @objc func handleMapTap(sender: UITapGestureRecognizer) {
         self.tapInitiated = true
         
@@ -95,7 +144,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
        
         self.clearAllMapAnnotations()
         
-        let citibikeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Citibike Stations"]))
+        let citibikeFeatures = mapView.visibleFeatures(in: tapRect)
         let subwayStationFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Subway Stations"]))
         let bikeShopFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Bike Shops"]))
         let calloutFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(["Callouts"]))
@@ -107,20 +156,35 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         let routeLayers = ["Bike Route - Class III Shared", "Bike Route - Class II Conventional", "Bike Route - Class I Protected", "Bike Route - Class I II Protected", "Bike Route - Class I II Conventional", "Bike Route - Class I III Protected", "Bike Route - Class I III Shared", "Bike Route - Class II III Conventional", "Bike Route - Class II III Shared"]
         let routeFeatures = mapView.visibleFeatures(in: tapRect, styleLayerIdentifiers: Set(routeLayers))
         
-        var bikeIDs = Array<String>()
+        var bikeDictionary = Dictionary<String, MGLPointFeature>()
         for bikeFeature in citibikeFeatures {
-            let newFeature = MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation)
-            self.selectedMapFeatures.append(newFeature)
-            if let id = bikeFeature.attribute(forKey: "station_id") as? String {
-                bikeIDs.append(id)
+            if bikeFeature is MGLPointFeature {
+                if let id = bikeFeature.attribute(forKey: "station_id") as? String {
+                    if !bikeDictionary.keys.contains(id) {
+                        let newFeature = MapLegendFeature(feature: bikeFeature, featureType: .bikeshareStation)
+                        self.selectedMapFeatures.append(newFeature)
+                        bikeDictionary[id] = bikeFeature as? MGLPointFeature
+                    }
+                }
             }
         }
-        if citibikeFeatures.count > 0 {
-            let selectedLayerName = NYCMapLayers.citibikeLayer.rawValue + " - Selected"
-            let selectedPinLayer = mapView.style?.layer(withIdentifier: selectedLayerName) as? MGLSymbolStyleLayer
-            let predicate = NSPredicate(format: "station_id IN %@", bikeIDs)
-            
-            selectedPinLayer?.iconOpacity = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: 1.0), falseExpression: NSExpression(forConstantValue: 0.0))
+
+        if bikeDictionary.count == 1 {
+            // Display Stop Detail
+            if let styleLayer = mapView.style?.layer(withIdentifier: "citibike-locations") as? MGLSymbolStyleLayer, let stationId = bikeDictionary.keys.first {
+                let predicate = NSPredicate(format: "station_id = %@", stationId)
+                styleLayer.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: "selected_marker"), falseExpression: NSExpression(forConstantValue: "unselected_marker"))
+                self.legendDelegate?.displayLegendAtCollapseLevel(collapseLevel: .partiallyCollapsed, mapFeatures: self.selectedMapFeatures)
+                return
+            }
+        }
+        
+        if bikeDictionary.count > 0 {
+            if let styleLayer = mapView.style?.layer(withIdentifier: "citibike-locations") as? MGLSymbolStyleLayer {
+                let keys = Array(bikeDictionary.keys)
+                let predicate = NSPredicate(format: "station_id IN %@", keys)
+                styleLayer.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: "selected_marker"), falseExpression: NSExpression(forConstantValue: "unselected_marker"))
+            }
         }
         
         var railIds = Array<String>()
@@ -342,7 +406,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
 //    }
     
     //
-    // MARK: MGLMapViewDelegate methods
+    // MARK: - MGLMapViewDelegate methods
     //
     
     func mapView(_ mapView: MGLMapView, didFinishLoading style: MGLStyle) {

@@ -24,6 +24,7 @@ class LegendTableViewController: UITableViewController {
     var routeClassifications: Array<RouteClassification>?
     weak var legendContainerDelegate: LegendContainerDelegate?
     var legendDetailViewController: LegendDetailViewController?
+    var nycCitiBikeStationViewContoller: NYCCitiBikeStationViewController?
     
     override var prefersStatusBarHidden: Bool {
         return true
@@ -90,6 +91,10 @@ class LegendTableViewController: UITableViewController {
         self.legendDetailViewController?.loadView()
         self.legendDetailViewController?.legendContainerDelegate = self.legendContainerDelegate
         
+        self.nycCitiBikeStationViewContoller = storyboard.instantiateViewController(withIdentifier: "nycCitiBikeStationViewController") as? NYCCitiBikeStationViewController
+        self.nycCitiBikeStationViewContoller?.loadView()
+        self.nycCitiBikeStationViewContoller?.legendContainerDelegate = self.legendContainerDelegate
+        
         self.tableView.tableFooterView = UIView()
         self.tableView.bounces = false
     }
@@ -149,7 +154,7 @@ class LegendTableViewController: UITableViewController {
         case .bikeshareStation:
             cell?.textLabel?.text = "Citi Bike Station"
             cell?.detailTextLabel?.text = rowFeature.feature.attribute(forKey: "name") as? String
-            cell?.accessoryType = .none
+            cell?.accessoryType = .disclosureIndicator
             cell?.imageView?.image = UIImage(named: "citibike")
             cell?.selectionStyle = .none
         case .railStation:
@@ -187,12 +192,18 @@ class LegendTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if let legendDetailViewController = self.legendDetailViewController {
+        if let legendDetailViewController = self.legendDetailViewController, let nycCitiBikeStationViewContoller = self.nycCitiBikeStationViewContoller {
             let mapFeature = self.tableRowData[indexPath.row].associatedMapFeature
             if mapFeature.featureType == .callout || (mapFeature.featureType == .route && mapFeature.feature.attribute(forKey: "comments") != nil) {
                 legendDetailViewController.selectedMapFeature = mapFeature
                 if !(self.navigationController?.topViewController is LegendDetailViewController) {
                     self.navigationController?.pushViewController(legendDetailViewController, animated: true)
+                }
+            } else if mapFeature.featureType == .bikeshareStation {
+                legendDetailViewController.selectedMapFeature = mapFeature
+                if !(self.navigationController?.topViewController is NYCCitiBikeStationViewController) {
+                    nycCitiBikeStationViewContoller.feature = mapFeature
+                    self.navigationController?.pushViewController(nycCitiBikeStationViewContoller, animated: true)
                 }
             }
         }

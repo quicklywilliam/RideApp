@@ -23,6 +23,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     @IBOutlet weak var legendContainerView: UIView!
     private var legendTableViewController: LegendTableViewController?
     private var legendDetailViewController: LegendDetailViewController?
+    private var nycCitiBikeStationViewController: NYCCitiBikeStationViewController?
     private var deselectedLegendViewController: DeselectedLegendViewController?
     private var currentCollapseLevel: LegendCollapseLevel = .fullyCollapsed
     
@@ -51,6 +52,10 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
         self.legendDetailViewController = storyboard.instantiateViewController(withIdentifier: "legendDetailViewController") as? LegendDetailViewController
         self.legendDetailViewController?.loadView()
         self.legendDetailViewController?.legendContainerDelegate = self
+        
+        self.nycCitiBikeStationViewController = storyboard.instantiateViewController(withIdentifier: "nycCitiBikeStationViewController") as? NYCCitiBikeStationViewController
+        self.nycCitiBikeStationViewController?.legendContainerDelegate = self
+        self.nycCitiBikeStationViewController?.loadView()
         
         self.deselectedLegendViewController = storyboard.instantiateViewController(withIdentifier: "deselectedLegendViewController") as? DeselectedLegendViewController
         self.deselectedLegendViewController?.legendContainerDelegate = self
@@ -147,8 +152,18 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
             }
             self.mapDelegate?.clearAllMapAnnotations()
         case .partiallyCollapsed:
+            
             if let selectedFeatures = mapFeatures, selectedFeatures.count > 0 {
                 if let features = mapFeatures, features.count == 1 {
+                    // Display NYC Bike UI Here
+                    let mapFeature = features[0]
+                    if mapFeature.featureType == .bikeshareStation {
+                        nycCitiBikeStationViewController?.feature = mapFeature
+                        self.legendContainerView.addSubview((nycCitiBikeStationViewController?.view)!)
+                        nycCitiBikeStationViewController?.view.setNeedsLayout()
+                        return
+                    }
+                    
                     if let legendDetailVC = self.legendDetailViewController {
                         legendDetailVC.selectedMapFeature = features.first
                         self.legendContainerView.addSubview(legendDetailVC.view)
@@ -177,7 +192,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
     }
     
     //
-    // MARK: Legend Container Delegate
+    // MARK: - Legend Container Delegate
     //
     
     func maxContentHeight() -> CGFloat {
