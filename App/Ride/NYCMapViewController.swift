@@ -12,6 +12,8 @@ import Mapbox
 
 protocol MapControllerDelegate: class  {
     func clearAllMapAnnotations()
+    func deselectAllFeatures()
+    func deselectAllFeaturesExceptFor(selected: MapLegendFeature)
 }
 
 struct MapLegendFeature {
@@ -28,6 +30,7 @@ struct MapLegendFeature {
 class NYCMapViewController: MapViewController, MapControllerDelegate {
     private let styleURL = URL(string:"mapbox://styles/quicklywilliam/cjsvb6wdk73hh1fliwaftzvdl")
     private var selectedMapFeatures: Array<MapLegendFeature> = Array()
+    private var bikeStationsAreIcons: Bool = true
     var legendDelegate: MapLegendDelegate?
        
     var legendContainerViewController: LegendContainerViewController! = nil
@@ -131,7 +134,19 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         let symbolLayer = MGLSymbolStyleLayer(identifier: "citibike-locations", source: source)
         symbolLayer.iconImageName = NSExpression(forConstantValue: "unselected_marker")
         symbolLayer.iconAllowsOverlap = NSExpression(forConstantValue: 1)
+        symbolLayer.minimumZoomLevel = 13.0
         style.addLayer(symbolLayer)
+
+        // Bike Station Layer for
+        let layer = MGLCircleStyleLayer(identifier: "citibike-locations-circles", source: source)
+        let color = UIColor(red: 0.0 / 255.0, green: 142.0 / 255.0, blue: 244.0 / 255.0, alpha: 1.0)
+        layer.circleColor = NSExpression(forConstantValue: color)
+        layer.circleRadius = NSExpression(format: "mgl_interpolate:withCurveType:parameters:stops:($zoomLevel, 'exponential', 1.75, %@)",
+                                          [12: 2,
+                                           22: 180])
+        layer.circleOpacity = NSExpression(forConstantValue: 0.7)
+        layer.maximumZoomLevel = 12.9
+        style.addLayer(layer)
     }
     
     @objc func handleMapTap(sender: UITapGestureRecognizer) {
@@ -474,8 +489,7 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
     func mapView(_ mapView: MGLMapView, didUpdate userLocation: MGLUserLocation?) {
     }
     
-    // MapControllerDelegate methods
-    
+    // MARK: - MapControllerDelegate methods
     func clearAllMapAnnotations() {
         self.selectedMapFeatures.removeAll()
         self.deselectAllRoutes()
@@ -487,4 +501,24 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
         }
         self.currentAnnotation = nil
     }
+    
+    func deselectAllFeatures() {
+        selectedMapFeatures.removeAll()
+        if let styleLayer = mapView.style?.layer(withIdentifier: "citibike-locations") as? MGLSymbolStyleLayer {
+            styleLayer.iconImageName = NSExpression(forConstantValue: "unselected_marker")
+        }
+    }
+    
+    func deselectAllFeaturesExceptFor(selected: MapLegendFeature) {
+
+        selectedMapFeatures.removeAll()
+        selectedMapFeatures.append(selected)
+        
+        // Switch over icons
+        if let styleLayer = mapView.style?.layer(withIdentifier: "citibike-locations") as? MGLSymbolStyleLayer, let stationId = selected.feature.attribute(forKey: "station_id") as? String {
+            let predicate = NSPredicate(format: "station_id = %@", stationId)
+            styleLayer.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: "selected_marker"), falseExpression: NSExpression(forConstantValue: "unselected_marker"))
+        }
+    }
+
 }

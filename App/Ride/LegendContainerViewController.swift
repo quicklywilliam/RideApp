@@ -11,6 +11,7 @@ import Foundation
 protocol LegendContainerDelegate: class {
     func maxContentHeight() -> CGFloat
     func animateContainerForContent(contentHeight: CGFloat)
+    func deselectAllFeaturesExceptFor(selected: MapLegendFeature)
 }
 
 protocol MapLegendDelegate {
@@ -118,6 +119,7 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
                     self.view.frame = CGRect(x: 0.0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
                 }, completion: nil)
             }
+            mapDelegate?.deselectAllFeatures()
         default:
             break
         }
@@ -207,4 +209,9 @@ class LegendContainerViewController: UIViewController, MapLegendDelegate, Legend
             self.view.frame = CGRect(x: 0, y: maxY, width: self.view.frame.size.width, height: self.view.frame.size.height)
         }
     }
+    
+    func deselectAllFeaturesExceptFor(selected: MapLegendFeature) {
+        mapDelegate?.deselectAllFeaturesExceptFor(selected: selected)
+    }
+
 }

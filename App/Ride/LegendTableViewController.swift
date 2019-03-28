@@ -200,6 +200,7 @@ class LegendTableViewController: UITableViewController {
                     self.navigationController?.pushViewController(legendDetailViewController, animated: true)
                 }
             } else if mapFeature.featureType == .bikeshareStation {
+                legendContainerDelegate?.deselectAllFeaturesExceptFor(selected: mapFeature)
                 legendDetailViewController.selectedMapFeature = mapFeature
                 if !(self.navigationController?.topViewController is NYCCitiBikeStationViewController) {
                     nycCitiBikeStationViewContoller.feature = mapFeature
