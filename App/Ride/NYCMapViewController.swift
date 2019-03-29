@@ -200,6 +200,11 @@ class NYCMapViewController: MapViewController, MapControllerDelegate {
                 let predicate = NSPredicate(format: "station_id IN %@", keys)
                 styleLayer.iconImageName = NSExpression(forConditional: predicate, trueExpression: NSExpression(forConstantValue: "selected_marker"), falseExpression: NSExpression(forConstantValue: "unselected_marker"))
             }
+        } else {
+            // Ensure All Markers are deselected
+            if let styleLayer = mapView.style?.layer(withIdentifier: "citibike-locations") as? MGLSymbolStyleLayer {
+                styleLayer.iconImageName = NSExpression(forConstantValue: "unselected_marker")
+            }
         }
         
         var railIds = Array<String>()
