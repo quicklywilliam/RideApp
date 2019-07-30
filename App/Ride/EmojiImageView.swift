@@ -188,9 +188,12 @@ class EmojiImageView: ImageView {
             return cachedColors
         } else {
             // create it from scratch then store in the cache
-            let colors = image.getColors(quality: .low)
-            EmojiImageView.emojiColorsCache.setObject(UIImageColorsWrapper(colors), forKey: cacheKey as NSString)
-            return colors
+            if let colors = image.getColors(quality: .low) {
+                EmojiImageView.emojiColorsCache.setObject(UIImageColorsWrapper(colors), forKey: cacheKey as NSString)
+                return colors
+            } else {
+                return nil
+            }
         }
     }
     

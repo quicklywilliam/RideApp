@@ -53,9 +53,9 @@ PODS:
     - SwiftMessages/App (= 6.0.2)
   - SwiftMessages/App (6.0.2)
   - SwiftyJSON (4.2.0)
-  - UIImageColors (2.0.1)
+  - UIImageColors (2.1.0)
   - URITemplate (2.0.3)
-  - WebLinking (2.0.0)
+  - WebLinking (2.0.1)
 
 DEPENDENCIES:
   - Alamofire (= 4.8.1)
@@ -79,8 +79,8 @@ DEPENDENCIES:
   - Presentr (= 1.9)
   - SwiftMessages (= 6.0.2)
   - SwiftyJSON (= 4.2.0)
-  - UIImageColors (= 2.0.1)
-  - WebLinking (= 2.0.0)
+  - UIImageColors (= 2.1.0)
+  - WebLinking (from `https://github.com/RideReport/WebLinking.swift.git`)
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
@@ -107,7 +107,15 @@ SPEC REPOS:
     - SwiftyJSON
     - UIImageColors
     - URITemplate
-    - WebLinking
+
+EXTERNAL SOURCES:
+  WebLinking:
+    :git: https://github.com/RideReport/WebLinking.swift.git
+
+CHECKOUT OPTIONS:
+  WebLinking:
+    :commit: 95dabb94a56cc7088fb8f0361feaa703dc75052a
+    :git: https://github.com/RideReport/WebLinking.swift.git
 
 SPEC CHECKSUMS:
   Alamofire: 16ce2c353fb72865124ddae8a57c5942388f4f11
@@ -131,10 +139,10 @@ SPEC CHECKSUMS:
   Presentr: 7078d7eb5d1661ebeaae60c9e42a1e534de1b993
   SwiftMessages: 8b3cc68dba2f1c91aac1a74c90b10287aac35371
   SwiftyJSON: c4bcba26dd9ec7a027fc8eade48e2c911f229e96
-  UIImageColors: c83669aff7ceb55a3b3f2c398f3b5c14632a267b
+  UIImageColors: d2ef3b0877d203cbb06489eeb78ea8b7788caabe
   URITemplate: ace0c4c46dcf8afe6e89b4060621852886b15c3b
-  WebLinking: b476999d59f78bd6649e6754d60693a7d147b00c
+  WebLinking: a5ee00bf4a13c1a6ee4c3214c6822f7a724ab044
 
-PODFILE CHECKSUM: 5b637fb5e1ba9372304d5ae4a2be14f67a325374
+PODFILE CHECKSUM: e30fa9ca0ec281b3733320f9d5c2a98dbb37bc76
 
-COCOAPODS: 1.6.0
+COCOAPODS: 1.7.4
