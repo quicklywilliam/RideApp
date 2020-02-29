@@ -25,8 +25,6 @@ class HelpViewController: UITableViewController {
             //
         } else if (indexPath.row == 1) {
             AppDelegate.appDelegate().transitionToSetup()
-        } else if (indexPath.row == 2) {
-            AppDelegate.appDelegate().showMapAttribution()
         }
     }
 }

@@ -34,7 +34,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     @IBOutlet weak var emptyTableView: UIView!
     @IBOutlet weak var emptyTableChick: UIView!
     
-    private var currentlyShownPromotion: Promotion?
     private var dateOfLastTableRefresh: Date = Date()
 
     private var reachability : Reachability!
@@ -163,68 +162,17 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             }
         }
         
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "RideReportAPIClientStatusTextDidChange"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
-            guard let strongSelf = self else {
-                return
-            }
-            
-            strongSelf.refreshHeaderCells()
-        }
-        
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "RideReportAPIClientDidConnectApplication"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
-            guard let strongSelf = self else {
-                return
-            }
-            
-            strongSelf.refreshHeaderCells()
-        }
-        
-        RideReportAPIClient.shared.syncTrips().apiResponse { (_) in
-            self.refreshEmptyTableView()
-        }
+
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.4 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
             NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: nil) { [weak self] _ in
                 guard let strongSelf = self else {
                     return
                 }
-                
-                RideReportAPIClient.shared.syncTrips().apiResponse({ (_) in
-                    strongSelf.refreshEmptyTableView()
-                })
             }
         })
-        
-        if RideReportAPIClient.shared.accountVerificationStatus != .unknown {
-            self.runCreateAccountOfferIfNeeded()
-        } else {
-            NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "RideReportAPIClientAccountStatusDidChange"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
-                guard let strongSelf = self else {
-                    return
-                }
-                NotificationCenter.default.removeObserver(strongSelf, name: NSNotification.Name(rawValue: "RideReportAPIClientAccountStatusDidChange"), object: nil)
-                strongSelf.runCreateAccountOfferIfNeeded()
-            }
-        }
     }
-    
-    private func runCreateAccountOfferIfNeeded() {
-        if (RideReportAPIClient.shared.accountVerificationStatus == .unverified) {
 
-            if (Trip.numberOfCycledTrips > 10 && !UserDefaults.standard.bool(forKey: "hasBeenOfferedCreateAccountAfter10Trips")) {
-                UserDefaults.standard.set(true, forKey: "hasBeenOfferedCreateAccountAfter10Trips")
-                UserDefaults.standard.synchronize()
-                let alertController = UIAlertController(title: "Don't lose your rides!", message: "Create an account so you can recover your rides if your phone is lost.", preferredStyle: UIAlertController.Style.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Create Account", style: UIAlertAction.Style.default, handler: { (_) in
-                    AppDelegate.appDelegate().transitionToCreatProfile()
-                }))
-                
-                alertController.addAction(UIAlertAction(title: "Nope", style: UIAlertAction.Style.cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-            }
-        }
-    }
-    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -249,47 +197,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             tabBarController.refreshHelperPopupUI()
         }
     }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        if (Profile.profile().featureFlags.contains("ios_rating_request")) {
-            if #available(iOS 10.3, *) {
-                SKStoreReviewController.requestReview()
-            } else {
-                // Currently unspported on earlier versions
-            }
-        }
-    }
-    
-    func refreshHeaderCells() {
-        if let promo = Profile.profile().eligibilePromotion() {
-            self.currentlyShownPromotion = promo
-            self.shouldShowStreakAnimation = true
-            if let app = promo.connectedApp {
-                // if we need to, fetch the app.
-                RideReportAPIClient.shared.getApplication(app)
-            }
-            
-            if let promoCell = self.tableView!.cellForRow(at: IndexPath(row: 0, section: 0)) {
-                if promoCell.reuseIdentifier == "PromoViewTableCell" {
-                    self.configurePromoCell(promoCell, promotion: promo)
-                } else if self.tableView.numberOfRows(inSection: 0) > 0 {
-                    self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .none)
-                }
-            }
-        } else {
-            self.currentlyShownPromotion = nil
-            self.shouldShowStreakAnimation = true
-            if let rewardsCell = self.tableView!.cellForRow(at: IndexPath(row: 0, section: 0)) {
-                if rewardsCell.reuseIdentifier == "RewardsViewTableCell" {
-                    self.configureRewardsCell(rewardsCell)
-                } else if self.tableView.numberOfRows(inSection: 0) > 0 {
-                    self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .fade)
-                }
-            }
-        }
 
+    func refreshHeaderCells() {
+    
     }
     
     func bobbleView(_ view: UIView) {
@@ -342,9 +252,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
         
         if let sections = fetchedResultsController.sections, sections.count > 0 && sections[0].numberOfObjects > 0 {
-            self.emptyTableView.isHidden = true
-        } else if !RideReportAPIClient.shared.hasDoneInitialGetTrips {
-            // don't show the empty table view until we've run get trips
             self.emptyTableView.isHidden = true
         } else {
             self.emptyTableView.isHidden = false
@@ -495,40 +402,21 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         return fetchedResultsController.sections![section - 1].numberOfObjects
     }
     
-    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        if cell.reuseIdentifier == "LoadMoreViewTableCell" && RideReportAPIClient.shared.hasMoreTripsRemaining {
-            RideReportAPIClient.shared.getMoreTrips().apiResponse({ (_) in
-                self.configureLoadMoreCell(cell)
-            })
-        }
-    }
-    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let tableCell : UITableViewCell!
         
         if indexPath.section == 0 {
-            if let promo = self.currentlyShownPromotion {
-                // do it
-                let reuseID = "PromoViewTableCell"
-                
-                tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
-                tableCell.separatorInset = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: -8)
-                tableCell.layoutMargins = UIEdgeInsets.zero
-                
-                configurePromoCell(tableCell, promotion: promo)
-            } else {
-                let reuseID = "RewardsViewTableCell"
-                
-                tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
-                tableCell.separatorInset = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: -8)
-                tableCell.layoutMargins = UIEdgeInsets.zero
-                if #available(iOS 9.0, *) {} else {
-                    // ios 8 devices crash the trophy room due to a bug in sprite kit, so we disable it.
-                    tableCell.accessoryType = .none
-                }
-                
-                configureRewardsCell(tableCell)
-            }
+               let reuseID = "RewardsViewTableCell"
+                        
+                        tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
+                        tableCell.separatorInset = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: -8)
+                        tableCell.layoutMargins = UIEdgeInsets.zero
+                        if #available(iOS 9.0, *) {} else {
+                            // ios 8 devices crash the trophy room due to a bug in sprite kit, so we disable it.
+                            tableCell.accessoryType = .none
+                        }
+                        
+                        configureRewardsCell(tableCell)
         } else if let fetchedResultsController = self.fetchedResultsController, let sections = fetchedResultsController.sections, indexPath.section == sections.count + 1 {
             let reuseID = "LoadMoreViewTableCell"
             tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
@@ -553,60 +441,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
          // hide the separator
         tableCell.separatorInset = UIEdgeInsets(top: 0, left: tableCell.bounds.size.width, bottom: 0, right: 0)
         
-        if RideReportAPIClient.shared.hasMoreTripsRemaining {
-            tableCell.contentView.isHidden = false
-            if let activitySpinner = tableCell.viewWithTag(1) as? UIActivityIndicatorView{
-                activitySpinner.startAnimating()
-            }
-        } else {
-            tableCell.contentView.isHidden = true
-        }
+        tableCell.contentView.isHidden = true
     }
-    
-    func configurePromoCell(_ tableCell: UITableViewCell, promotion: Promotion) {
-        guard let bannerImageView = tableCell.viewWithTag(3) as? UIImageView,
-            let titleLabel = tableCell.viewWithTag(1) as? UILabel,
-            let connectButton = tableCell.viewWithTag(2) as? UIButton else {
-                return
-        }
         
-        
-        if let urlString = promotion.bannerImageUrl, let url = URL(string: urlString) {
-            if bannerImageView.image == nil {
-                tableCell.contentView.layer.opacity = 0.0
-                tableCell.contentView.isHidden = true
-            }
-            
-            bannerImageView.kf.setImage(with: url, placeholder: nil, options: [.keepCurrentImageWhileLoading], progressBlock: nil, completionHandler: { (image, error, _, _) in
-                if let image = image {
-                    for constraint in bannerImageView.constraints {
-                        let aspectRatio = image.size.height / image.size.width
-
-                        if constraint.firstAttribute == .height && fabs(aspectRatio - constraint.multiplier) > 0.001 { // if the aspect ratio needs change (minus any rounding error)
-                            bannerImageView.removeConstraint(constraint)
-                            let newConstraint = NSLayoutConstraint(item: bannerImageView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: bannerImageView, attribute: .width, multiplier: aspectRatio, constant: 0)
-                            bannerImageView.addConstraint(newConstraint)
-                            newConstraint.isActive = true
-                            
-                            bannerImageView.setNeedsLayout()
-                            self.tableView.beginUpdates()
-                            self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .fade)
-                            self.tableView.endUpdates()
-                        }
-                        
-                        if (tableCell.contentView.isHidden) {
-                            tableCell.contentView.isHidden = false
-                            tableCell.contentView.delay(0.3) { tableCell.contentView.fadeIn() }
-                        }
-                        break
-                    }
-                }
-            })
-        }
-        titleLabel.text = promotion.text
-        connectButton.setTitle(promotion.buttonTitle, for: .normal)
-    }
-    
     func configureRewardsCell(_ tableCell: UITableViewCell) {
         guard let stackView = tableCell.viewWithTag(1) as? UIStackView else {
             return
@@ -617,26 +454,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         for view in stackView.arrangedSubviews {
             stackView.removeArrangedSubview(view)
             view.removeFromSuperview()
-        }
-        
-        for encouragement in Profile.profile().encouragements.array {
-            guard let encouragement = encouragement as? Encouragement else {
-                continue
-            }
-            
-            let rewardsView = TrophyView()
-            rewardsView.translatesAutoresizingMaskIntoConstraints = false
-            rewardsView.emojiFont = UIFont.systemFont(ofSize: 50)
-            rewardsView.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
-            rewardsView.emoji = encouragement.emoji
-            rewardsView.body = encouragement.descriptionText
-
-            stackView.addArrangedSubview(rewardsView)
-            
-            if (self.shouldShowStreakAnimation) {
-                self.shouldShowStreakAnimation = false
-                // do the animation here…
-            }
         }
     }
     
@@ -807,21 +624,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             }
             
             customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
-            
-            // Create trophy from reward and present the trophy view from which the user can redeem the reward
-            reward.trophyProgressFromReward { [weak self] (trophyProgress) in
-                if let progress = trophyProgress {
-                    trophyVC.trophyProgress = progress
-                }
-                else {
-                    guard let strongself = self else {
-                        return
-                    }
-                    trophyVC.dismiss(animated: true, completion: {
-                        strongself.presentFailureAlert(message: "Your reward could not be loaded.")
-                    })
-                }
-            }
         }
         else {
             self.presentFailureAlert()
@@ -833,47 +635,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertController.Style.alert)
         alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
-    }
-    
-    @IBAction func actOnPromo(_ sender: AnyObject) {
-        if let promo = self.currentlyShownPromotion, let app = promo.connectedApp {
-            if let app = promo.connectedApp, app.name == nil || app.name?.isEmpty == true {
-                // if we need to, fetch the app.
-                if let button = sender as? UIButton {
-                    button.isEnabled = false
-                }
-                RideReportAPIClient.shared.getApplication(app).apiResponse({ (response) in
-                    switch response.result {
-                    case .success(_):
-                        if let button = sender as? UIButton {
-                            button.isEnabled = true
-                        }
-                        AppDelegate.appDelegate().transitionToConnectApp(app)
-                    case .failure(_):
-                        if let button = sender as? UIButton {
-                            button.isEnabled = true
-                        }
-                        DDLogInfo("Failed to load connected application!")
-                    }
-                })
-            } else {
-                AppDelegate.appDelegate().transitionToConnectApp(app)
-            }
-        }
-    }
-    
-    @IBAction func dismissPromo(_ sender: AnyObject) {
-        // only support one promo for now
-        if let promo = self.currentlyShownPromotion {
-            promo.isUserDismissed = true
-            CoreDataManager.shared.saveContext()
-            self.refreshHeaderCells()
-        }
-    }
-    
-    @IBAction func showDirections(_ sender: AnyObject) {
-        let directionsNavController = self.storyboard!.instantiateViewController(withIdentifier: "DirectionsNavViewController") as! UINavigationController
-        self.present(directionsNavController, animated: true, completion: nil)
     }
 
     func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
@@ -901,13 +662,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             let alertController = UIAlertController(title: "Delete Ride?", message: "This will permanently delete your ride", preferredStyle: .actionSheet)
             
             let deleteAlertAction = UIAlertAction(title: "Delete", style: .destructive) { (_) in
-                RideReportAPIClient.shared.deleteTrip(trip).apiResponse({ (response) in
-                    if case .failure = response.result {
-                        let alertController = UIAlertController(title: "There was an error deleting that ride. Please try again later.!", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
-                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
-                        self.present(alertController, animated: true, completion: nil)
-                    }
-                })
+                trip.managedObjectContext?.delete(trip)
+                CoreDataManager.shared.saveContext()
             }
             let cancelAlertAction = UIAlertAction(title: "Cancel", style: .cancel) {(_) in }
             
@@ -929,7 +685,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 alertController.addAction(UIAlertAction(title: "🔃 Re-Close", style: UIAlertAction.Style.default, handler: { (_) in
                     route.reclose()
                     trip.activityType = route.activityType
-                    RideReportAPIClient.shared.saveAndPatchTripIfNeeded(trip)
                 }))
                 alertController.addAction(UIAlertAction(title: "〰 Re-simplifiy", style: UIAlertAction.Style.default, handler: { (_) in
                     route.resimplify()

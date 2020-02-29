@@ -11,9 +11,6 @@ import RouteRecorder
 import CoreLocation
 import CoreData
 import CoreMotion
-import Crashlytics
-import OAuthSwift
-import FBSDKCoreKit
 import CocoaLumberjack
 import Mapbox
 
@@ -39,8 +36,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        Crashlytics.start(withAPIKey: "e04ad6106ec507d40d90a52437cc374949ab924e")
-
 #if DEBUG
         // setup Ride Report to log to Xcode if available
         DDLog.add(DDTTYLogger.sharedInstance)
@@ -71,9 +66,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         DDLogInfo(String(format: "========================STARTING RIDE APP v%@========================", versionString))
         
         self.window = UIWindow(frame: UIScreen.main.bounds)
-        
-        NotificationCenter.default.addObserver(self, selector: #selector(AppDelegate.transitionToCreatProfile), name: Notification.Name(rawValue:"CoreDataManagerDidHardResetWithReadError"), object: nil)
-        
+                
         // Start Managers. The order matters!
         CoreDataManager.startup()
 
@@ -107,7 +100,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                                        classificationManager: SensorClassificationManager())
         }
         
-        RideReportAPIClient.startup()
         TripsManager.startup()
         
         if #available(iOS 10.0, *) {
@@ -140,9 +132,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             self.transitionToSetup()
         }
         
-        MGLAccountManager.accessToken = "pk.eyJ1IjoicXVpY2tseXdpbGxpYW0iLCJhIjoibmZ3UkZpayJ9.8gNggPy6H5dpzf4Sph4-sA"
         
-        return FBSDKApplicationDelegate.sharedInstance().application(application, didFinishLaunchingWithOptions: launchOptions)
+        return true
     }
     
     func transitionToSetup() {
@@ -158,60 +149,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         self.window?.rootViewController = setupVC
         self.window?.makeKeyAndVisible()
-    }
-    
-    func showMapAttribution() {
-        if let window = self.window, let rootVC = window.rootViewController as? UITabBarController, let vcs = rootVC.viewControllers {
-            for vc in vcs {
-                if let directionsVC = vc as? DirectionsViewController {
-                    rootVC.selectedViewController = directionsVC
-                    directionsVC.showMapInfo()
-                }
-            }
-        }
-    }
-    
-    func logout() {
-        Profile.resetProfile()
-        CoreDataManager.shared.resetDatabase()
-        AppDelegate.appDelegate().transitionToCreatProfile()
-    }
-    
-    @objc func transitionToCreatProfile() {
-        let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-        let setupVC : SetupViewController = storyBoard.instantiateViewController(withIdentifier: "setupViewController") as! SetupViewController
-        
-        setupVC.setupViewControllersForCreateProfile()
-        
-        let transition = CATransition()
-        transition.duration = 0.6
-        transition.type = CATransitionType.fade
-        self.window?.rootViewController?.view.layer.add(transition, forKey: nil)
-        
-        self.window?.rootViewController = setupVC
-        self.window?.makeKeyAndVisible()
-    }
-    
-    func transitionToConnectApp(_ app: ConnectedApp) {
-        
-        let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-        let navVC = storyBoard.instantiateViewController(withIdentifier: "ConnectedAppSetupNavController") as! UINavigationController
-        
-        guard let connectVC = navVC.topViewController as? ConnectedAppsBrowseViewController else {
-            return
-        }
-        
-        if let window = self.window, let rootVC = window.rootViewController as? UITabBarController, let vcs = rootVC.viewControllers, let selectedViewController = vcs.first {
-            if let presentedVC = rootVC.presentedViewController {
-                // dismiss anything in the way first
-                presentedVC.dismiss(animated: false, completion: nil)
-            }
-            
-            connectVC.launchToConnectedApp = app
-            navVC.modalTransitionStyle = .coverVertical
-            
-            selectedViewController.present(navVC, animated: true, completion: nil)
-        }
     }
     
     func transitionToTripView(trip: Trip) {
@@ -255,55 +192,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         DDLogInfo("Received Memory Warning!")
     }
     
-    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        RideReportAPIClient.shared.appDidReceiveNotificationDeviceToken(deviceToken, notificationStatus: NotificationManager.lastAuthorizationStatus)
-    }
-    
-    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
-        RideReportAPIClient.shared.appDidReceiveNotificationDeviceToken(nil, notificationStatus: .notDetermined)
-    }
-    
-    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-        DDLogInfo("Beginning remote notification background task!")
-        var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
-        backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
-            DDLogInfo("Received remote notification background task expired!")
-            completionHandler(.newData)
-            UIApplication.shared.endBackgroundTask(backgroundTaskID)
-            backgroundTaskID = UIBackgroundTaskIdentifier.invalid
-
-        })
-        
-        let completionBlock = {
-            DispatchQueue.main.async(execute: { () -> Void in
-                completionHandler(.newData)
-                
-                if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
-                    DDLogInfo("Ending remote notification background task!")
-
-                    UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                }
-            })
-        }
-        
-        if let syncTrips = userInfo["syncTrips"] as? Bool, syncTrips {
-            DDLogInfo("Received sync trips notification")
-            if UIDevice.current.batteryState == UIDevice.BatteryState.charging || UIDevice.current.batteryState == UIDevice.BatteryState.full {
-                // if the user is plugged in, go ahead and sync all unsynced trips.
-                if Profile.profile().featureFlags.contains(FeatureFlagConstants.UploadPredictions) {
-                    RouteRecorder.shared.uploadRoutes(includeFullLocations: true, includePredictionAggregators: true, completionBlock: completionBlock)
-                }
-                else {
-                    RouteRecorder.shared.uploadRoutes(includeFullLocations: true, completionBlock: completionBlock)
-                }
-            } else {
-                completionBlock()
-            }
-        } else {
-            NotificationManager.shared.didReceiveNotification(userInfo: userInfo)
-            completionBlock()
-        }
-    }
     
     func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, for notification: UILocalNotification, completionHandler: @escaping () -> Void) {
         if #available(iOS 10.0, *) {
@@ -314,89 +202,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
     }
-    
-    func application(_ application: UIApplication, handleActionWithIdentifier identifier: String?, forRemoteNotification userInfo: [AnyHashable: Any], completionHandler: @escaping () -> Void) {
-        if #available(iOS 10.0, *) {
-            // Handled by NotificationManager
-        } else {
-            NotificationManager.shared.handleNotificationAction(identifier, userInfo: userInfo, completionHandler: completionHandler)
-        }
-    }
-    
-    func application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-        self.handleApplication(application, open: url)
-        
-        return FBSDKApplicationDelegate.sharedInstance().application(application, open: url, options: options)
-    }
-    
-    func application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any) -> Bool {
-        self.handleApplication(application, open: url)
-        return FBSDKApplicationDelegate.sharedInstance().application(application, open: url, sourceApplication: sourceApplication, annotation: annotation)
-    }
-    
-    private func handleApplication(_ application: UIApplication, open url: URL) {
-        if (url.scheme == "ridereport") {
-            if (url.host == "verify-email"){
-                if let queryItems = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems {
-                    for item in queryItems {
-                        if let result = item.value, item.name == "result" {
-                            if result == "success" {
-                                //
-                            } else if result == "failure" {
-                                //
-                            }
-                        }
-                    }
-                }
-            } else if (url.host == "authcode-callback") {
-                NotificationCenter.default.post(name: Notification.Name(rawValue: "RideReportAuthCodeCallBackNotification"), object: url)
-            } else if (url.host == "authorize-application") {
-                if let uuid = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.filter({ $0.name == "uuid" }).first?.value {
-                    var fixedUUID = uuid
-                    if (!uuid.contains("-") && uuid.count == 32) {
-                        // work around an absurd issue where we sometimes have URL's out there with dashless uuids.
-                        fixedUUID.insert("-", at: fixedUUID.index(fixedUUID.startIndex, offsetBy: 8))
-                        fixedUUID.insert("-", at: fixedUUID.index(fixedUUID.startIndex, offsetBy: 13))
-                        fixedUUID.insert("-", at: fixedUUID.index(fixedUUID.startIndex, offsetBy: 18))
-                        fixedUUID.insert("-", at: fixedUUID.index(fixedUUID.startIndex, offsetBy: 23))
-                    }
-                    let app = ConnectedApp.createOrUpdate(fixedUUID)
-                    
-                    RideReportAPIClient.shared.getApplication(app).apiResponse({ (response) in
-                        switch response.result {
-                        case .success(_):
-                            app.isHiddenApp = true
-                            CoreDataManager.shared.saveContext()
-                            
-                            DispatchQueue.main.async {
-                                self.transitionToConnectApp(app)
-                            }
-                        case .failure(let error):
-                            DDLogWarn(String(format: "Error getting third party app from URL scheme: %@", error as CVarArg))
-                        }
-                    })
-                }
-            }
-        } else if (url.host == "oauth-callback") {
-            if ( url.path.hasPrefix("/facebook" )){
-                OAuth2Swift.handle(url: url)
-            }
-        }
-    }
-
-    func applicationWillResignActive(_ application: UIApplication) {
-    }
-
-    func applicationDidEnterBackground(_ application: UIApplication) {
-    }
-
-    func applicationWillEnterForeground(_ application: UIApplication) {
-    }
-
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        FBSDKAppEvents.activateApp()
-    }
-
+   
     func applicationWillTerminate(_ application: UIApplication) {
         let notif = UILocalNotification()
         notif.alertBody = "Hey, you quit Ride! That's cool, but if you want to pause it you can use the compass button in the app."

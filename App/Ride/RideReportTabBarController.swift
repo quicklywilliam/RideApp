@@ -50,10 +50,6 @@ class RideReportTabBarController : UITabBarController {
             }
             strongSelf.refreshHelperPopupUI()
         }
-        
-        if let secondVC = self.viewControllers?[1], !(secondVC is MapViewController) {
-            self.viewControllers?.swapAt(1,2) // make the map the second tab post-nyc map rollout
-        }
     }
     
     @objc func resumeRideReport() {

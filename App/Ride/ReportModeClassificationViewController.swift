@@ -68,7 +68,6 @@ class ReportModeClassificationViewController : UIViewController, MGLMapViewDeleg
         if let notes = self.notesTextField.text, notes.count > 0 {
             metadata["notes"] = notes
         }
-        RideReportAPIClient.shared.uploadMisclassificationReport(trip: trip, metadata: metadata)
         
         self.dismiss(animated: true, completion: nil)
     }

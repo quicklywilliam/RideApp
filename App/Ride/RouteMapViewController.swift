@@ -13,9 +13,6 @@ import Mapbox
 import SwiftMessages
 
 class RouteMapViewController: MapViewController {
-    
-    let styleURL = URL(string: AuthenticatedAPIRequest.serverAddress + "styles/v8/trip-display-style.json")
-    let nycBaseStyleURL = URL(string: "https://ride.report/styles/v8/trip-display-style.nyc.json")
     private let tripFeatureSourceIdentifier = "trip"
     
     private var selectedTripLineFeature : MGLShapeCollectionFeature?
@@ -30,17 +27,6 @@ class RouteMapViewController: MapViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        var nycServiceAreaOverride = false
-        if let serviceAreaOverride = UserDefaults.standard.value(forKey: UserDefaultsConstants.ServiceAreaOverride) as? String, serviceAreaOverride == "New York Metro" {
-            nycServiceAreaOverride = true
-        }
-        
-        if( Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) || nycServiceAreaOverride) {
-            self.mapView.styleURL = nycBaseStyleURL
-        }
-        else {
-            self.mapView.styleURL = styleURL
-        }
         self.mapView.delegate = self
         self.mapView.isHidden = true
         
@@ -76,60 +62,6 @@ class RouteMapViewController: MapViewController {
         
         guard let trip = _selectedTrip else {
             self.selectedTripLineSource = nil
-            
-            return
-        }
-        
-        // if we have a displayDataURLString, use that
-        
-        if let displayDataURLString = trip.displayDataURLString {
-            if !isRequestingDisplayData {
-                isRequestingDisplayData = true
-                RideReportAPIClient.shared.getTripDisplayData(displayDataURL: displayDataURLString) { (data) in
-                    self.isRequestingDisplayData = false
-                    guard let data = data else {
-                        let view = MessageView.viewFromNib(layout: .cardView)
-                        view.configureTheme(.warning)
-                        view.configureDropShadow()
-                        view.button?.isHidden = true
-                        
-                        let iconText = ["😓", "😥", "😳", "🙄", "😭"].sm_random()!
-                        
-                        view.configureContent(title: "Could not load map", body: "Ride can't download the map for this trip. Please try again later.", iconText: iconText)
-                        
-                        view.titleLabel?.numberOfLines = 1
-                        view.titleLabel?.adjustsFontSizeToFitWidth = true
-                        view.titleLabel?.minimumScaleFactor = 0.6
-                        
-                        var config = SwiftMessages.Config()
-                        config.presentationStyle = .top
-                        config.duration = .seconds(seconds: 3)
-                        SwiftMessages.show(config: config, view: view)
-                        
-                        return
-                    }
-                    
-                    if let shape = try? MGLShape(data: data, encoding: String.Encoding.utf8.rawValue) {
-                        if let shape = shape as? MGLShapeCollectionFeature {
-                            // apply the rating locally to make UI more responsive to rating changes
-                            for subshape in shape.shapes {
-                                subshape.attributes["rating"] = trip.rating.choice.numberValue
-                                subshape.attributes["activityType"] = trip.activityType.numberValue
-                            }
-                            
-                            self.selectedTripLineSource.shape = shape
-                            
-                            if (self.isInitialAnimation) {
-                                self.mapView.fadeIn()
-                            }
-                            self.mapView.showAnnotations(shape.shapes, edgePadding: self.insets, animated: !self.isInitialAnimation)
-                            self.isInitialAnimation = false
-                        }
-                    } else {
-                        DDLogWarn("Error parsing display data JSON!")
-                    }
-                }
-            }
             
             return
         }
@@ -172,10 +104,10 @@ class RouteMapViewController: MapViewController {
         }
         
         let backingLine = MGLPolylineFeature(coordinates: &coordinates, count: count)
-        backingLine.attributes = ["activityType": trip.activityType.numberValue, "rating": trip.rating.choice.numberValue, "role": "backing"]
+        backingLine.attributes = ["activityType": trip.activityType.numberValue, "role": "backing"]
         
         let line = MGLPolylineFeature(coordinates: &coordinates, count: count)
-        line.attributes = ["activityType": trip.activityType.numberValue, "rating": trip.rating.choice.numberValue, "role": "track", "isImputed": false]
+        line.attributes = ["activityType": trip.activityType.numberValue, "role": "track", "isImputed": false]
         
         self.selectedTripLineFeature = MGLShapeCollectionFeature(shapes: [backingLine, line])
         

@@ -29,10 +29,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var avgSpeedLabel: UILabel!
     
-    @IBOutlet weak var ratingChoiceSelector: RatingChoiceSelectorView!
-    @IBOutlet var ratingChoiceHeightConstraint: NSLayoutConstraint!
-    private var initialRatingChoiceHeight: CGFloat = 0
-
     private var blurEffect: UIBlurEffect!
     private var visualEffect: UIVisualEffectView!
     private var bluredView: UIVisualEffectView!
@@ -73,15 +69,13 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             if let trip = self.selectedTrip, trip.isInProgress {
                 return rideSummaryView.frame.maxY
             }
-            // if the constraints have not updated at the time this is called, the wrong height can be used, so we have to include the ratings height constraint constant 
-            return buttonsView.frame.size.height > self.ratingChoiceHeightConstraint.constant ? buttonsView.frame.maxY : buttonsView.frame.maxY + self.ratingChoiceHeightConstraint.constant
+            return buttonsView.frame.maxY
         }
     }
     
     var selectedTrip : Trip! {
         didSet {
             if (self.selectedTrip != nil) {
-                self.ratingChoiceSelector.selectedRating = self.selectedTrip.rating
                 reloadUI()
             }
         }
@@ -105,8 +99,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         
         self.modeSelectorView.isHidden = true
         self.changeModeLabel.isHidden = true
-        
-        self.initialRatingChoiceHeight = self.ratingChoiceHeightConstraint.constant
     }
     
     func reloadUI() {
@@ -160,21 +152,11 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 
                 statsView.isHidden = false
                 statsView2.isHidden = false
-                ratingChoiceSelector.isHidden = false
-                
-                ratingChoiceHeightConstraint?.constant = initialRatingChoiceHeight
             } else {
                 statsView.isHidden = true
                 statsView2.isHidden = true
-                ratingChoiceSelector.isHidden = true
-                
-                ratingChoiceHeightConstraint?.constant = 0
             }
             
-            ratingChoiceSelector.setNeedsUpdateConstraints()
-            UIView.animate(withDuration: 0.25, animations: {
-                self.ratingChoiceSelector.layoutIfNeeded()
-            })
             
             let noun = (trip?.activityType.noun)! + "?"
             let vowels: [Character] = ["a", "e", "i", "o", "u"]
@@ -257,12 +239,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     // MARK: - UI Actions
     //
     
-    @IBAction func changedRating(_: AnyObject) {
-        self.selectedTrip.rating = ratingChoiceSelector.selectedRating
-        RideReportAPIClient.shared.saveAndPatchTripIfNeeded(self.selectedTrip)
-        self.reloadUI()
-    }
-    
     @IBAction func changeMode(_: AnyObject) {
         CATransaction.begin()
         let transition = CATransition()
@@ -273,14 +249,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         
         self.buttonsView.layer.add(transition, forKey: "transition")
         
-        ratingChoiceHeightConstraint?.constant = initialRatingChoiceHeight
-        ratingChoiceSelector.setNeedsUpdateConstraints()
-        UIView.animate(withDuration: 0.25, animations: {
-            self.ratingChoiceSelector.layoutIfNeeded()
-        })
         self.modeSelectorView.selectedSegmentIndex = UISegmentedControl.noSegment
         self.modeSelectorView.isHidden = false
-        self.ratingChoiceSelector.isHidden = true
         self.changeModeButton.isHidden = true
         self.changeModeLabel.isHidden = false
         CATransaction.commit()
@@ -322,9 +292,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             transition.type = CATransitionType.push
             transition.subtype = CATransitionSubtype.fromLeft
             self.modeSelectorView.layer.add(transition, forKey: "transition")
-            self.ratingChoiceSelector.layer.add(transition, forKey: "transition")
             self.modeSelectorView.isHidden = true
-            self.ratingChoiceSelector.isHidden = false
             self.changeModeButton.isHidden = false
             self.changeModeLabel.isHidden = true
             
@@ -340,7 +308,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         if let selectedTrip = self.selectedTrip {
             if mode != selectedTrip.activityType {
                 selectedTrip.activityType = self.modeSelectorView.selectedMode
-                RideReportAPIClient.shared.saveAndPatchTripIfNeeded(selectedTrip)
                 
                 self.reloadUI()
                 
@@ -364,36 +331,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     }
     
     func didTapReward(withAssociatedObject object: Any) {
-        if let isReachable = NetworkReachabilityManager()?.isReachable, isReachable == true {
-            guard let reward = object as? TripReward else {
-                return
-            }
-            
-            let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-            guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
-                return
-            }
-            
-            customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
-            
-            // Create trophy from reward and present the trophy view from which the user can redeem the reward
-            reward.trophyProgressFromReward { [weak self] (trophyProgress) in
-                if let progress = trophyProgress {
-                    trophyVC.trophyProgress = progress
-                }
-                else {
-                    guard let strongself = self else {
-                        return
-                    }
-                    trophyVC.dismiss(animated: true, completion: {
-                        strongself.presentFailureAlert(message: "Your reward could not be loaded.")
-                    })
-                }
-            }
-        }
-        else {
-            self.presentFailureAlert()
-        }
+        self.presentFailureAlert()
     }
     
     func presentFailureAlert(message: String = "Your reward could not be loaded. Please check that you are connected to the internet and try again.") {
@@ -401,29 +339,5 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)
     }
-    
-    //
-    // MARK: - Push Simulator View Actions
-    //
-    
-    @IBAction func tappedNotGreat(_: AnyObject) {
-        self.selectedTrip.rating = Rating.ratingWithCurrentVersion(RatingChoice.bad)
-        RideReportAPIClient.shared.saveAndPatchTripIfNeeded(self.selectedTrip)
-        
-        self.reloadUI()
-    }
-    
-    @IBAction func tappedGreat(_: AnyObject) {
-        self.selectedTrip.rating = Rating.ratingWithCurrentVersion(RatingChoice.good)
-        RideReportAPIClient.shared.saveAndPatchTripIfNeeded(self.selectedTrip)
-        
-        self.reloadUI()
-    }
-    
-    @IBAction func tappedMixed(_: AnyObject) {
-        self.selectedTrip.rating = Rating.ratingWithCurrentVersion(RatingChoice.mixed)
-        RideReportAPIClient.shared.saveAndPatchTripIfNeeded(self.selectedTrip)
-        
-        self.reloadUI()
-    }
+
 }

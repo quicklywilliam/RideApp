@@ -1,28 +1,13 @@
 PODS:
   - Alamofire (4.8.1)
   - BadgeSwift (7.0.0)
-  - Bolts (1.9.0):
-    - Bolts/AppLinks (= 1.9.0)
-    - Bolts/Tasks (= 1.9.0)
-  - Bolts/AppLinks (1.9.0):
-    - Bolts/Tasks
-  - Bolts/Tasks (1.9.0)
   - Charts (3.2.2):
     - Charts/Core (= 3.2.2)
   - Charts/Core (3.2.2)
   - CocoaLumberjack/Core (3.5.1)
   - CocoaLumberjack/Swift (3.5.1):
     - CocoaLumberjack/Core
-  - Crashlytics (3.12.0):
-    - Fabric (~> 1.9.0)
   - Eureka (4.3.1)
-  - Fabric (1.9.0)
-  - FBSDKCoreKit (4.40.0):
-    - Bolts (~> 1.9)
-  - FBSDKLoginKit (4.40.0):
-    - FBSDKCoreKit
-  - FBSDKShareKit (4.40.0):
-    - FBSDKCoreKit
   - GzipSwift (4.0.4)
   - KeychainAccess (3.1.2)
   - Kingfisher (4.10.1)
@@ -62,12 +47,7 @@ DEPENDENCIES:
   - BadgeSwift (= 7.0.0)
   - Charts (= 3.2.2)
   - CocoaLumberjack/Swift (= 3.5.1)
-  - Crashlytics (= 3.12.0)
   - Eureka (= 4.3.1)
-  - Fabric (= 1.9.0)
-  - FBSDKCoreKit (= 4.40.0)
-  - FBSDKLoginKit (= 4.40.0)
-  - FBSDKShareKit (= 4.40.0)
   - GzipSwift (= 4.0.4)
   - KeychainAccess (= 3.1.2)
   - Kingfisher (= 4.10.1)
@@ -83,18 +63,12 @@ DEPENDENCIES:
   - WebLinking (from `https://github.com/RideReport/WebLinking.swift.git`)
 
 SPEC REPOS:
-  https://github.com/cocoapods/specs.git:
+  trunk:
     - Alamofire
     - BadgeSwift
-    - Bolts
     - Charts
     - CocoaLumberjack
-    - Crashlytics
     - Eureka
-    - Fabric
-    - FBSDKCoreKit
-    - FBSDKLoginKit
-    - FBSDKShareKit
     - GzipSwift
     - KeychainAccess
     - Kingfisher
@@ -120,15 +94,9 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   Alamofire: 16ce2c353fb72865124ddae8a57c5942388f4f11
   BadgeSwift: 5cfacfad916d85e2f68d93dbb9ade4e9555903da
-  Bolts: ac6567323eac61e203f6a9763667d0f711be34c8
   Charts: f69cf0518b6d1d62608ca504248f1bbe0b6ae77e
   CocoaLumberjack: 2101f8a5508197a305e737d16c5c2e9e2157628c
-  Crashlytics: 07fb167b1694128c1c9a5a5cc319b0e9c3ca0933
   Eureka: 28ea296f06710f6745266b71f17862048941a32d
-  Fabric: f988e33c97f08930a413e08123064d2e5f68d655
-  FBSDKCoreKit: ae214474b25033399c131dc81d258e412582a2ba
-  FBSDKLoginKit: 7a1e411d46acc8834588eca437daf34de42e1d52
-  FBSDKShareKit: 0e45916f4150da485928ae2a17ca021950b194f5
   GzipSwift: 1a5bc5f7827e09846b0635b5079f1224bc3b1c3a
   KeychainAccess: b3816fddcf28aa29d94b10ec305cd52be14c472b
   Kingfisher: c148cd7b47ebde9989f6bc7c27dcaa79d81279a0
@@ -143,6 +111,6 @@ SPEC CHECKSUMS:
   URITemplate: ace0c4c46dcf8afe6e89b4060621852886b15c3b
   WebLinking: a5ee00bf4a13c1a6ee4c3214c6822f7a724ab044
 
-PODFILE CHECKSUM: e30fa9ca0ec281b3733320f9d5c2a98dbb37bc76
+PODFILE CHECKSUM: 121a0d99d4f249f26f987ee6477f8c4ed75dc92f
 
-COCOAPODS: 1.7.4
+COCOAPODS: 1.9.0

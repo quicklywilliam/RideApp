@@ -43,16 +43,6 @@ import AudioToolbox
             reloadUI()
         }
     }
-    @IBInspectable var desturctiveActionTitle: String = Rating.ratingWithCurrentVersion(.bad).noun {
-        didSet {
-            reloadUI()
-        }
-    }
-    @IBInspectable var actionTitle: String = Rating.ratingWithCurrentVersion(.good).noun {
-        didSet {
-            reloadUI()
-        }
-    }
     
     @IBInspectable var editTitle: String = "Change\nMode" {
         didSet {
@@ -347,8 +337,6 @@ import AudioToolbox
         slideLabel.textColor = textColor.withAlphaComponent(0.4)
         shareButton.tintColor = textColor
         
-        destructiveButton.setTitle(self.desturctiveActionTitle, for: UIControl.State())
-        actionButton.setTitle(self.actionTitle, for: UIControl.State())
         editButton.setTitle(self.editTitle, for: UIControl.State())
         editButton.backgroundColor = ColorPallete.shared.darkGrey
         

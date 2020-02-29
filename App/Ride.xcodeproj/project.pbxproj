@@ -11,40 +11,20 @@
 		1C98221F7CAACDDF6359D9BF /* Pods_Motion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C98A81E3D0F4DAF0462BF67 /* Pods_Motion.framework */; };
 		24C1DF999B3DD3D53FC86163 /* Pods_Ride_Report.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2E531BFADB3FF661B0CC787A /* Pods_Ride_Report.framework */; };
 		2957A5F3E17619044AD2AC0B /* Pods_Ride_Report_Notification_Content.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA0B4C19345F274AFA87F393 /* Pods_Ride_Report_Notification_Content.framework */; };
-		3215935C21013F8D00620A2F /* DeselectedLegendViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */; };
 		322C4D242135E6860018E5C1 /* TrophyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA8C10E1F8EE0C400BE1460 /* TrophyView.swift */; };
 		322C4D282135E8720018E5C1 /* Pods_Ride_Report_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 322C4D272135E8720018E5C1 /* Pods_Ride_Report_Tests.framework */; };
-		322C4D292135EF100018E5C1 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DE5C020C85C450033C841 /* Constants.swift */; };
-		322C4D2A2135EF110018E5C1 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DE5C020C85C450033C841 /* Constants.swift */; };
-		322C4D2B2135EFFE0018E5C1 /* ConnectedAppField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D32DC94203CFB1D0092F4BE /* ConnectedAppField.swift */; };
-		322C4D2C2135F10B0018E5C1 /* DirectionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847ED0901A40DA0D00CAA396 /* DirectionsViewController.swift */; };
-		322C4D2D2135F10C0018E5C1 /* DirectionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847ED0901A40DA0D00CAA396 /* DirectionsViewController.swift */; };
 		322C4D2E2135F11D0018E5C1 /* SetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */; };
-		322C4D2F2135F1280018E5C1 /* ConnectedAppsBrowseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD31CCED49C00665646 /* ConnectedAppsBrowseViewController.swift */; };
 		322C4D302135F12F0018E5C1 /* TripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842141A61C407CEE009DA851 /* TripViewController.swift */; };
 		322C4D312135F19C0018E5C1 /* TripSummaryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D74E21B1DA2C0130079A7E6 /* TripSummaryViewController.swift */; };
 		322C4D322135F1A10018E5C1 /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
 		322C4D332135F1A10018E5C1 /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
-		322C4D342135F1AB0018E5C1 /* NYCMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475420F0017B004A0560 /* NYCMapViewController.swift */; };
-		322C4D352135F1AC0018E5C1 /* NYCMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475420F0017B004A0560 /* NYCMapViewController.swift */; };
 		322C4D362135F1B10018E5C1 /* MapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D1555919D2733500316995 /* MapViewController.swift */; };
 		322C4D372135F1B20018E5C1 /* MapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D1555919D2733500316995 /* MapViewController.swift */; };
-		322C4D382135F1D30018E5C1 /* NYCConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */; };
-		322C4D392135F1D40018E5C1 /* NYCConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */; };
 		322C4D3A2135F1DF0018E5C1 /* RideReportTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D4CA9EF1FD0C36D00BCFD33 /* RideReportTabBarController.swift */; };
 		322C4D3B2135F1FF0018E5C1 /* ReportModeClassificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D21CF521CA9D5DB002C7108 /* ReportModeClassificationViewController.swift */; };
 		322C4D3C2135F21D0018E5C1 /* TrophyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3599C91F99763E0078E97D /* TrophyProgress.swift */; };
-		322C4D3D2135F2250018E5C1 /* LegendContainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */; };
-		322C4D3E2135F2260018E5C1 /* LegendContainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */; };
-		322C4D3F2135F2510018E5C1 /* DeselectedLegendViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */; };
-		322C4D402135F2510018E5C1 /* DeselectedLegendViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */; };
-		322C4D412135F2590018E5C1 /* LegendTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9220F4146300880F4E /* LegendTableViewController.swift */; };
-		322C4D422135F25A0018E5C1 /* LegendTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9220F4146300880F4E /* LegendTableViewController.swift */; };
-		322C4D432135F29B0018E5C1 /* LegendDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */; };
-		322C4D442135F29B0018E5C1 /* LegendDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */; };
 		322C4D452135F2BB0018E5C1 /* TrophyReward.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3DB2931FEC738800DFF9CF /* TrophyReward.swift */; };
 		322C4D462135F2D90018E5C1 /* RideShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840042621C1B774700368A82 /* RideShareViewController.swift */; };
-		322C4D472135F2E40018E5C1 /* ConnectedAppConfirmViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD11CCED10600665646 /* ConnectedAppConfirmViewController.swift */; };
 		322C4D482135F30B0018E5C1 /* UIImage+HBAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3779A420004A7600A8B9D3 /* UIImage+HBAdditions.swift */; };
 		322C4D492135F33B0018E5C1 /* TrophyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF08F4C1F96AFF500EC3892 /* TrophyViewController.swift */; };
 		322C4D4A2135F3580018E5C1 /* TrophyProgressButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB027701F91654400D7BB72 /* TrophyProgressButton.swift */; };
@@ -53,31 +33,19 @@
 		322C4D4D2135F3890018E5C1 /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
 		322C4D4E2135F38A0018E5C1 /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
 		322C4D4F2135F3B10018E5C1 /* RedeemRewardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D125EB71EB012C200DA2E6E /* RedeemRewardViewController.swift */; };
-		322C4D502135F3EE0018E5C1 /* ConnectedAppField+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D32DC95203CFB1E0092F4BE /* ConnectedAppField+CoreDataProperties.swift */; };
-		322C4D512135F53D0018E5C1 /* ServiceAreaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */; };
-		322C4D522135F53E0018E5C1 /* ServiceAreaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */; };
 		322C4D532135FEDE0018E5C1 /* DMActivityInstagram.m in Sources */ = {isa = PBXBuildFile; fileRef = 8411B0611C20EC20002E8E80 /* DMActivityInstagram.m */; };
 		32468204212C8CF800EA2901 /* TriggerZoneCircularRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */; };
 		327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327215BD2152F5DD007A315F /* StopRouteTests.swift */; };
-		327DE5C120C85C450033C841 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DE5C020C85C450033C841 /* Constants.swift */; };
 		3293944720A4A95600A2571B /* Share.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944520A4A95600A2571B /* Share.storyboard */; };
 		3293944A20A4B79000A2571B /* Setup.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944820A4B79000A2571B /* Setup.storyboard */; };
 		3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944B20A4B84C00A2571B /* ConnectedApp.storyboard */; };
 		3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293945120A4B9BD00A2571B /* Settings.storyboard */; };
-		32972DC620E6CE7200CD19EE /* LegendDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */; };
 		329F77D821502EFF00B04D34 /* Misclassified Walking Trips in Resources */ = {isa = PBXBuildFile; fileRef = 329F77D721502EFE00B04D34 /* Misclassified Walking Trips */; };
-		32BD7AB9211B8FAA007DCB5D /* NYCConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */; };
 		32BE67F42135BE6400E1D2C0 /* RouteClassificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BE67F32135BE6400E1D2C0 /* RouteClassificationTests.swift */; };
 		32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
 		32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32DA7B8F20F3D44400880F4E /* Maps.storyboard */; };
-		32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9220F4146300880F4E /* LegendTableViewController.swift */; };
-		32DA7B9520F5369500880F4E /* LegendContainerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */; };
-		32DC475320EE8E18004A0560 /* ServiceAreaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */; };
-		32DC475520F0017B004A0560 /* NYCMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DC475420F0017B004A0560 /* NYCMapViewController.swift */; };
 		32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59620F00A4B005912FC /* StressMapViewController.swift */; };
 		32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
-		3D029A8C1E70CBAD0030397D /* RatingChoiceSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */; };
-		3D035CC71CCEBDE500444DCF /* ConnectedAppsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D035CC61CCEBDE500444DCF /* ConnectedAppsViewController.swift */; };
 		3D0D56081F58C8DB00410679 /* TripsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D56071F58C8DB00410679 /* TripsManager.swift */; };
 		3D0D56091F58C8DB00410679 /* TripsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D56071F58C8DB00410679 /* TripsManager.swift */; };
 		3D0D560A1F58C8DB00410679 /* TripsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D56071F58C8DB00410679 /* TripsManager.swift */; };
@@ -91,9 +59,6 @@
 		3D125EB81EB012C200DA2E6E /* RedeemRewardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D125EB71EB012C200DA2E6E /* RedeemRewardViewController.swift */; };
 		3D19303B1EAE912200915813 /* RideNotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D19303A1EAE912100915813 /* RideNotificationView.swift */; };
 		3D1A15501CD80BC200F9BD8D /* HealthAppSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1A154F1CD80BC200F9BD8D /* HealthAppSettingsViewController.swift */; };
-		3D1E3E0D1F5A1C5A00B5800D /* RideReportAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1E3E0C1F5A1C5A00B5800D /* RideReportAPIClient.swift */; };
-		3D1E3E0E1F5A1C5A00B5800D /* RideReportAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1E3E0C1F5A1C5A00B5800D /* RideReportAPIClient.swift */; };
-		3D1E3E0F1F5A1C5A00B5800D /* RideReportAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1E3E0C1F5A1C5A00B5800D /* RideReportAPIClient.swift */; };
 		3D21CF531CA9D5DB002C7108 /* ReportModeClassificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D21CF521CA9D5DB002C7108 /* ReportModeClassificationViewController.swift */; };
 		3D21CFC61CAD9B3800ED40DE /* ColorPallete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AFFEAA1B041462009ABC19 /* ColorPallete.swift */; };
 		3D265C111D777CDF00405F69 /* NSString+HBAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3303591C6ECF3800780D76 /* NSString+HBAdditions.swift */; };
@@ -108,10 +73,6 @@
 		3D2706001C878BCB00A96DE0 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8445317919FEEC8C0096F26E /* CoreLocation.framework */; };
 		3D2DBC091CAC7CB800016982 /* ModeSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */; };
 		3D2DBC0A1CAC7CB800016982 /* ModeSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */; };
-		3D32DC96203CFB1F0092F4BE /* ConnectedAppField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D32DC94203CFB1D0092F4BE /* ConnectedAppField.swift */; };
-		3D32DC97203CFB1F0092F4BE /* ConnectedAppField+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D32DC95203CFB1E0092F4BE /* ConnectedAppField+CoreDataProperties.swift */; };
-		3D32DC99203DEE240092F4BE /* get_applications.json in Resources */ = {isa = PBXBuildFile; fileRef = 3D32DC98203DEE230092F4BE /* get_applications.json */; };
-		3D32DC9A203DEE240092F4BE /* get_applications.json in Resources */ = {isa = PBXBuildFile; fileRef = 3D32DC98203DEE230092F4BE /* get_applications.json */; };
 		3D33035A1C6ECF3800780D76 /* NSString+HBAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3303591C6ECF3800780D76 /* NSString+HBAdditions.swift */; };
 		3D3306071D7774E900B7E56A /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D3306061D7774E900B7E56A /* UserNotifications.framework */; };
 		3D3306091D7774E900B7E56A /* UserNotificationsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D3306081D7774E900B7E56A /* UserNotificationsUI.framework */; };
@@ -136,7 +97,6 @@
 		3D634F791ECCEEB2008B1894 /* ColorPallete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AFFEAA1B041462009ABC19 /* ColorPallete.swift */; };
 		3D634F7A1ECCEEB2008B1894 /* RCounter.m in Sources */ = {isa = PBXBuildFile; fileRef = 84091CD81BD848A400264652 /* RCounter.m */; };
 		3D634F7B1ECCEEB2008B1894 /* ModeSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */; };
-		3D634F7C1ECCEEB2008B1894 /* RatingChoiceSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */; };
 		3D634F7D1ECCEEC1008B1894 /* Data+HBAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DFC71681E785DBF00F1567B /* Data+HBAdditions.swift */; };
 		3D634F7E1ECCEEC1008B1894 /* CollectionTypeAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */; };
 		3D634F7F1ECCEEC1008B1894 /* NSString+HBAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3303591C6ECF3800780D76 /* NSString+HBAdditions.swift */; };
@@ -171,24 +131,6 @@
 		3D72BD6B1F58ABDA0043ECBA /* Route+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD5B1F58ABDA0043ECBA /* Route+CoreDataProperties.swift */; };
 		3D72BD6C1F58ABDA0043ECBA /* RouteRecorderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD5C1F58ABDA0043ECBA /* RouteRecorderStore.swift */; };
 		3D72BD6E1F58ABDA0043ECBA /* RouteRecorderStore+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD5E1F58ABDA0043ECBA /* RouteRecorderStore+CoreDataProperties.swift */; };
-		3D72BD7D1F58ABE80043ECBA /* ConnectedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD6F1F58ABE80043ECBA /* ConnectedApp.swift */; };
-		3D72BD7E1F58ABE80043ECBA /* ConnectedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD6F1F58ABE80043ECBA /* ConnectedApp.swift */; };
-		3D72BD7F1F58ABE80043ECBA /* ConnectedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD6F1F58ABE80043ECBA /* ConnectedApp.swift */; };
-		3D72BD801F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD701F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift */; };
-		3D72BD811F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD701F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift */; };
-		3D72BD821F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD701F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift */; };
-		3D72BD831F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD711F58ABE80043ECBA /* ConnectedAppScope.swift */; };
-		3D72BD841F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD711F58ABE80043ECBA /* ConnectedAppScope.swift */; };
-		3D72BD851F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD711F58ABE80043ECBA /* ConnectedAppScope.swift */; };
-		3D72BD861F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD721F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift */; };
-		3D72BD871F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD721F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift */; };
-		3D72BD881F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD721F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift */; };
-		3D72BD8F1F58ABE80043ECBA /* Promotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD751F58ABE80043ECBA /* Promotion.swift */; };
-		3D72BD901F58ABE80043ECBA /* Promotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD751F58ABE80043ECBA /* Promotion.swift */; };
-		3D72BD911F58ABE80043ECBA /* Promotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD751F58ABE80043ECBA /* Promotion.swift */; };
-		3D72BD921F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD761F58ABE80043ECBA /* Promotion+CoreDataProperties.swift */; };
-		3D72BD931F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD761F58ABE80043ECBA /* Promotion+CoreDataProperties.swift */; };
-		3D72BD941F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD761F58ABE80043ECBA /* Promotion+CoreDataProperties.swift */; };
 		3D72BD951F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD771F58ABE80043ECBA /* RideReport.xcdatamodeld */; };
 		3D72BD961F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD771F58ABE80043ECBA /* RideReport.xcdatamodeld */; };
 		3D72BD971F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BD771F58ABE80043ECBA /* RideReport.xcdatamodeld */; };
@@ -229,9 +171,6 @@
 		3D72BDEE1F58B0950043ECBA /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDED1F58B0950043ECBA /* CoreDataManager.swift */; };
 		3D72BDEF1F58B0950043ECBA /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDED1F58B0950043ECBA /* CoreDataManager.swift */; };
 		3D72BDF01F58B0950043ECBA /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDED1F58B0950043ECBA /* CoreDataManager.swift */; };
-		3D72BDF31F58B36E0043ECBA /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDF21F58B36E0043ECBA /* Rating.swift */; };
-		3D72BDF41F58B36E0043ECBA /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDF21F58B36E0043ECBA /* Rating.swift */; };
-		3D72BDF51F58B36E0043ECBA /* Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDF21F58B36E0043ECBA /* Rating.swift */; };
 		3D72BE111F58C3BC0043ECBA /* Float+Meters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BDE01F58AFDC0043ECBA /* Float+Meters.swift */; };
 		3D72BE141F58C47A0043ECBA /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BE121F58C47A0043ECBA /* Profile.swift */; };
 		3D72BE151F58C47A0043ECBA /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72BE121F58C47A0043ECBA /* Profile.swift */; };
@@ -271,7 +210,6 @@
 		3D78130A203DF58F004D4983 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D1555419D2733500316995 /* AppDelegate.swift */; };
 		3D78130B203DF591004D4983 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D1555419D2733500316995 /* AppDelegate.swift */; };
 		3D78130D203DF5B4004D4983 /* SetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */; };
-		3D781311203DF5C2004D4983 /* ConnectedAppsBrowseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD31CCED49C00665646 /* ConnectedAppsBrowseViewController.swift */; };
 		3D781312203DF5CC004D4983 /* RideReportTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D4CA9EF1FD0C36D00BCFD33 /* RideReportTabBarController.swift */; };
 		3D781313203DF5CC004D4983 /* TripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842141A61C407CEE009DA851 /* TripViewController.swift */; };
 		3D781314203DF5CC004D4983 /* TripSummaryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D74E21B1DA2C0130079A7E6 /* TripSummaryViewController.swift */; };
@@ -289,14 +227,8 @@
 		3D781321203DF5CC004D4983 /* TrophyCategoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD15E151F97FA5700E32A0C /* TrophyCategoryViewController.swift */; };
 		3D781337203DF5D4004D4983 /* HealthKitSetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D79FE5F1CBD955400EF21C5 /* HealthKitSetupViewController.swift */; };
 		3D781338203DF5D4004D4983 /* HealthAppSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1A154F1CD80BC200F9BD8D /* HealthAppSettingsViewController.swift */; };
-		3D781339203DF5D4004D4983 /* ConnectedAppsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D035CC61CCEBDE500444DCF /* ConnectedAppsViewController.swift */; };
-		3D78133A203DF5D4004D4983 /* ConnectedAppConfirmViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD11CCED10600665646 /* ConnectedAppConfirmViewController.swift */; };
-		3D78133B203DF5D4004D4983 /* ConnectedAppSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD81CCEDCC900665646 /* ConnectedAppSettingsViewController.swift */; };
 		3D78133C203DF5DA004D4983 /* SetupPermissionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BED1A6F226400C71F53 /* SetupPermissionsViewController.swift */; };
 		3D78133D203DF5DA004D4983 /* SetupTermsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BD36FF1A706A0E0084B6AF /* SetupTermsViewController.swift */; };
-		3D78133E203DF5DA004D4983 /* SetupRatingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BDE1A6DE17F00C71F53 /* SetupRatingViewController.swift */; };
-		3D78133F203DF5DA004D4983 /* SetupCreateProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8452AC0C1B8BC79E005B4C2D /* SetupCreateProfileViewController.swift */; };
-		3D781340203DF5DA004D4983 /* SetupConfirmEmailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8452AC171B8BCACA005B4C2D /* SetupConfirmEmailViewController.swift */; };
 		3D781341203DF5DA004D4983 /* SetupFinishedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BD37021A706C6D0084B6AF /* SetupFinishedViewController.swift */; };
 		3D781342203DF5DA004D4983 /* SetupWatchActivitySyncingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D65B9721D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift */; };
 		3D78134A203DF5EE004D4983 /* BKPasscodeField.m in Sources */ = {isa = PBXBuildFile; fileRef = 844B949C1B8BE1A3009F4E27 /* BKPasscodeField.m */; };
@@ -311,9 +243,6 @@
 		3D781353203DF5F6004D4983 /* ClearButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C29F6C1BDEDD070003A26B /* ClearButton.swift */; };
 		3D781354203DF5F6004D4983 /* RCounter.m in Sources */ = {isa = PBXBuildFile; fileRef = 84091CD81BD848A400264652 /* RCounter.m */; };
 		3D781355203DF5F6004D4983 /* ModeSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */; };
-		3D781356203DF5F6004D4983 /* RatingChoiceSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */; };
-		3D781357203DF601004D4983 /* ConnectedAppField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D32DC94203CFB1D0092F4BE /* ConnectedAppField.swift */; };
-		3D781358203DF601004D4983 /* ConnectedAppField+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D32DC95203CFB1E0092F4BE /* ConnectedAppField+CoreDataProperties.swift */; };
 		3D781359203DF628004D4983 /* TrophyProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3599C91F99763E0078E97D /* TrophyProgress.swift */; };
 		3D78135A203DF628004D4983 /* TrophyReward.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3DB2931FEC738800DFF9CF /* TrophyReward.swift */; };
 		3D78135B203DF686004D4983 /* UIKit+ClosureAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3523A01FE09653009D3E6B /* UIKit+ClosureAdditions.swift */; };
@@ -358,9 +287,6 @@
 		3DB9BD1A1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB9BD191CC6DE13004A5BD0 /* AnimatedGradientLabel.swift */; };
 		3DB9BD1B1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB9BD191CC6DE13004A5BD0 /* AnimatedGradientLabel.swift */; };
 		3DB9BD1C1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB9BD191CC6DE13004A5BD0 /* AnimatedGradientLabel.swift */; };
-		3DBABFD21CCED10600665646 /* ConnectedAppConfirmViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD11CCED10600665646 /* ConnectedAppConfirmViewController.swift */; };
-		3DBABFD41CCED49C00665646 /* ConnectedAppsBrowseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD31CCED49C00665646 /* ConnectedAppsBrowseViewController.swift */; };
-		3DBABFD91CCEDCC900665646 /* ConnectedAppSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBABFD81CCEDCC900665646 /* ConnectedAppSettingsViewController.swift */; };
 		3DC770A01D502B0900862545 /* iPhoneManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC7709F1D502B0900862545 /* iPhoneManager.swift */; };
 		3DCD87301F2FE4E2006323EC /* RecorderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCD872F1F2FE4E2006323EC /* RecorderViewController.swift */; };
 		3DD06C7C1D50159E00A5D719 /* Interface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3DD06C7A1D50159E00A5D719 /* Interface.storyboard */; };
@@ -372,7 +298,6 @@
 		3DD06C921D50159E00A5D719 /* ComplicationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD06C911D50159E00A5D719 /* ComplicationController.swift */; };
 		3DD06C941D50159E00A5D719 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3DD06C931D50159E00A5D719 /* Assets.xcassets */; };
 		3DD08EE31ECCF8B900246B78 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 845369DE1C8907440083F695 /* Accelerate.framework */; };
-		3DD08EE51ECCFB3000246B78 /* RouteManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD08EE41ECCFB3000246B78 /* RouteManagerTests.swift */; };
 		3DD08EFC1ECE167400246B78 /* Ride_Report_UITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD08EFB1ECE167400246B78 /* Ride_Report_UITests.swift */; };
 		3DD08F111ECE17DB00246B78 /* NSLocale+Additions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF07A701DA5B9D10015005C /* NSLocale+Additions.swift */; };
 		3DD08F121ECE17DB00246B78 /* NSObject+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 84C28E0F1C125EFD0075DD7E /* NSObject+HBAdditions.m */; };
@@ -416,7 +341,6 @@
 		8421419B1C3DDB86009DA851 /* RewardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* RewardsViewController.swift */; };
 		8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */; };
 		842141A71C407CEE009DA851 /* TripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842141A61C407CEE009DA851 /* TripViewController.swift */; };
-		842FDCA31BD56E030079AFCC /* APIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842FDCA21BD56E020079AFCC /* APIClientTests.swift */; };
 		842FDCB41BD56F880079AFCC /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F1375C1B5DADF60023EC82 /* SystemConfiguration.framework */; };
 		842FDCB51BD56F8D0079AFCC /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F1375A1B5DADEF0023EC82 /* QuartzCore.framework */; };
 		842FDCB61BD56F920079AFCC /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F137581B5DADE60023EC82 /* MobileCoreServices.framework */; };
@@ -435,25 +359,12 @@
 		844B94A01B8BE1A3009F4E27 /* BKPasscodeInputView.m in Sources */ = {isa = PBXBuildFile; fileRef = 844B949E1B8BE1A3009F4E27 /* BKPasscodeInputView.m */; };
 		8451FA781B9E24FF008ACDCD /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */; };
 		8451FA8B1B9E40B8008ACDCD /* HelpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8451FA8A1B9E40B8008ACDCD /* HelpViewController.swift */; };
-		8452AC0D1B8BC79E005B4C2D /* SetupCreateProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8452AC0C1B8BC79E005B4C2D /* SetupCreateProfileViewController.swift */; };
-		8452AC181B8BCACA005B4C2D /* SetupConfirmEmailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8452AC171B8BCACA005B4C2D /* SetupConfirmEmailViewController.swift */; };
 		845330A31A40B01100452EEB /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 845330A21A40B01100452EEB /* MessageUI.framework */; };
 		845369DF1C8907440083F695 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 845369DE1C8907440083F695 /* Accelerate.framework */; };
 		845369E01C8907490083F695 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 845369DE1C8907440083F695 /* Accelerate.framework */; };
 		847A056F1A02E757008F5371 /* TripsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847A056E1A02E757008F5371 /* TripsViewController.swift */; };
-		847ED0911A40DA0D00CAA396 /* DirectionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847ED0901A40DA0D00CAA396 /* DirectionsViewController.swift */; };
 		848777B71A6834C300B59B06 /* UIView+HBadditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848777B61A6834C300B59B06 /* UIView+HBadditions.swift */; };
 		848777B91A683A4A00B59B06 /* PopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848777B81A683A4A00B59B06 /* PopupView.swift */; };
-		8492BCAD1C34A72E006BDDB8 /* new_trip_201.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCAA1C34A72E006BDDB8 /* new_trip_201.json */; };
-		8492BCAF1C34A72E006BDDB8 /* new_trip_409.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCAB1C34A72E006BDDB8 /* new_trip_409.json */; };
-		8492BCB41C35C0A0006BDDB8 /* trip_bad_token_401.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB01C35C0A0006BDDB8 /* trip_bad_token_401.json */; };
-		8492BCB51C35C0A0006BDDB8 /* trip_bad_token_401.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB01C35C0A0006BDDB8 /* trip_bad_token_401.json */; };
-		8492BCB61C35C0A0006BDDB8 /* trip_no_token_401.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB11C35C0A0006BDDB8 /* trip_no_token_401.json */; };
-		8492BCB71C35C0A0006BDDB8 /* trip_no_token_401.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB11C35C0A0006BDDB8 /* trip_no_token_401.json */; };
-		8492BCB81C35C0A0006BDDB8 /* trip_with_ready_summary_200.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB21C35C0A0006BDDB8 /* trip_with_ready_summary_200.json */; };
-		8492BCB91C35C0A0006BDDB8 /* trip_with_ready_summary_200.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB21C35C0A0006BDDB8 /* trip_with_ready_summary_200.json */; };
-		8492BCBA1C35C0A0006BDDB8 /* trip_with_reward_200.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB31C35C0A0006BDDB8 /* trip_with_reward_200.json */; };
-		8492BCBB1C35C0A0006BDDB8 /* trip_with_reward_200.json in Resources */ = {isa = PBXBuildFile; fileRef = 8492BCB31C35C0A0006BDDB8 /* trip_with_reward_200.json */; };
 		849FB1F61B87F1250002306F /* ride.report.cer in Resources */ = {isa = PBXBuildFile; fileRef = 849FB1F51B87F1250002306F /* ride.report.cer */; };
 		84AFFEAB1B041462009ABC19 /* ColorPallete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AFFEAA1B041462009ABC19 /* ColorPallete.swift */; };
 		84B223A91A881C3900CA27EB /* UIDevice+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 84B223A81A881C3900CA27EB /* UIDevice+HBAdditions.m */; };
@@ -473,7 +384,6 @@
 		84D1557819D2737D00316995 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84D1557719D2737D00316995 /* MapKit.framework */; };
 		84D1557C19D274EB00316995 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84D1557B19D274EB00316995 /* CoreMotion.framework */; };
 		84EA5BDB1A6DA8DF00C71F53 /* RideSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BDA1A6DA8DF00C71F53 /* RideSummaryView.swift */; };
-		84EA5BDF1A6DE17F00C71F53 /* SetupRatingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BDE1A6DE17F00C71F53 /* SetupRatingViewController.swift */; };
 		84EA5BE11A6DE84900C71F53 /* SetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */; };
 		84EA5BEC1A6F0BFF00C71F53 /* UILabel+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BEB1A6F0BFF00C71F53 /* UILabel+HBAdditions.m */; };
 		84EA5BEE1A6F226400C71F53 /* SetupPermissionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EA5BED1A6F226400C71F53 /* SetupPermissionsViewController.swift */; };
@@ -492,19 +402,6 @@
 		84F766BF1FE489FC00921697 /* EncouragementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F766BE1FE489FB00921697 /* EncouragementView.swift */; };
 		84FEF0121B9F7BF000F0BB89 /* BrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */; };
 		99BB0F8EDFD23D18E280C22F /* Pods_Ride_Report_UITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BCF83A7624351387D5264A4D /* Pods_Ride_Report_UITests.framework */; };
-		A291D73D22233E1300F25C59 /* NYCStationStatuses.swift in Sources */ = {isa = PBXBuildFile; fileRef = A291D73C22233E1300F25C59 /* NYCStationStatuses.swift */; };
-		A291D73E2223402200F25C59 /* NYCStationStatuses.swift in Sources */ = {isa = PBXBuildFile; fileRef = A291D73C22233E1300F25C59 /* NYCStationStatuses.swift */; };
-		A291D73F2223402700F25C59 /* NYCStationStatuses.swift in Sources */ = {isa = PBXBuildFile; fileRef = A291D73C22233E1300F25C59 /* NYCStationStatuses.swift */; };
-		A291D7402223409100F25C59 /* station_status.json in Resources */ = {isa = PBXBuildFile; fileRef = A291D73A22233D5F00F25C59 /* station_status.json */; };
-		A29CC92D221FA187009B195F /* NYCBikeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29CC92C221FA187009B195F /* NYCBikeManager.swift */; };
-		A29CC92F221FAF96009B195F /* NYCStationInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29CC92E221FAF96009B195F /* NYCStationInformation.swift */; };
-		A2A4AD552221FCCE0054BD61 /* NYCBikeDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A4AD542221FCCE0054BD61 /* NYCBikeDataTests.swift */; };
-		A2A4AD582221FDC60054BD61 /* station_information.json in Resources */ = {isa = PBXBuildFile; fileRef = A2A4AD572221FDC60054BD61 /* station_information.json */; };
-		A2A4AD59222202040054BD61 /* NYCBikeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29CC92C221FA187009B195F /* NYCBikeManager.swift */; };
-		A2A4AD5A222202050054BD61 /* NYCBikeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29CC92C221FA187009B195F /* NYCBikeManager.swift */; };
-		A2A4AD5B222202490054BD61 /* NYCStationInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29CC92E221FAF96009B195F /* NYCStationInformation.swift */; };
-		A2A4AD5C2222024A0054BD61 /* NYCStationInformation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29CC92E221FAF96009B195F /* NYCStationInformation.swift */; };
-		A2C0FA20222B4BF0004D3BFE /* NYCCitiBikeStationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C0FA1F222B4BF0004D3BFE /* NYCCitiBikeStationViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -611,31 +508,21 @@
 		1030029425775D4A4EBEB737 /* Pods-Ride Report.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report.release.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report/Pods-Ride Report.release.xcconfig"; sourceTree = "<group>"; };
 		23AC0BC0E166427BFE478766 /* Pods-Motion.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Motion.release.xcconfig"; path = "Pods/Target Support Files/Pods-Motion/Pods-Motion.release.xcconfig"; sourceTree = "<group>"; };
 		2E531BFADB3FF661B0CC787A /* Pods_Ride_Report.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Ride_Report.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeselectedLegendViewController.swift; sourceTree = "<group>"; };
 		322C4D272135E8720018E5C1 /* Pods_Ride_Report_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Pods_Ride_Report_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerZoneCircularRegion.swift; sourceTree = "<group>"; };
 		327215BD2152F5DD007A315F /* StopRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopRouteTests.swift; sourceTree = "<group>"; };
-		327DE5C020C85C450033C841 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		3293944620A4A95600A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Share.storyboard; sourceTree = "<group>"; };
 		3293944920A4B79000A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Setup.storyboard; sourceTree = "<group>"; };
 		3293944C20A4B84C00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/ConnectedApp.storyboard; sourceTree = "<group>"; };
 		3293945220A4B9BD00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
-		32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendDetailViewController.swift; sourceTree = "<group>"; };
 		329F77D721502EFE00B04D34 /* Misclassified Walking Trips */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Misclassified Walking Trips"; path = "RideTests/Misclassified Walking Trips"; sourceTree = SOURCE_ROOT; };
-		32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCConstants.swift; sourceTree = "<group>"; };
 		32BE67F32135BE6400E1D2C0 /* RouteClassificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteClassificationTests.swift; sourceTree = "<group>"; };
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
 		32DA7B9020F3D44400880F4E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Maps.storyboard; sourceTree = "<group>"; };
-		32DA7B9220F4146300880F4E /* LegendTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendTableViewController.swift; sourceTree = "<group>"; };
-		32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegendContainerViewController.swift; sourceTree = "<group>"; };
-		32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAreaViewController.swift; sourceTree = "<group>"; };
-		32DC475420F0017B004A0560 /* NYCMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59620F00A4B005912FC /* StressMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59820F00B36005912FC /* RouteMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapViewController.swift; sourceTree = "<group>"; };
 		395EA790ADE58FE03FF7EBCE /* Pods-Ride Report UITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report UITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report UITests/Pods-Ride Report UITests.release.xcconfig"; sourceTree = "<group>"; };
 		3982D32D2159ADBEA1888D5B /* Pods_RouteRecorder.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RouteRecorder.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = RatingChoiceSelectorView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		3D035CC61CCEBDE500444DCF /* ConnectedAppsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ConnectedAppsViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		3D0D56071F58C8DB00410679 /* TripsManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TripsManager.swift; sourceTree = "<group>"; };
 		3D0D560B1F59CD5000410679 /* ActivityType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ActivityType.swift; path = RouteRecorder/Model/ActivityType.swift; sourceTree = SOURCE_ROOT; };
 		3D0D56151F5A121200410679 /* KeychainManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = KeychainManager.swift; path = RouteRecorder/KeychainManager.swift; sourceTree = SOURCE_ROOT; };
@@ -647,7 +534,6 @@
 		3D125EB71EB012C200DA2E6E /* RedeemRewardViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RedeemRewardViewController.swift; sourceTree = "<group>"; };
 		3D19303A1EAE912100915813 /* RideNotificationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RideNotificationView.swift; sourceTree = "<group>"; };
 		3D1A154F1CD80BC200F9BD8D /* HealthAppSettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HealthAppSettingsViewController.swift; sourceTree = "<group>"; };
-		3D1E3E0C1F5A1C5A00B5800D /* RideReportAPIClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RideReportAPIClient.swift; sourceTree = "<group>"; };
 		3D1FAE24208571AA007985D5 /* RideReport 4.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "RideReport 4.xcdatamodel"; sourceTree = "<group>"; };
 		3D21CF521CA9D5DB002C7108 /* ReportModeClassificationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReportModeClassificationViewController.swift; sourceTree = "<group>"; };
 		3D265C0C1D7779AF00405F69 /* Ride Report Notification Content.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Ride Report Notification Content.entitlements"; sourceTree = "<group>"; };
@@ -664,9 +550,6 @@
 		3D2705FF1C878B6C00A96DE0 /* Motion-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Motion-Bridging-Header.h"; sourceTree = "<group>"; };
 		3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ModeSelectorView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		3D32DC8B203CF74F0092F4BE /* RideReport 2.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "RideReport 2.xcdatamodel"; sourceTree = "<group>"; };
-		3D32DC94203CFB1D0092F4BE /* ConnectedAppField.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ConnectedAppField.swift; path = Ride/Model/ConnectedAppField.swift; sourceTree = "<group>"; };
-		3D32DC95203CFB1E0092F4BE /* ConnectedAppField+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ConnectedAppField+CoreDataProperties.swift"; path = "Ride/Model/ConnectedAppField+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		3D32DC98203DEE230092F4BE /* get_applications.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = get_applications.json; sourceTree = "<group>"; };
 		3D3303591C6ECF3800780D76 /* NSString+HBAdditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSString+HBAdditions.swift"; sourceTree = "<group>"; };
 		3D3306051D7774E900B7E56A /* Ride Report Notification Content.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Ride Report Notification Content.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D3306061D7774E900B7E56A /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
@@ -702,12 +585,6 @@
 		3D72BD5B1F58ABDA0043ECBA /* Route+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Route+CoreDataProperties.swift"; path = "RouteRecorder/Model/Route+CoreDataProperties.swift"; sourceTree = SOURCE_ROOT; };
 		3D72BD5C1F58ABDA0043ECBA /* RouteRecorderStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RouteRecorderStore.swift; path = RouteRecorder/Model/RouteRecorderStore.swift; sourceTree = SOURCE_ROOT; };
 		3D72BD5E1F58ABDA0043ECBA /* RouteRecorderStore+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "RouteRecorderStore+CoreDataProperties.swift"; path = "RouteRecorder/Model/RouteRecorderStore+CoreDataProperties.swift"; sourceTree = SOURCE_ROOT; };
-		3D72BD6F1F58ABE80043ECBA /* ConnectedApp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ConnectedApp.swift; path = Ride/Model/ConnectedApp.swift; sourceTree = "<group>"; };
-		3D72BD701F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ConnectedApp+CoreDataProperties.swift"; path = "Ride/Model/ConnectedApp+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		3D72BD711F58ABE80043ECBA /* ConnectedAppScope.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ConnectedAppScope.swift; path = Ride/Model/ConnectedAppScope.swift; sourceTree = "<group>"; };
-		3D72BD721F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "ConnectedAppScope+CoreDataProperties.swift"; path = "Ride/Model/ConnectedAppScope+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		3D72BD751F58ABE80043ECBA /* Promotion.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Promotion.swift; path = Ride/Model/Promotion.swift; sourceTree = "<group>"; };
-		3D72BD761F58ABE80043ECBA /* Promotion+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Promotion+CoreDataProperties.swift"; path = "Ride/Model/Promotion+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		3D72BD781F58ABE80043ECBA /* RideReport.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = RideReport.xcdatamodel; sourceTree = "<group>"; };
 		3D72BD791F58ABE80043ECBA /* Trip.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Trip.swift; path = Ride/Model/Trip.swift; sourceTree = "<group>"; };
 		3D72BD7A1F58ABE80043ECBA /* Trip+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Trip+CoreDataProperties.swift"; path = "Ride/Model/Trip+CoreDataProperties.swift"; sourceTree = "<group>"; };
@@ -722,7 +599,6 @@
 		3D72BDE51F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "CLLocationSpeed+HBAdditions.swift"; sourceTree = "<group>"; };
 		3D72BDEB1F58B0660043ECBA /* CLLocation+Additions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "CLLocation+Additions.swift"; sourceTree = "<group>"; };
 		3D72BDED1F58B0950043ECBA /* CoreDataManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CoreDataManager.swift; sourceTree = "<group>"; };
-		3D72BDF21F58B36E0043ECBA /* Rating.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Rating.swift; path = Ride/Model/Rating.swift; sourceTree = "<group>"; };
 		3D72BE121F58C47A0043ECBA /* Profile.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Profile.swift; path = Ride/Model/Profile.swift; sourceTree = "<group>"; };
 		3D72BE131F58C47A0043ECBA /* Profile+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "Profile+CoreDataProperties.swift"; path = "Ride/Model/Profile+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		3D74E21B1DA2C0130079A7E6 /* TripSummaryViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TripSummaryViewController.swift; sourceTree = "<group>"; };
@@ -766,9 +642,6 @@
 		3DACFF751D5FB8210011FE9E /* Ride Report Watch App Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Ride Report Watch App Extension.entitlements"; sourceTree = "<group>"; };
 		3DB027701F91654400D7BB72 /* TrophyProgressButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyProgressButton.swift; sourceTree = "<group>"; };
 		3DB9BD191CC6DE13004A5BD0 /* AnimatedGradientLabel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = AnimatedGradientLabel.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		3DBABFD11CCED10600665646 /* ConnectedAppConfirmViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ConnectedAppConfirmViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		3DBABFD31CCED49C00665646 /* ConnectedAppsBrowseViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ConnectedAppsBrowseViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		3DBABFD81CCEDCC900665646 /* ConnectedAppSettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ConnectedAppSettingsViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		3DC7709D1D5022C300862545 /* WatchManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WatchManager.swift; sourceTree = "<group>"; };
 		3DC7709F1D502B0900862545 /* iPhoneManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = iPhoneManager.swift; sourceTree = "<group>"; };
 		3DCD872F1F2FE4E2006323EC /* RecorderViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecorderViewController.swift; sourceTree = "<group>"; };
@@ -784,7 +657,6 @@
 		3DD06C911D50159E00A5D719 /* ComplicationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComplicationController.swift; sourceTree = "<group>"; };
 		3DD06C931D50159E00A5D719 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3DD06C951D50159E00A5D719 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		3DD08EE41ECCFB3000246B78 /* RouteManagerTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RouteManagerTests.swift; sourceTree = "<group>"; };
 		3DD08EF91ECE167400246B78 /* Ride Report UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Ride Report UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3DD08EFB1ECE167400246B78 /* Ride_Report_UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ride_Report_UITests.swift; sourceTree = "<group>"; };
 		3DD08EFD1ECE167400246B78 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -813,7 +685,6 @@
 		8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionTypeAdditions.swift; sourceTree = "<group>"; };
 		842141A61C407CEE009DA851 /* TripViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TripViewController.swift; sourceTree = "<group>"; };
 		8429E5CB1A5DC58500EB3E94 /* Ride Report Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Ride Report Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		842FDCA21BD56E020079AFCC /* APIClientTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = APIClientTests.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		842FDCB21BD56F470079AFCC /* Bolts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Bolts.framework; path = "Pods/../build/Debug-iphoneos/Bolts.framework"; sourceTree = "<group>"; };
 		842FDCC01BD56FBC0079AFCC /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		842FDCC21BD56FC20079AFCC /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
@@ -827,22 +698,13 @@
 		844B949E1B8BE1A3009F4E27 /* BKPasscodeInputView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BKPasscodeInputView.m; sourceTree = "<group>"; };
 		8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = SettingsViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		8451FA8A1B9E40B8008ACDCD /* HelpViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HelpViewController.swift; sourceTree = "<group>"; };
-		8452AC0C1B8BC79E005B4C2D /* SetupCreateProfileViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = SetupCreateProfileViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		8452AC171B8BCACA005B4C2D /* SetupConfirmEmailViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = SetupConfirmEmailViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		845330A21A40B01100452EEB /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
 		845369DE1C8907440083F695 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		8478621F1A267BB600176500 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		847A056E1A02E757008F5371 /* TripsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = TripsViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		847ED0901A40DA0D00CAA396 /* DirectionsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = DirectionsViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		848777B61A6834C300B59B06 /* UIView+HBadditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = "UIView+HBadditions.swift"; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		848777B81A683A4A00B59B06 /* PopupView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = PopupView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		849162A11ADC3FCB0035900B /* Ride Tests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Ride Tests-Bridging-Header.h"; sourceTree = "<group>"; };
-		8492BCAA1C34A72E006BDDB8 /* new_trip_201.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = new_trip_201.json; sourceTree = "<group>"; };
-		8492BCAB1C34A72E006BDDB8 /* new_trip_409.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = new_trip_409.json; sourceTree = "<group>"; };
-		8492BCB01C35C0A0006BDDB8 /* trip_bad_token_401.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = trip_bad_token_401.json; sourceTree = "<group>"; };
-		8492BCB11C35C0A0006BDDB8 /* trip_no_token_401.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = trip_no_token_401.json; sourceTree = "<group>"; };
-		8492BCB21C35C0A0006BDDB8 /* trip_with_ready_summary_200.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = trip_with_ready_summary_200.json; sourceTree = "<group>"; };
-		8492BCB31C35C0A0006BDDB8 /* trip_with_reward_200.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = trip_with_reward_200.json; sourceTree = "<group>"; };
 		849FB1F51B87F1250002306F /* ride.report.cer */ = {isa = PBXFileReference; lastKnownFileType = file; path = ride.report.cer; sourceTree = "<group>"; };
 		84AFFEAA1B041462009ABC19 /* ColorPallete.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ColorPallete.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		84B223A71A881C3900CA27EB /* UIDevice+HBAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = "UIDevice+HBAdditions.h"; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
@@ -864,7 +726,6 @@
 		84D1557B19D274EB00316995 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		84E395A51A76B5A80015B682 /* libPods.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libPods.a; path = "Pods/build/Debug-iphoneos/libPods.a"; sourceTree = "<group>"; };
 		84EA5BDA1A6DA8DF00C71F53 /* RideSummaryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = RideSummaryView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
-		84EA5BDE1A6DE17F00C71F53 /* SetupRatingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = SetupRatingViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = SetupViewController.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		84EA5BEA1A6F0BFF00C71F53 /* UILabel+HBAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UILabel+HBAdditions.h"; sourceTree = "<group>"; };
 		84EA5BEB1A6F0BFF00C71F53 /* UILabel+HBAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UILabel+HBAdditions.m"; sourceTree = "<group>"; };
@@ -885,13 +746,6 @@
 		84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrowserViewController.swift; sourceTree = "<group>"; };
 		9B75EDF5D5AE16B4ADCD80DD /* Pods-Ride Report.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report/Pods-Ride Report.debug.xcconfig"; sourceTree = "<group>"; };
 		9F63FC02E5C0578D87889BBF /* Pods-RouteRecorder.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RouteRecorder.release.xcconfig"; path = "Pods/Target Support Files/Pods-RouteRecorder/Pods-RouteRecorder.release.xcconfig"; sourceTree = "<group>"; };
-		A291D73A22233D5F00F25C59 /* station_status.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = station_status.json; sourceTree = "<group>"; };
-		A291D73C22233E1300F25C59 /* NYCStationStatuses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCStationStatuses.swift; sourceTree = "<group>"; };
-		A29CC92C221FA187009B195F /* NYCBikeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCBikeManager.swift; sourceTree = "<group>"; };
-		A29CC92E221FAF96009B195F /* NYCStationInformation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCStationInformation.swift; sourceTree = "<group>"; };
-		A2A4AD542221FCCE0054BD61 /* NYCBikeDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCBikeDataTests.swift; sourceTree = "<group>"; };
-		A2A4AD572221FDC60054BD61 /* station_information.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = station_information.json; sourceTree = "<group>"; };
-		A2C0FA1F222B4BF0004D3BFE /* NYCCitiBikeStationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCCitiBikeStationViewController.swift; sourceTree = "<group>"; };
 		ACF967AD7612C6A3410A16E0 /* Pods-Motion.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Motion.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Motion/Pods-Motion.debug.xcconfig"; sourceTree = "<group>"; };
 		BA0B4C19345F274AFA87F393 /* Pods_Ride_Report_Notification_Content.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Ride_Report_Notification_Content.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BCF83A7624351387D5264A4D /* Pods_Ride_Report_UITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Ride_Report_UITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1072,23 +926,8 @@
 				84D1555919D2733500316995 /* MapViewController.swift */,
 				32F6D59620F00A4B005912FC /* StressMapViewController.swift */,
 				32F6D59820F00B36005912FC /* RouteMapViewController.swift */,
-				32DA7B9220F4146300880F4E /* LegendTableViewController.swift */,
-				32DA7B9420F5369500880F4E /* LegendContainerViewController.swift */,
-				32DC475420F0017B004A0560 /* NYCMapViewController.swift */,
-				847ED0901A40DA0D00CAA396 /* DirectionsViewController.swift */,
-				32972DC520E6CE7200CD19EE /* LegendDetailViewController.swift */,
-				3215935B21013F8D00620A2F /* DeselectedLegendViewController.swift */,
-				A2C0FA1F222B4BF0004D3BFE /* NYCCitiBikeStationViewController.swift */,
 			);
 			name = Map;
-			sourceTree = "<group>";
-		};
-		32BD7AB7211B8F55007DCB5D /* NYC */ = {
-			isa = PBXGroup;
-			children = (
-				32BD7AB8211B8FAA007DCB5D /* NYCConstants.swift */,
-			);
-			name = NYC;
 			sourceTree = "<group>";
 		};
 		3D0D561B1F5A13A700410679 /* API */ = {
@@ -1244,10 +1083,6 @@
 			children = (
 				3D79FE5F1CBD955400EF21C5 /* HealthKitSetupViewController.swift */,
 				3D1A154F1CD80BC200F9BD8D /* HealthAppSettingsViewController.swift */,
-				3D035CC61CCEBDE500444DCF /* ConnectedAppsViewController.swift */,
-				3DBABFD31CCED49C00665646 /* ConnectedAppsBrowseViewController.swift */,
-				3DBABFD11CCED10600665646 /* ConnectedAppConfirmViewController.swift */,
-				3DBABFD81CCEDCC900665646 /* ConnectedAppSettingsViewController.swift */,
 			);
 			name = "Connected Apps";
 			sourceTree = "<group>";
@@ -1327,8 +1162,6 @@
 				3D3599C91F99763E0078E97D /* TrophyProgress.swift */,
 				3DEF6A0D1FDF538400E5ABA7 /* TrophyCategory.swift */,
 				3D3DB2931FEC738800DFF9CF /* TrophyReward.swift */,
-				A29CC92E221FAF96009B195F /* NYCStationInformation.swift */,
-				A291D73C22233E1300F25C59 /* NYCStationStatuses.swift */,
 			);
 			path = JSON;
 			sourceTree = "<group>";
@@ -1351,9 +1184,6 @@
 				84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */,
 				84EA5BED1A6F226400C71F53 /* SetupPermissionsViewController.swift */,
 				84BD36FF1A706A0E0084B6AF /* SetupTermsViewController.swift */,
-				84EA5BDE1A6DE17F00C71F53 /* SetupRatingViewController.swift */,
-				8452AC0C1B8BC79E005B4C2D /* SetupCreateProfileViewController.swift */,
-				8452AC171B8BCACA005B4C2D /* SetupConfirmEmailViewController.swift */,
 				84BD37021A706C6D0084B6AF /* SetupFinishedViewController.swift */,
 				3D65B9721D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift */,
 			);
@@ -1377,7 +1207,6 @@
 				84091CD71BD848A400264652 /* RCounter.h */,
 				84091CD81BD848A400264652 /* RCounter.m */,
 				3D2DBC081CAC7CB800016982 /* ModeSelectorView.swift */,
-				3D029A8B1E70CBAD0030397D /* RatingChoiceSelectorView.swift */,
 				32CAA4EB20AB5A920011391C /* EmojiImageView.swift */,
 			);
 			name = Views;
@@ -1386,13 +1215,11 @@
 		8445317719FEEB2A0096F26E /* Service Managers */ = {
 			isa = PBXGroup;
 			children = (
-				3D1E3E0C1F5A1C5A00B5800D /* RideReportAPIClient.swift */,
 				3D72BDED1F58B0950043ECBA /* CoreDataManager.swift */,
 				8409C4A71C518B2400999446 /* HealthKitManager.swift */,
 				3DC7709D1D5022C300862545 /* WatchManager.swift */,
 				3D634F9A1ECCEFF8008B1894 /* NotificationManager.swift */,
 				3D0D56071F58C8DB00410679 /* TripsManager.swift */,
-				A29CC92C221FA187009B195F /* NYCBikeManager.swift */,
 			);
 			name = "Service Managers";
 			sourceTree = "<group>";
@@ -1419,7 +1246,6 @@
 				3DF08F4C1F96AFF500EC3892 /* TrophyViewController.swift */,
 				3DD15E151F97FA5700E32A0C /* TrophyCategoryViewController.swift */,
 				3DEF6A081FDF4CA600E5ABA7 /* TrophiesViewController.swift */,
-				32DC475220EE8E18004A0560 /* ServiceAreaViewController.swift */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -1427,20 +1253,11 @@
 		8445317B19FF031D0096F26E /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				3D72BD6F1F58ABE80043ECBA /* ConnectedApp.swift */,
-				3D72BD701F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift */,
-				3D32DC94203CFB1D0092F4BE /* ConnectedAppField.swift */,
-				3D32DC95203CFB1E0092F4BE /* ConnectedAppField+CoreDataProperties.swift */,
-				3D72BD711F58ABE80043ECBA /* ConnectedAppScope.swift */,
-				3D72BD721F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift */,
 				3DA8C1061F8EC46400BE1460 /* Encouragement+CoreDataProperties.swift */,
 				3DA8C1071F8EC4A500BE1460 /* Encouragement.swift */,
 				3D72BE121F58C47A0043ECBA /* Profile.swift */,
 				3D72BE131F58C47A0043ECBA /* Profile+CoreDataProperties.swift */,
-				3D72BD751F58ABE80043ECBA /* Promotion.swift */,
-				3D72BD761F58ABE80043ECBA /* Promotion+CoreDataProperties.swift */,
 				3D72BD771F58ABE80043ECBA /* RideReport.xcdatamodeld */,
-				3D72BDF21F58B36E0043ECBA /* Rating.swift */,
 				3D72BD791F58ABE80043ECBA /* Trip.swift */,
 				3D72BD7A1F58ABE80043ECBA /* Trip+CoreDataProperties.swift */,
 				3D72BD7B1F58ABE80043ECBA /* TripReward.swift */,
@@ -1506,20 +1323,6 @@
 			name = "Location Files";
 			sourceTree = "<group>";
 		};
-		8492BCA91C34A72E006BDDB8 /* ride_response_json */ = {
-			isa = PBXGroup;
-			children = (
-				3D32DC98203DEE230092F4BE /* get_applications.json */,
-				8492BCAA1C34A72E006BDDB8 /* new_trip_201.json */,
-				8492BCAB1C34A72E006BDDB8 /* new_trip_409.json */,
-				8492BCB01C35C0A0006BDDB8 /* trip_bad_token_401.json */,
-				8492BCB11C35C0A0006BDDB8 /* trip_no_token_401.json */,
-				8492BCB21C35C0A0006BDDB8 /* trip_with_ready_summary_200.json */,
-				8492BCB31C35C0A0006BDDB8 /* trip_with_reward_200.json */,
-			);
-			path = ride_response_json;
-			sourceTree = "<group>";
-		};
 		84D1554619D2733500316995 = {
 			isa = PBXGroup;
 			children = (
@@ -1568,10 +1371,8 @@
 		84D1555219D2733500316995 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
-				32BD7AB7211B8F55007DCB5D /* NYC */,
 				844531811A001DA40096F26E /* Ride-Bridging-Header.h */,
 				84D1555319D2733500316995 /* Info.plist */,
-				327DE5C020C85C450033C841 /* Constants.swift */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -1579,18 +1380,13 @@
 		84D1556A19D2733500316995 /* RideTests */ = {
 			isa = PBXGroup;
 			children = (
-				A2A4AD562221FD7B0054BD61 /* NYCBikeData */,
 				329F77D721502EFE00B04D34 /* Misclassified Walking Trips */,
-				3DD08EE41ECCFB3000246B78 /* RouteManagerTests.swift */,
 				327215BD2152F5DD007A315F /* StopRouteTests.swift */,
 				32BE67F32135BE6400E1D2C0 /* RouteClassificationTests.swift */,
 				8478621F1A267BB600176500 /* Info.plist */,
-				8492BCA91C34A72E006BDDB8 /* ride_response_json */,
 				8467175B1A01729C00851AD5 /* Location Files */,
-				842FDCA21BD56E020079AFCC /* APIClientTests.swift */,
 				84D1556B19D2733500316995 /* Supporting Files */,
 				849162A11ADC3FCB0035900B /* Ride Tests-Bridging-Header.h */,
-				A2A4AD542221FCCE0054BD61 /* NYCBikeDataTests.swift */,
 			);
 			path = RideTests;
 			sourceTree = "<group>";
@@ -1611,15 +1407,6 @@
 				84EC8D761E839B53008D79F6 /* DateValueFormatter.swift */,
 			);
 			name = Helpers;
-			sourceTree = "<group>";
-		};
-		A2A4AD562221FD7B0054BD61 /* NYCBikeData */ = {
-			isa = PBXGroup;
-			children = (
-				A2A4AD572221FDC60054BD61 /* station_information.json */,
-				A291D73A22233D5F00F25C59 /* station_status.json */,
-			);
-			path = NYCBikeData;
 			sourceTree = "<group>";
 		};
 		E6A5322F1E904223508D00FB /* Pods */ = {
@@ -1804,7 +1591,6 @@
 				84D1554C19D2733500316995 /* Frameworks */,
 				84D1554D19D2733500316995 /* Resources */,
 				8444971F1A3A4E740009F889 /* CopyFiles */,
-				84D7E1461AB0D6F5005187E0 /* ShellScript */,
 				3D0D8B211CE0F8D20059AC6B /* ShellScript */,
 				B8DD001B285051999A9DF313 /* [CP] Embed Pods Frameworks */,
 				3D3306171D7774EA00B7E56A /* Embed App Extensions */,
@@ -1989,7 +1775,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3D32DC9A203DEE240092F4BE /* get_applications.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1997,17 +1782,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8492BCAD1C34A72E006BDDB8 /* new_trip_201.json in Resources */,
-				8492BCB71C35C0A0006BDDB8 /* trip_no_token_401.json in Resources */,
 				329F77D821502EFF00B04D34 /* Misclassified Walking Trips in Resources */,
-				A2A4AD582221FDC60054BD61 /* station_information.json in Resources */,
-				8492BCBB1C35C0A0006BDDB8 /* trip_with_reward_200.json in Resources */,
-				3D32DC99203DEE240092F4BE /* get_applications.json in Resources */,
-				8492BCAF1C34A72E006BDDB8 /* new_trip_409.json in Resources */,
-				8492BCB51C35C0A0006BDDB8 /* trip_bad_token_401.json in Resources */,
-				8492BCB91C35C0A0006BDDB8 /* trip_with_ready_summary_200.json in Resources */,
 				3D3CB8DC1EDF7CD6003964CE /* 1.archive in Resources */,
-				A291D7402223409100F25C59 /* station_status.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2026,11 +1802,7 @@
 				8411B0951C20EC20002E8E80 /* instagram@3x.png in Resources */,
 				3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */,
 				3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */,
-				8492BCBA1C35C0A0006BDDB8 /* trip_with_reward_200.json in Resources */,
 				84D1555F19D2733500316995 /* Images.xcassets in Resources */,
-				8492BCB61C35C0A0006BDDB8 /* trip_no_token_401.json in Resources */,
-				8492BCB81C35C0A0006BDDB8 /* trip_with_ready_summary_200.json in Resources */,
-				8492BCB41C35C0A0006BDDB8 /* trip_bad_token_401.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2066,7 +1838,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "#!/bin/sh\n\n#  enable-charles-proxy.sh\n#\n#  Created by John Boiles on 9/21/15.\n#\n#  This script sets :NSAppTransportSecurity:NSAllowsArbitraryLoads to true in the Info.plist file if building the Debug configuration.\n#  This enables debugging from https proxies such as Charles.\n\nINFO_PLIST=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nPLISTBUDDY=\"/usr/libexec/PlistBuddy\"\n\nif [ ${PLATFORM_NAME} = \"iphonesimulator\" ] && [ \"${CONFIGURATION}\" == \"Debug\" ]; then\n$PLISTBUDDY -c \"Add :NSAppTransportSecurity dict\" \"${INFO_PLIST}\" || true\n$PLISTBUDDY -c \"Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true\" \"${INFO_PLIST}\" || true\n$PLISTBUDDY -c \"Set :NSAppTransportSecurity:NSAllowsArbitraryLoads true\" \"${INFO_PLIST}\"\nelse\n$PLISTBUDDY -c \"Delete :NSAppTransportSecurity:NSAllowsArbitraryLoads\" \"${INFO_PLIST}\" || true\nfi\n\nALLOWS_ARBITRARY_LOADS_ENABLED=$($PLISTBUDDY -c \"Print :NSAppTransportSecurity:NSAllowsArbitraryLoads\" \"${INFO_PLIST}\")\nif [ \"${ALLOWS_ARBITRARY_LOADS_ENABLED}\" == \"true\" ]; then\necho \"warning: :NSAppTransportSecurity:NSAllowsArbitraryLoads set to true (potentially insecure).\"\nfi";
+			shellScript = "#!/bin/sh\n\n#  enable-charles-proxy.sh\n#\n#  Created by John Boiles on 9/21/15.\n#\n#  This script sets :NSAppTransportSecurity:NSAllowsArbitraryLoads to true in the Info.plist file if building the Debug configuration.\n#  This enables debugging from https proxies such as Charles.\n\nINFO_PLIST=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nPLISTBUDDY=\"/usr/libexec/PlistBuddy\"\n\nif [ ${PLATFORM_NAME} = \"iphonesimulator\" ] && [ \"${CONFIGURATION}\" == \"Debug\" ]; then\n$PLISTBUDDY -c \"Add :NSAppTransportSecurity dict\" \"${INFO_PLIST}\" || true\n$PLISTBUDDY -c \"Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true\" \"${INFO_PLIST}\" || true\n$PLISTBUDDY -c \"Set :NSAppTransportSecurity:NSAllowsArbitraryLoads true\" \"${INFO_PLIST}\"\nelse\n$PLISTBUDDY -c \"Delete :NSAppTransportSecurity:NSAllowsArbitraryLoads\" \"${INFO_PLIST}\" || true\nfi\n\nALLOWS_ARBITRARY_LOADS_ENABLED=$($PLISTBUDDY -c \"Print :NSAppTransportSecurity:NSAllowsArbitraryLoads\" \"${INFO_PLIST}\")\nif [ \"${ALLOWS_ARBITRARY_LOADS_ENABLED}\" == \"true\" ]; then\necho \"warning: :NSAppTransportSecurity:NSAllowsArbitraryLoads set to true (potentially insecure).\"\nfi\n";
 		};
 		62EF2FF316C98ED1FADBF10D /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2086,19 +1858,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		84D7E1461AB0D6F5005187E0 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "${PODS_ROOT}/Fabric/run e04ad6106ec507d40d90a52437cc374949ab924e 1a0fab5b6f81681e7bdc74a01f47e6a51400bfcb694bd06d5a5973f77ab3e938";
-		};
 		860E5B10EE30469D47A2D694 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2114,12 +1873,8 @@
 				"${BUILT_PRODUCTS_DIR}/SwiftMessages/SwiftMessages.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
 				"${BUILT_PRODUCTS_DIR}/BadgeSwift/BadgeSwift.framework",
-				"${BUILT_PRODUCTS_DIR}/Bolts/Bolts.framework",
 				"${BUILT_PRODUCTS_DIR}/Charts/Charts.framework",
 				"${BUILT_PRODUCTS_DIR}/Eureka/Eureka.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKShareKit/FBSDKShareKit.framework",
 				"${BUILT_PRODUCTS_DIR}/Kingfisher/Kingfisher.framework",
 				"${PODS_ROOT}/Mapbox-iOS-SDK/dynamic/Mapbox.framework",
 				"${PODS_ROOT}/Mapbox-iOS-SDK/dynamic/Mapbox.framework.dSYM",
@@ -2142,12 +1897,8 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftMessages.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/BadgeSwift.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Bolts.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Charts.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Eureka.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Kingfisher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework",
 				"${DWARF_DSYM_FOLDER_PATH}/Mapbox.framework.dSYM",
@@ -2212,12 +1963,8 @@
 				"${BUILT_PRODUCTS_DIR}/SwiftMessages/SwiftMessages.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
 				"${BUILT_PRODUCTS_DIR}/BadgeSwift/BadgeSwift.framework",
-				"${BUILT_PRODUCTS_DIR}/Bolts/Bolts.framework",
 				"${BUILT_PRODUCTS_DIR}/Charts/Charts.framework",
 				"${BUILT_PRODUCTS_DIR}/Eureka/Eureka.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKShareKit/FBSDKShareKit.framework",
 				"${BUILT_PRODUCTS_DIR}/Kingfisher/Kingfisher.framework",
 				"${PODS_ROOT}/Mapbox-iOS-SDK/dynamic/Mapbox.framework",
 				"${PODS_ROOT}/Mapbox-iOS-SDK/dynamic/Mapbox.framework.dSYM",
@@ -2240,12 +1987,8 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftMessages.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/BadgeSwift.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Bolts.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Charts.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Eureka.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Kingfisher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework",
 				"${DWARF_DSYM_FOLDER_PATH}/Mapbox.framework.dSYM",
@@ -2296,12 +2039,8 @@
 				"${BUILT_PRODUCTS_DIR}/SwiftMessages/SwiftMessages.framework",
 				"${BUILT_PRODUCTS_DIR}/SwiftyJSON/SwiftyJSON.framework",
 				"${BUILT_PRODUCTS_DIR}/BadgeSwift/BadgeSwift.framework",
-				"${BUILT_PRODUCTS_DIR}/Bolts/Bolts.framework",
 				"${BUILT_PRODUCTS_DIR}/Charts/Charts.framework",
 				"${BUILT_PRODUCTS_DIR}/Eureka/Eureka.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKCoreKit/FBSDKCoreKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKLoginKit/FBSDKLoginKit.framework",
-				"${BUILT_PRODUCTS_DIR}/FBSDKShareKit/FBSDKShareKit.framework",
 				"${BUILT_PRODUCTS_DIR}/Kingfisher/Kingfisher.framework",
 				"${PODS_ROOT}/Mapbox-iOS-SDK/dynamic/Mapbox.framework",
 				"${PODS_ROOT}/Mapbox-iOS-SDK/dynamic/Mapbox.framework.dSYM",
@@ -2324,12 +2063,8 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftMessages.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SwiftyJSON.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/BadgeSwift.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Bolts.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Charts.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Eureka.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKCoreKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKLoginKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBSDKShareKit.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Kingfisher.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Mapbox.framework",
 				"${DWARF_DSYM_FOLDER_PATH}/Mapbox.framework.dSYM",
@@ -2509,56 +2244,39 @@
 				3DD08F131ECE17DB00246B78 /* UIDevice+HBAdditions.m in Sources */,
 				3D781314203DF5CC004D4983 /* TripSummaryViewController.swift in Sources */,
 				3D78130B203DF591004D4983 /* AppDelegate.swift in Sources */,
-				3D781356203DF5F6004D4983 /* RatingChoiceSelectorView.swift in Sources */,
-				322C4D522135F53E0018E5C1 /* ServiceAreaViewController.swift in Sources */,
 				3DD08F141ECE17DB00246B78 /* UILabel+HBAdditions.m in Sources */,
 				3D78134C203DF5F6004D4983 /* PopupView.swift in Sources */,
 				3D65E8E01F634197002D143A /* TripsListRow.swift in Sources */,
 				3DD08F311ECE1A4000246B78 /* ColorPallete.swift in Sources */,
 				3DD08F1B1ECE17DB00246B78 /* NSString+HBAdditions.swift in Sources */,
 				3D72BDA31F58ABE80043ECBA /* TripReward+CoreDataProperties.swift in Sources */,
-				3D78133A203DF5D4004D4983 /* ConnectedAppConfirmViewController.swift in Sources */,
 				3D65E8E31F634197002D143A /* TripsListRow+CoreDataProperties.swift in Sources */,
 				3D78133C203DF5DA004D4983 /* SetupPermissionsViewController.swift in Sources */,
-				3D781311203DF5C2004D4983 /* ConnectedAppsBrowseViewController.swift in Sources */,
 				3D781313203DF5CC004D4983 /* TripViewController.swift in Sources */,
 				3D78134B203DF5EE004D4983 /* BKPasscodeInputView.m in Sources */,
-				322C4D402135F2510018E5C1 /* DeselectedLegendViewController.swift in Sources */,
 				322C4D332135F1A10018E5C1 /* RouteMapViewController.swift in Sources */,
 				3D781318203DF5CC004D4983 /* SettingsViewController.swift in Sources */,
-				A2A4AD5A222202050054BD61 /* NYCBikeManager.swift in Sources */,
 				3D781317203DF5CC004D4983 /* HelpViewController.swift in Sources */,
 				3D72BD971F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,
 				3D781342203DF5DA004D4983 /* SetupWatchActivitySyncingViewController.swift in Sources */,
 				3D78133D203DF5DA004D4983 /* SetupTermsViewController.swift in Sources */,
 				3D781361203DF6EE004D4983 /* DMActivityInstagram.m in Sources */,
-				322C4D2C2135F10B0018E5C1 /* DirectionsViewController.swift in Sources */,
-				3D781339203DF5D4004D4983 /* ConnectedAppsViewController.swift in Sources */,
 				3DD08F2F1ECE17F400246B78 /* WatchManager.swift in Sources */,
 				3D781359203DF628004D4983 /* TrophyProgress.swift in Sources */,
-				3D781357203DF601004D4983 /* ConnectedAppField.swift in Sources */,
 				3D78131B203DF5CC004D4983 /* BrowserViewController.swift in Sources */,
 				3D72BDE31F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
 				3D781312203DF5CC004D4983 /* RideReportTabBarController.swift in Sources */,
 				3D72BDBD1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
-				322C4D442135F29B0018E5C1 /* LegendDetailViewController.swift in Sources */,
 				3D78131F203DF5CC004D4983 /* RedeemRewardViewController.swift in Sources */,
 				3D781353203DF5F6004D4983 /* ClearButton.swift in Sources */,
-				3D781340203DF5DA004D4983 /* SetupConfirmEmailViewController.swift in Sources */,
 				3D781341203DF5DA004D4983 /* SetupFinishedViewController.swift in Sources */,
 				3D78134E203DF5F6004D4983 /* AnimatedGradientLabel.swift in Sources */,
-				A291D73F2223402700F25C59 /* NYCStationStatuses.swift in Sources */,
 				3D72BDE81F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
-				3D72BDF51F58B36E0043ECBA /* Rating.swift in Sources */,
-				3D72BD911F58ABE80043ECBA /* Promotion.swift in Sources */,
-				3D72BD881F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */,
 				3D78131C203DF5CC004D4983 /* StatsViewController.swift in Sources */,
 				3DD08F1A1ECE17DB00246B78 /* CollectionTypeAdditions.swift in Sources */,
 				3D781352203DF5F6004D4983 /* TrophyProgressButton.swift in Sources */,
 				322C4D4C2135F3810018E5C1 /* StressMapViewController.swift in Sources */,
-				322C4D3E2135F2260018E5C1 /* LegendContainerViewController.swift in Sources */,
 				3D78134D203DF5F6004D4983 /* BalloonMarker.swift in Sources */,
-				3D72BD851F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */,
 				3D65E8E91F634197002D143A /* TripsListSection+CoreDataProperties.swift in Sources */,
 				3D72BD9A1F58ABE80043ECBA /* Trip.swift in Sources */,
 				3D781354203DF5F6004D4983 /* RCounter.m in Sources */,
@@ -2569,12 +2287,9 @@
 				3DD08EFC1ECE167400246B78 /* Ride_Report_UITests.swift in Sources */,
 				3D781338203DF5D4004D4983 /* HealthAppSettingsViewController.swift in Sources */,
 				3D78131A203DF5CC004D4983 /* TripsViewController.swift in Sources */,
-				3D781358203DF601004D4983 /* ConnectedAppField+CoreDataProperties.swift in Sources */,
 				3D72BE1A1F58C47A0043ECBA /* Profile+CoreDataProperties.swift in Sources */,
-				3D72BD7F1F58ABE80043ECBA /* ConnectedApp.swift in Sources */,
 				3D78130D203DF5B4004D4983 /* SetupViewController.swift in Sources */,
 				3D781337203DF5D4004D4983 /* HealthKitSetupViewController.swift in Sources */,
-				A2A4AD5C2222024A0054BD61 /* NYCStationInformation.swift in Sources */,
 				3D65E8E61F634197002D143A /* TripsListSection.swift in Sources */,
 				3DD08F161ECE17DB00246B78 /* Data+HBAdditions.swift in Sources */,
 				3DEF6A101FDF538400E5ABA7 /* TrophyCategory.swift in Sources */,
@@ -2583,7 +2298,6 @@
 				3D78134F203DF5F6004D4983 /* EncouragementView.swift in Sources */,
 				3D78134A203DF5EE004D4983 /* BKPasscodeField.m in Sources */,
 				3D781316203DF5CC004D4983 /* RideShareViewController.swift in Sources */,
-				322C4D422135F25A0018E5C1 /* LegendTableViewController.swift in Sources */,
 				3D78131E203DF5CC004D4983 /* OtherTripsViewController.swift in Sources */,
 				3D72BDA01F58ABE80043ECBA /* TripReward.swift in Sources */,
 				3D78131D203DF5CC004D4983 /* RewardsViewController.swift in Sources */,
@@ -2592,18 +2306,12 @@
 				3DD08F121ECE17DB00246B78 /* NSObject+HBAdditions.m in Sources */,
 				3D7738071F589E6D00155DB8 /* FFTManager.cpp in Sources */,
 				3D72BD9D1F58ABE80043ECBA /* Trip+CoreDataProperties.swift in Sources */,
-				3D78133B203DF5D4004D4983 /* ConnectedAppSettingsViewController.swift in Sources */,
 				3D781351203DF5F6004D4983 /* RideSummaryView.swift in Sources */,
 				3D78135A203DF628004D4983 /* TrophyReward.swift in Sources */,
 				3D78135F203DF6A9004D4983 /* DateValueFormatter.swift in Sources */,
 				3D72BDF01F58B0950043ECBA /* CoreDataManager.swift in Sources */,
 				322C4D4E2135F38A0018E5C1 /* EmojiImageView.swift in Sources */,
-				3D72BD821F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */,
 				3D72BE161F58C47A0043ECBA /* Profile.swift in Sources */,
-				3D78133E203DF5DA004D4983 /* SetupRatingViewController.swift in Sources */,
-				3D72BD941F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */,
-				3D78133F203DF5DA004D4983 /* SetupCreateProfileViewController.swift in Sources */,
-				3D1E3E0F1F5A1C5A00B5800D /* RideReportAPIClient.swift in Sources */,
 				3DEF6A0B1FDF4CA600E5ABA7 /* TrophiesViewController.swift in Sources */,
 				3DA8C10D1F8ECDCE00BE1460 /* Encouragement.swift in Sources */,
 				3D72BDCC1F58AD440043ECBA /* TimeInterval+HBAdditions.swift in Sources */,
@@ -2611,11 +2319,8 @@
 				3D0D560A1F58C8DB00410679 /* TripsManager.swift in Sources */,
 				3D781315203DF5CC004D4983 /* ReportModeClassificationViewController.swift in Sources */,
 				3D781360203DF6B6004D4983 /* Reachability.m in Sources */,
-				322C4D2A2135EF110018E5C1 /* Constants.swift in Sources */,
-				322C4D352135F1AC0018E5C1 /* NYCMapViewController.swift in Sources */,
 				3D78135B203DF686004D4983 /* UIKit+ClosureAdditions.swift in Sources */,
 				3D78135C203DF686004D4983 /* UIViewController+Injection.swift in Sources */,
-				322C4D392135F1D40018E5C1 /* NYCConstants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2627,49 +2332,33 @@
 				84C28E111C125EFD0075DD7E /* NSObject+HBAdditions.m in Sources */,
 				3D634F7E1ECCEEC1008B1894 /* CollectionTypeAdditions.swift in Sources */,
 				322C4D4F2135F3B10018E5C1 /* RedeemRewardViewController.swift in Sources */,
-				322C4D2F2135F1280018E5C1 /* ConnectedAppsBrowseViewController.swift in Sources */,
 				3DF07A721DA5BCE20015005C /* NSLocale+Additions.swift in Sources */,
-				3D72BD931F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */,
 				322C4D3B2135F1FF0018E5C1 /* ReportModeClassificationViewController.swift in Sources */,
-				3D72BD841F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */,
 				322C4D312135F19C0018E5C1 /* TripSummaryViewController.swift in Sources */,
-				322C4D292135EF100018E5C1 /* Constants.swift in Sources */,
 				3DB9BD1B1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */,
 				3D72BDBC1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
 				322C4D2E2135F11D0018E5C1 /* SetupViewController.swift in Sources */,
-				3D72BD7E1F58ABE80043ECBA /* ConnectedApp.swift in Sources */,
 				3D65E8E81F634197002D143A /* TripsListSection+CoreDataProperties.swift in Sources */,
 				322C4D4D2135F3890018E5C1 /* EmojiImageView.swift in Sources */,
 				3D72BDCB1F58AD440043ECBA /* TimeInterval+HBAdditions.swift in Sources */,
-				322C4D3F2135F2510018E5C1 /* DeselectedLegendViewController.swift in Sources */,
 				3D78135E203DF68A004D4983 /* Reachability.m in Sources */,
-				322C4D502135F3EE0018E5C1 /* ConnectedAppField+CoreDataProperties.swift in Sources */,
-				322C4D432135F29B0018E5C1 /* LegendDetailViewController.swift in Sources */,
 				322C4D462135F2D90018E5C1 /* RideShareViewController.swift in Sources */,
-				A291D73E2223402200F25C59 /* NYCStationStatuses.swift in Sources */,
 				3D634F791ECCEEB2008B1894 /* ColorPallete.swift in Sources */,
 				3DA8C10C1F8ECDCE00BE1460 /* Encouragement.swift in Sources */,
 				3D72BD991F58ABE80043ECBA /* Trip.swift in Sources */,
 				842FDCC91BD5800E0079AFCC /* UILabel+HBAdditions.m in Sources */,
-				322C4D2D2135F10C0018E5C1 /* DirectionsViewController.swift in Sources */,
 				8409C4A91C518B2400999446 /* HealthKitManager.swift in Sources */,
 				322C4D3A2135F1DF0018E5C1 /* RideReportTabBarController.swift in Sources */,
-				3D72BD811F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */,
-				322C4D2B2135EFFE0018E5C1 /* ConnectedAppField.swift in Sources */,
 				3D634F761ECCEEB2008B1894 /* RideNotificationView.swift in Sources */,
-				3D1E3E0E1F5A1C5A00B5800D /* RideReportAPIClient.swift in Sources */,
 				3D634F7A1ECCEEB2008B1894 /* RCounter.m in Sources */,
 				3D65E8E21F634197002D143A /* TripsListRow+CoreDataProperties.swift in Sources */,
-				322C4D512135F53D0018E5C1 /* ServiceAreaViewController.swift in Sources */,
 				3D634F771ECCEEB2008B1894 /* RideSummaryView.swift in Sources */,
 				322C4D4A2135F3580018E5C1 /* TrophyProgressButton.swift in Sources */,
 				3D72BDEF1F58B0950043ECBA /* CoreDataManager.swift in Sources */,
-				3D72BDF41F58B36E0043ECBA /* Rating.swift in Sources */,
 				3DA8C10A1F8ECDCB00BE1460 /* Encouragement+CoreDataProperties.swift in Sources */,
 				322C4D302135F12F0018E5C1 /* TripViewController.swift in Sources */,
 				3D65E8DF1F634197002D143A /* TripsListRow.swift in Sources */,
 				3D65E8E51F634197002D143A /* TripsListSection.swift in Sources */,
-				3D72BD871F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */,
 				3D634F7F1ECCEEC1008B1894 /* NSString+HBAdditions.swift in Sources */,
 				842FDCCA1BD580100079AFCC /* UIDevice+HBAdditions.m in Sources */,
 				3D7738061F589E6D00155DB8 /* FFTManager.cpp in Sources */,
@@ -2678,22 +2367,14 @@
 				3D72BE151F58C47A0043ECBA /* Profile.swift in Sources */,
 				3D634F801ECCEECA008B1894 /* WatchManager.swift in Sources */,
 				32BE67F42135BE6400E1D2C0 /* RouteClassificationTests.swift in Sources */,
-				3DD08EE51ECCFB3000246B78 /* RouteManagerTests.swift in Sources */,
 				322C4D482135F30B0018E5C1 /* UIImage+HBAdditions.swift in Sources */,
-				3D72BD901F58ABE80043ECBA /* Promotion.swift in Sources */,
 				3D72BDE21F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
-				322C4D472135F2E40018E5C1 /* ConnectedAppConfirmViewController.swift in Sources */,
-				842FDCA31BD56E030079AFCC /* APIClientTests.swift in Sources */,
-				3D634F7C1ECCEEB2008B1894 /* RatingChoiceSelectorView.swift in Sources */,
 				322C4D3C2135F21D0018E5C1 /* TrophyProgress.swift in Sources */,
 				3D634F741ECCEEB2008B1894 /* PopupView.swift in Sources */,
-				A2A4AD5B222202490054BD61 /* NYCStationInformation.swift in Sources */,
 				3D0D56091F58C8DB00410679 /* TripsManager.swift in Sources */,
 				322C4D492135F33B0018E5C1 /* TrophyViewController.swift in Sources */,
-				A2A4AD59222202040054BD61 /* NYCBikeManager.swift in Sources */,
 				3DD08F1D1ECE17E100246B78 /* DateValueFormatter.swift in Sources */,
 				322C4D362135F1B10018E5C1 /* MapViewController.swift in Sources */,
-				322C4D382135F1D30018E5C1 /* NYCConstants.swift in Sources */,
 				3D634F7D1ECCEEC1008B1894 /* Data+HBAdditions.swift in Sources */,
 				3D72BD9F1F58ABE80043ECBA /* TripReward.swift in Sources */,
 				3DEF6A0F1FDF538400E5ABA7 /* TrophyCategory.swift in Sources */,
@@ -2702,16 +2383,12 @@
 				3D72BDA21F58ABE80043ECBA /* TripReward+CoreDataProperties.swift in Sources */,
 				3D72BE191F58C47A0043ECBA /* Profile+CoreDataProperties.swift in Sources */,
 				3D634F7B1ECCEEB2008B1894 /* ModeSelectorView.swift in Sources */,
-				322C4D412135F2590018E5C1 /* LegendTableViewController.swift in Sources */,
-				A2A4AD552221FCCE0054BD61 /* NYCBikeDataTests.swift in Sources */,
-				322C4D3D2135F2250018E5C1 /* LegendContainerViewController.swift in Sources */,
 				3D634F751ECCEEB2008B1894 /* BalloonMarker.swift in Sources */,
 				327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */,
 				322C4D452135F2BB0018E5C1 /* TrophyReward.swift in Sources */,
 				3D634F781ECCEEB2008B1894 /* ClearButton.swift in Sources */,
 				3D72BD961F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,
 				3D72BDE71F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
-				322C4D342135F1AB0018E5C1 /* NYCMapViewController.swift in Sources */,
 				322C4D242135E6860018E5C1 /* TrophyView.swift in Sources */,
 				3D634F9C1ECCEFF8008B1894 /* NotificationManager.swift in Sources */,
 				842FDCC81BD5800A0079AFCC /* UIView+HBadditions.swift in Sources */,
@@ -2722,43 +2399,31 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8452AC0D1B8BC79E005B4C2D /* SetupCreateProfileViewController.swift in Sources */,
 				3D3523A11FE09653009D3E6B /* UIKit+ClosureAdditions.swift in Sources */,
-				3DBABFD21CCED10600665646 /* ConnectedAppConfirmViewController.swift in Sources */,
 				3DB9BD1A1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */,
-				847ED0911A40DA0D00CAA396 /* DirectionsViewController.swift in Sources */,
 				8451FA8B1B9E40B8008ACDCD /* HelpViewController.swift in Sources */,
 				3DA8C1081F8ECDC300BE1460 /* Encouragement.swift in Sources */,
 				8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */,
 				848777B71A6834C300B59B06 /* UIView+HBadditions.swift in Sources */,
 				32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */,
 				3D72BE181F58C47A0043ECBA /* Profile+CoreDataProperties.swift in Sources */,
-				32BD7AB9211B8FAA007DCB5D /* NYCConstants.swift in Sources */,
 				3DA8C1091F8ECDC700BE1460 /* Encouragement+CoreDataProperties.swift in Sources */,
 				3D79FE601CBD955400EF21C5 /* HealthKitSetupViewController.swift in Sources */,
-				3D72BD861F58ABE80043ECBA /* ConnectedAppScope+CoreDataProperties.swift in Sources */,
 				84EC8D771E839B53008D79F6 /* DateValueFormatter.swift in Sources */,
-				3D32DC97203CFB1F0092F4BE /* ConnectedAppField+CoreDataProperties.swift in Sources */,
 				3DA2B0041D9B463700F7D448 /* WatchManager.swift in Sources */,
-				3D029A8C1E70CBAD0030397D /* RatingChoiceSelectorView.swift in Sources */,
 				3D634F9B1ECCEFF8008B1894 /* NotificationManager.swift in Sources */,
 				84B223A91A881C3900CA27EB /* UIDevice+HBAdditions.m in Sources */,
 				3D72BD9E1F58ABE80043ECBA /* TripReward.swift in Sources */,
 				84C29F6D1BDEDD070003A26B /* ClearButton.swift in Sources */,
 				3D72BD981F58ABE80043ECBA /* Trip.swift in Sources */,
-				32DC475320EE8E18004A0560 /* ServiceAreaViewController.swift in Sources */,
 				3D74E21C1DA2C0130079A7E6 /* TripSummaryViewController.swift in Sources */,
-				3D72BDF31F58B36E0043ECBA /* Rating.swift in Sources */,
 				84C28E101C125EFD0075DD7E /* NSObject+HBAdditions.m in Sources */,
 				3D72BD9B1F58ABE80043ECBA /* Trip+CoreDataProperties.swift in Sources */,
 				3DFC71691E785DBF00F1567B /* Data+HBAdditions.swift in Sources */,
-				3D72BD7D1F58ABE80043ECBA /* ConnectedApp.swift in Sources */,
 				847A056F1A02E757008F5371 /* TripsViewController.swift in Sources */,
 				3D7738051F589E6D00155DB8 /* FFTManager.cpp in Sources */,
-				A291D73D22233E1300F25C59 /* NYCStationStatuses.swift in Sources */,
 				84EA5BEC1A6F0BFF00C71F53 /* UILabel+HBAdditions.m in Sources */,
 				3D3DB2941FEC738800DFF9CF /* TrophyReward.swift in Sources */,
-				3D1E3E0D1F5A1C5A00B5800D /* RideReportAPIClient.swift in Sources */,
 				3DF08F4D1F96AFF600EC3892 /* TrophyViewController.swift in Sources */,
 				8411B0881C20EC20002E8E80 /* DMActivityInstagram.m in Sources */,
 				3D72BD951F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,
@@ -2770,21 +2435,14 @@
 				32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */,
 				3D4CA9F01FD0C36D00BCFD33 /* RideReportTabBarController.swift in Sources */,
 				8409C4A81C518B2400999446 /* HealthKitManager.swift in Sources */,
-				32DC475520F0017B004A0560 /* NYCMapViewController.swift in Sources */,
-				3215935C21013F8D00620A2F /* DeselectedLegendViewController.swift in Sources */,
 				84EA5BE11A6DE84900C71F53 /* SetupViewController.swift in Sources */,
 				3DF07A711DA5B9D20015005C /* NSLocale+Additions.swift in Sources */,
 				8451FA781B9E24FF008ACDCD /* SettingsViewController.swift in Sources */,
-				3D72BD801F58ABE80043ECBA /* ConnectedApp+CoreDataProperties.swift in Sources */,
 				3D72BDBB1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
-				32DA7B9320F4146300880F4E /* LegendTableViewController.swift in Sources */,
-				3D72BD831F58ABE80043ECBA /* ConnectedAppScope.swift in Sources */,
-				3D72BD921F58ABE80043ECBA /* Promotion+CoreDataProperties.swift in Sources */,
 				84AFFEAB1B041462009ABC19 /* ColorPallete.swift in Sources */,
 				3D72BE141F58C47A0043ECBA /* Profile.swift in Sources */,
 				848777B91A683A4A00B59B06 /* PopupView.swift in Sources */,
 				3D65E8E71F634197002D143A /* TripsListSection+CoreDataProperties.swift in Sources */,
-				3DBABFD91CCEDCC900665646 /* ConnectedAppSettingsViewController.swift in Sources */,
 				844B949F1B8BE1A3009F4E27 /* BKPasscodeField.m in Sources */,
 				3D72BDCA1F58AD440043ECBA /* TimeInterval+HBAdditions.swift in Sources */,
 				3D9F2EF11D11C71600BE4E0C /* OtherTripsViewController.swift in Sources */,
@@ -2793,39 +2451,28 @@
 				84EA5BDB1A6DA8DF00C71F53 /* RideSummaryView.swift in Sources */,
 				3DB027711F91654400D7BB72 /* TrophyProgressButton.swift in Sources */,
 				3D65E8E41F634197002D143A /* TripsListSection.swift in Sources */,
-				3D72BD8F1F58ABE80043ECBA /* Promotion.swift in Sources */,
 				3D65B9731D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift in Sources */,
 				3D65E8DE1F634197002D143A /* TripsListRow.swift in Sources */,
 				3D72BDE11F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
-				3D32DC96203CFB1F0092F4BE /* ConnectedAppField.swift in Sources */,
 				3DD15E161F97FA5700E32A0C /* TrophyCategoryViewController.swift in Sources */,
-				84EA5BDF1A6DE17F00C71F53 /* SetupRatingViewController.swift in Sources */,
 				3D72BDA11F58ABE80043ECBA /* TripReward+CoreDataProperties.swift in Sources */,
-				3DBABFD41CCED49C00665646 /* ConnectedAppsBrowseViewController.swift in Sources */,
-				3D035CC71CCEBDE500444DCF /* ConnectedAppsViewController.swift in Sources */,
 				3D72BDE61F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
 				32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */,
-				327DE5C120C85C450033C841 /* Constants.swift in Sources */,
 				84FEF0121B9F7BF000F0BB89 /* BrowserViewController.swift in Sources */,
 				3D3779A520004A7600A8B9D3 /* UIImage+HBAdditions.swift in Sources */,
-				A29CC92F221FAF96009B195F /* NYCStationInformation.swift in Sources */,
-				32972DC620E6CE7200CD19EE /* LegendDetailViewController.swift in Sources */,
 				3D33035A1C6ECF3800780D76 /* NSString+HBAdditions.swift in Sources */,
 				3D72BDEE1F58B0950043ECBA /* CoreDataManager.swift in Sources */,
 				844B94A01B8BE1A3009F4E27 /* BKPasscodeInputView.m in Sources */,
 				3DEF6A0E1FDF538400E5ABA7 /* TrophyCategory.swift in Sources */,
-				8452AC181B8BCACA005B4C2D /* SetupConfirmEmailViewController.swift in Sources */,
 				84091CD91BD848A400264652 /* RCounter.m in Sources */,
 				84BD37001A706A0E0084B6AF /* SetupTermsViewController.swift in Sources */,
 				3D21CF531CA9D5DB002C7108 /* ReportModeClassificationViewController.swift in Sources */,
 				3D125EB81EB012C200DA2E6E /* RedeemRewardViewController.swift in Sources */,
-				A29CC92D221FA187009B195F /* NYCBikeManager.swift in Sources */,
 				840042631C1B774700368A82 /* RideShareViewController.swift in Sources */,
 				8421419B1C3DDB86009DA851 /* RewardsViewController.swift in Sources */,
 				3DEF6A091FDF4CA600E5ABA7 /* TrophiesViewController.swift in Sources */,
 				3D2DBC091CAC7CB800016982 /* ModeSelectorView.swift in Sources */,
 				84BD37031A706C6D0084B6AF /* SetupFinishedViewController.swift in Sources */,
-				32DA7B9520F5369500880F4E /* LegendContainerViewController.swift in Sources */,
 				3D0D56081F58C8DB00410679 /* TripsManager.swift in Sources */,
 				3D3599CA1F99763E0078E97D /* TrophyProgress.swift in Sources */,
 				3DA8C10F1F8EE0C400BE1460 /* TrophyView.swift in Sources */,
@@ -2834,7 +2481,6 @@
 				84D1555519D2733500316995 /* AppDelegate.swift in Sources */,
 				84F1F8E61B66A3D400EA0B6E /* Reachability.m in Sources */,
 				84EA5BEE1A6F226400C71F53 /* SetupPermissionsViewController.swift in Sources */,
-				A2C0FA20222B4BF0004D3BFE /* NYCCitiBikeStationViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

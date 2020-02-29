@@ -43,16 +43,6 @@ class TrophiesViewController: UITableViewController {
             NotificationCenter.default.addObserver(self, selector: #selector(TrophiesViewController.updateData), name:UIApplication.didBecomeActiveNotification, object: nil)
         })
         
-        NotificationCenter.default.addObserver(forName: Notification.Name(rawValue: NotificationConstants.RewardRedeemed), object: nil, queue: nil) { [weak self] (notification) in
-            guard let strongSelf = self else {
-                return
-            }
-            RideReportAPIClient.shared.getTrophydex().apiResponse { (response) in
-                strongSelf.statsAnimationState = .animated
-                strongSelf.reloadData()
-            }
-        }
-        
         self.trophiesPerRow =  Int(floor((self.view.frame.size.width) / (TrophyProgressButton.defaultBadgeDimension + TrophiesViewController.minimumTrophySpacing)))
         self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyProgressButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
         
@@ -62,23 +52,8 @@ class TrophiesViewController: UITableViewController {
     }
     
     @objc fileprivate func updateData() {        
-        if let manager = reachabilityManager  {
-            if  manager.isReachable {
-                RideReportAPIClient.shared.getTrophydex().apiResponse { (response) in
-                    self.statsAnimationState = .needsAnimation
-                    self.reloadData()
-                }
-            }
-            else {
-                self.statsAnimationState = .needsAnimation
-                self.reloadData()
-            }
-        } else {
-            RideReportAPIClient.shared.getTrophydex().apiResponse { (response) in
-                self.statsAnimationState = .needsAnimation
-                self.reloadData()
-            }
-        }
+        self.statsAnimationState = .needsAnimation
+        self.reloadData()
     }
     
     private func reloadData() {

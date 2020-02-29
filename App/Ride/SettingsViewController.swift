@@ -11,22 +11,16 @@ import MessageUI
 import RouteRecorder
 
 class SettingsViewController: UITableViewController, MFMailComposeViewControllerDelegate {
-    @IBOutlet weak var accountTableViewCell: UITableViewCell!
-    @IBOutlet weak var connectedAppsTableViewCell: UITableViewCell!
     @IBOutlet weak var pauseResueTableViewCell: UITableViewCell!
     @IBOutlet weak var sendReportTableViewCell: UITableViewCell!
     @IBOutlet weak var debugCrazyPersonTableViewCell: UITableViewCell!
     @IBOutlet weak var debugContinousPredictionTableViewCell: UITableViewCell!
-    @IBOutlet weak var changeServiceAreaTableViewCell: UITableViewCell!
     @IBOutlet weak var manuallyStartRideTableViewCell: UITableViewCell!
     
     var shouldShowDebugRows = false
-    var shouldShowServiceAreaOption: Bool {
-        return Profile.profile().featureFlags.contains(FeatureFlagConstants.AdminTools) || Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap)
-    }
     
     var shouldShowManualStartOption: Bool {
-        return Profile.profile().featureFlags.contains(FeatureFlagConstants.AdminTools) || Profile.profile().featureFlags.contains(FeatureFlagConstants.GreenLights)
+        true
     }
     
     override func viewDidLoad() {
@@ -39,7 +33,6 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.updateAccountStatusText()
         self.updatePauseResumeText()
         #if MDEBUG
             shouldShowDebugRows = true
@@ -49,28 +42,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         #endif
         self.tableView.reloadData()
 
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "RideReportAPIClientAccountStatusDidChange"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
-            DispatchQueue.main.async(execute: { [weak self] in
-                guard let strongSelf = self else {
-                    return
-                }
-                
-                strongSelf.updateAccountStatusText()
-            })
-        }
         
         NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "RouteManagerDidPauseOrResume"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
             guard let strongSelf = self else {
                 return
             }
             strongSelf.updatePauseResumeText()
-        }
-        
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "RideReportAPIClientAccountStatusDidGetArea"), object: nil, queue: nil) {[weak self] (notif) -> Void in
-            guard let strongSelf = self else {
-                return
-            }
-            strongSelf.tableView.reloadData()
         }
         
         if let index = self.tableView.indexPathForSelectedRow {
@@ -82,24 +59,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         super.viewDidDisappear(animated)
         NotificationCenter.default.removeObserver(self)
     }
-    
-    func updateAccountStatusText() {
-        switch RideReportAPIClient.shared.accountVerificationStatus {
-        case .unknown:
-            self.accountTableViewCell.isUserInteractionEnabled = false
-            self.accountTableViewCell.textLabel?.textColor = ColorPallete.shared.unknownGrey
-            self.accountTableViewCell.textLabel?.text = " Updating…"
-        case .unverified:
-            self.accountTableViewCell.isUserInteractionEnabled = true
-            self.accountTableViewCell.textLabel?.textColor = self.pauseResueTableViewCell.textLabel?.textColor
-            self.accountTableViewCell.textLabel?.text = "🚨 Create Account"
-        case .verified:
-            self.accountTableViewCell.isUserInteractionEnabled = true
-            self.accountTableViewCell.textLabel?.textColor = self.pauseResueTableViewCell.textLabel?.textColor
-            self.accountTableViewCell.textLabel?.text = "🚪 Log Out"
-        }
-        
-    }
+
     
     func updatePauseResumeText() {
         if (RouteRecorder.shared.routeManager.isPaused()) {
@@ -120,7 +80,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        if (indexPath.section == 0 && indexPath.row > 1 && indexPath.row < 4 && !shouldShowDebugRows) || (indexPath.section == 0 && indexPath.row == 4 && !shouldShowServiceAreaOption || (indexPath.section == 0 && indexPath.row == 5 && !shouldShowManualStartOption)) {
+        if (indexPath.section == 0 && indexPath.row > 1 && indexPath.row < 4 && !shouldShowDebugRows) || ((indexPath.section == 0 && indexPath.row == 5 && !shouldShowManualStartOption)) {
             return 0
         }
         
@@ -128,28 +88,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        if section == 1 {
-            if (RideReportAPIClient.shared.accountVerificationStatus == .verified) {
-                if let emailAddress = RideReportAPIClient.shared.accountEmailAddress {
-                    return emailAddress
-                } else if let fullName = RideReportAPIClient.shared.accountFacebookName {
-                    return "Logged in with Facebook as " + fullName
-                } else {
-                    return "Logged in"
-                }
-            } else {
-                return "Don't lose your rides!"
-            }
-        }
-        
+ 
         return ""
     }
     
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        if (RideReportAPIClient.shared.accountVerificationStatus != .verified) && section == 1 {
-            return "Create an account so you can recover your rides if your phone is lost."
-        }
-        
+  
         return ""
     }
     
@@ -162,10 +106,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     override func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
-        if (RideReportAPIClient.shared.accountVerificationStatus != .verified) && section == 1 {
-            return 50.0
-        }
-        
+   
         return CGFloat.leastNormalMagnitude
     }
     
@@ -208,9 +149,6 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                 UserDefaults.standard.synchronize()
                 self.updateContinousPredictionsModeCellText()
                 self.tableView.deselectRow(at: indexPath, animated: true)
-        }  else if (cell == self.changeServiceAreaTableViewCell) {
-            let serviceAreaViewController = ServiceAreaViewController(style: .plain)
-            self.navigationController?.pushViewController(serviceAreaViewController, animated: true)
         } else if (cell == self.manuallyStartRideTableViewCell) {
             if RouteRecorder.shared.routeManager.isBikeTripInProgress() {
                 RouteRecorder.shared.routeManager.stopRoute()
@@ -220,19 +158,6 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                 
             }
             self.updateManualStartText()
-        } else if (cell == self.accountTableViewCell) {
-            if (RideReportAPIClient.shared.accountVerificationStatus == .unverified) {
-                AppDelegate.appDelegate().transitionToCreatProfile()
-            } else if (RideReportAPIClient.shared.accountVerificationStatus == .verified){
-                let alertController = UIAlertController(title: nil, message: "Your trips and other data will be removed from this iPhone but remain backed up in the cloud. You can log back in later to retrieve your data.", preferredStyle: UIAlertController.Style.actionSheet)
-                alertController.addAction(UIAlertAction(title: "Log Out and Delete Data", style: UIAlertAction.Style.destructive, handler: { (_) in
-                    RouteRecorder.shared.logout()
-                    AppDelegate.appDelegate().logout()
-                }))
-                alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
-                self.present(alertController, animated: true, completion: nil)
-                self.tableView.deselectRow(at: indexPath, animated: true)
-            }
         } else if (cell == self.pauseResueTableViewCell) {
             if (RouteRecorder.shared.routeManager.isPaused()) {
                 RouteRecorder.shared.routeManager.resumeTracking()
@@ -286,17 +211,11 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
         let osNumber = UIDevice.current.systemVersion
         let phoneModel = UIDevice.current.deviceModel()
-        let supportId = Profile.profile().supportId ?? ""
-        let body = String(format: "Tell us briefly what happened.\n\n\n\n\n=====================\n Support Id: %@\nVersion:%@ (%@)\niOS Version: %@\niPhone Model: %@", supportId, versionNumber, buildNumber, osNumber, phoneModel!)
+        let body = String(format: "Tell us briefly what happened.\n\n\n\n\n=====================\n Version:%@ (%@)\niOS Version: %@\niPhone Model: %@", versionNumber, buildNumber, osNumber, phoneModel!)
         
         let composer = MFMailComposeViewController()
-        composer.setSubject("Ride Report Bug Report " + supportId)
-        if Profile.profile().featureFlags.contains(FeatureFlagConstants.NYCMap) {
-            composer.setToRecipients(["nyc-feedback@ridereportapp.com"])
-        }
-        else {
-            composer.setToRecipients(["logs@ride.report"])
-        }
+        composer.setSubject("Bug Report")
+
         composer.mailComposeDelegate = self
         composer.setMessageBody(body as String, isHTML: false)
         

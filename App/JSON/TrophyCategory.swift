@@ -11,7 +11,6 @@ import SwiftyJSON
 
 public struct TrophyCategory {
     var name: String = ""
-    var application: ConnectedApp? = nil
     var trophyProgresses: [TrophyProgress] = []
     
     init?(_ dictionary: JSON) {        
@@ -27,10 +26,6 @@ public struct TrophyCategory {
             if let trophyProgress = TrophyProgress(trophyProgressJson) {
                 trophyProgresses.append(trophyProgress)
             }
-        }
-        
-        if let applicationUUID = dictionary["application_uuid"].string {
-            self.application = ConnectedApp.createOrUpdate(applicationUUID)
         }
     }
 }

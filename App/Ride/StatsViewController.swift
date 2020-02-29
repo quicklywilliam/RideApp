@@ -118,20 +118,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     @objc fileprivate func updateData() {
-        if let manager = reachabilityManager  {
-            if  manager.isReachable {
-                RideReportAPIClient.shared.getStatistics().apiResponse { (response) in
-                    self.reloadData()
-                }
-            }
-            else {
-                self.reloadData()
-            }
-        } else {
-            RideReportAPIClient.shared.getStatistics().apiResponse { (response) in
-                self.reloadData()
-            }
-        }
+    
     }
     
     override func viewWillDisappear(_ animated: Bool) {

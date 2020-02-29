@@ -253,13 +253,8 @@ class OtherTripsViewController: UIViewController, UITableViewDataSource, UITable
             let alertController = UIAlertController(title: "Delete Trip?", message: "This will permanently delete your trip", preferredStyle: .actionSheet)
             
             let deleteAlertAction = UIAlertAction(title: "Delete", style: .destructive) { (_) in
-                RideReportAPIClient.shared.deleteTrip(trip).apiResponse({ (response) in
-                    if case .failure = response.result {
-                        let alertController = UIAlertController(title: "There was an error deleting that trip. Please try again later.!", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
-                        alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
-                        self.present(alertController, animated: true, completion: nil)
-                    }
-                })
+                trip.managedObjectContext?.delete(trip)
+                CoreDataManager.shared.saveContext()
             }
             let cancelAlertAction = UIAlertAction(title: "Cancel", style: .cancel) {(_) in }
             

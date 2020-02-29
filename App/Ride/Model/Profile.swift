@@ -27,32 +27,6 @@ public class Profile: NSManagedObject {
         }
     }
     
-    public var nextSyncURL: URL? {
-        get {
-            guard let urlString = self.nextSyncURLString else {
-                return nil
-            }
-            
-            return URL(string: urlString)
-        }
-        set {
-            self.nextSyncURLString = newValue?.absoluteString
-        }
-    }
-    
-    public var nextPageURL: URL? {
-        get {
-            guard let urlString = self.nextPageURLString else {
-                return nil
-            }
-            
-            return URL(string: urlString)
-        }
-        set {
-            self.nextPageURLString = newValue?.absoluteString
-        }
-    }
-    
     public var gender: HKBiologicalSex {
         get {
             willAccessValue(forKey: "gender")
@@ -68,42 +42,14 @@ public class Profile: NSManagedObject {
             self.setPrimitiveValue(newValue.rawValue, forKey: "gender")
         }
     }
-    
-//    var featureFlags : [String] = [] {
-//        didSet {
-//            if featureFlags.contains("rating_version_2") {
-//                DispatchQueue.main.async {
-//                    self.ratingVersion = RatingVersion.v2beta
-//                    CoreDataManager.shared.saveContext()
-//                }
-//            } else {
-//                self.ratingVersion = RatingVersion.v1
-//            }
-//        }
-//    }
 
     struct Static {
         static var onceToken : Int = 0
         static var profile : Profile!
     }
-    
-    fileprivate(set) var ratingVersion: RatingVersion {
-        get {
-            return RatingVersion(rawValue: self.currentRatingVersion) ?? RatingVersion.v1
-        }
-        set {
-            self.currentRatingVersion = newValue.rawValue
-            // reregister for notifications
-            if NotificationManager.shared != nil {
-                NotificationManager.shared.registerNotifications()
-            }
-        }
-    }
-    
+
     class func resetPagitionState() {
         if let _ = Static.profile {
-            Static.profile.nextSyncURL = nil
-            Static.profile.nextPageURL = nil
             CoreDataManager.shared.saveContext()
         }
     }
@@ -136,55 +82,9 @@ public class Profile: NSManagedObject {
                 Static.profile = Profile(entity: NSEntityDescription.entity(forEntityName: "Profile", in: context)!, insertInto:context)
                 CoreDataManager.shared.saveContext()
             }
-            
-            Static.profile.featureFlagObservation = Static.profile.observe(\.featureFlags, options: [.initial, .new]) { (model, change) in
-                if let flags = change.newValue {
-                    if flags.contains("rating_version_2") {
-                        DispatchQueue.main.async {
-                            Static.profile.ratingVersion = RatingVersion.v2beta
-                            CoreDataManager.shared.saveContext()
-                        }
-                    } else {
-                        Static.profile.ratingVersion = RatingVersion.v1
-                    }
-                }
-            }
         }
         
         return Static.profile
     }
     
-    func updateEncouragements(encouragementDictionaries: [Any]) {
-        for oldEncouragement in self.encouragements {
-            guard let oldEncouragement = oldEncouragement as? Encouragement else {
-                continue
-            }
-            self.managedObjectContext?.delete(oldEncouragement)
-        }
-        
-        for encouragementDict in encouragementDictionaries {
-            guard let encouragementDict = encouragementDict as? [String: Any] else {
-                continue
-            }
-            
-            if let encouragement = Encouragement(dictionary: encouragementDict) {
-                encouragement.profile = self
-            }
-        }
-    }
-    
-    func eligibilePromotion()->Promotion? {
-        for promo in self.promotions.array {
-            if let promo = promo as? Promotion, promo.isUserDismissed == false {
-                if let app = promo.connectedApp, app.profile != nil {
-                    // if the app is already connected, skip it!
-                    continue
-                } else {
-                    return promo
-                }
-            }
-        }
-        
-        return nil
-    }
 }

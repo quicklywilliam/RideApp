@@ -22,8 +22,6 @@ extension Trip {
     @NSManaged public var isSynced: Bool
     @NSManaged public var length: Float
     @NSManaged public var movingSpeed: NSNumber?
-    @NSManaged public var ratingInteger: Int16
-    @NSManaged public var ratingVersion: Int16
     @NSManaged public var startingPlacemarkName: String?
     @NSManaged public var isSummarySynced: Bool
     @NSManaged public var temperature: NSNumber?

@@ -51,20 +51,6 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>210</string>
-	<key>Fabric</key>
-	<dict>
-		<key>APIKey</key>
-		<string>e04ad6106ec507d40d90a52437cc374949ab924e</string>
-		<key>Kits</key>
-		<array>
-			<dict>
-				<key>KitInfo</key>
-				<dict/>
-				<key>KitName</key>
-				<string>Crashlytics</string>
-			</dict>
-		</array>
-	</dict>
 	<key>FacebookAppID</key>
 	<string>1628624720751248</string>
 	<key>FacebookDisplayName</key>
@@ -79,8 +65,6 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>MGLMapboxAccessToken</key>
-	<string>pk.eyJ1IjoicXVpY2tseXdpbGxpYW0iLCJhIjoibmZ3UkZpayJ9.8gNggPy6H5dpzf4Sph4-sA</string>
 	<key>MGLMapboxAccountType</key>
 	<integer>1</integer>
 	<key>MGLMapboxMetricsEnabledSettingShownInApp</key>

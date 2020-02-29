@@ -152,16 +152,6 @@ public class  Trip: NSManagedObject {
         }
     }
     
-    var rating: Rating {
-        get {
-            return Rating(rating: self.ratingInteger, version: self.ratingVersion)
-        }
-        set {
-            self.ratingInteger = newValue.choice.rawValue
-            self.ratingVersion = newValue.version.rawValue
-        }
-    }
-    
     convenience init() {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         self.init(entity: NSEntityDescription.entity(forEntityName: "Trip", in: context)!, insertInto: context)
@@ -433,20 +423,6 @@ public class  Trip: NSManagedObject {
         return 0
     }
     
-    class var numberOfBadTrips : Int {
-        let context = CoreDataManager.shared.currentManagedObjectContext()
-        
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
-        fetchedRequest.resultType = NSFetchRequestResultType.countResultType
-        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND rating == %i", ActivityType.cycling.rawValue, RatingChoice.bad.rawValue)
-        
-        if let count = try? context.count(for: fetchedRequest) {
-            return count
-        }
-        
-        return 0
-    }
-    
     override public func awakeFromInsert() {
         super.awakeFromInsert()
     }
@@ -519,7 +495,6 @@ public class  Trip: NSManagedObject {
     @discardableResult class func createOrUpdateFromJSON(_ tripJson: JSON)->Trip? {
         guard let uuid = tripJson["uuid"].string,
             let activityTypeNumber = tripJson["activityType"].number,
-            let ratingChoiceNumber = tripJson["rating"].number,
             let length = tripJson["length"].number,
             let activityType = ActivityType(rawValue: activityTypeNumber.int16Value),
             let startDateString = tripJson["startDate"].string,
@@ -537,9 +512,7 @@ public class  Trip: NSManagedObject {
         
         trip.startDate = startDate
         trip.endDate = endDate
-        
-        let ratingVersionNumber = tripJson["ratingVersion"].number ?? RatingVersion.v1.numberValue // if not given, the server is speaking the old version-less API
-        trip.rating = Rating(rating: ratingChoiceNumber.int16Value, version: ratingVersionNumber.int16Value)
+   
         trip.activityType = activityType
         trip.length = length.floatValue
         

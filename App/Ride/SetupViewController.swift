@@ -35,13 +35,11 @@ class SetupViewController: UINavigationController {
         let setupTermsVC = self.storyboard!.instantiateViewController(withIdentifier: "setupTerms") as! SetupChildViewController
         self.setupVC(vc: setupTermsVC)
         
-        let setupRatingVC = self.storyboard!.instantiateViewController(withIdentifier: "setupRating") as! SetupChildViewController
-        self.setupVC(vc: setupRatingVC)
         
         let setupFinished = self.storyboard!.instantiateViewController(withIdentifier: "setupFinished") as! SetupChildViewController
         self.setupVC(vc: setupFinished)
         
-        self.myViewControllers = [setupTermsVC, setupRatingVC]
+        self.myViewControllers = [setupTermsVC]
         
         if (!UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // if they haven't seen setup, ask for permissions
@@ -49,33 +47,8 @@ class SetupViewController: UINavigationController {
             self.setupVC(vc: setupPermissionVC)
             self.myViewControllers.append(setupPermissionVC)
         }
-        
-        let setupCreateProfile = self.storyboard!.instantiateViewController(withIdentifier: "setupCreateProfile") as! SetupChildViewController
-        self.setupVC(vc: setupCreateProfile)
-        
-        let setupConfirmEmail = self.storyboard!.instantiateViewController(withIdentifier: "setupConfirmEmail") as! SetupChildViewController
-        self.setupVC(vc: setupConfirmEmail)
-        
-        self.myViewControllers.append(contentsOf: [setupCreateProfile, setupConfirmEmail])
-        
+                
         self.myViewControllers.append(setupFinished)
-        
-        self.myViewControllers.first!.childViewControllerWillPresent()
-        
-        self.setViewControllers([self.myViewControllers.first!], animated: false)
-    }
-    
-    func setupViewControllersForCreateProfile() {
-        let setupCreateProfile = self.storyboard!.instantiateViewController(withIdentifier: "setupCreateProfile") as! SetupChildViewController
-        self.setupVC(vc: setupCreateProfile)
-        
-        let setupConfirmEmail = self.storyboard!.instantiateViewController(withIdentifier: "setupConfirmEmail") as! SetupChildViewController
-        self.setupVC(vc: setupConfirmEmail)
-        
-        let setupFinished = self.storyboard!.instantiateViewController(withIdentifier: "setupFinished") as! SetupChildViewController
-        self.setupVC(vc: setupFinished)
-        
-        self.myViewControllers = [setupCreateProfile, setupConfirmEmail, setupFinished]
         
         self.myViewControllers.first!.childViewControllerWillPresent()
         
