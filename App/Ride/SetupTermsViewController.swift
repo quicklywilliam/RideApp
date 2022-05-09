@@ -12,7 +12,6 @@ import SpriteKit
 class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SKPhysicsContactDelegate, SKSceneDelegate {
     
     @IBOutlet weak var helperTextLabel : UILabel!
-    @IBOutlet weak var termsTextView : UITextView!
     @IBOutlet weak var spriteKitView: SKView!
     private var scene: SKScene!
     private var imageDictionary : [String: UIImage] = [:] // storing this works around a crash on iOS 8.4 devices
@@ -24,12 +23,6 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
     let imageSize = CGSize(width: 80.0, height: 80.0)
     
     override func viewDidLoad() {
-        self.termsTextView.isSelectable = true
-        self.termsTextView.isEditable = false
-        
-        let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(SetupTermsViewController.didTapLink(_:)))
-        self.termsTextView.addGestureRecognizer(tapRecognizer)
-        
         self.spriteKitView.layer.opacity = 0.4
         
         helperTextLabel.markdownStringValue = "Ride **starts automatically** whenever you ride your bike. You don't have to do a thing. "
@@ -151,22 +144,6 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
         // infinite waterfall - move the sprite back to the top as soon as it hits the floor
         if let node = contact.bodyB.node as? SKSpriteNode {
             nodesToMoveBack.append(node)
-        }
-    }
-    
-    @objc func didTapLink(_ tapGesture: UIGestureRecognizer) {
-        if tapGesture.state != UIGestureRecognizer.State.ended {
-            return
-        }
-        
-        let tapLocation = tapGesture.location(in: self.termsTextView)
-        let textPosition = self.termsTextView.closestPosition(to: tapLocation)
-        if let attributes = self.termsTextView.textStyling(at: textPosition!, in: UITextStorageDirection.forward) {
-            let underline = attributes[.underlineStyle] as! NSNumber
-            if (underline.intValue == NSUnderlineStyle.single.rawValue) {
-                UIApplication.shared.openURL(URL(string: "https://ride.report/legal")!)
-
-            }
         }
     }
     
