@@ -26,7 +26,7 @@ import BadgeSwift
     
     var subtitle: String? = "" {
         didSet {
-            self.subtitleLabel.text = subtitle
+            self.subLabel.text = subtitle
         }
     }
     
@@ -58,7 +58,7 @@ import BadgeSwift
     private var headerShadowLayer: CALayer?
     
     private var encouragementTitleLabel: UILabel!
-    private var subtitleLabel: UILabel!
+    private var subLabel: UILabel!
     private var headerLabel: UILabel!
     
     private var currentConstraints: [NSLayoutConstraint]! = []
@@ -87,7 +87,7 @@ import BadgeSwift
             emojiView.image = nil
             backgroundImageView.image = nil
             encouragementTitleLabel.text = ""
-            subtitleLabel.text = ""
+            subLabel.text = ""
             return
         }
         
@@ -151,12 +151,12 @@ import BadgeSwift
         encouragementTitleLabel.translatesAutoresizingMaskIntoConstraints = false
         self.addSubview(encouragementTitleLabel)
         
-        subtitleLabel = UILabel()
-        subtitleLabel.numberOfLines = 4
-        subtitleLabel.adjustsFontSizeToFitWidth = true
-        subtitleLabel.minimumScaleFactor = 0.6
-        subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
-        self.addSubview(subtitleLabel)
+        subLabel = UILabel()
+        subLabel.numberOfLines = 4
+        subLabel.adjustsFontSizeToFitWidth = true
+        subLabel.minimumScaleFactor = 0.6
+        subLabel.translatesAutoresizingMaskIntoConstraints = false
+        self.addSubview(subLabel)
         
         headerLabel = UILabel()
         headerLabel.numberOfLines = 1
@@ -216,20 +216,20 @@ import BadgeSwift
         currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant: 18))
         currentConstraints.append(NSLayoutConstraint(item: self.emojiView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: -14))
         
-        currentConstraints.append(NSLayoutConstraint(item: subtitleLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.lastBaseline, multiplier: 1.0, constant:0))
+        currentConstraints.append(NSLayoutConstraint(item: subLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.lastBaseline, multiplier: 1.0, constant:0))
         
-        let subtitleBottomConstraint = NSLayoutConstraint(item: headerLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subtitleLabel, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant:8)
+        let subtitleBottomConstraint = NSLayoutConstraint(item: headerLabel, attribute: NSLayoutConstraint.Attribute.top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subLabel, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant:8)
         subtitleBottomConstraint.priority = .required
         currentConstraints.append(subtitleBottomConstraint)
         
         currentConstraints.append(NSLayoutConstraint(item: headerLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant:headerLabel.font.pointSize + 2))
         
-         currentConstraints.append(NSLayoutConstraint(item: subtitleLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: subtitleLabel.font.pointSize * CGFloat(subtitleLabel.numberOfLines) + 2))
+         currentConstraints.append(NSLayoutConstraint(item: subLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: subLabel.font.pointSize * CGFloat(subLabel.numberOfLines) + 2))
         
         currentConstraints.append(NSLayoutConstraint(item: encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant:encouragementTitleLabel.font.pointSize * CGFloat(encouragementTitleLabel.numberOfLines)))
         
-        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subtitleLabel, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant: 18))
-        currentConstraints.append(NSLayoutConstraint(item: self.encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subtitleLabel, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: 0))
+        currentConstraints.append(NSLayoutConstraint(item: self.backgroundImageView, attribute: NSLayoutConstraint.Attribute.trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subLabel, attribute: NSLayoutConstraint.Attribute.trailing, multiplier: 1.0, constant: 18))
+        currentConstraints.append(NSLayoutConstraint(item: self.encouragementTitleLabel, attribute: NSLayoutConstraint.Attribute.leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: subLabel, attribute: NSLayoutConstraint.Attribute.leading, multiplier: 1.0, constant: 0))
     }
     
     override public func layoutSubviews() {
@@ -239,11 +239,11 @@ import BadgeSwift
         
         if self.frame.size.width > 300 {
             encouragementTitleLabel.font = UIFont.boldSystemFont(ofSize: 24)
-            subtitleLabel.font = UIFont.systemFont(ofSize: 16)
+            subLabel.font = UIFont.systemFont(ofSize: 16)
             headerLabel.font = UIFont.boldSystemFont(ofSize: 16)
         } else {
             encouragementTitleLabel.font = UIFont.boldSystemFont(ofSize: 22)
-            subtitleLabel.font = UIFont.systemFont(ofSize: 14)
+            subLabel.font = UIFont.systemFont(ofSize: 14)
             headerLabel.font = UIFont.boldSystemFont(ofSize: 14)
         }
         
@@ -299,7 +299,7 @@ import BadgeSwift
         }
         
         self.encouragementTitleLabel.textColor = colors.background
-        self.subtitleLabel.textColor = colors.background
+        self.subLabel.textColor = colors.background
         self.headerLabel.textColor = colors.background
         
         var gradientLayer: CAGradientLayer! = self.gradientLayer
