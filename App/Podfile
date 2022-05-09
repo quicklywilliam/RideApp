@@ -30,20 +30,20 @@ end
 target 'Ride Report' do
     shared_pods
     app_pods
-    pod 'Mockingjay/Core',			'2.0.1'
+    pod 'Mockingjay/Core', :git => 'https://github.com/kylef/Mockingjay.git', :branch => 'master', :configurations => ['Debug']
 end
 
 target 'Ride Report Tests' do
     app_pods
     shared_pods
-    pod 'Mockingjay',				'2.0.1'
+    pod 'Mockingjay', :git => 'https://github.com/kylef/Mockingjay.git', :branch => 'master'
     inherit! :search_paths
 end
 
 target 'Ride Report UITests' do
     shared_pods
     app_pods
-    pod 'Mockingjay',				'2.0.1'
+    pod 'Mockingjay',	:git => 'https://github.com/kylef/Mockingjay.git', :branch => 'master'
 end
 
 target 'Motion' do
