@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="15702" systemVersion="19D76" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="26">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="20086" systemVersion="21E258" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="26">
     <entity name="Profile" representedClassName=".Profile" syncable="YES">
         <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="gender" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
@@ -62,7 +62,7 @@
         <relationship name="rows" toMany="YES" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="section" inverseEntity="TripsListRow"/>
     </entity>
     <elements>
-        <element name="Profile" positionX="-63" positionY="-18" width="128" height="88"/>
+        <element name="Profile" positionX="-63" positionY="-18" width="128" height="74"/>
         <element name="Trip" positionX="-9" positionY="99" width="128" height="343"/>
         <element name="TripReward" positionX="-27" positionY="90" width="128" height="150"/>
         <element name="TripsListRow" positionX="-45" positionY="135" width="128" height="135"/>

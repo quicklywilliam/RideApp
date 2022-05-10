@@ -199,7 +199,13 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
 
     func refreshHeaderCells() {
-    
+        if let rewardsCell = self.tableView!.cellForRow(at: IndexPath(row: 0, section: 0)) {
+            if rewardsCell.reuseIdentifier == "RewardsViewTableCell" {
+                self.configureRewardsCell(rewardsCell)
+            } else if self.tableView.numberOfRows(inSection: 0) > 0 {
+                self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .fade)
+            }
+        }
     }
     
     func bobbleView(_ view: UIView) {
@@ -455,6 +461,20 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             stackView.removeArrangedSubview(view)
             view.removeFromSuperview()
         }
+        
+        let rewardsView = TrophyView()
+         rewardsView.translatesAutoresizingMaskIntoConstraints = false
+         rewardsView.emojiFont = UIFont.systemFont(ofSize: 50)
+         rewardsView.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
+         rewardsView.emoji = Profile.profile().currentStreakJewel
+         rewardsView.body = String(format: "%i day ride streak", currentStreakLength)
+        } else {
+            rewardsView.emoji = "💗"
+            rewardsView.body = "Ride to start a ride streak"
+        }
+
+         stackView.addArrangedSubview(rewardsView)
     }
     
     func beatHeart(_ view: UIView) {
