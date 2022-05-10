@@ -217,6 +217,53 @@ public class  Route: NSManagedObject {
     }
     #endif
     
+    public func fetchFirstLocation()-> Location? {
+        let context = RouteRecorderDatabaseManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Location")
+        
+        fetchedRequest.predicate = NSPredicate(format: "route == %@", self)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "date", ascending: true)]
+        fetchedRequest.fetchLimit = 1
+        
+        let results: [AnyObject]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        
+        guard let locs = results as? [Location] else {
+            return nil
+        }
+        
+        return locs.first
+    }
+
+    
+    public func fetchLastLocation()-> Location? {
+        let context = RouteRecorderDatabaseManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Location")
+        
+        fetchedRequest.predicate = NSPredicate(format: "route == %@", self)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
+        fetchedRequest.fetchLimit = 1
+        
+        let results: [AnyObject]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        
+        guard let locs = results as? [Location] else {
+            return nil
+        }
+        
+        return locs.first
+    }
+    
     func fetchOrderedLocations(simplified: Bool = false, includingInferred: Bool)->[Location] {
         let context = RouteRecorderDatabaseManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Location")

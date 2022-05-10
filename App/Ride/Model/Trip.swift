@@ -22,7 +22,6 @@ public class  Trip: NSManagedObject {
     var workoutObject: HKWorkout? = nil
     var wasStoppedManually : Bool = false
     
-    
     public var route: Route? {
         get {
             return Route.findRoute(withUUID: self.uuid)
@@ -653,6 +652,21 @@ public class  Trip: NSManagedObject {
     }
     
     func sendTripCompletionNotificationLocally(secondsFromNow: TimeInterval, silent: Bool = false) {
+        if self.endingPlacemarkName == nil {
+            self.findPlacemarksWithHandler {
+                if (self.isInProgress) {
+                    // in case the trip was reopened while we were calculating things
+                    return
+                }
+            
+                self.scheduleTripCompletionNotificationLocally(secondsFromNow: secondsFromNow, silent: silent)
+            }
+        } else {
+            self.scheduleTripCompletionNotificationLocally(secondsFromNow: secondsFromNow, silent: silent)
+        }
+    }
+    
+    private func scheduleTripCompletionNotificationLocally(secondsFromNow: TimeInterval, silent: Bool = false) {
         DDLogInfo("Scheduling notification…")
         
         guard self.activityType == .cycling else {
@@ -733,7 +747,7 @@ public class  Trip: NSManagedObject {
             var areaDescriptionString = ""
 
             if let startingPlacemarkName = self.startingPlacemarkName, let endingPlacemarkName = self.endingPlacemarkName {
-                if (self.startingPlacemarkName == self.endingPlacemarkName) {
+                if (startingPlacemarkName == endingPlacemarkName) {
                     areaDescriptionString = String(format: "in %@", startingPlacemarkName)
                 } else {
                     areaDescriptionString = String(format: "from %@ to %@", startingPlacemarkName, endingPlacemarkName)
@@ -748,10 +762,51 @@ public class  Trip: NSManagedObject {
         }
     }
     
+    func findPlacemarksWithHandler(handler: @escaping ()->Void) {
+        guard let route = self.route, let startLoc = route.fetchFirstLocation(), let endLoc = route.fetchLastLocation() else {
+            handler()
+            return
+        }
+        let geocoder = CLGeocoder()
+        geocoder.reverseGeocodeLocation(startLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+            if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                let startingPlacemark = unwrappedPlacemarks[0]
+                self.startingPlacemarkName = startingPlacemark.subLocality
+                
+                geocoder.reverseGeocodeLocation(endLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+                    if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                        let endingPlacemark = unwrappedPlacemarks[0]
+                        self.endingPlacemarkName = endingPlacemark.subLocality
+                        handler()
+                        return
+                    } else {
+                        handler()
+                    }
+                })
+                return
+            } else {
+                geocoder.reverseGeocodeLocation(endLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+                    if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                        let endingPlacemark = unwrappedPlacemarks[0]
+                        self.endingPlacemarkName = endingPlacemark.subLocality
+                        handler()
+                        return
+                    } else {
+                        handler()
+                    }
+                })
+            }
+        })
+    }
+    
     func notificationString()->String {
         var message = ""
         
         message = String(format: "%@ %@ %@%@.", self.climacon ?? "", self.activityType.emoji, self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
+        
+        if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
+            message += String(format: " %@ %i day ride streak!", Profile.profile().currentStreakJewel, currentStreakLength)
+        }
         
         if let reward = self.tripRewards.firstObject as? TripReward {
                 message += (" " + reward.displaySafeEmoji + " " + reward.descriptionText)

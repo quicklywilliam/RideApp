@@ -32,6 +32,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     func didOpenRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         trip.isInProgress = true
+        trip.endingPlacemarkName = nil // clear out in case of a reopened trip
         CoreDataManager.shared.saveContext()
         
         if !UIDevice.current.isWiFiEnabled {
