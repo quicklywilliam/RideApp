@@ -118,17 +118,23 @@ public class RouteRecorder {
     }
     
     private func syncUnsyncedRoutes(includePredictionAggregators: Bool = false) {
+        return
+        
         if (UIApplication.shared.applicationState == UIApplication.State.active) {
             self.uploadRoutes(includeFullLocations: UIDevice.current.batteryState == UIDevice.BatteryState.charging || UIDevice.current.batteryState == UIDevice.BatteryState.full, includePredictionAggregators: includePredictionAggregators)
         }
     }
     
     public func uploadRoutes(includeFullLocations: Bool = false, includePredictionAggregators: Bool = false, completionBlock: @escaping ()->Void = {}) {
+        return
+        
         self.didEncounterUnrecoverableErrorUploadingRoutes = false
         self.uploadNextRoute(includeFullLocations: includeFullLocations, includePredictionAggregators: includePredictionAggregators, completionBlock: completionBlock)
     }
     
     private func uploadNextRoute(includeFullLocations: Bool, includePredictionAggregators: Bool = false, completionBlock: @escaping ()->Void = {}) {
+        return
+        
         if let route = (includeFullLocations ? Route.nextClosedUnuploadedRoute() : Route.nextUnuploadedSummaryRoute()), !self.didEncounterUnrecoverableErrorUploadingRoutes {
             APIClient.shared.uploadRoute(route, includeFullLocations: includeFullLocations).apiResponse({ (response) -> Void in
                 switch response.result {
