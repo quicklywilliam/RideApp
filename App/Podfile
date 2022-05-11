@@ -21,6 +21,7 @@ def app_pods
     pod 'UIImageColors',			'2.1.0'
     pod 'Mapbox-iOS-SDK',			'4.8.0'
     pod 'BadgeSwift',				'7.0.0'
+    pod 'OpenWeatherMapKit', :git => 'https://github.com/RideReport/OpenWeatherMapKit.git'
 end
 
 target 'RouteRecorder' do

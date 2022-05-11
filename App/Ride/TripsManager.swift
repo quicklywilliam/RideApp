@@ -9,6 +9,7 @@
 import Foundation
 import RouteRecorder
 import CocoaLumberjack
+import OpenWeatherMapKit
 
 class TripsManager : NSObject, RouteRecorderDelegate {
     static private(set) var shared : TripsManager!
@@ -62,10 +63,26 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         trip.isInProgress = false
         CoreDataManager.shared.saveContext()
         
-        trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
+        guard let lastLoc = route.fetchLastLocation() else {
+            trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
+            return
+        }
+        
+        OpenWeatherMapKit.instance.currentWeather(forCoordiante: (latitude: lastLoc.latitude, longitude: lastLoc.longitude)) { forecast, error in
+            if let forecast = forecast {
+                trip.temperature = NSNumber(value: forecast.main.fahrenheit.currentTemp)
+                if let weatherDescription = forecast.weather.first {
+                    trip.climacon = weatherDescription.emoji
+                }
+                CoreDataManager.shared.saveContext()
+            }
+            
+            trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
+        }
     }
 
     private func startup() {
         RouteRecorder.shared.delegate = self
+        OpenWeatherMapKit.initialize(withAppId: "e14ad136dff5b996a0cd755a398dcf74")
     }
 }
