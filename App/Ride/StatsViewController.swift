@@ -29,6 +29,8 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var bobbleChickView: UIView!
     @IBOutlet weak var emptyTripsLabel: UILabel!
     
+    private var statsJson: JSON?
+    
     private var reachabilityManager: NetworkReachabilityManager?
     
     override func viewDidLoad() {
@@ -127,10 +129,27 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     private func reloadData() {
+        //let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
+        let path = Bundle.main.url(forResource: "stats", withExtension: "json")!
+        guard let jsonData = try? Data(contentsOf: path) else {
+            return
+        }
+        statsJson = try? JSON(data: jsonData)
+        
+        
+       
         self.reloadSeriesChartData()
         self.reloadRollups()
         self.reloadPieChartData()
         self.foo()
+        
+        do {
+            if statsJson == nil {
+                self.seriesSegment.isHidden = true
+            } else {
+                self.seriesSegment.isHidden = false
+            }
+        }
     }
     
     @IBAction func changeSeries(_ sender: Any) {
@@ -165,8 +184,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             timeInterval = Double(24*3600.0)
         }
         
-        if true {
-            // stats disabled for now
+        guard let json = statsJson, let seriesJson = json["series"].dictionary, let period = seriesJson[seriesKey]?.array else {
             barChartView.data = nil
             lineChartView.data = nil
             
@@ -176,115 +194,115 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         seriesSegment.setEnabled(true, forSegmentAt: 0)
         seriesSegment.setEnabled(true, forSegmentAt: 1)
         
-//        if seriesKey == "month" {
-//            var entryData: [ChartDataEntry] = []
-//            var colors: [UIColor] = []
-//
-//            for entry in period {
-//                if let entryDict = entry.dictionary, let meters = entry["meters"].float,
-//                    let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
-//                    colors.append(meters > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey)
-//                    entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
-//                }
-//            }
-//
-//            let data = LineChartData()
-//
-//            // a dotted line to the last value
-//            if entryData.count >= 2 {
-//                if let lastEntry = entryData.popLast(), let secondToLastEntry = entryData.last {
-//                    // include the second to last entry in both data sets
-//                    let dsLastValue = LineChartDataSet(values: [secondToLastEntry, lastEntry], label: "Last Ride")
-//                    dsLastValue.colors = [ColorPallete.shared.unknownGrey]
-//                    dsLastValue.circleColors = [lastEntry.y > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey]
-//                    dsLastValue.drawValuesEnabled = false
-//                    dsLastValue.drawVerticalHighlightIndicatorEnabled = false
-//                    dsLastValue.highlightColor = ColorPallete.shared.primaryLight
-//                    dsLastValue.highlightLineWidth = 2.0
-//                    dsLastValue.lineDashLengths = [4, 3]
-//                    data.addDataSet(dsLastValue)
-//                }
-//            }
-//
-//            let ds1 = LineChartDataSet(values: entryData, label: "Rides")
-//            ds1.colors = [ColorPallete.shared.primaryLight]
-//            ds1.circleColors = colors
-//            ds1.drawValuesEnabled = false
-//            ds1.drawVerticalHighlightIndicatorEnabled = false
-//            ds1.highlightColor = ColorPallete.shared.primaryLight
-//            ds1.highlightLineWidth = 2.0
-//            data.addDataSet(ds1)
-//
-//
-//            if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
-//                lineChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
-//                lineChartView.xAxis.axisMaximum = Date().timeIntervalSinceReferenceDate/timeInterval
-//
-//                lineChartView.leftAxis.axisMinimum = 0
-//                lineChartView.leftAxis.axisMaximum = 10
-//                lineChartView.rightAxis.axisMinimum = 0
-//                lineChartView.rightAxis.axisMaximum = 10
-//            }
-//
-//            lineChartView.data = data
-//            lineChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
-//            lineChartView.moveViewToX(entryData.last?.x ?? 0)
-//            lineChartView.animate(xAxisDuration: 0.5, yAxisDuration: 0.0)
-//            lineChartView.isHidden = false
-//            barChartView.isHidden = true
-//
-//            lineChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
-//            lineChartView.xAxis.granularityEnabled = true
-//            lineChartView.marker = BalloonMarker(chartView: lineChartView, period: .month, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
-//        } else {
-//            var entryData: [BarChartDataEntry] = []
-//
-//            for entry in period {
-//                if let entryDict = entry.dictionary, let meters = entry["meters"].float,
-//                    let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
-//                    entryData.append(BarChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
-//                }
-//            }
-//
-//            let ds1 = BarChartDataSet(values: entryData, label: "Rides")
-//            ds1.colors = [ColorPallete.shared.primaryLight]
-//            ds1.drawValuesEnabled = false
-//            ds1.highlightColor = ColorPallete.shared.primaryLight
-//            ds1.highlightLineWidth = 2.0
-//            let data = BarChartData(dataSet: ds1)
-//
-//            if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
-//                barChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
-//                barChartView.xAxis.axisMaximum = Date().timeIntervalSinceReferenceDate/timeInterval
-//
-//                barChartView.leftAxis.axisMinimum = 0
-//                barChartView.leftAxis.axisMaximum = 10
-//                barChartView.rightAxis.axisMinimum = 0
-//                barChartView.rightAxis.axisMaximum = 10
-//
-//                seriesSegment.setEnabled(false, forSegmentAt: 0)
-//                seriesSegment.setEnabled(false, forSegmentAt: 1)
-//            }
-//
-//            barChartView.data = data
-//            barChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
-//            barChartView.moveViewToX(entryData.last?.x ?? 0)
-//            barChartView.animate(xAxisDuration: 0.0, yAxisDuration: 0.5)
-//            barChartView.isHidden = false
-//            lineChartView.isHidden = true
-//            if seriesKey == "week" {
-//                barChartView.xAxis.granularityEnabled = true
-//                barChartView.xAxis.granularity = 4 // at most a label every 4 weeks
-//                barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
-//                barChartView.marker = BalloonMarker(chartView: barChartView, period: .week, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 12.0, bottom: 14.0, right: 12.0))
-//            } else {
-//                barChartView.xAxis.granularityEnabled = true
-//                barChartView.xAxis.granularity = 5 // at most a label every 5 days. For some reason >5 rounds up to 10 =/.
-//                barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM d")
-//                barChartView.marker = BalloonMarker(chartView: barChartView, period: .day, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
-//            }
-//
-//        }
+        if seriesKey == "month" {
+            var entryData: [ChartDataEntry] = []
+            var colors: [UIColor] = []
+
+            for entry in period {
+                if let entryDict = entry.dictionary, let meters = entry["meters"].float,
+                    let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
+                    colors.append(meters > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey)
+                    entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
+                }
+            }
+
+            let data = LineChartData()
+
+            // a dotted line to the last value
+            if entryData.count >= 2 {
+                if let lastEntry = entryData.popLast(), let secondToLastEntry = entryData.last {
+                    // include the second to last entry in both data sets
+                    let dsLastValue = LineChartDataSet(values: [secondToLastEntry, lastEntry], label: "Last Ride")
+                    dsLastValue.colors = [ColorPallete.shared.unknownGrey]
+                    dsLastValue.circleColors = [lastEntry.y > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey]
+                    dsLastValue.drawValuesEnabled = false
+                    dsLastValue.drawVerticalHighlightIndicatorEnabled = false
+                    dsLastValue.highlightColor = ColorPallete.shared.primaryLight
+                    dsLastValue.highlightLineWidth = 2.0
+                    dsLastValue.lineDashLengths = [4, 3]
+                    data.addDataSet(dsLastValue)
+                }
+            }
+
+            let ds1 = LineChartDataSet(values: entryData, label: "Rides")
+            ds1.colors = [ColorPallete.shared.primaryLight]
+            ds1.circleColors = colors
+            ds1.drawValuesEnabled = false
+            ds1.drawVerticalHighlightIndicatorEnabled = false
+            ds1.highlightColor = ColorPallete.shared.primaryLight
+            ds1.highlightLineWidth = 2.0
+            data.addDataSet(ds1)
+
+
+            if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
+                lineChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
+                lineChartView.xAxis.axisMaximum = Date().timeIntervalSinceReferenceDate/timeInterval
+
+                lineChartView.leftAxis.axisMinimum = 0
+                lineChartView.leftAxis.axisMaximum = 10
+                lineChartView.rightAxis.axisMinimum = 0
+                lineChartView.rightAxis.axisMaximum = 10
+            }
+
+            lineChartView.data = data
+            lineChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
+            lineChartView.moveViewToX(entryData.last?.x ?? 0)
+            lineChartView.animate(xAxisDuration: 0.5, yAxisDuration: 0.0)
+            lineChartView.isHidden = false
+            barChartView.isHidden = true
+
+            lineChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
+            lineChartView.xAxis.granularityEnabled = true
+            lineChartView.marker = BalloonMarker(chartView: lineChartView, period: .month, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
+        } else {
+            var entryData: [BarChartDataEntry] = []
+
+            for entry in period {
+                if let entryDict = entry.dictionary, let meters = entry["meters"].float,
+                    let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
+                    entryData.append(BarChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
+                }
+            }
+
+            let ds1 = BarChartDataSet(values: entryData, label: "Rides")
+            ds1.colors = [ColorPallete.shared.primaryLight]
+            ds1.drawValuesEnabled = false
+            ds1.highlightColor = ColorPallete.shared.primaryLight
+            ds1.highlightLineWidth = 2.0
+            let data = BarChartData(dataSet: ds1)
+
+            if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
+                barChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
+                barChartView.xAxis.axisMaximum = Date().timeIntervalSinceReferenceDate/timeInterval
+
+                barChartView.leftAxis.axisMinimum = 0
+                barChartView.leftAxis.axisMaximum = 10
+                barChartView.rightAxis.axisMinimum = 0
+                barChartView.rightAxis.axisMaximum = 10
+
+                seriesSegment.setEnabled(false, forSegmentAt: 0)
+                seriesSegment.setEnabled(false, forSegmentAt: 1)
+            }
+
+            barChartView.data = data
+            barChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
+            barChartView.moveViewToX(entryData.last?.x ?? 0)
+            barChartView.animate(xAxisDuration: 0.0, yAxisDuration: 0.5)
+            barChartView.isHidden = false
+            lineChartView.isHidden = true
+            if seriesKey == "week" {
+                barChartView.xAxis.granularityEnabled = true
+                barChartView.xAxis.granularity = 4 // at most a label every 4 weeks
+                barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
+                barChartView.marker = BalloonMarker(chartView: barChartView, period: .week, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 12.0, bottom: 14.0, right: 12.0))
+            } else {
+                barChartView.xAxis.granularityEnabled = true
+                barChartView.xAxis.granularity = 5 // at most a label every 5 days. For some reason >5 rounds up to 10 =/.
+                barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM d")
+                barChartView.marker = BalloonMarker(chartView: barChartView, period: .day, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
+            }
+
+        }
     }
     
     @objc func bobbleChick() {
