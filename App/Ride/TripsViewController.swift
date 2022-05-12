@@ -377,7 +377,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return 0
         }
         
-        return 28
+        return .leastNormalMagnitude
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
@@ -585,7 +585,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 accessoryImageView.image = chevronImage
                 tableCell.accessoryView = accessoryImageView
             }
-            
+
             if row.otherTrips.count == 1 {
                 otherTripsLabel.text = " 1 Other Trip"
             } else {
@@ -841,7 +841,7 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         self.dateLabel.numberOfLines = 1
         self.contentView.addSubview(self.dateLabel)
         NSLayoutConstraint(item: self.dateLabel, attribute: .leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .leadingMargin, multiplier: 1, constant: -6).isActive = true
-        NSLayoutConstraint(item: self.dateLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -4).isActive = true
+        NSLayoutConstraint(item: self.dateLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -2).isActive = true
         
         self.milesLabel = UILabel()
         self.milesLabel.font = UIFont.systemFont(ofSize: 16.0)
@@ -851,7 +851,7 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         self.milesLabel.textAlignment = .right
         self.contentView.addSubview(self.milesLabel)
         NSLayoutConstraint(item: self.milesLabel, attribute: .trailing, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .trailingMargin, multiplier: 1, constant: -10).isActive = true
-        NSLayoutConstraint(item: self.milesLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -4).isActive = true
+        NSLayoutConstraint(item: self.milesLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -2).isActive = true
         
         self.separatorView = UIView()
         self.separatorView.backgroundColor = ColorPallete.shared.unknownGrey
@@ -860,6 +860,6 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         NSLayoutConstraint(item: self.separatorView, attribute: .width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .width, multiplier: 1, constant: 0).isActive = true
         NSLayoutConstraint(item: self.separatorView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: 1/UIScreen.main.scale).isActive = true
         NSLayoutConstraint(item: self.separatorView, attribute: .leading, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .leadingMargin, multiplier: 1, constant: -8).isActive = true
-        NSLayoutConstraint(item: self.separatorView, attribute: .top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: -1).isActive = true
+        NSLayoutConstraint(item: self.separatorView, attribute: .top, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .top, multiplier: 1, constant: -22).isActive = true
     }
 }
