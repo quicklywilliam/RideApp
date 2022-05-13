@@ -34,7 +34,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.updatePauseResumeText()
-        #if MDEBUG
+        #if DEBUG
             shouldShowDebugRows = true
             
             self.updateDebugCrazyPersonModeCellText()
