@@ -206,7 +206,7 @@
 		3D7738E51F58A30D00155DB8 /* json-forwards.h in Headers */ = {isa = PBXBuildFile; fileRef = 3D7737F91F589E6D00155DB8 /* json-forwards.h */; };
 		3D7738E61F58A31000155DB8 /* json.h in Headers */ = {isa = PBXBuildFile; fileRef = 3D7737FA1F589E6D00155DB8 /* json.h */; };
 		3D7738E71F58A31900155DB8 /* ios in Resources */ = {isa = PBXBuildFile; fileRef = 3D7738191F589E7700155DB8 /* ios */; };
-		3D7738E81F58A31F00155DB8 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D7736391F589C8C00155DB8 /* opencv2.framework */; };
+		3D7738E81F58A31F00155DB8 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D7736391F589C8C00155DB8 /* opencv2.framework */; settings = {ATTRIBUTES = (Required, ); }; };
 		3D781309203DF50E004D4983 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8445317919FEEC8C0096F26E /* CoreLocation.framework */; };
 		3D78130A203DF58F004D4983 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D1555419D2733500316995 /* AppDelegate.swift */; };
 		3D78130B203DF591004D4983 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D1555419D2733500316995 /* AppDelegate.swift */; };
@@ -3074,6 +3074,7 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3126,6 +3127,7 @@
 				COPY_PHASE_STRIP = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
