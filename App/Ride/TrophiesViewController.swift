@@ -29,7 +29,7 @@ class TrophiesViewController: UITableViewController {
     private var statsAnimationState = StatsAnimationState.waitingForData
     
     override func viewDidLoad() {
-        self.title = "Achievements"
+        self.title = ""
         
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 136

@@ -1073,12 +1073,12 @@
             </objects>
             <point key="canvasLocation" x="662" y="286"/>
         </scene>
-        <!--My Rides-->
+        <!--Navigation Controller-->
         <scene sceneID="UeG-mh-VCJ">
             <objects>
                 <navigationController storyboardIdentifier="mainNavController" extendedLayoutIncludesOpaqueBars="YES" automaticallyAdjustsScrollViewInsets="NO" id="JUD-7G-dxw" sceneMemberID="viewController">
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
-                    <tabBarItem key="tabBarItem" title="My Rides" image="Rides" id="dO5-7X-svX">
+                    <tabBarItem key="tabBarItem" title="" image="Rides" id="dO5-7X-svX">
                         <inset key="imageInsets" minX="0.0" minY="6" maxX="0.0" maxY="-6"/>
                         <color key="badgeColor" red="0.30980392159999998" green="0.6705882353" blue="0.047058823530000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <offsetWrapper key="titlePositionAdjustment" horizontal="0.0" vertical="0.0"/>
@@ -1836,7 +1836,7 @@ Label</string>
         <scene sceneID="gwx-fL-T4h">
             <objects>
                 <navigationController title="Achievements" automaticallyAdjustsScrollViewInsets="NO" id="aoT-ug-8uv" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Achievements" image="Achievements" id="P1y-z3-iiD">
+                    <tabBarItem key="tabBarItem" title="" image="Achievements" id="P1y-z3-iiD">
                         <inset key="imageInsets" minX="0.0" minY="6" maxX="0.0" maxY="-6"/>
                     </tabBarItem>
                     <toolbarItems/>

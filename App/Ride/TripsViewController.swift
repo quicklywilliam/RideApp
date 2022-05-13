@@ -191,7 +191,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.tableView.deselectRow(at: self.tableView.indexPathForSelectedRow!, animated: animated)
         }
         
-        self.title = "Ride Report"
+        self.title = ""
         
         if let tabBarController = self.tabBarController as? RideReportTabBarController {
             tabBarController.refreshHelperPopupUI()
