@@ -455,7 +455,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                    let margin: CGFloat = 16
                    let chartWidth = (self.view.frame.size.width - (CGFloat(numCharts + 1)) * margin)/CGFloat(numCharts)
                    
-                   self.title = String(format: "%i Rides", Trip.numberOfCycledTrips)
+                   self.title = ""
                    
                    Profile.profile().updateCurrentRideStreakLength()
                    
