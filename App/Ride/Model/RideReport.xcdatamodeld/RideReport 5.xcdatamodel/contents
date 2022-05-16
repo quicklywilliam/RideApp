@@ -25,6 +25,7 @@
         <attribute name="movingSpeed" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
         <attribute name="startDate" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="startingPlacemarkName" optional="YES" attributeType="String"/>
+        <attribute name="startingPostalCode" optional="YES" attributeType="String"/>
         <attribute name="temperature" optional="YES" attributeType="Integer 16" usesScalarValueType="NO"/>
         <attribute name="uuid" optional="YES" attributeType="String"/>
         <relationship name="bikeTripOfTripsListRow" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="bikeTrip" inverseEntity="TripsListRow"/>
@@ -67,7 +68,7 @@
     </entity>
     <elements>
         <element name="Profile" positionX="-63" positionY="-18" width="128" height="134"/>
-        <element name="Trip" positionX="-9" positionY="99" width="128" height="343"/>
+        <element name="Trip" positionX="-9" positionY="99" width="128" height="344"/>
         <element name="TripReward" positionX="-27" positionY="90" width="128" height="150"/>
         <element name="TripsListRow" positionX="-45" positionY="135" width="128" height="135"/>
         <element name="TripsListSection" positionX="-36" positionY="144" width="128" height="90"/>

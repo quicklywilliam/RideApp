@@ -772,6 +772,11 @@ public class  Trip: NSManagedObject {
             if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
                 let startingPlacemark = unwrappedPlacemarks[0]
                 self.startingPlacemarkName = startingPlacemark.subLocality
+                self.startingPostalCode = startingPlacemark.postalCode
+                
+                // Note that this is probably not the long-term place we want to be uploading trips, but we'd like this
+                // call to happen after the reverse geocoding api calls and this is the easiest place to put it right now.
+                AnotherAPIClient.shared.uploadTrip(self)
                 
                 geocoder.reverseGeocodeLocation(endLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
                     if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
