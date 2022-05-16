@@ -16,7 +16,7 @@ protocol RideSummaryViewDelegate: class {
 @IBDesignable public class RideSummaryView : UIView {
     weak var delegate : RideSummaryViewDelegate? = nil
 
-    static fileprivate var textColor = ColorPallete.shared.darkGrey
+    static fileprivate var textColor = ColorPallete.shared.primary
     static fileprivate var marginX: CGFloat = 8
     
     var currentConstraints: [NSLayoutConstraint]! = []

@@ -129,9 +129,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     private func reloadData() {
-        //let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-        let path = Bundle.main.url(forResource: "stats", withExtension: "json")!
-        guard let jsonData = try? Data(contentsOf: path) else {
+        let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
+        //let path = Bundle.main.url(forResource: "stats", withExtension: "json")!
+        guard let jsonData = try? Data(contentsOf: url) else {
             return
         }
         statsJson = try? JSON(data: jsonData)

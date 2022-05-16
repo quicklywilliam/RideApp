@@ -84,6 +84,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         } else {
             self.coreDataDidLoad()
         }
+        
+        let moc = CoreDataManager.shared.currentManagedObjectContext()
+        let tripsFetch = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
     }
     
     private func loadFetchedResultsController() {
@@ -433,6 +436,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             
             tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
             tableCell.contentView.autoresizingMask = .flexibleHeight
+            tableCell.selectedBackgroundView?.backgroundColor = ColorPallete.shared.rrPrimaryLight
             configureCell(tableCell, indexPath: indexPath as IndexPath)
             
             tableCell.layoutMargins = UIEdgeInsets.zero
@@ -515,10 +519,13 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func configureCell(_ tableCell: UITableViewCell, indexPath: IndexPath) {
+        
         guard let rideSummaryView = tableCell.viewWithTag(1) as? RideSummaryView,
             let otherTripsLabel = tableCell.viewWithTag(2) as? UILabel else {
             return
         }
+        otherTripsLabel.textColor = ColorPallete.shared.rrDark
+        tableCell.tintColor = ColorPallete.shared.primary
         
         guard let fetchedResultsController = self.fetchedResultsController else {
             return
@@ -581,7 +588,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 tableCell.accessoryType = .none
                 let accessoryImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: chevronImage.size.width + 8, height: chevronImage.size.height))
                 accessoryImageView.contentMode = .right
-                accessoryImageView.tintColor = ColorPallete.shared.unknownGrey
+                accessoryImageView.tintColor = ColorPallete.shared.primary
                 accessoryImageView.image = chevronImage
                 tableCell.accessoryView = accessoryImageView
             }
@@ -845,7 +852,7 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         
         self.milesLabel = UILabel()
         self.milesLabel.font = UIFont.systemFont(ofSize: 16.0)
-        self.milesLabel.textColor = ColorPallete.shared.unknownGrey
+        self.milesLabel.textColor = ColorPallete.shared.rrDark
         self.milesLabel.translatesAutoresizingMaskIntoConstraints = false
         self.milesLabel.numberOfLines = 1
         self.milesLabel.textAlignment = .right
@@ -854,7 +861,7 @@ class RoutesTableViewHeaderCell: UITableViewHeaderFooterView {
         NSLayoutConstraint(item: self.milesLabel, attribute: .lastBaseline, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .lastBaseline, multiplier: 1, constant: -2).isActive = true
         
         self.separatorView = UIView()
-        self.separatorView.backgroundColor = ColorPallete.shared.unknownGrey
+        self.separatorView.backgroundColor = UIColor.lightGray
         self.separatorView.translatesAutoresizingMaskIntoConstraints = false
         self.contentView.addSubview(self.separatorView)
         NSLayoutConstraint(item: self.separatorView, attribute: .width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.contentView, attribute: .width, multiplier: 1, constant: 0).isActive = true

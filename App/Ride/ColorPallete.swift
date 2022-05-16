@@ -12,6 +12,28 @@ import Foundation
 class ColorPallete : NSObject {
     static let shared = ColorPallete()
     
+    func hexStringToUIColor (hex:String) -> UIColor {
+        var cString:String = hex.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+
+        if (cString.hasPrefix("#")) {
+            cString.remove(at: cString.startIndex)
+        }
+
+        if ((cString.count) != 6) {
+            return UIColor.gray
+        }
+
+        var rgbValue:UInt32 = 0
+        Scanner(string: cString).scanHexInt32(&rgbValue)
+
+        return UIColor(
+            red: CGFloat((rgbValue & 0xFF0000) >> 16) / 255.0,
+            green: CGFloat((rgbValue & 0x00FF00) >> 8) / 255.0,
+            blue: CGFloat(rgbValue & 0x0000FF) / 255.0,
+            alpha: CGFloat(1.0)
+        )
+    }
+    
     func random() -> UIColor {
         let hue : CGFloat = CGFloat(arc4random() % 256) / 256
         let saturation : CGFloat = CGFloat(arc4random() % 128) / 256 + 0.5
@@ -40,7 +62,7 @@ class ColorPallete : NSObject {
     
     var darkGrey: UIColor {
         get {
-            return UIColor(red: 67/255, green: 67/255, blue: 67/255, alpha: 1.0)
+            return self.hexStringToUIColor(hex: "222A35")
         }
     }
     
@@ -70,19 +92,19 @@ class ColorPallete : NSObject {
     
     var primary: UIColor {
         get {
-            return UIColor(red: 71/255, green: 179/255, blue: 12/255, alpha: 1.0)
+            return self.hexStringToUIColor(hex: "0B8568")
         }
     }
     
     var primaryDark: UIColor {
         get {
-            return UIColor(red: 60/255, green: 154/255, blue: 17/255, alpha: 1.0)
+            return self.hexStringToUIColor(hex: "0B8568")
         }
     }
 
     var goodGreen: UIColor {
         get {
-            return UIColor(red: 132/255, green: 187/255, blue: 53/255, alpha: 1.0)
+            return self.hexStringToUIColor(hex: "0B8568")
         }
     }
     
@@ -119,6 +141,18 @@ class ColorPallete : NSObject {
     var brightBlue: UIColor {
         get {
             return UIColor(red: 0.0/255.0, green: 190.0/255.0, blue: 255.0/255.0, alpha: 1.0)
+        }
+    }
+    
+    var rrDark: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "222A35")
+        }
+    }
+    
+    var rrPrimaryLight: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "DDF2ED")
         }
     }
 }
