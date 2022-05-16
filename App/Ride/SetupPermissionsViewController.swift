@@ -22,7 +22,6 @@ class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
     @IBOutlet weak var nextButton : UIButton!
     @IBOutlet weak var notificationDetailsLabel: UILabel!
-    @IBOutlet weak var batteryLifeLabel: UILabel!
     @IBOutlet weak var doneButton: UIButton!
     
     private var currentPermissionsAsk: CurrentPermissionAsk = .askForNotifications
@@ -124,7 +123,6 @@ class SetupPermissionsViewController: SetupChildViewController {
     
     func nextPermission() {
         if self.currentPermissionsAsk == .askForNotifications {
-            self.batteryLifeLabel.fadeOut()
             self.helperTextLabel.fadeOut()
             self.nextButton.fadeOut()
             self.notificationDetailsLabel.popIn()
@@ -162,15 +160,9 @@ class SetupPermissionsViewController: SetupChildViewController {
             
             self.notificationDetailsLabel.text = "✅ Use your location during your ride"
             
-            self.notificationDetailsLabel.delay(0.5) {
+            self.notificationDetailsLabel.delay(1.0) {
                 self.notificationDetailsLabel.fadeOut()
-            }
-            self.notificationDetailsLabel.delay(0.75) {
-                self.helperTextLabel.text = "Nice! You're a natural."
-                self.helperTextLabel.popIn()
-            }
-            self.doneButton.delay(1) {
-                self.doneButton.fadeIn()
+                self.parentSetupViewController?.nextPage(sender: self, userInfo: nil, skipInterval: 0)
             }
         }
     }

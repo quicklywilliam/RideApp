@@ -591,7 +591,7 @@
                                             </view>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hvb-dp-11E" userLabel="Space View">
                                                 <rect key="frame" x="0.0" y="253.5" width="375" height="18"/>
-                                                <color key="backgroundColor" red="0.95683129850000004" green="1" blue="0.92369692489999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="18" id="n8t-pp-fDM"/>
                                                 </constraints>
@@ -637,13 +637,13 @@
                                             </view>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2Y0-aN-csO" userLabel="Space View">
                                                 <rect key="frame" x="0.0" y="627.5" width="375" height="800"/>
-                                                <color key="backgroundColor" red="0.95683129850000004" green="1" blue="0.92369692489999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="800" id="gC9-Q9-TxS"/>
                                                 </constraints>
                                             </view>
                                         </subviews>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstItem="ucX-LG-YpG" firstAttribute="top" secondItem="pSA-ng-4Kd" secondAttribute="top" constant="8" id="54b-st-x4U"/>
                                             <constraint firstItem="vVu-WK-FHk" firstAttribute="width" secondItem="pSA-ng-4Kd" secondAttribute="width" id="6L1-n5-h9x"/>
@@ -1525,7 +1525,7 @@ Label</string>
                             </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="dWJ-r5-GvX"/>
-                        <color key="backgroundColor" red="0.95683129850000004" green="1" blue="0.92369692489999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="dWJ-r5-GvX" firstAttribute="bottom" secondItem="uD7-LP-R05" secondAttribute="bottom" constant="16" id="4Nd-Rp-cph"/>
                             <constraint firstItem="uD7-LP-R05" firstAttribute="leading" secondItem="dWJ-r5-GvX" secondAttribute="leading" id="8x6-M8-QsW"/>
@@ -2127,7 +2127,7 @@ Label</string>
                             </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="y0T-LK-2Dr"/>
-                        <color key="backgroundColor" red="0.95683129850000004" green="1" blue="0.92369692489999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstAttribute="bottom" secondItem="QS9-BC-dmI" secondAttribute="bottom" constant="16" id="cqt-AW-PDQ"/>
                             <constraint firstAttribute="trailing" secondItem="QS9-BC-dmI" secondAttribute="trailing" id="wto-8J-F6A"/>

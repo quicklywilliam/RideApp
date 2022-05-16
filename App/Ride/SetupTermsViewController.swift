@@ -25,7 +25,14 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
     override func viewDidLoad() {
         self.spriteKitView.layer.opacity = 0.4
         
-        helperTextLabel.markdownStringValue = "Ride **starts automatically** whenever you ride your bike. You don't have to do a thing. "
+        let attributsBold = [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 24, weight: .bold)]
+        let attributsNormal = [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 24, weight: .regular)]
+        let attributedString = NSMutableAttributedString(string: "Ride ", attributes:attributsNormal)
+        let boldStringPart = NSMutableAttributedString(string: "starts automatically", attributes:attributsBold)
+        let normalStringPart = NSMutableAttributedString(string: " whenever you ride your bike. You don't have to do a thing.", attributes:attributsNormal)
+        attributedString.append(boldStringPart)
+        attributedString.append(normalStringPart)
+        helperTextLabel.attributedText = attributedString
         
         let dateFormatter = DateFormatter()
         dateFormatter.locale = Locale.current
@@ -50,7 +57,7 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
             
             
             let emojis = "🙌 🌂 🌤 🌧 ⛄️ 💧 🚴 🚲 🌈 🌠 ❤️ 💙 💜 💚 💛 🎖 🏅 🏆 🎗 💫 🍁 🎩 👒".components(separatedBy: " ")
-            let fontAttributes = [NSAttributedString.Key.font: UIFont(name: "Helvetica", size: 56)!]
+            let fontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 56)]
             
             for emoji in emojis {
                 if emoji.containsUnsupportEmoji() {

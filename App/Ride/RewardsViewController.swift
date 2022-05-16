@@ -101,7 +101,7 @@ class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKScene
         self.scene!.physicsWorld.contactDelegate = self
         
         let bikeTripEmojiCounts = TripReward.tripRewardCountsGroupedByAttribute("emoji", additionalAttributes: ["descriptionText"])
-        let fontAttributes = [NSAttributedString.Key.font: UIFont(name: "Helvetica", size: 48)!]
+        let fontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 48)]
         
         let imageSize = CGSize(width: 52.0, height: 52.0) // upscale so we can grow it
         let emojiSpriteSize = CGSize(width: 30.0, height: 30.0)
