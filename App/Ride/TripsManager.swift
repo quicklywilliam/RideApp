@@ -11,6 +11,7 @@ import RouteRecorder
 import CocoaLumberjack
 import OpenWeatherMapKit
 import Alamofire
+import CoreLocation
 
 class TripsManager : NSObject, RouteRecorderDelegate {
     static private(set) var shared : TripsManager!
@@ -81,8 +82,6 @@ class TripsManager : NSObject, RouteRecorderDelegate {
             trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
         }
         
-        AnotherAPIClient.shared.uploadTrip(trip)
-        
     }
 
     private func startup() {
@@ -96,15 +95,14 @@ public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
 
     
-    @discardableResult public func uploadTrip(_ trip: Trip) {
+    public func uploadTrip(_ trip: Trip) {
         guard (trip.route!.isClosed) else {
             DDLogWarn("Tried to upload route info on unclosed route!")
             return
         }
 
-        print(trip.activityType.noun)
-        print(trip.startDate.timeIntervalSince1970)
-        let queryItems = [URLQueryItem(name: "start_time", value: String(Int(trip.startDate.timeIntervalSince1970))), URLQueryItem(name: "end_time", value: String((Int(trip.startDate.timeIntervalSince1970)))), URLQueryItem(name: "distance", value: String(trip.length)), URLQueryItem(name: "mode", value: trip.activityType.noun), URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "id", value: trip.uuid)]
+            
+        let queryItems = [URLQueryItem(name: "start_time", value: String(Int(trip.startDate.timeIntervalSince1970))), URLQueryItem(name: "end_time", value: String((Int(trip.startDate.timeIntervalSince1970)))), URLQueryItem(name: "distance", value: String(trip.length)), URLQueryItem(name: "mode", value: trip.activityType.noun), URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "id", value: trip.uuid), URLQueryItem(name: "device_id", value: UIDevice.current.identifierForVendor!.uuidString), URLQueryItem(name: "postal_code", value: trip.startingPostalCode), URLQueryItem(name: "timezone", value: NSTimeZone.system.identifier)]
         
         var urlComps = URLComponents(string: "https://api.ridereport.com/v1/rideapp/trip")!
         urlComps.queryItems = queryItems
@@ -114,19 +112,19 @@ public class AnotherAPIClient {
         Alamofire.request(result, method: .post)
                 .responseString { response in
                     DDLogInfo("Response successful?: \(response.result.isSuccess)")
-                    DDLogInfo("Response String: \(response.result.value)")
+                    DDLogInfo("Response String: \(String(describing: response.result.value))")
 
                     var statusCode = response.response?.statusCode
                     if let error = response.result.error as? AFError {
                         statusCode = error._code // statusCode private
-                        DDLogError("Request Error: \(error.underlyingError)")
+                        DDLogError("Request Error: \(String(describing: error.underlyingError))")
                     } else if let error = response.result.error as? URLError {
                         DDLogError("URLError occurred: \(error)")
                     } else {
-                        DDLogError("Unknown error: \(response.result.error)")
+                        DDLogError("Unknown error: \(String(describing: response.result.error))")
                     }
 
-                    DDLogError("Status Code: \(statusCode)") // the status code
+                    DDLogError("Status Code: \(String(describing: statusCode))") // the status code
             }
     }
 }

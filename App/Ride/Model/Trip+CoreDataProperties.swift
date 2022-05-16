@@ -23,6 +23,7 @@ extension Trip {
     @NSManaged public var length: Float
     @NSManaged public var movingSpeed: NSNumber?
     @NSManaged public var startingPlacemarkName: String?
+    @NSManaged public var startingPostalCode: String?
     @NSManaged public var isSummarySynced: Bool
     @NSManaged public var temperature: NSNumber?
     @NSManaged public var uuid: String!
