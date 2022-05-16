@@ -80,7 +80,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        if (indexPath.section == 0 && indexPath.row > 1 && indexPath.row < 4 && !shouldShowDebugRows) || ((indexPath.section == 0 && indexPath.row == 5 && !shouldShowManualStartOption)) {
+        if (indexPath.section == 0 && indexPath.row >= 1 && indexPath.row < 4 && !shouldShowDebugRows) || ((indexPath.section == 0 && indexPath.row == 5 && !shouldShowManualStartOption)) {
             return 0
         }
         
