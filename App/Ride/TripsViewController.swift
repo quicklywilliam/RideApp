@@ -85,8 +85,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.coreDataDidLoad()
         }
         
-        let moc = CoreDataManager.shared.currentManagedObjectContext()
-        let tripsFetch = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
     }
     
     private func loadFetchedResultsController() {

@@ -12,6 +12,7 @@ import CocoaLumberjack
 import OpenWeatherMapKit
 import Alamofire
 import CoreLocation
+import CoreData
 
 class TripsManager : NSObject, RouteRecorderDelegate {
     static private(set) var shared : TripsManager!
@@ -88,6 +89,22 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         RouteRecorder.shared.delegate = self
         OpenWeatherMapKit.initialize(withAppId: "e14ad136dff5b996a0cd755a398dcf74")
         AnotherAPIClient.shared.fetchStats()
+        
+        
+        let moc = CoreDataManager.shared.currentManagedObjectContext()
+        let tripsFetch = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        do {
+            let fetchedTrips = try moc.fetch(tripsFetch)
+            for trip in fetchedTrips {
+                if let trip = trip as? Trip {
+                    print("Trip:", trip.uuid)
+                    AnotherAPIClient.shared.uploadTrip(trip)
+                }
+
+            }
+        } catch {
+            fatalError("Failed to fetch trips: \(error)")
+        }
     }
 }
 
