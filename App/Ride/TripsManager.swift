@@ -66,6 +66,9 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         trip.isInProgress = false
         CoreDataManager.shared.saveContext()
         
+        // Ensure the ride streak is updated before adding the streak to the notification message
+        Profile.profile().updateCurrentRideStreakLength()
+        
         guard let lastLoc = route.fetchLastLocation() else {
             trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
             return

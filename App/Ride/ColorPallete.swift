@@ -194,6 +194,12 @@ class ColorPallete : NSObject {
             return self.hexStringToUIColor(hex: "49058C")
         }
     }
+    
+    var deepBlue: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "065C8C")
+        }
+    }
 
 }
 
