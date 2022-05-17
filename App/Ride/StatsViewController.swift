@@ -10,6 +10,7 @@ import Foundation
 import Charts
 import SwiftyJSON
 import Alamofire
+import RouteRecorder
 
 class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var seriesSegment: UISegmentedControl!
@@ -490,20 +491,15 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                    }
                }
                
-               let numCycledTripsAllTime = CGFloat(Trip.numberOfCycledTrips)
-               let numWalkingTripsAllTime = CGFloat(Trip.numberOfWalkingTrips)
-               let numRunningTripsAllTime = CGFloat(Trip.numberOfRunningTrips)
-               let numCarTripsAllTime = CGFloat(Trip.numberOfAutomotiveTrips)
-               let numTrainTripsAllTime = CGFloat(Trip.numberOfTrainTrips)
-               let numAviationTripsAllTime = CGFloat(Trip.numberOfAviationTrips)
+
                let numAllTripsAllTime = CGFloat(Trip.tripCount())
-               let modeShareDataEntries = [PieChartDataEntry(value: numCycledTripsAllTime/numAllTripsAllTime, label: "🚲"),
-                         PieChartDataEntry(value: numWalkingTripsAllTime/numAllTripsAllTime, label: "🚶"),
-                         PieChartDataEntry(value: numCarTripsAllTime/numAllTripsAllTime, label: "🚗"),
-                         PieChartDataEntry(value: numRunningTripsAllTime/numAllTripsAllTime, label: "🏃‍♀️"),
-                         PieChartDataEntry(value: numTrainTripsAllTime/numAllTripsAllTime, label: "🚈"),
-                         PieChartDataEntry(value: numAviationTripsAllTime/numAllTripsAllTime, label: "✈"),
-                         PieChartDataEntry(value: CGFloat(Trip.numberOfBusTrips)/numAllTripsAllTime, label: "🚌"),
+        let modeShareDataEntries = [PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.cycling))/numAllTripsAllTime, label: "🚲"),
+                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.walking))/numAllTripsAllTime, label: "🚶"),
+                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.automotive))/numAllTripsAllTime, label: "🚗"),
+                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.running))/numAllTripsAllTime, label: "🏃‍♀️"),
+                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.rail))/numAllTripsAllTime, label: "🚈"),
+                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.aviation))/numAllTripsAllTime, label: "✈"),
+                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.bus))/numAllTripsAllTime, label: "🚌"),
                ]
                
                let modeShareDataSet = PieChartDataSet(values: modeShareDataEntries, label: "Mode Share")
