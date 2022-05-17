@@ -822,6 +822,9 @@ public class  Trip: NSManagedObject {
         
         message = String(format: "%@ %@ %@%@.", self.climacon ?? "", self.activityType.emoji, self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
+        // Ensure the ride streak is updated before adding the streak to the notification message
+        Profile.profile().updateCurrentRideStreakLength()
+        
         if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
             message += String(format: " %@ %i day ride streak!", Profile.profile().currentStreakJewel, currentStreakLength)
         }
