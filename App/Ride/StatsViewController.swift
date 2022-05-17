@@ -506,7 +506,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                modeShareDataSet.sliceSpace = 2.0
                 modeShareDataSet.selectionShift = 8
                 modeShareDataSet.automaticallyDisableSliceSpacing = true
-                modeShareDataSet.colors = [ColorPallete.shared.primary, ColorPallete.shared.transitBlue, ColorPallete.shared.rrPurple , ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown, ColorPallete.shared.goodGreen, ColorPallete.shared.rrTurquoise]
+                modeShareDataSet.colors = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
                 modeShareDataSet.drawValuesEnabled = false
                let modeShareData = PieChartData(dataSet: modeShareDataSet)
                 piechart1.data = modeShareData
