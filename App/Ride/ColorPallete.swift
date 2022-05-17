@@ -8,6 +8,7 @@
 // http://paletton.com/palette.php?uid=72E0u0kmeu%2BcyLHhWBtrksVtxm-
 
 import Foundation
+import UIKit
 
 class ColorPallete : NSObject {
     static let shared = ColorPallete()
@@ -81,12 +82,6 @@ class ColorPallete : NSObject {
     var pink: UIColor {
         get {
             return UIColor(red: 227/255, green: 69/255, blue: 106/255, alpha: 1.0)
-        }
-    }
-    
-    var turquoise: UIColor {
-        get {
-            return UIColor(red: 50/255, green: 164/255, blue: 127/255, alpha: 1.0)
         }
     }
     
@@ -169,10 +164,36 @@ class ColorPallete : NSObject {
             }
         }
     
-    var rrTurquoise: UIColor {
-            get {
-                return UIColor(red: 121/255, green: 207/255, blue: 182/255, alpha: 1.0)
-            }
+    // New colors for app refresh for Rad Pilot
+    var turquoise: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "57D2B5")
         }
+    }
+    
+    var maximumYellowRed: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "FFC857")
+        }
+    }
+    
+    var burntSienna: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "E9724C")
+        }
+    }
+    
+    var cardinal: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "C5283D")
+        }
+    }
+    
+    var indigo: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "49058C")
+        }
+    }
+
 }
 

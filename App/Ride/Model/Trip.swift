@@ -338,6 +338,19 @@ public class  Trip: NSManagedObject {
         return (results!.first as! Trip)
     }
     
+    class func numberOfTripsForActivity(activity: ActivityType) -> Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        fetchedRequest.resultType = NSFetchRequestResultType.countResultType
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", activity.rawValue)
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
     class var numberOfCycledTrips : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
