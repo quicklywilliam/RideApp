@@ -62,7 +62,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         headerViewBackgroundViewFrame.origin.y = -headerViewBackgroundViewFrame.size.height
         headerViewBackgroundViewFrame.size.width += headerViewBackgroundViewFrame.size.width // dont know why this is needed to get it to fill
         let headerViewBackgroundView = UIView(frame: headerViewBackgroundViewFrame)
-        headerViewBackgroundView.backgroundColor = UIColor(red: 249/255, green: 249/255, blue: 249/255, alpha: 1.0)
+        headerViewBackgroundView.backgroundColor = UIColor.white
         self.tableView.insertSubview(headerViewBackgroundView, at: 0)
         
         if let navVC = self.navigationController {
@@ -378,7 +378,17 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return 0
         }
         
-        return .leastNormalMagnitude
+        return .leastNormalMagnitude + 20
+    }
+    func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        return 20
+    }
+    
+    func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
+        let view = UIView()
+        view.backgroundColor = UIColor.white
+        return view
+        
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
