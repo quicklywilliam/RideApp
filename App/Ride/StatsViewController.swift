@@ -142,9 +142,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
        
         self.reloadSeriesChartData()
-        self.calculatePieChartPieces()
         self.reloadRollups()
         self.reloadPieChartData()
+        self.calculatePieChartPieces()
         
         do {
             if statsJson == nil {
