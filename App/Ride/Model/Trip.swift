@@ -894,7 +894,7 @@ public class  Trip: NSManagedObject {
     
     func displayStringWithTime()->String {
         let areaDescriptionString = self.areaDescriptionString
-        let description = String(format: "%@%@.", self.timeString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
+        let description = String(format: "%@%@", self.timeString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
         return description
     }

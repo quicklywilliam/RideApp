@@ -1601,37 +1601,19 @@ Label</string>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="t4f-bn-Se9">
                                         <rect key="frame" x="0.0" y="122" width="375" height="129"/>
                                         <subviews>
-                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OrD-sd-lvd">
-                                                <rect key="frame" x="16" y="91" width="106" height="18"/>
-                                                <viewLayoutGuide key="safeArea" id="RSZ-ot-uaA"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" constant="18" id="EB5-wX-Yi7"/>
-                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="106" id="KA5-Yg-UGe"/>
-                                                </constraints>
-                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                                <state key="normal" title="Not a Bike Ride?">
-                                                    <color key="titleColor" red="0.2627125978" green="0.2627638578" blue="0.26270926" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                </state>
-                                                <connections>
-                                                    <action selector="changeMode:" destination="Rj2-V5-qWv" eventType="touchUpInside" id="1fE-SO-gWS"/>
-                                                </connections>
-                                            </button>
                                             <view contentMode="scaleToFill" verticalHuggingPriority="750" verticalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="QSc-UK-Xtc" customClass="ModeSelectorView" customModule="Ride_Report" customModuleProvider="target">
-                                                <rect key="frame" x="16" y="8" width="345" height="75"/>
+                                                <rect key="frame" x="0.0" y="8" width="375" height="50"/>
                                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <color key="tintColor" red="0.35686274509999999" green="0.56862745100000001" blue="0.31764705879999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="75" id="wa7-Sn-OWV"/>
+                                                    <constraint firstAttribute="height" constant="50" id="wa7-Sn-OWV"/>
                                                 </constraints>
                                                 <connections>
                                                     <action selector="selectedNewMode:" destination="Rj2-V5-qWv" eventType="valueChanged" id="EBa-kO-z4V"/>
                                                 </connections>
                                             </view>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="What mode of travel was it?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IYa-Xz-Qzc">
-                                                <rect key="frame" x="16" y="91" width="179" height="18"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="179" id="Wia-Jg-0FF"/>
-                                                </constraints>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="What mode of travel was it?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IYa-Xz-Qzc">
+                                                <rect key="frame" x="16" y="66" width="345" height="42"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <color key="textColor" red="0.2627125978" green="0.2627638578" blue="0.26270926" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -1639,17 +1621,12 @@ Label</string>
                                         </subviews>
                                         <color key="backgroundColor" white="1" alpha="0.0" colorSpace="calibratedWhite"/>
                                         <constraints>
-                                            <constraint firstAttribute="bottom" secondItem="OrD-sd-lvd" secondAttribute="bottom" constant="20" symbolic="YES" id="JYd-sV-nOs"/>
-                                            <constraint firstItem="OrD-sd-lvd" firstAttribute="leading" secondItem="t4f-bn-Se9" secondAttribute="leading" constant="16" id="O3x-fJ-yOr"/>
-                                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="OrD-sd-lvd" secondAttribute="trailing" constant="20" symbolic="YES" id="RYv-BP-X5R"/>
-                                            <constraint firstAttribute="trailing" secondItem="QSc-UK-Xtc" secondAttribute="trailing" constant="14" id="aL5-Wh-eaM"/>
+                                            <constraint firstItem="IYa-Xz-Qzc" firstAttribute="leading" secondItem="t4f-bn-Se9" secondAttribute="leading" constant="16" id="RYm-py-DCj"/>
+                                            <constraint firstAttribute="trailing" secondItem="QSc-UK-Xtc" secondAttribute="trailing" id="aL5-Wh-eaM"/>
                                             <constraint firstItem="IYa-Xz-Qzc" firstAttribute="top" secondItem="QSc-UK-Xtc" secondAttribute="bottom" constant="8" id="aih-Cb-qmC"/>
-                                            <constraint firstItem="IYa-Xz-Qzc" firstAttribute="top" secondItem="OrD-sd-lvd" secondAttribute="top" id="bCb-Yx-cgU"/>
-                                            <constraint firstItem="IYa-Xz-Qzc" firstAttribute="leading" secondItem="OrD-sd-lvd" secondAttribute="leading" id="bSP-om-r6S"/>
                                             <constraint firstItem="QSc-UK-Xtc" firstAttribute="top" secondItem="t4f-bn-Se9" secondAttribute="top" constant="8" id="eNz-gf-dQ1"/>
-                                            <constraint firstAttribute="trailing" relation="lessThanOrEqual" secondItem="IYa-Xz-Qzc" secondAttribute="trailing" constant="180" id="fxi-Po-XE6"/>
-                                            <constraint firstItem="IYa-Xz-Qzc" firstAttribute="height" secondItem="OrD-sd-lvd" secondAttribute="height" id="kpm-7d-OfV"/>
-                                            <constraint firstItem="QSc-UK-Xtc" firstAttribute="leading" secondItem="t4f-bn-Se9" secondAttribute="leading" constant="16" id="l6g-o0-I8a"/>
+                                            <constraint firstItem="QSc-UK-Xtc" firstAttribute="leading" secondItem="t4f-bn-Se9" secondAttribute="leading" id="l6g-o0-I8a"/>
+                                            <constraint firstAttribute="trailing" secondItem="IYa-Xz-Qzc" secondAttribute="trailing" constant="14" id="tUO-n6-kvi"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lMj-Jc-bFi">
@@ -1792,6 +1769,7 @@ Label</string>
                                     <constraint firstItem="LfK-Vy-2pU" firstAttribute="width" secondItem="JJK-VN-SuJ" secondAttribute="width" id="5l9-FD-CQa"/>
                                     <constraint firstItem="OmP-6e-mP8" firstAttribute="width" secondItem="JJK-VN-SuJ" secondAttribute="width" id="Q7l-wa-pjn"/>
                                     <constraint firstItem="ysZ-MD-yd7" firstAttribute="width" secondItem="JJK-VN-SuJ" secondAttribute="width" id="XgQ-QQ-wrO"/>
+                                    <constraint firstItem="LfK-Vy-2pU" firstAttribute="top" secondItem="IYa-Xz-Qzc" secondAttribute="bottom" constant="22" id="bnQ-y7-Mik"/>
                                     <constraint firstItem="hWO-t4-MDw" firstAttribute="width" secondItem="JJK-VN-SuJ" secondAttribute="width" id="fQi-7p-Kui"/>
                                     <constraint firstItem="lMj-Jc-bFi" firstAttribute="width" secondItem="JJK-VN-SuJ" secondAttribute="width" id="kCp-Dt-yEa"/>
                                     <constraint firstItem="KMu-Rt-AQb" firstAttribute="width" secondItem="JJK-VN-SuJ" secondAttribute="width" id="tW7-ms-mhK"/>
@@ -1812,7 +1790,6 @@ Label</string>
                         <outlet property="avgSpeedLabel" destination="rah-6h-h4X" id="5uf-w0-1di"/>
                         <outlet property="buttonsView" destination="t4f-bn-Se9" id="mgv-n5-Bqs"/>
                         <outlet property="calorieLabel" destination="t9y-K8-Oh2" id="0og-34-xB0"/>
-                        <outlet property="changeModeButton" destination="OrD-sd-lvd" id="tiD-Aa-Vdv"/>
                         <outlet property="changeModeLabel" destination="IYa-Xz-Qzc" id="3nK-3X-9ac"/>
                         <outlet property="durationLabel" destination="fSQ-N3-RQV" id="tRr-S9-XhR"/>
                         <outlet property="grabberBarView" destination="NeO-Ki-kp2" id="Nei-Ki-w86"/>
@@ -1825,7 +1802,7 @@ Label</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2DO-wq-DAw" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2826" y="1241"/>
+            <point key="canvasLocation" x="2824.8000000000002" y="1240.9295352323838"/>
         </scene>
         <!--Achievements-->
         <scene sceneID="gwx-fL-T4h">

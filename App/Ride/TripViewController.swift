@@ -98,27 +98,13 @@ class TripViewController: UIViewController {
             navVC.setNavigationBarHidden(false, animated: animated)
         }
         
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
-            guard let strongSelf = self else {
-                return
-            }
-            guard !strongSelf.isUpdatingHeight else {
-                return
-            }
-            strongSelf.isUpdatingHeight = true
-            if let tripSummaryVC = strongSelf.tripSummaryViewController {
-                tripSummaryVC.selectedTrip = strongSelf.selectedTrip
-                let peakY = strongSelf.view.frame.size.height - tripSummaryVC.peakY
-                strongSelf.tripSummaryContainerView.frame = CGRect(x: 0, y: peakY, width: strongSelf.view.frame.width, height: strongSelf.view.frame.height)
-            } else {
-                return
-            }
-            DispatchQueue.main.async {
-                guard let reallyStrongSelf = self else {
-                    return
-                }
-                reallyStrongSelf.isUpdatingHeight = false
-            }
+
+        if let tripSummaryVC = self.tripSummaryViewController {
+            tripSummaryVC.selectedTrip = self.selectedTrip
+            let peakY = self.view.frame.size.height - tripSummaryVC.peakY
+            self.tripSummaryContainerView.frame = CGRect(x: 0, y: peakY, width: self.view.frame.width, height: self.view.frame.height)
+        } else {
+            return
         }
     }
     

@@ -43,6 +43,8 @@ import Foundation
     // userVisibleValues does not include stationary or unknown
     public static var userSelectableValues: [ActivityType] = [.running, .cycling, .automotive, .walking, .bus, .rail, .aviation, .maritime, .motorcycle, .tram, .helicopter, .skateboarding, .skiing, .snowboarding, .wheelchair, .kick_scooter, .other]
     
+    public static var userSelectableValues2: [ActivityType] = [.running, .cycling, .automotive, .walking, .bus, .rail, .kick_scooter, .other]
+    
     public var isMotorizedMode: Bool {
         get {
             return (self == .automotive || self == .bus || self == .rail)
