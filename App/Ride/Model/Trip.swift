@@ -380,6 +380,62 @@ public class  Trip: NSManagedObject {
         return 0
     }
     
+    class var numberOfWalkingTrips : Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        fetchedRequest.resultType = NSFetchRequestResultType.countResultType
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.walking.rawValue)
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
+    
+    class var numberOfRunningTrips : Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        fetchedRequest.resultType = NSFetchRequestResultType.countResultType
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.running.rawValue)
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
+    
+    class var numberOfAviationTrips : Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        fetchedRequest.resultType = NSFetchRequestResultType.countResultType
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.aviation.rawValue)
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
+    
+    class var numberOfTrainTrips : Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        fetchedRequest.resultType = NSFetchRequestResultType.countResultType
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.rail.rawValue)
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
+    
     class var numberOfCycledTripsLast30Days : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         

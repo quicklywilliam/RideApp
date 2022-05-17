@@ -141,9 +141,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
        
         self.reloadSeriesChartData()
+        self.calculatePieChartPieces()
         self.reloadRollups()
         self.reloadPieChartData()
-        self.foo()
         
         do {
             if statsJson == nil {
@@ -448,7 +448,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
 //        rollupsLabel.attributedText = rollupsString
     }
     
-    func foo() {
+    func calculatePieChartPieces() {
         let count = Trip.numberOfCycledTrips
                if (count == 0) {
                    self.title = "Ride Report"
@@ -491,17 +491,26 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                }
                
                let numCycledTripsAllTime = CGFloat(Trip.numberOfCycledTrips)
+               let numWalkingTripsAllTime = CGFloat(Trip.numberOfWalkingTrips)
+               let numRunningTripsAllTime = CGFloat(Trip.numberOfRunningTrips)
                let numCarTripsAllTime = CGFloat(Trip.numberOfAutomotiveTrips)
+               let numTrainTripsAllTime = CGFloat(Trip.numberOfTrainTrips)
+               let numAviationTripsAllTime = CGFloat(Trip.numberOfAviationTrips)
                let numAllTripsAllTime = CGFloat(Trip.tripCount())
                let modeShareDataEntries = [PieChartDataEntry(value: numCycledTripsAllTime/numAllTripsAllTime, label: "🚲"),
+                         PieChartDataEntry(value: numWalkingTripsAllTime/numAllTripsAllTime, label: "🚶"),
                          PieChartDataEntry(value: numCarTripsAllTime/numAllTripsAllTime, label: "🚗"),
-                         PieChartDataEntry(value: CGFloat(Trip.numberOfBusTrips)/numAllTripsAllTime, label: "🚌")]
+                         PieChartDataEntry(value: numRunningTripsAllTime/numAllTripsAllTime, label: "🏃‍♀️"),
+                         PieChartDataEntry(value: numTrainTripsAllTime/numAllTripsAllTime, label: "🚈"),
+                         PieChartDataEntry(value: numAviationTripsAllTime/numAllTripsAllTime, label: "✈"),
+                         PieChartDataEntry(value: CGFloat(Trip.numberOfBusTrips)/numAllTripsAllTime, label: "🚌"),
+               ]
                
                let modeShareDataSet = PieChartDataSet(values: modeShareDataEntries, label: "Mode Share")
                modeShareDataSet.sliceSpace = 2.0
                 modeShareDataSet.selectionShift = 8
                 modeShareDataSet.automaticallyDisableSliceSpacing = true
-                modeShareDataSet.colors = [ColorPallete.shared.primary, ColorPallete.shared.rrPurple, ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown]
+                modeShareDataSet.colors = [ColorPallete.shared.primary, ColorPallete.shared.transitBlue, ColorPallete.shared.rrPurple , ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown, ColorPallete.shared.goodGreen, ColorPallete.shared.rrTurquoise]
                 modeShareDataSet.drawValuesEnabled = false
                let modeShareData = PieChartData(dataSet: modeShareDataSet)
                 piechart1.data = modeShareData
