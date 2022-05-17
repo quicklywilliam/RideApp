@@ -498,7 +498,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                                     PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.automotive))/numAllTripsAllTime, label: "🚗"),
                                     PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.running))/numAllTripsAllTime, label: "🏃‍♀️"),
                                     PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.rail))/numAllTripsAllTime, label: "🚈"),
-                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.aviation))/numAllTripsAllTime, label: "✈"),
                                     PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.bus))/numAllTripsAllTime, label: "🚌"),
                ]
                
@@ -506,7 +505,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                modeShareDataSet.sliceSpace = 2.0
                 modeShareDataSet.selectionShift = 8
                 modeShareDataSet.automaticallyDisableSliceSpacing = true
-                modeShareDataSet.colors = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
+                modeShareDataSet.colors = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo, ColorPallete.shared.deepBlue]
                 modeShareDataSet.drawValuesEnabled = false
                let modeShareData = PieChartData(dataSet: modeShareDataSet)
                 piechart1.data = modeShareData
