@@ -12,6 +12,8 @@ import RouteRecorder
 import CocoaLumberjack
 import Alamofire
 import CoreLocation
+import UIImageColors
+import UIKit
 
 class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     @IBOutlet weak var grabberBarView: UIView!
@@ -99,6 +101,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         
         self.modeSelectorView.isHidden = true
         self.changeModeLabel.isHidden = true
+        
+        self.view.backgroundColor = UIColor.white
     }
     
     func reloadUI() {
@@ -200,7 +204,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             }
         }
         
-        createBackgroundViewIfNeeded()
+        //createBackgroundViewIfNeeded()
     }
     
     override func viewDidAppear(_ animated: Bool) {
