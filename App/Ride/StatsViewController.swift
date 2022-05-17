@@ -104,6 +104,8 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(StatsViewController.bobbleChick))
         self.bobbleChickView.addGestureRecognizer(tapRecognizer)
+        
+        seriesSegment.selectedSegmentIndex = 0
     }
     
     
