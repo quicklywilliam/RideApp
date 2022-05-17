@@ -150,7 +150,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                     calorieLabel.text = "--"
                 }
                 
-                statsView.isHidden = false
+                statsView.isHidden = true
                 statsView2.isHidden = false
             } else {
                 statsView.isHidden = true
