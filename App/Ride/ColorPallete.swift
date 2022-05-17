@@ -149,11 +149,30 @@ class ColorPallete : NSObject {
             return self.hexStringToUIColor(hex: "222A35")
         }
     }
+
+    var rrPurple: UIColor {
+        get {
+            return UIColor(red: 66/255, green: 12/255, blue: 134/255, alpha: 1.0)
+        }
+    }
+
     
     var rrPrimaryLight: UIColor {
         get {
             return self.hexStringToUIColor(hex: "DDF2ED")
         }
     }
+    
+    var rrOldGreen: UIColor {
+            get {
+                return UIColor(red: 132/255, green: 187/255, blue: 53/255, alpha: 1.0)
+            }
+        }
+    
+    var rrTurquoise: UIColor {
+            get {
+                return UIColor(red: 121/255, green: 207/255, blue: 182/255, alpha: 1.0)
+            }
+        }
 }
 

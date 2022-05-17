@@ -16,6 +16,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     @IBOutlet weak var debugCrazyPersonTableViewCell: UITableViewCell!
     @IBOutlet weak var debugContinousPredictionTableViewCell: UITableViewCell!
     @IBOutlet weak var manuallyStartRideTableViewCell: UITableViewCell!
+    @IBOutlet weak var learnMoreRideTableViewCell: UITableViewCell!
     
     var shouldShowDebugRows = false
     
@@ -190,7 +191,10 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             }
             
             self.tableView.deselectRow(at: indexPath, animated: true)
+        } else if (cell == self.learnMoreRideTableViewCell) {
+            UIApplication.shared.open(URL(string: "https://ridereport.com")!)
         }
+        
     }
     
     func sendLogFile() {

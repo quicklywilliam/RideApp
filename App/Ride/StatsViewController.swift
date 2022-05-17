@@ -62,7 +62,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             axis.drawLabelsEnabled = true
             axis.labelFont = UIFont.systemFont(ofSize: 12)
             axis.labelPosition = .bottom
-            axis.labelTextColor = ColorPallete.shared.unknownGrey
+            axis.labelTextColor = ColorPallete.shared.rrDark
         }
         for axis in [lineChartView.leftAxis, barChartView.leftAxis] {
             axis.enabled = false
@@ -76,12 +76,12 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             axis.drawGridLinesEnabled = true
             axis.spaceBottom = 0
             
-            axis.gridColor = ColorPallete.shared.unknownGrey
+            axis.gridColor = ColorPallete.shared.rrDark
             axis.gridLineDashLengths = [3, 2]
             axis.drawLabelsEnabled = true
             axis.labelCount = 5
             axis.labelFont = UIFont.boldSystemFont(ofSize: 12)
-            axis.labelTextColor = ColorPallete.shared.unknownGrey
+            axis.labelTextColor = ColorPallete.shared.rrDark
         }
 
         for pieChart in [piechart1!, piechart2!] {
@@ -203,7 +203,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             for entry in period {
                 if let entryDict = entry.dictionary, let meters = entry["meters"].float,
                     let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
-                    colors.append(meters > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey)
+                    colors.append(meters > 0 ? ColorPallete.shared.primary : ColorPallete.shared.rrDark)
                     entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
                 }
             }
@@ -215,11 +215,11 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 if let lastEntry = entryData.popLast(), let secondToLastEntry = entryData.last {
                     // include the second to last entry in both data sets
                     let dsLastValue = LineChartDataSet(values: [secondToLastEntry, lastEntry], label: "Last Ride")
-                    dsLastValue.colors = [ColorPallete.shared.unknownGrey]
-                    dsLastValue.circleColors = [lastEntry.y > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey]
+                    dsLastValue.colors = [ColorPallete.shared.rrDark]
+                    dsLastValue.circleColors = [lastEntry.y > 0 ? ColorPallete.shared.primary : ColorPallete.shared.rrDark]
                     dsLastValue.drawValuesEnabled = false
                     dsLastValue.drawVerticalHighlightIndicatorEnabled = false
-                    dsLastValue.highlightColor = ColorPallete.shared.primaryLight
+                    dsLastValue.highlightColor = ColorPallete.shared.primary
                     dsLastValue.highlightLineWidth = 2.0
                     dsLastValue.lineDashLengths = [4, 3]
                     data.addDataSet(dsLastValue)
@@ -227,11 +227,11 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             }
 
             let ds1 = LineChartDataSet(values: entryData, label: "Rides")
-            ds1.colors = [ColorPallete.shared.primaryLight]
+            ds1.colors = [ColorPallete.shared.primary]
             ds1.circleColors = colors
             ds1.drawValuesEnabled = false
             ds1.drawVerticalHighlightIndicatorEnabled = false
-            ds1.highlightColor = ColorPallete.shared.primaryLight
+            ds1.highlightColor = ColorPallete.shared.primary
             ds1.highlightLineWidth = 2.0
             data.addDataSet(ds1)
 
@@ -267,9 +267,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             }
 
             let ds1 = BarChartDataSet(values: entryData, label: "Rides")
-            ds1.colors = [ColorPallete.shared.primaryLight]
+            ds1.colors = [ColorPallete.shared.primary]
             ds1.drawValuesEnabled = false
-            ds1.highlightColor = ColorPallete.shared.primaryLight
+            ds1.highlightColor = ColorPallete.shared.primary
             ds1.highlightLineWidth = 2.0
             let data = BarChartData(dataSet: ds1)
 
@@ -501,7 +501,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                modeShareDataSet.sliceSpace = 2.0
                 modeShareDataSet.selectionShift = 8
                 modeShareDataSet.automaticallyDisableSliceSpacing = true
-                modeShareDataSet.colors = [ColorPallete.shared.primaryLight, ColorPallete.shared.turquoise, ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown]
+                modeShareDataSet.colors = [ColorPallete.shared.primary, ColorPallete.shared.rrPurple, ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown]
                 modeShareDataSet.drawValuesEnabled = false
                let modeShareData = PieChartData(dataSet: modeShareDataSet)
                 piechart1.data = modeShareData
@@ -524,7 +524,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         piechart2.highlightValue(x: -1, dataSetIndex: -1)
         
         var entryData1: [PieChartDataEntry] = []
-        let colors1: [UIColor] = [ColorPallete.shared.primaryLight, ColorPallete.shared.turquoise, ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown]
+        let colors1: [UIColor] = [ColorPallete.shared.primary, ColorPallete.shared.rrPurple, ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown]
         
         var otherConditionsEntry: Double = 0
 //        if let conditionsJson = statsDict["conditions"]?.array {
@@ -558,7 +558,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         }
         
         var entryData2: [PieChartDataEntry] = []
-        let colors2: [UIColor] = [ColorPallete.shared.primaryLight, ColorPallete.shared.turquoise, ColorPallete.shared.pink, ColorPallete.shared.darkGrey,  ColorPallete.shared.autoBrown]
+        let colors2: [UIColor] = [ColorPallete.shared.primary, ColorPallete.shared.rrPurple, ColorPallete.shared.pink, ColorPallete.shared.darkGrey,  ColorPallete.shared.autoBrown]
         
         var otherModesEntry: Double = 0
 //        if let modeJson = statsDict["mode"]?.array {
