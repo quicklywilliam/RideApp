@@ -214,6 +214,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         let body = String(format: "Tell us briefly what happened.\n\n\n\n\n=====================\n Version:%@ (%@)\niOS Version: %@\niPhone Model: %@", versionNumber, buildNumber, osNumber, phoneModel!)
         
         let composer = MFMailComposeViewController()
+        composer.setToRecipients(["ridesupport@ridereport.com"])
         composer.setSubject("Bug Report")
 
         composer.mailComposeDelegate = self
