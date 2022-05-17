@@ -85,36 +85,6 @@ class ColorPallete : NSObject {
         }
     }
     
-    var turquoise: UIColor {
-        get {
-            return self.hexStringToUIColor(hex: "57D2B5")
-        }
-    }
-    
-    var maximumYellowRed: UIColor {
-        get {
-            return self.hexStringToUIColor(hex: "FFC857")
-        }
-    }
-    
-    var burntSienna: UIColor {
-        get {
-            return self.hexStringToUIColor(hex: "E9724C")
-        }
-    }
-    
-    var cardinal: UIColor {
-        get {
-            return self.hexStringToUIColor(hex: "C5283D")
-        }
-    }
-    
-    var indigo: UIColor {
-        get {
-            return self.hexStringToUIColor(hex: "49058C")
-        }
-    }
-    
     var primary: UIColor {
         get {
             return self.hexStringToUIColor(hex: "0B8568")
@@ -194,10 +164,36 @@ class ColorPallete : NSObject {
             }
         }
     
-    var rrTurquoise: UIColor {
-            get {
-                return UIColor(red: 121/255, green: 207/255, blue: 182/255, alpha: 1.0)
-            }
+    // New colors for app refresh for Rad Pilot
+    var turquoise: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "57D2B5")
         }
+    }
+    
+    var maximumYellowRed: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "FFC857")
+        }
+    }
+    
+    var burntSienna: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "E9724C")
+        }
+    }
+    
+    var cardinal: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "C5283D")
+        }
+    }
+    
+    var indigo: UIColor {
+        get {
+            return self.hexStringToUIColor(hex: "49058C")
+        }
+    }
+
 }
 

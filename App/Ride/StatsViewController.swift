@@ -204,7 +204,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             for entry in period {
                 if let entryDict = entry.dictionary, let meters = entry["meters"].float,
                     let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
-                    colors.append(meters > 0 ? ColorPallete.shared.primary : ColorPallete.shared.rrDark)
+                    colors.append(meters > 0 ? ColorPallete.shared.turquoise : ColorPallete.shared.rrDark)
                     entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
                 }
             }
@@ -216,11 +216,11 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 if let lastEntry = entryData.popLast(), let secondToLastEntry = entryData.last {
                     // include the second to last entry in both data sets
                     let dsLastValue = LineChartDataSet(values: [secondToLastEntry, lastEntry], label: "Last Ride")
-                    dsLastValue.colors = [ColorPallete.shared.rrDark]
-                    dsLastValue.circleColors = [lastEntry.y > 0 ? ColorPallete.shared.primary : ColorPallete.shared.rrDark]
+                    dsLastValue.colors = [ColorPallete.shared.turquoise]
+                    dsLastValue.circleColors = [lastEntry.y > 0 ? ColorPallete.shared.turquoise : ColorPallete.shared.rrDark]
                     dsLastValue.drawValuesEnabled = false
                     dsLastValue.drawVerticalHighlightIndicatorEnabled = false
-                    dsLastValue.highlightColor = ColorPallete.shared.primary
+                    dsLastValue.highlightColor = ColorPallete.shared.turquoise
                     dsLastValue.highlightLineWidth = 2.0
                     dsLastValue.lineDashLengths = [4, 3]
                     data.addDataSet(dsLastValue)
@@ -228,7 +228,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             }
 
             let ds1 = LineChartDataSet(values: entryData, label: "Rides")
-            ds1.colors = [ColorPallete.shared.primary]
+            ds1.colors = [ColorPallete.shared.turquoise]
             ds1.circleColors = colors
             ds1.drawValuesEnabled = false
             ds1.drawVerticalHighlightIndicatorEnabled = false
@@ -268,9 +268,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             }
 
             let ds1 = BarChartDataSet(values: entryData, label: "Rides")
-            ds1.colors = [ColorPallete.shared.primary]
+            ds1.colors = [ColorPallete.shared.turquoise]
             ds1.drawValuesEnabled = false
-            ds1.highlightColor = ColorPallete.shared.primary
+            ds1.highlightColor = ColorPallete.shared.turquoise
             ds1.highlightLineWidth = 2.0
             let data = BarChartData(dataSet: ds1)
 
@@ -529,7 +529,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         piechart2.highlightValue(x: -1, dataSetIndex: -1)
         
         var entryData1: [PieChartDataEntry] = []
-        let colors1: [UIColor] = [ColorPallete.shared.primary, ColorPallete.shared.rrPurple, ColorPallete.shared.pink, ColorPallete.shared.darkGrey, ColorPallete.shared.autoBrown]
+        let colors1: [UIColor] = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
         
         var otherConditionsEntry: Double = 0
 //        if let conditionsJson = statsDict["conditions"]?.array {
@@ -563,7 +563,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         }
         
         var entryData2: [PieChartDataEntry] = []
-        let colors2: [UIColor] = [ColorPallete.shared.primary, ColorPallete.shared.rrPurple, ColorPallete.shared.pink, ColorPallete.shared.darkGrey,  ColorPallete.shared.autoBrown]
+        let colors2: [UIColor] = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
         
         var otherModesEntry: Double = 0
 //        if let modeJson = statsDict["mode"]?.array {
