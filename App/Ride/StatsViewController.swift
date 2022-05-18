@@ -551,7 +551,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 var modeShareDataEntries: [PieChartDataEntry] = []
                 let numAllTripsAllTime = CGFloat(Trip.tripCount())
                 var smallModesFraction = CGFloat(0);
-                    // Add mode fractions only if they're greater than zero
+                // Add mode fractions only if they're greater than zero
                 for (mode, emoji) in modeShareActivitiesAndEmojis {
                     let fraction = CGFloat(Trip.numberOfTripsForActivity(activity:mode))/numAllTripsAllTime
                     if fraction > 0.06 {
