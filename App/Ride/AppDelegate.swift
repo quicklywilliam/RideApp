@@ -13,6 +13,7 @@ import CoreData
 import CoreMotion
 import CocoaLumberjack
 import Mapbox
+import Rollbar
 
 #if DEBUG
     import Mockingjay
@@ -41,7 +42,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         DDLog.add(DDTTYLogger.sharedInstance)
         DDTTYLogger.sharedInstance.colorsEnabled = true
 #endif
-        
+        Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130")
         self.fileLogger = DDFileLogger()
         self.fileLogger.rollingFrequency = TimeInterval(60 * 60 * 24)
         self.fileLogger.logFileManager.maximumNumberOfLogFiles = 7
