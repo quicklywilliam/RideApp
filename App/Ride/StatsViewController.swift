@@ -539,15 +539,31 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                    }
                }
                
-
-               let numAllTripsAllTime = CGFloat(Trip.tripCount())
-        let modeShareDataEntries = [PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.cycling))/numAllTripsAllTime, label: "🚲"),
-                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.walking))/numAllTripsAllTime, label: "🚶"),
-                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.automotive))/numAllTripsAllTime, label: "🚗"),
-                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.running))/numAllTripsAllTime, label: "🏃‍♀️"),
-                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.rail))/numAllTripsAllTime, label: "🚈"),
-                                    PieChartDataEntry(value: CGFloat(Trip.numberOfTripsForActivity(activity:ActivityType.bus))/numAllTripsAllTime, label: "🚌"),
-               ]
+                let modeShareActivitiesAndEmojis: [ActivityType: String] = [
+                        ActivityType.cycling: "🚲",
+                        ActivityType.walking: "🚶",
+                        ActivityType.automotive: "🚗",
+                        ActivityType.running: "🏃‍♀️",
+                        ActivityType.rail: "🚈",
+                        ActivityType.bus: "🚌",
+                    ]
+               
+                var modeShareDataEntries: [PieChartDataEntry] = []
+                let numAllTripsAllTime = CGFloat(Trip.tripCount())
+                var smallModesFraction = CGFloat(0);
+                // Add mode fractions only if they're greater than zero
+                for (mode, emoji) in modeShareActivitiesAndEmojis {
+                    let fraction = CGFloat(Trip.numberOfTripsForActivity(activity:mode))/numAllTripsAllTime
+                    if fraction > 0.06 {
+                        modeShareDataEntries.append(PieChartDataEntry(value:fraction, label:emoji))
+                    } else {
+                        smallModesFraction += fraction
+                    }
+                }
+                if smallModesFraction > 0 {
+                    // Add a slice of pie for everything that was less than 6%
+                    modeShareDataEntries.append(PieChartDataEntry(value:smallModesFraction, label:""))
+                }
                
                let modeShareDataSet = PieChartDataSet(values: modeShareDataEntries, label: "Mode Share")
                modeShareDataSet.sliceSpace = 2.0
