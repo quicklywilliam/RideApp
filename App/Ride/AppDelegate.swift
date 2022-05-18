@@ -13,6 +13,8 @@ import CoreData
 import CoreMotion
 import CocoaLumberjack
 import Mapbox
+import Rollbar
+import SystemConfiguration
 
 #if DEBUG
     import Mockingjay
@@ -36,12 +38,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let config: RollbarConfiguration = RollbarConfiguration()
+        config.environment = "production"
 #if DEBUG
+        config.environment = "development"
+        
         // setup Ride Report to log to Xcode if available
         DDLog.add(DDTTYLogger.sharedInstance)
         DDTTYLogger.sharedInstance.colorsEnabled = true
 #endif
         
+        // Setup rollbar for crash reporting
+        Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130", configuration: config)
+
         self.fileLogger = DDFileLogger()
         self.fileLogger.rollingFrequency = TimeInterval(60 * 60 * 24)
         self.fileLogger.logFileManager.maximumNumberOfLogFiles = 7
