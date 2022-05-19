@@ -97,16 +97,9 @@ class TripViewController: UIViewController {
         if let navVC = self.navigationController {
             navVC.setNavigationBarHidden(false, animated: animated)
         }
-        
-
-        if let tripSummaryVC = self.tripSummaryViewController {
-            tripSummaryVC.selectedTrip = self.selectedTrip
-            let peakY = self.view.frame.size.height - tripSummaryVC.peakY
-            self.tripSummaryContainerView.frame = CGRect(x: 0, y: peakY, width: self.view.frame.width, height: self.view.frame.height)
-        } else {
-            return
-        }
     }
+    
+    
     
     @objc func panGesture(_ recognizer: UIPanGestureRecognizer) {
         guard let tripSummaryViewController = self.tripSummaryViewController else {
@@ -232,6 +225,19 @@ class TripViewController: UIViewController {
                 }
             }
         }
+
+        guard let tripSummaryViewController = self.tripSummaryViewController else {
+            return
+        }
+        
+        // There's some weird stuff with the drawer positioning when the view loads and this is just working around it. We should probably revisit some day.
+        let maxY = self.view.frame.size.height - tripSummaryViewController.minY
+        UIView.animate(withDuration: 0.3, animations: {
+            self.tripSummaryContainerView.frame = CGRect(x: 0, y: maxY, width: self.tripSummaryContainerView.frame.width, height: self.tripSummaryContainerView.frame.height)
+        }, completion: { (didComplete) in
+            self.updateMapViewDisplayBounds()
+
+        })
     }
     
     override func viewDidDisappear(_ animated: Bool) {

@@ -56,8 +56,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             guard rideSummaryView != nil else {
                 return 0
             }
-            
-            return buttonsView.frame.minY
+            // The lowest we want this view to descend is just enough so the mode shift selection is visible
+            return buttonsView.frame.maxY
         }
     }
 
@@ -86,6 +86,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         super.viewDidLoad()
         
         self.rideSummaryView.delegate = self
+    
         
         grabberBarView.layer.cornerRadius = 3
         grabberBarView.clipsToBounds = true
@@ -101,9 +102,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         self.modeSelectorView.isHidden = false
         
         self.view.backgroundColor = UIColor.white
-        
-        statsView.isHidden = true
-        statsView2.isHidden = true
 
     }
     
@@ -141,28 +139,28 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
 //
 //            self.changeModeLabel.isHidden = false
 //
-//            if self.selectedTrip.activityType.isMicroMobilityVehicleMode {
-//                durationLabel.text = self.selectedTrip.duration().intervalString
-//                weatherLabel.text = self.selectedTrip.weatherString()
-//
-//                if let movingSpeed = self.selectedTrip.movingSpeed {
-//                    avgSpeedLabel.text = CLLocationSpeed(movingSpeed.doubleValue).string
-//                } else {
-//                    avgSpeedLabel.text = "--"
-//                }
-//
-//                if let calories = self.selectedTrip.calories {
-//                    calorieLabel.text = String(format: "%0.fcal", calories)
-//                } else {
-//                    calorieLabel.text = "--"
-//                }
-//
-//                statsView.isHidden = true
-//                statsView2.isHidden = false
-//            } else {
-//                statsView.isHidden = true
-//                statsView2.isHidden = true
-//            }
+            if self.selectedTrip.activityType.isMicroMobilityVehicleMode {
+                durationLabel.text = self.selectedTrip.duration().intervalString
+                weatherLabel.text = self.selectedTrip.weatherString()
+
+                if let movingSpeed = self.selectedTrip.movingSpeed {
+                    avgSpeedLabel.text = CLLocationSpeed(movingSpeed.doubleValue).string
+                } else {
+                    avgSpeedLabel.text = "--"
+                }
+
+                if let calories = self.selectedTrip.calories {
+                    calorieLabel.text = String(format: "%0.fcal", calories)
+                } else {
+                    calorieLabel.text = "--"
+                }
+
+                statsView.isHidden = false
+                statsView2.isHidden = false
+            } else {
+                statsView.isHidden = true
+                statsView2.isHidden = true
+            }
             
 //
 //            let noun = (trip?.activityType.noun)! + "?"
@@ -208,12 +206,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         }
         
         //createBackgroundViewIfNeeded()
-        for (index, mode) in self.modeSelectorView.shownModes.enumerated() {
-            if mode == self.selectedTrip.activityType {
-                self.modeSelectorView.selectedSegmentIndex = index
-            }
-            
-        }
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -239,12 +231,19 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 }
             }
         }
+        for (index, mode) in self.modeSelectorView.shownModes.enumerated() {
+            if mode == self.selectedTrip?.activityType {
+                self.modeSelectorView.selectedSegmentIndex = index
+            }
+            
+        }
     }
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         
         NotificationCenter.default.removeObserver(self)
+        
     }
     
     

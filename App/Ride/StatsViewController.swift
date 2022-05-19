@@ -21,8 +21,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var barChartView: BarChartView!
     @IBOutlet weak var lineChartView: LineChartView!
         
-    @IBOutlet weak var rollupsSegment: UISegmentedControl!
+    //@IBOutlet weak var rollupsSegment: UISegmentedControl!
     @IBOutlet weak var rollupsLabel: UILabel!
+    @IBOutlet weak var yaxisLabel: UILabel!
     
     @IBOutlet weak var piechart1: PieChartView!
     @IBOutlet weak var piechart2: PieChartView!
@@ -39,7 +40,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     private var reachabilityManager: NetworkReachabilityManager?
     
     override func viewDidLoad() {
-        self.title = "Stats"
+        self.navigationItem.title = "Achievements"
         
         seriesSegment.selectedSegmentIndex = 2
                 
@@ -60,6 +61,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         barChartView.noDataText = ""
         
         rollupsLabel.text = ""
+        yaxisLabel.transform = CGAffineTransform(rotationAngle: .pi/2)
 
         for axis in [lineChartView.xAxis, barChartView.xAxis] {
             axis.drawAxisLineEnabled = false
@@ -352,6 +354,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 barChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM d")
                 barChartView.marker = BalloonMarker(chartView: barChartView, period: .day, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
             }
+            
 
         }
     }
@@ -381,49 +384,31 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     func reloadRollups() {
-        var rollupsKey = ""
-        switch rollupsSegment.selectedSegmentIndex {
-        case 0:
-            rollupsKey = "thisyear"
-        case 1:
-            rollupsKey = "lastyear"
-        case 2:
-            rollupsKey = "lifetime"
-        default:
-            rollupsKey = "thisyear"
-        }
-        
+//        var rollupsKey = ""
+//        switch rollupsSegment.selectedSegmentIndex {
+//        case 0:
+//            rollupsKey = "thisyear"
+//        case 1:
+//            rollupsKey = "lastyear"
+//        case 2:
+//            rollupsKey = "lifetime"
+//        default:
+//            rollupsKey = "thisyear"
+//        }
+//
         if Trip.tripCount() == 0 {
             self.bobbleChickView.delay(0.2) {
                 self.bobbleChick()
             }
             emptyTripsView.isHidden = false
             emptyTripsLabel.text = "Come back and check this out after your first ride!"
-            
-            rollupsLabel.text = ""
+
             return
         }
-        
-//        guard let rides = statsDict["rides"]?.int, rides > 0 else {
-//            rollupsLabel.text = ""
-//            emptyTripsView.isHidden = false
-//            self.bobbleChickView.delay(0.2) {
-//                self.bobbleChick()
-//            }
-//
-//            if let lifeStatsDict = rollupsJson["lifetime"]?.dictionary, let lifetimeRides = lifeStatsDict["rides"]?.int, lifetimeRides == 0 {
-//                rollupsSegment.setEnabled(false, forSegmentAt: 2)
-//                emptyTripsLabel.text = "Come back and check this out after your first ride!"
-//            } else if rollupsKey == "thisyear" {
-//                emptyTripsLabel.text = "You haven't taken any rides yet this year. What are you waiting for?"
-//            }
-//
-//            return
-//        }
-        
+     
         emptyTripsView.isHidden = true
-        rollupsSegment.setEnabled(true, forSegmentAt: 1)
-        rollupsSegment.setEnabled(true, forSegmentAt: 2)
+//        rollupsSegment.setEnabled(true, forSegmentAt: 1)
+//        rollupsSegment.setEnabled(true, forSegmentAt: 2)
         
 //        if let lastyearStatsDict = rollupsJson["lastyear"]?.dictionary, let lastYearRides = lastyearStatsDict["rides"]?.int, lastYearRides == 0 {
 //            rollupsSegment.setEnabled(false, forSegmentAt: 1)
@@ -431,21 +416,21 @@ class StatsViewController: UIViewController, ChartViewDelegate {
 //
 //        let rollupsString = NSMutableAttributedString(string: "")
 //
-        let paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.lineHeightMultiple = 1.2
-        paragraphStyle.alignment = .left
-        
-        let integerFormatter = NumberFormatter()
-        integerFormatter.locale = Locale.current
-        integerFormatter.numberStyle = .decimal
-        integerFormatter.usesGroupingSeparator = true
-        integerFormatter.maximumFractionDigits = 0
-
-        let font: UIFont = UIFont.boldSystemFont(ofSize: 18)
-        let unitsFont: UIFont = UIFont.systemFont(ofSize: 18)
-        
-        let valueAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: font, NSAttributedString.Key.paragraphStyle: paragraphStyle]
-        let unitAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: unitsFont, NSAttributedString.Key.paragraphStyle: paragraphStyle]
+//        let paragraphStyle = NSMutableParagraphStyle()
+//        paragraphStyle.lineHeightMultiple = 1.2
+//        paragraphStyle.alignment = .left
+//        
+//        let integerFormatter = NumberFormatter()
+//        integerFormatter.locale = Locale.current
+//        integerFormatter.numberStyle = .decimal
+//        integerFormatter.usesGroupingSeparator = true
+//        integerFormatter.maximumFractionDigits = 0
+//
+//        let font: UIFont = UIFont.boldSystemFont(ofSize: 18)
+//        let unitsFont: UIFont = UIFont.systemFont(ofSize: 18)
+//        
+//        let valueAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: font, NSAttributedString.Key.paragraphStyle: paragraphStyle]
+//        let unitAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: unitsFont, NSAttributedString.Key.paragraphStyle: paragraphStyle]
         
 //        if let impressiveArray = statsDict["impressive"]?.array, impressiveArray.count == 2 {
 //            if let emoji = impressiveArray[0].string, let stat = impressiveArray[1].string {
@@ -499,15 +484,11 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     
     func calculatePieChartPieces() {
         let count = Trip.numberOfCycledTrips
-               if (count == 0) {
-                   self.title = "Ride Report"
-               } else {
+               if (count >= 1) {
                    let numCharts = 4
                    let margin: CGFloat = 16
                    let chartWidth = (self.view.frame.size.width - (CGFloat(numCharts + 1)) * margin)/CGFloat(numCharts)
-                   
-                   self.title = ""
-                   
+                            
                    Profile.profile().updateCurrentRideStreakLength()
                    
                    if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
@@ -576,17 +557,17 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
 
     func reloadPieChartData() {
-        var rollupsKey = ""
-        switch rollupsSegment.selectedSegmentIndex {
-        case 0:
-            rollupsKey = "thisyear"
-        case 1:
-            rollupsKey = "lastyear"
-        case 2:
-            rollupsKey = "lifetime"
-        default:
-            rollupsKey = "thisyear"
-        }
+//        var rollupsKey = ""
+//        switch rollupsSegment.selectedSegmentIndex {
+//        case 0:
+//            rollupsKey = "thisyear"
+//        case 1:
+//            rollupsKey = "lastyear"
+//        case 2:
+//            rollupsKey = "lifetime"
+//        default:
+//            rollupsKey = "thisyear"
+//        }
         
         piechart1.highlightValue(x: -1, dataSetIndex: -1)
         piechart2.highlightValue(x: -1, dataSetIndex: -1)

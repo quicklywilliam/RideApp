@@ -193,6 +193,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             self.tableView.deselectRow(at: indexPath, animated: true)
         } else if (cell == self.learnMoreRideTableViewCell) {
             UIApplication.shared.open(URL(string: "https://www.ridereport.com/ride-app/learn-more")!)
+            cell.isSelected = false
         }
         
     }

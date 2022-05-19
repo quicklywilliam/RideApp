@@ -144,7 +144,7 @@ class SetupPermissionsViewController: SetupChildViewController {
 
             if RouteManager.authorizationStatus() != .authorizedAlways {
                 self.notificationDetailsLabel.delay(0.5) {
-                    self.notificationDetailsLabel.text = "2️⃣ Use your location when Ride is in the background"
+                    self.notificationDetailsLabel.text = "2️⃣ Please allow the app to use location while using the app"
                     self.notificationDetailsLabel.popIn()
                 }
                 
