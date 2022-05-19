@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "RideApp2022-2.png",
+      "filename" : "RA_2022_launcher.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "RideApp2022-3.png",
+      "filename" : "RA_2022_launcher-1.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "RideApp2022-4.png",
+      "filename" : "RA_2022_launcher-2.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
