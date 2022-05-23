@@ -46,7 +46,6 @@
 		32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CAA4EB20AB5A920011391C /* EmojiImageView.swift */; };
 		32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32DA7B8F20F3D44400880F4E /* Maps.storyboard */; };
 		32F5EAC12836871900D26FF3 /* Launch Screen Storyboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32F5EAC02836871900D26FF3 /* Launch Screen Storyboard.storyboard */; };
-		32F5EAC328368E7500D26FF3 /* LocationPermissionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F5EAC228368E7500D26FF3 /* LocationPermissionsViewController.swift */; };
 		32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59620F00A4B005912FC /* StressMapViewController.swift */; };
 		32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
 		3D0D56081F58C8DB00410679 /* TripsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0D56071F58C8DB00410679 /* TripsManager.swift */; };
@@ -524,7 +523,6 @@
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
 		32DA7B9020F3D44400880F4E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Maps.storyboard; sourceTree = "<group>"; };
 		32F5EAC02836871900D26FF3 /* Launch Screen Storyboard.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen Storyboard.storyboard"; sourceTree = "<group>"; };
-		32F5EAC228368E7500D26FF3 /* LocationPermissionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPermissionsViewController.swift; sourceTree = "<group>"; };
 		32F6D59620F00A4B005912FC /* StressMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59820F00B36005912FC /* RouteMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapViewController.swift; sourceTree = "<group>"; };
 		395EA790ADE58FE03FF7EBCE /* Pods-Ride Report UITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report UITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report UITests/Pods-Ride Report UITests.release.xcconfig"; sourceTree = "<group>"; };
@@ -1254,7 +1252,6 @@
 				3DF08F4C1F96AFF500EC3892 /* TrophyViewController.swift */,
 				3DD15E151F97FA5700E32A0C /* TrophyCategoryViewController.swift */,
 				3DEF6A081FDF4CA600E5ABA7 /* TrophiesViewController.swift */,
-				32F5EAC228368E7500D26FF3 /* LocationPermissionsViewController.swift */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -2409,7 +2406,6 @@
 			files = (
 				3D3523A11FE09653009D3E6B /* UIKit+ClosureAdditions.swift in Sources */,
 				3DB9BD1A1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */,
-				32F5EAC328368E7500D26FF3 /* LocationPermissionsViewController.swift in Sources */,
 				8451FA8B1B9E40B8008ACDCD /* HelpViewController.swift in Sources */,
 				3DA8C1081F8ECDC300BE1460 /* Encouragement.swift in Sources */,
 				8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */,
@@ -2765,7 +2761,7 @@
 				);
 				INFOPLIST_FILE = RouteRecorder/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = Knock.RouteRecorder;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2805,7 +2801,7 @@
 				);
 				INFOPLIST_FILE = RouteRecorder/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = Knock.RouteRecorder;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -3181,7 +3177,7 @@
 					"/Users/admin/Developer/mapbox-gl-native/include/mbgl/**",
 				);
 				INFOPLIST_FILE = Ride/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
@@ -3229,7 +3225,7 @@
 					"/Users/admin/Developer/mapbox-gl-native/include/mbgl/**",
 				);
 				INFOPLIST_FILE = Ride/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",

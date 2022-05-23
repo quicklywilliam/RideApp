@@ -17,6 +17,38 @@ class CoreDataManager {
     private var usesInMemoryStore: Bool
 
     static private(set) var shared : CoreDataManager!
+    lazy var persistentContainer: NSPersistentCloudKitContainer = {
+        let container = NSPersistentCloudKitContainer(name: "RideReport", managedObjectModel: self.managedObjectModel)
+        
+
+
+        // Create a store description for a CloudKit-backed local store
+        let cloudStoreLocation = self.applicationDocumentsDirectory.appendingPathComponent("HoneyBee.sqlite")
+        let cloudStoreDescription =
+            NSPersistentStoreDescription(url: cloudStoreLocation)
+        cloudStoreDescription.configuration = self.managedObjectModel.configurations[0]
+
+        
+
+        // Set the container options on the cloud store
+        cloudStoreDescription.cloudKitContainerOptions =
+            NSPersistentCloudKitContainerOptions(
+                containerIdentifier: "iCloud.com.Knock.RideReport")
+
+        // Update the container's list of store descriptions
+        container.persistentStoreDescriptions = [
+            cloudStoreDescription,
+        ]
+
+        // Load both stores
+        container.loadPersistentStores { cloudStoreDescription, error in
+            guard error == nil else {
+                fatalError("Could not load persistent stores. \(error!)")
+            }
+        }
+    
+            return container
+        }()
     
     class func startup(_ useInMemoryStore: Bool = false) {
         if (CoreDataManager.shared == nil) {
@@ -84,40 +116,8 @@ class CoreDataManager {
     }()
     
     private func generatePSC()->NSPersistentStoreCoordinator? {
-        // The persistent store coordinator for the application. This implementation creates and return a coordinator, having added the store for the application to it. This property is optional since there are legitimate error conditions that could cause the creation of the store to fail.
-        // Create the coordinator and store
         
-        var coordinator: NSPersistentStoreCoordinator? = NSPersistentStoreCoordinator(managedObjectModel: self.managedObjectModel)
-        let options: [AnyHashable: Any]?  = [
-            NSMigratePersistentStoresAutomaticallyOption: true,
-            NSInferMappingModelAutomaticallyOption: true,
-            NSPersistentStoreTimeoutOption: NSNumber(value: 15),
-            NSPersistentStoreFileProtectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
-        
-        let url = self.applicationDocumentsDirectory.appendingPathComponent("HoneyBee.sqlite")
-        
-        do {
-            if (self.usesInMemoryStore) {
-                // used for testing Core Data Stack
-                try coordinator!.addPersistentStore(ofType: NSInMemoryStoreType, configurationName: nil, at: nil, options: nil)
-            } else {
-                if  let metadata = try? NSPersistentStoreCoordinator.metadataForPersistentStore(ofType: NSSQLiteStoreType, at: url), let versions = metadata["NSStoreModelVersionIdentifiers"] as? NSArray, let firstVersionString = versions.firstObject as? String, let firstVersion = Int(firstVersionString), firstVersion >= 24 {
-                    try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
-                } else if !FileManager.default.fileExists(atPath: url.path) {
-                    try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
-                } else {
-                    attemptProfileRecoveryAndResetDatabase(atURL: url)
-                    coordinator = self.persistentStoreCoordinator
-                }
-            }
-        } catch let error {
-            DDLogError("Error creating persistent store \(error as NSError), \((error as NSError).userInfo)")
-            
-            attemptProfileRecoveryAndResetDatabase(atURL: url)
-            coordinator = self.persistentStoreCoordinator
-        }
-        
-        return coordinator
+        return self.persistentContainer.persistentStoreCoordinator
     }
     
     private func attemptProfileRecoveryAndResetDatabase(atURL url: URL) {
@@ -206,6 +206,7 @@ class CoreDataManager {
         let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
         managedObjectContext.mergePolicy = NSMergePolicy(merge: NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType)
         managedObjectContext.persistentStoreCoordinator = self.persistentStoreCoordinator
+        
         return managedObjectContext
     }
     
