@@ -42,6 +42,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             self.updateContinousPredictionsModeCellText()
             self.updateManualStartText()
         #endif
+        
         self.tableView.reloadData()
 
         
@@ -65,9 +66,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     
     func updatePauseResumeText() {
         if (RouteRecorder.shared.routeManager.isPaused()) {
-            self.pauseResueTableViewCell.textLabel?.text = "▶️ Resume Trip Tracking"
+            self.pauseResueTableViewCell.textLabel?.text = "▶️ Resume Trip Detection"
         } else {
-            self.pauseResueTableViewCell.textLabel?.text = "⏸ Pause Trip Tracking"
+            self.pauseResueTableViewCell.textLabel?.text = "⏸ Pause Trip Detection"
         }
     }
     
@@ -169,7 +170,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
                     self.updatePauseResumeText()
                 }
                 
-                let alertController = UIAlertController(title: "How Long Would You Like to Pause Trip Tracking?", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+                let alertController = UIAlertController(title: "How Long Would You Like to Pause Trip Detection?", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
                 alertController.addAction(UIAlertAction(title: "Pause For an Hour", style: UIAlertAction.Style.default, handler: { (_) in
                     RouteRecorder.shared.routeManager.pauseTracking(Date().hoursFrom(1))
                     updateUIBlock()
