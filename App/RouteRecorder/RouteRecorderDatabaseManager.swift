@@ -179,10 +179,7 @@ class RouteRecorderDatabaseManager {
                 do {
                     try moc.save()
                 } catch let error {
-                    // Replace this implementation with code to handle the error appropriately.
-                    // abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                    DDLogError("Unresolved error \(error as NSError), \((error as NSError).userInfo)")
-                    abort()
+                    DDLogError("Unresolved error saving route recorder managed object context \(error as NSError), \((error as NSError).userInfo)")
                 }
             }
         }
