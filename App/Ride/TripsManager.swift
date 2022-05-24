@@ -91,8 +91,18 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     private func startup() {
         RouteRecorder.shared.delegate = self
         OpenWeatherMapKit.initialize(withAppId: "e14ad136dff5b996a0cd755a398dcf74")
-        AnotherAPIClient.shared.fetchStats()
         
+        
+        let moc = CoreDataManager.shared.currentManagedObjectContext()
+        let tripsFetch = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        do {
+            if let fetchedTrips: [Trip] = try moc.fetch(tripsFetch) as? [Trip] {
+                AnotherAPIClient.shared.uploadTrips(fetchedTrips)
+            }
+        } catch {
+            fatalError("Failed to fetch trips: \(error)")
+        }
+        AnotherAPIClient.shared.fetchStats()
     }
 }
 
@@ -101,25 +111,33 @@ public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
 
     
-    public func uploadTrip(_ trip: Trip) {
-        guard (trip.route!.isClosed) else {
-            DDLogWarn("Tried to upload route info on unclosed route!")
-            return
-        }
-
-            
-        let queryItems = [URLQueryItem(name: "start_time", value: String(Int(trip.startDate.timeIntervalSince1970))), URLQueryItem(name: "end_time", value: String((Int(trip.startDate.timeIntervalSince1970)))), URLQueryItem(name: "distance", value: String(trip.length)), URLQueryItem(name: "mode", value: trip.activityType.noun), URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "id", value: trip.uuid), URLQueryItem(name: "device_id", value: UIDevice.current.identifierForVendor!.uuidString), URLQueryItem(name: "postal_code", value: trip.startingPostalCode), URLQueryItem(name: "timezone", value: NSTimeZone.system.identifier)]
-        
-        var urlComps = URLComponents(string: "https://api.ridereport.com/v1/rideapp/trip")!
-        urlComps.queryItems = queryItems
-        let result = urlComps.url!
-        print(result)
-        
-        Alamofire.request(result, method: .post)
-                .responseString { response in
+    public func uploadTrips(_ trips: [Trip]) {
+        var trip_data: Array<[String: Any]> = []
+            for trip in trips {
+                if let route = trip.route {
+                    guard (route.isClosed) else {
+                        DDLogWarn("Tried to upload route info on unclosed route!")
+                        continue
+                    }
+                }
+                trip_data.append([
+                    "id": trip.uuid,
+                    "start_time": String(Int(trip.startDate.timeIntervalSince1970)),
+                    "end_time": String(Int(trip.endDate.timeIntervalSince1970)),
+                    "mode": trip.activityType.noun,
+                    "device_id": UIDevice.current.identifierForVendor!.uuidString,
+                    "postal_code": trip.startingPostalCode,
+                    "timezone": NSTimeZone.system.identifier,
+                    "distance": trip.length,
+                ])
+            }
+                let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+                let parameters: [String: Any] = ["trips": trip_data]
+                
+                Alamofire.request("https://api.ridereport.com/v1/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseJSON { (response) in
                     DDLogInfo("Response successful?: \(response.result.isSuccess)")
                     DDLogInfo("Response String: \(String(describing: response.result.value))")
-
+                    
                     var statusCode = response.response?.statusCode
                     if let error = response.result.error as? AFError {
                         statusCode = error._code // statusCode private
@@ -129,9 +147,10 @@ public class AnotherAPIClient {
                     } else {
                         DDLogError("Unknown error: \(String(describing: response.result.error))")
                     }
-
-                    DDLogError("Status Code: \(String(describing: statusCode))") // the status code
-            }
+                    
+                    DDLogError("Status Code: \(String(describing: statusCode))")
+                }                         
+                                
     }
     
     public func fetchStats() {

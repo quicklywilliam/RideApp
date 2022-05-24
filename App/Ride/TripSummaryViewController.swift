@@ -283,7 +283,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 self.selectedTrip.activityType = self.modeSelectorView.selectedMode
             }
         }
-        AnotherAPIClient.shared.uploadTrip(self.selectedTrip)
+        AnotherAPIClient.shared.uploadTrips([self.selectedTrip])
         self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
 //        if !self.modeSelectorView.isHidden {
 //            let timingDuration = 0.5
