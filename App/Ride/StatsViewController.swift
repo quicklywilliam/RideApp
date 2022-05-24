@@ -240,10 +240,11 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         guard let json = statsJson, let seriesJson = json["series"].dictionary, let period = seriesJson[seriesKey]?.array else {
             barChartView.data = nil
             lineChartView.data = nil
+            self.yaxisLabel.isHidden = true
             
             return
         }
-        
+        self.yaxisLabel.isHidden = false
         seriesSegment.setEnabled(true, forSegmentAt: 0)
         seriesSegment.setEnabled(true, forSegmentAt: 1)
         
