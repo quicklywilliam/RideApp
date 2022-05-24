@@ -120,26 +120,6 @@ class CoreDataManager {
         return self.persistentContainer.persistentStoreCoordinator
     }
     
-    private func attemptProfileRecoveryAndResetDatabase(atURL url: URL) {
-        if let accessToken = KeychainManager.shared.accessToken, !accessToken.isEmpty {
-            DDLogInfo("Found access token in keychain.")
-            hardResetDatabase(url: url)
-        } else if let (accessToken, accessTokenExpiresIn) = recoverAccessToken(fromDatabaseAtURL: url) {
-            DDLogInfo("Recovered access token.")
-            
-            hardResetDatabase(url: url)
-            
-            KeychainManager.shared.accessToken = accessToken
-            KeychainManager.shared.accessTokenExpiresIn = accessTokenExpiresIn
-            self.saveContext()
-        } else {
-            DDLogInfo("Failed to recover access token!")
-            hardResetDatabase(url: url)
-            
-            NotificationCenter.default.post(name: Notification.Name(rawValue: "CoreDataManagerDidHardResetWithReadError"), object: nil)
-        }
-    }
-    
     private func hardResetDatabase(url: URL) {
         DDLogInfo("Hard reseting database!")
 
