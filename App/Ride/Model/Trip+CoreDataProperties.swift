@@ -29,5 +29,5 @@ extension Trip {
     @NSManaged public var uuid: String!
     @NSManaged public var bikeTripOfTripsListRow: TripsListRow?
     @NSManaged public var otherTripOfTripsListRow: TripsListRow?
-    @NSManaged public var tripRewards: NSSet
+    @NSManaged public var tripRewards: NSOrderedSet
 }
