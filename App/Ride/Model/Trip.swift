@@ -488,7 +488,7 @@ public class  Trip: NSManagedObject {
             self.endingPlacemarkName = endPlaceName
         }
         
-        for reward in self.tripRewards.allObjects as! [TripReward] {
+        for reward in self.tripRewards.array as! [TripReward] {
             self.managedObjectContext?.delete(reward)
         }
         
@@ -574,7 +574,7 @@ public class  Trip: NSManagedObject {
             self.endingPlacemarkName = endPlaceName
         }
         
-        for reward in self.tripRewards.allObjects as! [TripReward] {
+        for reward in self.tripRewards.array as! [TripReward] {
             self.managedObjectContext?.delete(reward)
         }
         
@@ -825,13 +825,10 @@ public class  Trip: NSManagedObject {
         if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
             message += String(format: " %@ %i day ride streak!", Profile.profile().currentStreakJewel, currentStreakLength)
         }
-        if let rewards = self.tripRewards.allObjects as? [TripReward] {
-            if let reward = rewards.first {
-                    message += (" " + reward.displaySafeEmoji + " " + reward.descriptionText)
-            }
+        
+        if let reward = self.tripRewards.firstObject as? TripReward {
+                message += (" " + reward.displaySafeEmoji + " " + reward.descriptionText)
         }
-        
-        
         if self.tripRewards.count > 1 {
             var countEmoji = ""
             switch self.tripRewards.count {
@@ -906,7 +903,7 @@ public class  Trip: NSManagedObject {
         let areaDescriptionString = self.areaDescriptionString
         var description = String(format: "%@ %@%@.", self.climacon ?? "", self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
-        for reward in self.tripRewards.allObjects as! [TripReward] {
+        for reward in self.tripRewards.array as! [TripReward] {
             description += ("\n\n" + reward.displaySafeEmoji + " " + reward.descriptionText)
         }
         
