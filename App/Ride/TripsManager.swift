@@ -92,17 +92,6 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         RouteRecorder.shared.delegate = self
         OpenWeatherMapKit.initialize(withAppId: "e14ad136dff5b996a0cd755a398dcf74")
         
-        
-        let moc = CoreDataManager.shared.currentManagedObjectContext()
-        let tripsFetch = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
-        do {
-            if let fetchedTrips: [Trip] = try moc.fetch(tripsFetch) as? [Trip] {
-                AnotherAPIClient.shared.uploadTrips(fetchedTrips)
-            }
-        } catch {
-            fatalError("Failed to fetch trips: \(error)")
-        }
-        AnotherAPIClient.shared.fetchStats()
     }
 }
 

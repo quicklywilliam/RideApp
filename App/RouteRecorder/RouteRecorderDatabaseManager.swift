@@ -17,37 +17,6 @@ class RouteRecorderDatabaseManager {
 
     static private(set) var shared : RouteRecorderDatabaseManager!
     
-    lazy var persistentContainer: NSPersistentCloudKitContainer = {
-        let container = NSPersistentCloudKitContainer(name: "RouteRecorder", managedObjectModel: self.managedObjectModel)
-        
-
-
-        // Create a store description for a CloudKit-backed local store
-        let cloudStoreLocation = self.applicationDocumentsDirectory.appendingPathComponent("RouteRecorder.sqlite")
-        let cloudStoreDescription =
-            NSPersistentStoreDescription(url: cloudStoreLocation)
-        cloudStoreDescription.configuration = self.managedObjectModel.configurations[0]
-
-        
-
-        // Set the container options on the cloud store
-        cloudStoreDescription.cloudKitContainerOptions =
-            NSPersistentCloudKitContainerOptions(
-                containerIdentifier: "iCloud.com.Knock.RideReport")
-
-        // Update the container's list of store descriptions
-        container.persistentStoreDescriptions = [
-            cloudStoreDescription,
-        ]
-
-        // Load both stores
-        container.loadPersistentStores { cloudStoreDescription, error in
-            guard error == nil else {
-                fatalError("Could not load persistent stores. \(error!)")
-            }
-        }
-        return container
-    }()
     
     class func startup(_ useInMemoryStore: Bool = false) {
         if (RouteRecorderDatabaseManager.shared == nil) {
@@ -65,6 +34,7 @@ class RouteRecorderDatabaseManager {
 
     init (useInMemoryStore: Bool = false) {
         self.usesInMemoryStore = useInMemoryStore
+        
     }
     
     private func startup () {
@@ -126,8 +96,34 @@ class RouteRecorderDatabaseManager {
     }()
     
     private func generatePSC()->NSPersistentStoreCoordinator? {
+        self.persistentContainer = NSPersistentCloudKitContainer(name: "RouteRecorder", managedObjectModel: self.managedObjectModel)
+        
 
-        return self.persistentContainer.persistentStoreCoordinator
+        // Create a store description for a CloudKit-backed local store
+        let cloudStoreLocation = self.applicationDocumentsDirectory.appendingPathComponent("RouteRecorder.sqlite")
+        let cloudStoreDescription =
+            NSPersistentStoreDescription(url: cloudStoreLocation)
+        cloudStoreDescription.configuration = self.managedObjectModel.configurations[0]
+
+        
+
+        // Set the container options on the cloud store
+        cloudStoreDescription.cloudKitContainerOptions =
+            NSPersistentCloudKitContainerOptions(
+                containerIdentifier: "iCloud.com.Knock.RideReport")
+
+        // Update the container's list of store descriptions
+        self.persistentContainer?.persistentStoreDescriptions = [
+            cloudStoreDescription,
+        ]
+
+        // Load both stores
+        self.persistentContainer?.loadPersistentStores { cloudStoreDescription, error in
+            guard error == nil else {
+                fatalError("Could not load persistent stores. \(error!)")
+            }
+        }
+        return self.persistentContainer?.persistentStoreCoordinator
     }
     
     private func hardResetDatabase(url: URL) {
@@ -145,6 +141,7 @@ class RouteRecorderDatabaseManager {
     }
 
     var persistentStoreCoordinator: NSPersistentStoreCoordinator?
+    var persistentContainer: NSPersistentCloudKitContainer?
 
     private func generateMOC()->NSManagedObjectContext? {
         // Returns the managed object context for the application (which is already bound to the persistent store coordinator for the application.) This property is optional since there are legitimate error conditions that could cause the creation of the context to fail.
