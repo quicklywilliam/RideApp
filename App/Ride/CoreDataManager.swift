@@ -92,8 +92,7 @@ class CoreDataManager {
         let cloudStoreDescription =
             NSPersistentStoreDescription(url: cloudStoreLocation)
         cloudStoreDescription.configuration = self.managedObjectModel.configurations[0]
-
-        
+        cloudStoreDescription.setOption(FileProtectionType.completeUntilFirstUserAuthentication as NSObject, forKey: NSPersistentStoreFileProtectionKey)
 
         // Set the container options on the cloud store
         cloudStoreDescription.cloudKitContainerOptions =
