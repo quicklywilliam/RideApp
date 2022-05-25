@@ -15,12 +15,13 @@ import RouteRecorder
 import CocoaLumberjack
 import CoreLocation
 import CoreData
+import UIImageColors
 
 class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var seriesSegment: UISegmentedControl!
     @IBOutlet weak var barChartView: BarChartView!
     @IBOutlet weak var lineChartView: LineChartView!
-        
+    
     //@IBOutlet weak var rollupsSegment: UISegmentedControl!
     @IBOutlet weak var rollupsLabel: UILabel!
     @IBOutlet weak var yaxisLabel: UILabel!
@@ -43,7 +44,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         self.navigationItem.title = "Achievements"
         
         seriesSegment.selectedSegmentIndex = 2
-                
+        
         lineChartView.drawBordersEnabled = false
         lineChartView.legend.enabled = false
         lineChartView.chartDescription = nil
@@ -62,7 +63,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         rollupsLabel.text = ""
         yaxisLabel.transform = CGAffineTransform(rotationAngle: .pi/2)
-
+        
         for axis in [lineChartView.xAxis, barChartView.xAxis] {
             axis.drawAxisLineEnabled = false
             axis.drawGridLinesEnabled = false
@@ -90,7 +91,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             axis.labelFont = UIFont.boldSystemFont(ofSize: 12)
             axis.labelTextColor = ColorPallete.shared.rrDark
         }
-
+        
         for pieChart in [piechart1!, piechart2!] {
             pieChart.delegate = self
             pieChart.legend.enabled = false
@@ -124,37 +125,37 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         print(statsURL)
         
         Alamofire.request(statsURL)
-                .responseString { response in
-                    DDLogInfo("Response successful?: \(response.result.isSuccess)")
-                    DDLogInfo("Response String: \(String(describing: response.result.value))")
-
-                    var statusCode = response.response?.statusCode
-                    if response.result.isSuccess {
-                        // Write the stats from the server to our documents directory
-                        let pathWithFilename = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-                            do {
-                                if let response_string = response.result.value {
-                                    try response_string.write(to: pathWithFilename,
-                                                         atomically: true,
-                                                         encoding: .utf8)
-                                }
-                                // Reload data once we have a successful response
-                                self.reloadData()
-                                
-                            } catch {
-                                DDLogError("Failed to write stats json to disk")
-                            }
+            .responseString { response in
+                DDLogInfo("Response successful?: \(response.result.isSuccess)")
+                DDLogInfo("Response String: \(String(describing: response.result.value))")
+                
+                var statusCode = response.response?.statusCode
+                if response.result.isSuccess {
+                    // Write the stats from the server to our documents directory
+                    let pathWithFilename = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
+                    do {
+                        if let response_string = response.result.value {
+                            try response_string.write(to: pathWithFilename,
+                                                      atomically: true,
+                                                      encoding: .utf8)
+                        }
+                        // Reload data once we have a successful response
+                        self.reloadData()
+                        
+                    } catch {
+                        DDLogError("Failed to write stats json to disk")
                     }
-                    else if let error = response.result.error as? AFError {
-                        statusCode = error._code // statusCode private
-                        DDLogError("Request Error: \(String(describing: error.underlyingError))")
-                    } else if let error = response.result.error as? URLError {
-                        DDLogError("URLError occurred: \(error)")
-                    } else {
-                        DDLogError("Unknown error: \(String(describing: response.result.error))")
-                    }
-
-                    DDLogError("Status Code: \(String(describing: statusCode))") // the status code
+                }
+                else if let error = response.result.error as? AFError {
+                    statusCode = error._code // statusCode private
+                    DDLogError("Request Error: \(String(describing: error.underlyingError))")
+                } else if let error = response.result.error as? URLError {
+                    DDLogError("URLError occurred: \(error)")
+                } else {
+                    DDLogError("Unknown error: \(String(describing: response.result.error))")
+                }
+                
+                DDLogError("Status Code: \(String(describing: statusCode))") // the status code
             }
         
     }
@@ -162,8 +163,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     
     override func viewWillAppear(_ animated: Bool) {
         barChartView.clear()
-        piechart1.clear()
-        piechart2.clear()
         
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
@@ -190,7 +189,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         statsJson = try? JSON(data: jsonData)
         
         
-       
+        
         self.reloadSeriesChartData()
         self.reloadRollups()
         self.reloadPieChartData()
@@ -219,19 +218,19 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         var timePeriod: Double = 0
         var timeInterval: Double = 0
         switch seriesSegment.selectedSegmentIndex {
-            case 0:
+        case 0:
             seriesKey = "day"
             timePeriod = Double(20)
             timeInterval = Double(24*3600.0)
-            case 1:
+        case 1:
             seriesKey = "week"
             timePeriod = Double(20)
             timeInterval = Double(7*24*3600.0)
-            case 2:
+        case 2:
             seriesKey = "month"
             timePeriod = Double(12)
             timeInterval = Double(30*24*3600.0)
-            default:
+        default:
             seriesKey = "day"
             timePeriod = Double(30)
             timeInterval = Double(24*3600.0)
@@ -251,17 +250,17 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         if seriesKey == "month" {
             var entryData: [ChartDataEntry] = []
             var colors: [UIColor] = []
-
+            
             for entry in period {
                 if let entryDict = entry.dictionary, let meters = entry["meters"].float,
-                    let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
+                   let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
                     colors.append(meters > 0 ? ColorPallete.shared.turquoise : ColorPallete.shared.rrDark)
                     entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
                 }
             }
-
+            
             let data = LineChartData()
-
+            
             // a dotted line to the last value
             if entryData.count >= 2 {
                 if let lastEntry = entryData.popLast(), let secondToLastEntry = entryData.last {
@@ -277,7 +276,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                     data.addDataSet(dsLastValue)
                 }
             }
-
+            
             let ds1 = LineChartDataSet(values: entryData, label: "Rides")
             ds1.colors = [ColorPallete.shared.turquoise]
             ds1.circleColors = colors
@@ -286,58 +285,58 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             ds1.highlightColor = ColorPallete.shared.primary
             ds1.highlightLineWidth = 2.0
             data.addDataSet(ds1)
-
-
+            
+            
             if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
                 lineChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
                 lineChartView.xAxis.axisMaximum = Date().timeIntervalSinceReferenceDate/timeInterval
-
+                
                 lineChartView.leftAxis.axisMinimum = 0
                 lineChartView.leftAxis.axisMaximum = 10
                 lineChartView.rightAxis.axisMinimum = 0
                 lineChartView.rightAxis.axisMaximum = 10
             }
-
+            
             lineChartView.data = data
             lineChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
             lineChartView.moveViewToX(entryData.last?.x ?? 0)
             lineChartView.animate(xAxisDuration: 0.5, yAxisDuration: 0.0)
             lineChartView.isHidden = false
             barChartView.isHidden = true
-
+            
             lineChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
             lineChartView.xAxis.granularityEnabled = true
             lineChartView.marker = BalloonMarker(chartView: lineChartView, period: .month, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
         } else {
             var entryData: [BarChartDataEntry] = []
-
+            
             for entry in period {
                 if let entryDict = entry.dictionary, let meters = entry["meters"].float,
-                    let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
+                   let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
                     entryData.append(BarChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
                 }
             }
-
+            
             let ds1 = BarChartDataSet(values: entryData, label: "Rides")
             ds1.colors = [ColorPallete.shared.turquoise]
             ds1.drawValuesEnabled = false
             ds1.highlightColor = ColorPallete.shared.turquoise
             ds1.highlightLineWidth = 2.0
             let data = BarChartData(dataSet: ds1)
-
+            
             if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
                 barChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
                 barChartView.xAxis.axisMaximum = Date().timeIntervalSinceReferenceDate/timeInterval
-
+                
                 barChartView.leftAxis.axisMinimum = 0
                 barChartView.leftAxis.axisMaximum = 10
                 barChartView.rightAxis.axisMinimum = 0
                 barChartView.rightAxis.axisMaximum = 10
-
+                
                 seriesSegment.setEnabled(false, forSegmentAt: 0)
                 seriesSegment.setEnabled(false, forSegmentAt: 1)
             }
-
+            
             barChartView.data = data
             barChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
             barChartView.moveViewToX(entryData.last?.x ?? 0)
@@ -356,7 +355,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 barChartView.marker = BalloonMarker(chartView: barChartView, period: .day, color: ColorPallete.shared.darkGrey, font: UIFont.systemFont(ofSize: 18), textColor: ColorPallete.shared.almostWhite, insets: UIEdgeInsets(top: 8.0, left: 8.0, bottom: 8.0, right: 8.0))
             }
             
-
+            
         }
     }
     
@@ -385,190 +384,194 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     func reloadRollups() {
-//        var rollupsKey = ""
-//        switch rollupsSegment.selectedSegmentIndex {
-//        case 0:
-//            rollupsKey = "thisyear"
-//        case 1:
-//            rollupsKey = "lastyear"
-//        case 2:
-//            rollupsKey = "lifetime"
-//        default:
-//            rollupsKey = "thisyear"
-//        }
-//
+        //        var rollupsKey = ""
+        //        switch rollupsSegment.selectedSegmentIndex {
+        //        case 0:
+        //            rollupsKey = "thisyear"
+        //        case 1:
+        //            rollupsKey = "lastyear"
+        //        case 2:
+        //            rollupsKey = "lifetime"
+        //        default:
+        //            rollupsKey = "thisyear"
+        //        }
+        //
         if Trip.tripCount() == 0 {
             self.bobbleChickView.delay(0.2) {
                 self.bobbleChick()
             }
             emptyTripsView.isHidden = false
             emptyTripsLabel.text = "Come back and check this out after your first ride!"
-
+            
             return
         }
-     
+        
         emptyTripsView.isHidden = true
-//        rollupsSegment.setEnabled(true, forSegmentAt: 1)
-//        rollupsSegment.setEnabled(true, forSegmentAt: 2)
+        //        rollupsSegment.setEnabled(true, forSegmentAt: 1)
+        //        rollupsSegment.setEnabled(true, forSegmentAt: 2)
         
-//        if let lastyearStatsDict = rollupsJson["lastyear"]?.dictionary, let lastYearRides = lastyearStatsDict["rides"]?.int, lastYearRides == 0 {
-//            rollupsSegment.setEnabled(false, forSegmentAt: 1)
-//        }
-//
-//        let rollupsString = NSMutableAttributedString(string: "")
-//
-//        let paragraphStyle = NSMutableParagraphStyle()
-//        paragraphStyle.lineHeightMultiple = 1.2
-//        paragraphStyle.alignment = .left
-//        
-//        let integerFormatter = NumberFormatter()
-//        integerFormatter.locale = Locale.current
-//        integerFormatter.numberStyle = .decimal
-//        integerFormatter.usesGroupingSeparator = true
-//        integerFormatter.maximumFractionDigits = 0
-//
-//        let font: UIFont = UIFont.boldSystemFont(ofSize: 18)
-//        let unitsFont: UIFont = UIFont.systemFont(ofSize: 18)
-//        
-//        let valueAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: font, NSAttributedString.Key.paragraphStyle: paragraphStyle]
-//        let unitAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: unitsFont, NSAttributedString.Key.paragraphStyle: paragraphStyle]
+        //        if let lastyearStatsDict = rollupsJson["lastyear"]?.dictionary, let lastYearRides = lastyearStatsDict["rides"]?.int, lastYearRides == 0 {
+        //            rollupsSegment.setEnabled(false, forSegmentAt: 1)
+        //        }
+        //
+        //        let rollupsString = NSMutableAttributedString(string: "")
+        //
+        //        let paragraphStyle = NSMutableParagraphStyle()
+        //        paragraphStyle.lineHeightMultiple = 1.2
+        //        paragraphStyle.alignment = .left
+        //
+        //        let integerFormatter = NumberFormatter()
+        //        integerFormatter.locale = Locale.current
+        //        integerFormatter.numberStyle = .decimal
+        //        integerFormatter.usesGroupingSeparator = true
+        //        integerFormatter.maximumFractionDigits = 0
+        //
+        //        let font: UIFont = UIFont.boldSystemFont(ofSize: 18)
+        //        let unitsFont: UIFont = UIFont.systemFont(ofSize: 18)
+        //
+        //        let valueAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: font, NSAttributedString.Key.paragraphStyle: paragraphStyle]
+        //        let unitAttributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.foregroundColor: ColorPallete.shared.darkGrey, NSAttributedString.Key.font: unitsFont, NSAttributedString.Key.paragraphStyle: paragraphStyle]
         
-//        if let impressiveArray = statsDict["impressive"]?.array, impressiveArray.count == 2 {
-//            if let emoji = impressiveArray[0].string, let stat = impressiveArray[1].string {
-//                rollupsString.append(NSAttributedString(string: emoji, attributes: unitAttributes))
-//                rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
-//                rollupsString.append(NSAttributedString(string: stat, attributes: unitAttributes))
-//                rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
-//            }
-//        }
-//
-//        if let longestRideStreakArray = statsDict["longest_ride_streak"]?.array, longestRideStreakArray.count == 2 {
-//            if let emoji = longestRideStreakArray[0].string, let stat = longestRideStreakArray[1].string {
-//                rollupsString.append(NSAttributedString(string: emoji, attributes: unitAttributes))
-//                rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
-//                rollupsString.append(NSAttributedString(string: stat, attributes: unitAttributes))
-//                rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
-//            }
-//        }
-//
-//        if let rides = statsDict["rides"]?.int, let ridesString = integerFormatter.string(from: NSNumber(value: rides)) {
-//            rollupsString.append(NSAttributedString(string: ridesString, attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: rides == 1 ? "ride" : "rides", attributes: unitAttributes))
-//            rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
-//        }
+        //        if let impressiveArray = statsDict["impressive"]?.array, impressiveArray.count == 2 {
+        //            if let emoji = impressiveArray[0].string, let stat = impressiveArray[1].string {
+        //                rollupsString.append(NSAttributedString(string: emoji, attributes: unitAttributes))
+        //                rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
+        //                rollupsString.append(NSAttributedString(string: stat, attributes: unitAttributes))
+        //                rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
+        //            }
+        //        }
+        //
+        //        if let longestRideStreakArray = statsDict["longest_ride_streak"]?.array, longestRideStreakArray.count == 2 {
+        //            if let emoji = longestRideStreakArray[0].string, let stat = longestRideStreakArray[1].string {
+        //                rollupsString.append(NSAttributedString(string: emoji, attributes: unitAttributes))
+        //                rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
+        //                rollupsString.append(NSAttributedString(string: stat, attributes: unitAttributes))
+        //                rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
+        //            }
+        //        }
+        //
+        //        if let rides = statsDict["rides"]?.int, let ridesString = integerFormatter.string(from: NSNumber(value: rides)) {
+        //            rollupsString.append(NSAttributedString(string: ridesString, attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: rides == 1 ? "ride" : "rides", attributes: unitAttributes))
+        //            rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
+        //        }
         
-//        if let meters = statsDict["meters"]?.float {
-//            let (distanceString, longUnits, _) = meters.distanceStrings(suppressFractionalUnits: true)
-//            rollupsString.append(NSAttributedString(string: distanceString, attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: longUnits, attributes: unitAttributes))
-//            rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
-//        }
-//
-//        if let trophiesCount = statsDict["trophies"]?.int, let trophiesString = integerFormatter.string(from: NSNumber(value: trophiesCount)) {
-//            rollupsString.append(NSAttributedString(string: trophiesString, attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: trophiesCount == 1 ? "trophy" : "trophies", attributes: unitAttributes))
-//            rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
-//
-//        }
-//
-//        if let grams = statsDict["co2_saved_grams"]?.float, let co2String = integerFormatter.string(from: NSNumber(value: grams/1000.0)) {
-//            rollupsString.append(NSAttributedString(string: co2String, attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
-//            rollupsString.append(NSAttributedString(string: "kg CO2 saved", attributes: unitAttributes))
-//        }
-//
-//        rollupsLabel.attributedText = rollupsString
+        //        if let meters = statsDict["meters"]?.float {
+        //            let (distanceString, longUnits, _) = meters.distanceStrings(suppressFractionalUnits: true)
+        //            rollupsString.append(NSAttributedString(string: distanceString, attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: longUnits, attributes: unitAttributes))
+        //            rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
+        //        }
+        //
+        //        if let trophiesCount = statsDict["trophies"]?.int, let trophiesString = integerFormatter.string(from: NSNumber(value: trophiesCount)) {
+        //            rollupsString.append(NSAttributedString(string: trophiesString, attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: trophiesCount == 1 ? "trophy" : "trophies", attributes: unitAttributes))
+        //            rollupsString.append(NSAttributedString(string: "\n", attributes: unitAttributes))
+        //
+        //        }
+        //
+        //        if let grams = statsDict["co2_saved_grams"]?.float, let co2String = integerFormatter.string(from: NSNumber(value: grams/1000.0)) {
+        //            rollupsString.append(NSAttributedString(string: co2String, attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: " ", attributes: valueAttributes))
+        //            rollupsString.append(NSAttributedString(string: "kg CO2 saved", attributes: unitAttributes))
+        //        }
+        //
+        //        rollupsLabel.attributedText = rollupsString
     }
     
     func calculatePieChartPieces() {
         let count = Trip.numberOfCycledTrips
-               if (count >= 1) {
-                   let numCharts = 4
-                   let margin: CGFloat = 16
-                   let chartWidth = (self.view.frame.size.width - (CGFloat(numCharts + 1)) * margin)/CGFloat(numCharts)
-                            
-                   Profile.profile().updateCurrentRideStreakLength()
-                   
-                   if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
-                       if (Trip.bikeTripsToday() == nil) {
-                           if (Date().isBeforeNoon()) {
-                               self.rollupsLabel.text = String(format: "💗  Keep your %i day streak rolling", currentStreakLength)
-                           } else {
-                               self.rollupsLabel.text = String(format: "💔  Don't end your %i day streak!", currentStreakLength)
-                           }
-                       } else {
-                           if currentStreakLength == 1 {
-                               if (Trip.bikeTripsToday() == nil) {
-                                   self.rollupsLabel.text = "🐣  You rode yesterday"
-                               } else {
-                                   self.rollupsLabel.text = "🐣  You rode today"
-                               }
-                           } else if currentStreakLength == 2 {
-                               if (Trip.bikeTripsToday() == nil) {
-                                   self.rollupsLabel.text = "💗  Ride today to start a ride streak!"
-                               } else {
-                                   self.rollupsLabel.text = "💗  Ride tomorrow to start a ride streak"
-                               }
-                           } else {
-                               self.rollupsLabel.text = String(format: "%@  %i day ride streak", Profile.profile().currentStreakJewel, currentStreakLength)
-                           }
-                       }
-                   } else {
-                       self.rollupsLabel.text = "🐣  No rides today"
-                   }
-               }
-               
-                let modeShareActivitiesAndEmojis: [ActivityType: String] = [
-                        ActivityType.cycling: "🚲",
-                        ActivityType.walking: "🚶",
-                        ActivityType.automotive: "🚗",
-                        ActivityType.running: "🏃‍♀️",
-                        ActivityType.rail: "🚈",
-                        ActivityType.bus: "🚌",
-                    ]
-               
-                var modeShareDataEntries: [PieChartDataEntry] = []
-                let numAllTripsAllTime = CGFloat(Trip.tripCount())
-                var smallModesFraction = CGFloat(0);
-                // Add mode fractions only if they're greater than zero
-                for (mode, emoji) in modeShareActivitiesAndEmojis {
-                    let fraction = CGFloat(Trip.numberOfTripsForActivity(activity:mode))/numAllTripsAllTime
-                    if fraction > 0.06 {
-                        modeShareDataEntries.append(PieChartDataEntry(value:fraction, label:emoji))
+        if (count >= 1) {
+            let numCharts = 4
+            let margin: CGFloat = 16
+            let chartWidth = (self.view.frame.size.width - (CGFloat(numCharts + 1)) * margin)/CGFloat(numCharts)
+            
+            Profile.profile().updateCurrentRideStreakLength()
+            
+            if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
+                if (Trip.bikeTripsToday() == nil) {
+                    if (Date().isBeforeNoon()) {
+                        self.rollupsLabel.text = String(format: "💗  Keep your %i day streak rolling", currentStreakLength)
                     } else {
-                        smallModesFraction += fraction
+                        self.rollupsLabel.text = String(format: "💔  Don't end your %i day streak!", currentStreakLength)
+                    }
+                } else {
+                    if currentStreakLength == 1 {
+                        if (Trip.bikeTripsToday() == nil) {
+                            self.rollupsLabel.text = "🐣  You rode yesterday"
+                        } else {
+                            self.rollupsLabel.text = "🐣  You rode today"
+                        }
+                    } else if currentStreakLength == 2 {
+                        if (Trip.bikeTripsToday() == nil) {
+                            self.rollupsLabel.text = "💗  Ride today to start a ride streak!"
+                        } else {
+                            self.rollupsLabel.text = "💗  Ride tomorrow to start a ride streak"
+                        }
+                    } else {
+                        self.rollupsLabel.text = String(format: "%@  %i day ride streak", Profile.profile().currentStreakJewel, currentStreakLength)
                     }
                 }
-                if smallModesFraction > 0 {
-                    // Add a slice of pie for everything that was less than 6%
-                    modeShareDataEntries.append(PieChartDataEntry(value:smallModesFraction, label:""))
-                }
-               
-               let modeShareDataSet = PieChartDataSet(values: modeShareDataEntries, label: "Mode Share")
-               modeShareDataSet.sliceSpace = 2.0
-                modeShareDataSet.selectionShift = 8
-                modeShareDataSet.automaticallyDisableSliceSpacing = true
-                modeShareDataSet.colors = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo, ColorPallete.shared.deepBlue]
-                modeShareDataSet.drawValuesEnabled = false
-               let modeShareData = PieChartData(dataSet: modeShareDataSet)
-                piechart1.data = modeShareData
+            } else {
+                self.rollupsLabel.text = "🐣  No rides today"
+            }
+        }
+        
+        
+        let modeShareActivitiesDisplay: [ActivityType: [String: Any]] = [
+            ActivityType.cycling: ["emoji":"🚲", "color":ColorPallete.shared.turquoise],
+            ActivityType.walking: ["emoji":"🚶", "color":ColorPallete.shared.burntSienna],
+            ActivityType.automotive: ["emoji":"🚗", "color":ColorPallete.shared.maximumYellowRed],
+            ActivityType.running: ["emoji":"🏃‍♀️", "color":ColorPallete.shared.cardinal],
+            ActivityType.rail: ["emoji":"🚈", "color":ColorPallete.shared.indigo],
+            ActivityType.bus: ["emoji":"🚌", "color":ColorPallete.shared.deepBlue]
+        ]
+        var chartColors:[UIColor] = []
+        
+        var modeShareDataEntries: [PieChartDataEntry] = []
+        let numAllTripsAllTime = CGFloat(Trip.tripCount())
+        var smallModesFraction = CGFloat(0);
+        // Add mode fractions only if they're greater than zero
+        for (mode, displayDict) in modeShareActivitiesDisplay {
+            
+            let fraction = CGFloat(Trip.numberOfTripsForActivity(activity:mode))/numAllTripsAllTime
+            if fraction > 0.06 {
+                modeShareDataEntries.append(PieChartDataEntry(value:fraction, label:displayDict["emoji"] as! String))
+                chartColors.append(displayDict["color"] as! UIColor)
+            } else {
+                smallModesFraction += fraction
+            }
+        }
+        if smallModesFraction > 0 {
+            // Add a slice of pie for everything that was less than 6%
+            modeShareDataEntries.append(PieChartDataEntry(value:smallModesFraction, label:""))
+        }
+        
+        let modeShareDataSet = PieChartDataSet(values: modeShareDataEntries, label: "Mode Share")
+        modeShareDataSet.sliceSpace = 2.0
+        modeShareDataSet.selectionShift = 8
+        modeShareDataSet.automaticallyDisableSliceSpacing = true
+        modeShareDataSet.colors = chartColors
+        modeShareDataSet.drawValuesEnabled = false
+        let modeShareData = PieChartData(dataSet: modeShareDataSet)
+        piechart1.data = modeShareData
     }
-
+    
     func reloadPieChartData() {
-//        var rollupsKey = ""
-//        switch rollupsSegment.selectedSegmentIndex {
-//        case 0:
-//            rollupsKey = "thisyear"
-//        case 1:
-//            rollupsKey = "lastyear"
-//        case 2:
-//            rollupsKey = "lifetime"
-//        default:
-//            rollupsKey = "thisyear"
-//        }
+        //        var rollupsKey = ""
+        //        switch rollupsSegment.selectedSegmentIndex {
+        //        case 0:
+        //            rollupsKey = "thisyear"
+        //        case 1:
+        //            rollupsKey = "lastyear"
+        //        case 2:
+        //            rollupsKey = "lifetime"
+        //        default:
+        //            rollupsKey = "thisyear"
+        //        }
         
         piechart1.highlightValue(x: -1, dataSetIndex: -1)
         piechart2.highlightValue(x: -1, dataSetIndex: -1)
@@ -577,18 +580,18 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         let colors1: [UIColor] = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
         
         var otherConditionsEntry: Double = 0
-//        if let conditionsJson = statsDict["conditions"]?.array {
-//            for entry in conditionsJson {
-//                if let fraction = entry["fraction"].double, let label = entry["label"].string, fraction > 0 {
-//                    if fraction > 0.06 {
-//                        let data = PieChartDataEntry(value: fraction, label: label)
-//                        entryData1.append(data)
-//                    } else {
-//                        otherConditionsEntry += fraction
-//                    }
-//                }
-//            }
-//        }
+        //        if let conditionsJson = statsDict["conditions"]?.array {
+        //            for entry in conditionsJson {
+        //                if let fraction = entry["fraction"].double, let label = entry["label"].string, fraction > 0 {
+        //                    if fraction > 0.06 {
+        //                        let data = PieChartDataEntry(value: fraction, label: label)
+        //                        entryData1.append(data)
+        //                    } else {
+        //                        otherConditionsEntry += fraction
+        //                    }
+        //                }
+        //            }
+        //        }
         
         if (otherConditionsEntry > 0) {
             let data = PieChartDataEntry(value: otherConditionsEntry, label: "")
@@ -611,18 +614,18 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         let colors2: [UIColor] = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
         
         var otherModesEntry: Double = 0
-//        if let modeJson = statsDict["mode"]?.array {
-//            for entry in modeJson {
-//                if let fraction = entry["fraction"].double, let label = entry["label"].string, fraction > 0 {
-//                    if fraction > 0.06 {
-//                        let data = PieChartDataEntry(value: fraction, label: label)
-//                        entryData2.append(data)
-//                    } else {
-//                        otherModesEntry += fraction
-//                    }
-//                }
-//            }
-//        }
+        //        if let modeJson = statsDict["mode"]?.array {
+        //            for entry in modeJson {
+        //                if let fraction = entry["fraction"].double, let label = entry["label"].string, fraction > 0 {
+        //                    if fraction > 0.06 {
+        //                        let data = PieChartDataEntry(value: fraction, label: label)
+        //                        entryData2.append(data)
+        //                    } else {
+        //                        otherModesEntry += fraction
+        //                    }
+        //                }
+        //            }
+        //        }
         
         if (otherModesEntry > 0) {
             let data = PieChartDataEntry(value: otherModesEntry, label: "")
