@@ -374,7 +374,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return 0
         }
         
-        guard section > 0 && section < sections.count else {
+        guard section > 0 && (section - 1) < sections.count else {
+            // sections are offset by 1 due to the inclusion of the trophy section at the top
             return 0
         }
         
