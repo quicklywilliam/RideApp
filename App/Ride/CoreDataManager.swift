@@ -18,6 +18,14 @@ class CoreDataManager {
 
     static private(set) var shared : CoreDataManager!
     
+    func isICloudContainerAvailable()->Bool {
+        if let _ = FileManager.default.ubiquityIdentityToken {
+                return true
+        } else {
+            return false
+        }
+    }
+    
     class func startup(_ useInMemoryStore: Bool = false) {
         if (CoreDataManager.shared == nil) {
             CoreDataManager.shared = CoreDataManager(useInMemoryStore: useInMemoryStore)
@@ -83,10 +91,19 @@ class CoreDataManager {
         return NSManagedObjectModel(contentsOf: modelURL)!
     }()
     
+    private func attemptProfileRecoveryAndResetDatabase(atURL url: URL) {
+          
+            DDLogInfo("Failed to recover access token!")
+            hardResetDatabase(url: url)
+            
+            NotificationCenter.default.post(name: Notification.Name(rawValue: "CoreDataManagerDidHardResetWithReadError"), object: nil)
+            
+        }
+    
     private func generatePSC()->NSPersistentStoreCoordinator? {
-        self.persistentContainer = NSPersistentCloudKitContainer(name: "RouteRecorder", managedObjectModel: self.managedObjectModel)
-        
-
+        if isICloudContainerAvailable() {
+            self.persistentContainer = NSPersistentCloudKitContainer(name: "RouteRecorder", managedObjectModel: self.managedObjectModel)
+            
         // Create a store description for a CloudKit-backed local store
         let cloudStoreLocation = self.applicationDocumentsDirectory.appendingPathComponent("HoneyBee.sqlite")
         let cloudStoreDescription =
@@ -94,23 +111,58 @@ class CoreDataManager {
         cloudStoreDescription.configuration = self.managedObjectModel.configurations[0]
         cloudStoreDescription.setOption(FileProtectionType.completeUntilFirstUserAuthentication as NSObject, forKey: NSPersistentStoreFileProtectionKey)
 
-        // Set the container options on the cloud store
-        cloudStoreDescription.cloudKitContainerOptions =
-            NSPersistentCloudKitContainerOptions(
-                containerIdentifier: "iCloud.com.Knock.RideReport")
 
-        // Update the container's list of store descriptions
-        self.persistentContainer?.persistentStoreDescriptions = [
-            cloudStoreDescription,
-        ]
+            // Set the container options on the cloud store
+            cloudStoreDescription.cloudKitContainerOptions =
+                NSPersistentCloudKitContainerOptions(
+                    containerIdentifier: "iCloud.com.Knock.RideReport")
 
-        // Load both stores
-        self.persistentContainer?.loadPersistentStores { cloudStoreDescription, error in
-            guard error == nil else {
-                fatalError("Could not load persistent stores. \(error!)")
+            // Update the container's list of store descriptions
+            self.persistentContainer?.persistentStoreDescriptions = [
+                cloudStoreDescription,
+            ]
+
+            // Load both stores
+            self.persistentContainer?.loadPersistentStores { cloudStoreDescription, error in
+                guard error == nil else {
+                    fatalError("Could not load persistent stores. \(error!)")
+                }
             }
+            return self.persistentContainer?.persistentStoreCoordinator
         }
-        return self.persistentContainer?.persistentStoreCoordinator
+        else {
+            var coordinator: NSPersistentStoreCoordinator? = NSPersistentStoreCoordinator(managedObjectModel: self.managedObjectModel)
+                     let options: [AnyHashable: Any]?  = [
+                         NSMigratePersistentStoresAutomaticallyOption: true,
+                         NSInferMappingModelAutomaticallyOption: true,
+                         NSPersistentStoreTimeoutOption: NSNumber(value: 15),
+                         NSPersistentStoreFileProtectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
+
+                     let url = self.applicationDocumentsDirectory.appendingPathComponent("HoneyBee.sqlite")
+
+                     do {
+                         if (self.usesInMemoryStore) {
+                             // used for testing Core Data Stack
+                             try coordinator!.addPersistentStore(ofType: NSInMemoryStoreType, configurationName: nil, at: nil, options: nil)
+                         } else {
+                             if  let metadata = try? NSPersistentStoreCoordinator.metadataForPersistentStore(ofType: NSSQLiteStoreType, at: url), let versions = metadata["NSStoreModelVersionIdentifiers"] as? NSArray, let firstVersionString = versions.firstObject as? String, let firstVersion = Int(firstVersionString), firstVersion >= 24 {
+                                 try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
+                             } else if !FileManager.default.fileExists(atPath: url.path) {
+                                 try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
+                             } else {
+                                 attemptProfileRecoveryAndResetDatabase(atURL: url)
+                                 coordinator = self.persistentStoreCoordinator
+                             }
+                         }
+                     } catch let error {
+                         DDLogError("Error creating persistent store \(error as NSError), \((error as NSError).userInfo)")
+
+                         attemptProfileRecoveryAndResetDatabase(atURL: url)
+                         coordinator = self.persistentStoreCoordinator
+                     }
+
+                     return coordinator
+        }
     }
     
     private func hardResetDatabase(url: URL) {
