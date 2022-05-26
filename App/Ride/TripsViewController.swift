@@ -384,7 +384,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         footerView.addSubview(doneButton)
         
         if (RouteManager.authorizationStatus() != .authorizedAlways) {
-            doneButton.setTitle("🚫 Missing Location Permissions", for: .normal)
+            doneButton.setTitle("🚫 Enable Background Location", for: .normal)
             doneButton.backgroundColor = UIColor(red: 250/255, green: 228/255, blue: 206/255, alpha: 1.0)
             doneButton.addTarget(self, action: #selector(locationPermissionsButtonTapped(sender:)), for: .touchUpInside)
         }
@@ -394,7 +394,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             doneButton.addTarget(self, action: #selector(detectionPausedButtonTapped(sender:)), for: .touchUpInside)
         }
         else if (!UIDevice.current.isWiFiEnabled) {
-            doneButton.setTitle("🚫 Wi-Fi Disabled", for: .normal)
+            doneButton.setTitle("🚫 Enable Wi-Fi", for: .normal)
             doneButton.backgroundColor = UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
             doneButton.addTarget(self, action: #selector(wifiButtonTaped(sender:)), for: .touchUpInside)
         }
