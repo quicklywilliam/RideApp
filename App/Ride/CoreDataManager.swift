@@ -17,7 +17,7 @@ class CoreDataManager {
     private var usesInMemoryStore: Bool
 
     static private(set) var shared : CoreDataManager!
-    
+
     func isICloudContainerAvailable()->Bool {
         if let _ = FileManager.default.ubiquityIdentityToken {
                 return true
@@ -164,6 +164,7 @@ class CoreDataManager {
                      return coordinator
         }
     }
+
     
     private func hardResetDatabase(url: URL) {
         DDLogInfo("Hard reseting database!")
@@ -232,7 +233,6 @@ class CoreDataManager {
         let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
         managedObjectContext.mergePolicy = NSMergePolicy(merge: NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType)
         managedObjectContext.persistentStoreCoordinator = self.persistentStoreCoordinator
-        
         return managedObjectContext
     }
     
@@ -254,7 +254,10 @@ class CoreDataManager {
                 do {
                     try moc.save()
                 } catch let error {
-                    DDLogError("Unresolved error saving managed object context \(error as NSError), \((error as NSError).userInfo)")
+                    // Replace this implementation with code to handle the error appropriately.
+                    // abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
+                    DDLogError("Unresolved error \(error as NSError), \((error as NSError).userInfo)")
+                    abort()
                 }
             }
         }

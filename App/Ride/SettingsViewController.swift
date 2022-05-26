@@ -40,7 +40,6 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             
             self.updateDebugCrazyPersonModeCellText()
             self.updateContinousPredictionsModeCellText()
-            self.updateManualStartText()
         #endif
         
         self.tableView.reloadData()
