@@ -10,6 +10,7 @@ def shared_pods
     pod 'CocoaLumberjack/Swift',		'3.5.1'
     pod 'GzipSwift',					'4.0.4'
     pod "Rollbar", "~> 1.4.2"
+    pod 'Mixpanel-swift'
 end
 
 def app_pods

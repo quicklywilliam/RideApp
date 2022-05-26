@@ -14,6 +14,7 @@ import CoreMotion
 import CocoaLumberjack
 import Mapbox
 import Rollbar
+import Mixpanel
 import SystemConfiguration
 
 #if DEBUG
@@ -50,6 +51,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // Setup rollbar for crash reporting
         Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130", configuration: config)
+        Mixpanel.initialize(token: "b3a579ad95730c6a7950739511e01e09")
 
         self.fileLogger = DDFileLogger()
         self.fileLogger.rollingFrequency = TimeInterval(60 * 60 * 24)
