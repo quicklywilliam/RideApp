@@ -474,7 +474,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Oa-e2-WNt" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="855" y="740"/>
+            <point key="canvasLocation" x="863" y="974"/>
         </scene>
         <!--Achievements-->
         <scene sceneID="EOb-Fw-hnN">
@@ -880,10 +880,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OXK-3C-Lwj" customClass="SKView">
-                                <rect key="frame" x="0.0" y="0.0" width="414.5" height="585.5"/>
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="585.5"/>
                                 <subviews>
-                                    <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DQX-lR-nka" customClass="PopupView" customModule="Ride_Report" customModuleProvider="target">
-                                        <rect key="frame" x="149.5" y="159" width="115.5" height="45"/>
+                                    <view hidden="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DQX-lR-nka" customClass="PopupView" customModule="Ride_Report" customModuleProvider="target">
+                                        <rect key="frame" x="149.5" y="159" width="76" height="45"/>
                                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="45" id="kvk-uL-dhB"/>
@@ -2117,9 +2117,6 @@ Label</string>
         <designable name="9yh-7O-3EG">
             <size key="intrinsicContentSize" width="30" height="30"/>
         </designable>
-        <designable name="DQX-lR-nka">
-            <size key="intrinsicContentSize" width="30" height="34"/>
-        </designable>
         <designable name="HFI-wu-1ZR">
             <size key="intrinsicContentSize" width="30" height="30"/>
         </designable>
@@ -2134,7 +2131,7 @@ Label</string>
         </designable>
     </designables>
     <inferredMetricsTieBreakers>
-        <segue reference="wPS-ZA-hS9"/>
+        <segue reference="WNJ-Ui-G2R"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="Achievements" width="30" height="30"/>

@@ -32,7 +32,7 @@ class MapViewController: UIViewController, MGLMapViewDelegate, UIGestureRecogniz
         self.dateFormatter.dateFormat = "MM/dd"
         
         self.mapView.isRotateEnabled = false
-        self.mapView.backgroundColor = UIColor(red: 249/255, green: 255/255, blue: 247/255, alpha: 1.0)
+        self.mapView.backgroundColor = ColorPallete.shared.rrPrimaryLightGray
         
         self.mapView.tintColor = ColorPallete.shared.transitBlue
     

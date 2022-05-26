@@ -63,7 +63,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         headerViewBackgroundViewFrame.origin.y = -headerViewBackgroundViewFrame.size.height
         headerViewBackgroundViewFrame.size.width += headerViewBackgroundViewFrame.size.width // dont know why this is needed to get it to fill
         let headerViewBackgroundView = UIView(frame: headerViewBackgroundViewFrame)
-        headerViewBackgroundView.backgroundColor = UIColor.white
+        headerViewBackgroundView.backgroundColor = ColorPallete.shared.rrPrimaryLightGray
         self.tableView.insertSubview(headerViewBackgroundView, at: 0)
         
         if let navVC = self.navigationController {
