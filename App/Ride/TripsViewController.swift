@@ -55,6 +55,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 48
         
+        
         self.tableView.register(RoutesTableViewHeaderCell.self, forHeaderFooterViewReuseIdentifier: "RoutesViewTableSectionHeaderCell")
         
         // when the user drags up they should see the right color above the rewards cell
@@ -197,6 +198,15 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         if let tabBarController = self.tabBarController as? RideReportTabBarController {
             tabBarController.refreshHelperPopupUI()
         }
+        self.tableView.reloadSections([0,0], with: .none)
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        // There is some weird behavior in the simulator with the header not laying out properly in viewWillappear,
+        // and this reload fixes it even though I know it's not ideal.
+        self.tableView.reloadSections([0,0], with: .none)
     }
 
     func refreshHeaderCells() {
@@ -332,6 +342,68 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         return sections.count + 2
     }
     
+    @objc func locationPermissionsButtonTapped(sender: Any) {
+        let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride needs permission to use your locations always.", preferredStyle: UIAlertController.Style.alert)
+        alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
+            guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else {
+                return
+            }
+            
+            if UIApplication.shared.canOpenURL(settingsUrl) {
+                UIApplication.shared.open(settingsUrl, completionHandler: { (success) in
+                    print("Settings opened: \(success)") // Prints true
+                })
+            }
+        })
+        alertController.addAction(UIAlertAction(title: "Enable Later", style: UIAlertAction.Style.destructive) { (_) in
+        })
+        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    @objc func detectionPausedButtonTapped(sender: Any) {
+        // open the settings tab
+        self.tabBarController?.selectedIndex = 2
+    }
+    
+    @objc func wifiButtonTaped(sender: Any) {
+        // We can't link out direction to the system settings app in iOS without calling APIs, so we're really just informing the user here.
+        let alertController = UIAlertController(title: "Ride works best when Wi-Fi is on", message: "You can turn on Wi-Fi in your system settings.", preferredStyle: UIAlertController.Style.alert)
+        alertController.addAction(UIAlertAction(title: "Got it", style: UIAlertAction.Style.default) { (_) in
+           
+        })
+        self.present(alertController, animated: true, completion: nil)
+    }
+     
+    private func configurePermissionsView() -> UIView {
+        let footerView = UIView(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
+        let doneButton = UIButton(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
+        doneButton.center.x = footerView.center.x
+        doneButton.setTitleColor(UIColor.black, for: .normal)
+        doneButton.titleLabel?.font = .systemFont(ofSize: 16, weight: .bold)
+        
+        footerView.addSubview(doneButton)
+        
+        if (RouteManager.authorizationStatus() != .authorizedAlways) {
+            doneButton.setTitle("🚫 Missing Location Permissions", for: .normal)
+            doneButton.backgroundColor = UIColor(red: 250/255, green: 228/255, blue: 206/255, alpha: 1.0)
+            doneButton.addTarget(self, action: #selector(locationPermissionsButtonTapped(sender:)), for: .touchUpInside)
+        }
+        else if (RouteRecorder.shared.routeManager.isPaused()) {
+            doneButton.setTitle("⏸ Ride Detection Paused", for: .normal)
+            doneButton.backgroundColor = UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
+            doneButton.addTarget(self, action: #selector(detectionPausedButtonTapped(sender:)), for: .touchUpInside)
+        }
+        else if (!UIDevice.current.isWiFiEnabled) {
+            doneButton.setTitle("🚫 Wi-Fi Disabled", for: .normal)
+            doneButton.backgroundColor = UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
+            doneButton.addTarget(self, action: #selector(wifiButtonTaped(sender:)), for: .touchUpInside)
+        }
+        else {
+            doneButton.setTitle("🎉 Ride detection is ON", for: .normal)
+            doneButton.backgroundColor = ColorPallete.shared.turquoise
+        }
+        return footerView
+    }
     private func configureHeaderView(_ headerView: UITableViewHeaderFooterView, forHeaderInSection section: Int) {
         guard let view = headerView as? RoutesTableViewHeaderCell else {
             return
@@ -382,13 +454,23 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         return .leastNormalMagnitude + 20
     }
     func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        if section == 0 {
+            return 44
+        }
+        
         return 20
     }
     
     func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
-        let view = UIView()
-        view.backgroundColor = UIColor.white
-        return view
+        if section == 0 {
+
+            return self.configurePermissionsView()
+        }
+        else {
+            let view = UIView()
+            view.backgroundColor = UIColor.white
+            return view
+        }
         
     }
     

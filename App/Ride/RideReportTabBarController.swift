@@ -77,57 +77,57 @@ class RideReportTabBarController : UITabBarController {
     }
     
     func refreshHelperPopupUI() {
-        if let oldConstraint = xPositionConstraint {
-            self.view.removeConstraint(oldConstraint)
-            xPositionConstraint = nil
-        }
-        
-        
-        var furthestRightBarButtonView: UIView? = nil
-        for tabBarItem in self.tabBar.subviews {
-            if tabBarItem.isKind(of: NSClassFromString("UITabBarButton")!) {
-                if furthestRightBarButtonView == nil || furthestRightBarButtonView!.frame.origin.x < tabBarItem.frame.origin.x {
-                    furthestRightBarButtonView = tabBarItem
-                }
-            }
-        }
-        var tabBarPositionX = self.popupView.arrowBaseWidth/2 + self.popupView.arrowInset - self.popupView.strokeWidth
-        if let lastView = furthestRightBarButtonView {
-            tabBarPositionX += lastView.frame.origin.y
-        }
-        xPositionConstraint = NSLayoutConstraint(item: self.view, attribute: NSLayoutConstraint.Attribute.rightMargin, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.popupView, attribute: NSLayoutConstraint.Attribute.right, multiplier: 1.0, constant: tabBarPositionX)
-        self.view.addConstraint(xPositionConstraint!)
-        
-        popupView.removeTarget(self, action: nil, for: UIControl.Event.allEvents)
-        
-        if (RouteRecorder.shared.routeManager.isPaused()) {
-            if (self.popupView.isHidden) {
-                self.popupView.popIn()
-            }
-            if (RouteManager.authorizationStatus() == .authorizedWhenInUse) {
-                self.popupView.text = "Ride needs permission to run in the background"
-                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControl.Event.touchUpInside)
-            } else if (RouteManager.authorizationStatus() != .authorizedAlways) {
-                self.popupView.text = "Ride needs permission to run"
-                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControl.Event.touchUpInside)
-            } else {
-                popupView.addTarget(self, action: #selector(RideReportTabBarController.resumeRideReport), for: UIControl.Event.touchUpInside)
-                
-                if let pausedUntilDate = RouteRecorder.shared.routeManager.pausedUntilDate() {
-                    self.popupView.text = "Ride is paused until " + pausedUntilDate.colloquialDate()
-                } else {
-                    self.popupView.text = "Ride is paused"
-                }
-            }
-        } else {
-            if (!UIDevice.current.isWiFiEnabled) {
-                if (self.popupView.isHidden) {
-                    self.popupView.popIn()
-                }
-                self.popupView.text = "Ride works best when Wi-Fi is on"
-            } else if (!self.popupView.isHidden) {
-                self.popupView.fadeOut()
-            }
-        }
+//        if let oldConstraint = xPositionConstraint {
+//            self.view.removeConstraint(oldConstraint)
+//            xPositionConstraint = nil
+//        }
+//
+//
+//        var furthestRightBarButtonView: UIView? = nil
+//        for tabBarItem in self.tabBar.subviews {
+//            if tabBarItem.isKind(of: NSClassFromString("UITabBarButton")!) {
+//                if furthestRightBarButtonView == nil || furthestRightBarButtonView!.frame.origin.x < tabBarItem.frame.origin.x {
+//                    furthestRightBarButtonView = tabBarItem
+//                }
+//            }
+//        }
+//        var tabBarPositionX = self.popupView.arrowBaseWidth/2 + self.popupView.arrowInset - self.popupView.strokeWidth
+//        if let lastView = furthestRightBarButtonView {
+//            tabBarPositionX += lastView.frame.origin.y
+//        }
+//        xPositionConstraint = NSLayoutConstraint(item: self.view, attribute: NSLayoutConstraint.Attribute.rightMargin, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.popupView, attribute: NSLayoutConstraint.Attribute.right, multiplier: 1.0, constant: tabBarPositionX)
+//        self.view.addConstraint(xPositionConstraint!)
+//
+//        popupView.removeTarget(self, action: nil, for: UIControl.Event.allEvents)
+//
+//        if (RouteRecorder.shared.routeManager.isPaused()) {
+//            if (self.popupView.isHidden) {
+//                self.popupView.popIn()
+//            }
+//            if (RouteManager.authorizationStatus() == .authorizedWhenInUse) {
+//                self.popupView.text = "Ride needs permission to run in the background"
+//                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControl.Event.touchUpInside)
+//            } else if (RouteManager.authorizationStatus() != .authorizedAlways) {
+//                self.popupView.text = "Ride needs permission to run"
+//                popupView.addTarget(self, action: #selector(RideReportTabBarController.launchPermissions), for: UIControl.Event.touchUpInside)
+//            } else {
+//                popupView.addTarget(self, action: #selector(RideReportTabBarController.resumeRideReport), for: UIControl.Event.touchUpInside)
+//
+//                if let pausedUntilDate = RouteRecorder.shared.routeManager.pausedUntilDate() {
+//                    self.popupView.text = "Ride is paused until " + pausedUntilDate.colloquialDate()
+//                } else {
+//                    self.popupView.text = "Ride is paused"
+//                }
+//            }
+//        } else {
+//            if (!UIDevice.current.isWiFiEnabled) {
+//                if (self.popupView.isHidden) {
+//                    self.popupView.popIn()
+//                }
+//                self.popupView.text = "Ride works best when Wi-Fi is on"
+//            } else if (!self.popupView.isHidden) {
+//                self.popupView.fadeOut()
+//            }
+//        }
     }
 }
