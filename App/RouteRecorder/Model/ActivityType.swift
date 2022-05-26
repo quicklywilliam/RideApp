@@ -74,13 +74,13 @@ import Foundation
             case .unknown:
                 tripTypeString = "❗️"
             case .running:
-                tripTypeString = "🏃"
+                tripTypeString = "💨"
             case .cycling:
                 tripTypeString = "🚲"
             case .automotive:
                 tripTypeString = "🚗"
             case .walking:
-                tripTypeString = "🚶"
+                tripTypeString = "👟"
             case .bus:
                 tripTypeString = "🚌"
             case .rail:
