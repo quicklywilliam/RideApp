@@ -46,7 +46,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     
     func didUpdateInProgressRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
-
+        
         CoreDataManager.shared.saveContext()
     }
     
@@ -87,7 +87,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         }
         
     }
-
+    
     private func startup() {
         RouteRecorder.shared.delegate = self
         OpenWeatherMapKit.initialize(withAppId: "e14ad136dff5b996a0cd755a398dcf74")
@@ -98,51 +98,52 @@ class TripsManager : NSObject, RouteRecorderDelegate {
 
 public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
-
+    
     
     public func uploadTrips(_ trips: [Trip]) {
         var trip_data: Array<[String: Any]> = []
-            for trip in trips {
-                if let route = trip.route {
-                    guard (route.isClosed) else {
-                        DDLogWarn("Tried to upload route info on unclosed route!")
-                        continue
-                    }
+        for trip in trips {
+            if let route = trip.route {
+                guard (route.isClosed) else {
+                    DDLogWarn("Tried to upload route info on unclosed route!")
+                    continue
                 }
-                trip_data.append([
-                    "id": trip.uuid,
-                    "start_time": String(Int(trip.startDate.timeIntervalSince1970)),
-                    "end_time": String(Int(trip.endDate.timeIntervalSince1970)),
-                    "mode": trip.activityType.noun,
-                    "device_id": UIDevice.current.identifierForVendor!.uuidString,
-                    "postal_code": trip.startingPostalCode,
-                    "timezone": NSTimeZone.system.identifier,
-                    "distance": trip.length,
-                ])
-                #if targetEnvironment(simulator)
-                    trip_data.append(["uploaded_by_simulator": true])
-                #endif
             }
-                let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
-                let parameters: [String: Any] = ["trips": trip_data]
-                
-                Alamofire.request("https://api.ridereport.com/v1/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseJSON { (response) in
-                    DDLogInfo("Response successful?: \(response.result.isSuccess)")
-                    DDLogInfo("Response String: \(String(describing: response.result.value))")
-                    
-                    var statusCode = response.response?.statusCode
-                    if let error = response.result.error as? AFError {
-                        statusCode = error._code // statusCode private
-                        DDLogError("Request Error: \(String(describing: error.underlyingError))")
-                    } else if let error = response.result.error as? URLError {
-                        DDLogError("URLError occurred: \(error)")
-                    } else {
-                        DDLogError("Unknown error: \(String(describing: response.result.error))")
-                    }
-                    
-                    DDLogError("Status Code: \(String(describing: statusCode))")
-                }                         
-                                
+            var trip_dict: [String: Any] = [
+                "id": trip.uuid,
+                "start_time": String(Int(trip.startDate.timeIntervalSince1970)),
+                "end_time": String(Int(trip.endDate.timeIntervalSince1970)),
+                "mode": trip.activityType.noun,
+                "device_id": UIDevice.current.identifierForVendor!.uuidString,
+                "postal_code": trip.startingPostalCode,
+                "timezone": NSTimeZone.system.identifier,
+                "distance": trip.length,
+            ]
+#if targetEnvironment(simulator)
+            trip_dict["uploaded_by_simulator"] = true
+#endif
+            trip_data.append(trip_dict)
+        }
+        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+        let parameters: [String: Any] = ["trips": trip_data]
+        
+        Alamofire.request("https://api.ridereport.com/v1/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseJSON { (response) in
+            DDLogInfo("Response successful?: \(response.result.isSuccess)")
+            DDLogInfo("Response String: \(String(describing: response.result.value))")
+            
+            var statusCode = response.response?.statusCode
+            if let error = response.result.error as? AFError {
+                statusCode = error._code // statusCode private
+                DDLogError("Request Error: \(String(describing: error.underlyingError))")
+            } else if let error = response.result.error as? URLError {
+                DDLogError("URLError occurred: \(error)")
+            } else {
+                DDLogError("Unknown error: \(String(describing: response.result.error))")
+            }
+            
+            DDLogError("Status Code: \(String(describing: statusCode))")
+        }
+        
     }
     
     public func fetchStats() {
@@ -154,35 +155,35 @@ public class AnotherAPIClient {
         print(statsURL)
         
         Alamofire.request(statsURL)
-                .responseString { response in
-                    DDLogInfo("Response successful?: \(response.result.isSuccess)")
-                    DDLogInfo("Response String: \(String(describing: response.result.value))")
-
-                    var statusCode = response.response?.statusCode
-                    if response.result.isSuccess {
-                        // Write the stats from the server to our documents directory
-                        let pathWithFilename = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-                            do {
-                                if let response_string = response.result.value {
-                                    try response_string.write(to: pathWithFilename,
-                                                         atomically: true,
-                                                         encoding: .utf8)
-                                }
-                                
-                            } catch {
-                                DDLogError("Failed to write stats json to disk")
-                            }
+            .responseString { response in
+                DDLogInfo("Response successful?: \(response.result.isSuccess)")
+                DDLogInfo("Response String: \(String(describing: response.result.value))")
+                
+                var statusCode = response.response?.statusCode
+                if response.result.isSuccess {
+                    // Write the stats from the server to our documents directory
+                    let pathWithFilename = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
+                    do {
+                        if let response_string = response.result.value {
+                            try response_string.write(to: pathWithFilename,
+                                                      atomically: true,
+                                                      encoding: .utf8)
+                        }
+                        
+                    } catch {
+                        DDLogError("Failed to write stats json to disk")
                     }
-                    else if let error = response.result.error as? AFError {
-                        statusCode = error._code // statusCode private
-                        DDLogError("Request Error: \(String(describing: error.underlyingError))")
-                    } else if let error = response.result.error as? URLError {
-                        DDLogError("URLError occurred: \(error)")
-                    } else {
-                        DDLogError("Unknown error: \(String(describing: response.result.error))")
-                    }
-
-                    DDLogError("Status Code: \(String(describing: statusCode))") // the status code
+                }
+                else if let error = response.result.error as? AFError {
+                    statusCode = error._code // statusCode private
+                    DDLogError("Request Error: \(String(describing: error.underlyingError))")
+                } else if let error = response.result.error as? URLError {
+                    DDLogError("URLError occurred: \(error)")
+                } else {
+                    DDLogError("Unknown error: \(String(describing: response.result.error))")
+                }
+                
+                DDLogError("Status Code: \(String(describing: statusCode))") // the status code
             }
         
     }
