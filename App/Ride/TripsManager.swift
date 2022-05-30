@@ -119,6 +119,9 @@ public class AnotherAPIClient {
                     "timezone": NSTimeZone.system.identifier,
                     "distance": trip.length,
                 ])
+                #if targetEnvironment(simulator)
+                    trip_data.append(["uploaded_by_simulator": true])
+                #endif
             }
                 let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
                 let parameters: [String: Any] = ["trips": trip_data]
