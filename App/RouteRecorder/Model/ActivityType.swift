@@ -98,7 +98,7 @@ import Foundation
             case .helicopter:
                 tripTypeString = "🚁"
             case .skateboarding:
-                tripTypeString = "👟"
+                tripTypeString = "🛹"
             case .skiing:
                 tripTypeString = "⛷"
             case .snowboarding:
