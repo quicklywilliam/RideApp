@@ -339,7 +339,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return 0
         }
         
-        return sections.count + 2
+        return sections.count + 1
     }
     
     @objc func locationPermissionsButtonTapped(sender: Any) {
@@ -373,6 +373,13 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         })
         self.present(alertController, animated: true, completion: nil)
     }
+    
+    private func permissionsConfiguredCorrectly() -> Bool {
+        if (RouteManager.authorizationStatus() == .authorizedAlways && !RouteRecorder.shared.routeManager.isPaused() && UIDevice.current.isWiFiEnabled) {
+            return true
+        }
+        return false
+    }
      
     private func configurePermissionsView() -> UIView {
         let footerView = UIView(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
@@ -398,10 +405,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             doneButton.backgroundColor = UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
             doneButton.addTarget(self, action: #selector(wifiButtonTaped(sender:)), for: .touchUpInside)
         }
-        else {
-            doneButton.setTitle("🎉 Ride detection is ON", for: .normal)
-            doneButton.backgroundColor = ColorPallete.shared.turquoise
-        }
+
         return footerView
     }
     private func configureHeaderView(_ headerView: UITableViewHeaderFooterView, forHeaderInSection section: Int) {
@@ -442,22 +446,24 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        guard let fetchedResultsController = self.fetchedResultsController, let sections = fetchedResultsController.sections else {
-            return 0
-        }
-        
-        guard section > 0 && (section - 1) < sections.count else {
-            // sections are offset by 1 due to the inclusion of the trophy section at the top
+        guard section > 0 else {
             return 0
         }
         
         return .leastNormalMagnitude + 20
     }
     func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
-        if section == 0 {
-            return 44
+        guard let fetchedResultsController = self.fetchedResultsController, let sections = fetchedResultsController.sections else {
+            return 0
         }
         
+        if section == 0 && !self.permissionsConfiguredCorrectly() {
+            // permissions are not configured correction, make room for the banner view at the top of the trips table
+            return 44
+        }
+        else if section == 0 && sections.count == 1 {
+            return 0
+        }
         return 20
     }
     
