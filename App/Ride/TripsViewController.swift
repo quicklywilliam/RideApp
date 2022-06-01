@@ -240,8 +240,10 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         
         if let sections = fetchedResultsController.sections, sections.count > 0 && sections[0].numberOfObjects > 0 {
             self.emptyTableView.isHidden = true
+            self.tableView.separatorStyle = .singleLine
         } else {
             self.emptyTableView.isHidden = false
+            self.tableView.separatorStyle = .none
         }
     }
     
