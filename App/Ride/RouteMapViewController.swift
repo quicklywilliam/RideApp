@@ -17,6 +17,12 @@ class RouteMapViewController: MapViewController {
     
     private var selectedTripLineFeature : MGLPolylineFeature?
     private var selectedTripLineSource : MGLShapeSource!
+#if DEBUG
+    private let smoothedTripFeatureSourceIdentifier = "smoothed-trip-polyline"
+    private var smoothedSelectedTripLineFeature : MGLPolylineFeature?
+    private var smoothedSelectedTripLineSource : MGLShapeSource!
+#endif
+    
     private var startPoint: MGLPointAnnotation?
     private var endPoint: MGLPointAnnotation?
     
@@ -106,6 +112,23 @@ class RouteMapViewController: MapViewController {
            self.selectedTripLineFeature = MGLPolylineFeature(coordinates: &coordinates, count: count)
            self.selectedTripLineFeature!.attributes = ["activityType": trip.activityType.numberValue]
            self.selectedTripLineSource.shape = self.selectedTripLineFeature
+        
+        #if DEBUG
+        var smoothedCoordinates : [CLLocationCoordinate2D] = []
+        var smoothedCount : UInt = 0
+        let smoothedLocs = trip.smoothedLocations()
+        for location in smoothedLocs {
+            let coord = location.coordinate
+            
+            smoothedCoordinates.append(coord)
+            smoothedCount += 1
+        }
+        
+        if smoothedCoordinates.count > 0 {
+            self.smoothedSelectedTripLineFeature = MGLPolylineFeature(coordinates: &smoothedCoordinates, count: smoothedCount)
+            self.smoothedSelectedTripLineSource.shape = self.smoothedSelectedTripLineFeature
+        }
+        #endif
            
            DispatchQueue.main.async(execute: { [weak self] in
                guard let strongSelf = self else {
@@ -184,6 +207,19 @@ class RouteMapViewController: MapViewController {
                otherTriplayer.lineColor = NSExpression(forConstantValue: ColorPallete.shared.autoBrown)
                mapView.style?.addLayer(otherTriplayer)
            }
+        #if DEBUG
+        if (self.smoothedSelectedTripLineSource == nil) {
+            self.smoothedSelectedTripLineSource = MGLShapeSource(identifier: smoothedTripFeatureSourceIdentifier, shape: nil, options: nil)
+            self.mapView.style?.addSource(self.smoothedSelectedTripLineSource)
+            
+            let layer = MGLLineStyleLayer(identifier: "smoothed-line", source: self.smoothedSelectedTripLineSource!)
+            layer.sourceLayerIdentifier = smoothedTripFeatureSourceIdentifier
+            layer.lineWidth = NSExpression(format: "mgl_interpolate:withCurveType:parameters:stops:($zoomLevel, 'linear', nil, %@)", [14: 5, 18: 20])
+            layer.lineOpacity = NSExpression(forConstantValue: 0.9)
+            layer.lineColor = NSExpression(forConstantValue: ColorPallete.shared.pink)
+            mapView.style?.addLayer(layer)
+        }
+        #endif
            
            if (needsTripLoad) {
                needsTripLoad = false

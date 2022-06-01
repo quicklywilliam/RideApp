@@ -15,6 +15,7 @@ end
 
 def app_pods
     pod 'OHHTTPStubs/Swift',		'6.1.0'
+    pod 'HCKalmanFilter', :git => 'https://github.com/RideReport/HCKalmanFilter'
     pod 'Eureka',					'4.3.1'
     pod 'Kingfisher',				'4.10.1'
     pod 'Charts',					'3.2.2'

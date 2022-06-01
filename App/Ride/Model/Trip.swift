@@ -16,6 +16,7 @@ import MapKit
 import HealthKit
 import UserNotifications
 import CocoaLumberjack
+import HCKalmanFilter
 
 public class  Trip: NSManagedObject {
     var isBeingSavedToHealthKit: Bool = false
@@ -453,6 +454,30 @@ public class  Trip: NSManagedObject {
         }
         
         CoreDataManager.shared.saveContext()
+    }
+    
+    func smoothedLocations()->[CLLocation] {
+        guard let route = self.route else {
+            return []
+        }
+        
+        let locs = route.fetchLocations()
+        guard locs.count > 2 else {
+            return []
+        }
+
+        
+        var smoothedLocs: [CLLocation] = []
+        let hcKalmanFilter = HCKalmanAlgorithm(initialLocation: locs.first!.clLocation())
+        if route.activityType != .cycling {
+            hcKalmanFilter.rValue = 300
+        }
+        
+        for loc in locs[1...] {
+            smoothedLocs.append(hcKalmanFilter.processState(currentLocation: loc.clLocation()))
+        }
+        
+        return smoothedLocs
     }
     
     func loadSummaryFromAPNDictionary(_ summary: [AnyHashable: Any]) {
