@@ -525,9 +525,9 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         let modeShareActivitiesDisplay: [ActivityType: [String: Any]] = [
             ActivityType.cycling: ["emoji":"🚲", "color":ColorPallete.shared.turquoise],
-            ActivityType.walking: ["emoji":"🚶", "color":ColorPallete.shared.burntSienna],
+            ActivityType.walking: ["emoji":"👟", "color":ColorPallete.shared.burntSienna],
             ActivityType.automotive: ["emoji":"🚗", "color":ColorPallete.shared.maximumYellowRed],
-            ActivityType.running: ["emoji":"🏃‍♀️", "color":ColorPallete.shared.cardinal],
+            ActivityType.running: ["emoji":"💨", "color":ColorPallete.shared.cardinal],
             ActivityType.rail: ["emoji":"🚈", "color":ColorPallete.shared.indigo],
             ActivityType.bus: ["emoji":"🚌", "color":ColorPallete.shared.deepBlue]
         ]
