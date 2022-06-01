@@ -121,7 +121,7 @@ import Kingfisher
                 layer.path = UIBezierPath(roundedRect: borderRect, cornerRadius: 5).cgPath
             }
         } else {
-            self.backgroundColor = UIColor.clear
+            self.backgroundColor = UIColor(red: 249/255, green: 249/255, blue: 249/255, alpha: 1.0)
             bodyLabel.textColor = self.bodyColor
             
             if let layer = self.borderLayer {
