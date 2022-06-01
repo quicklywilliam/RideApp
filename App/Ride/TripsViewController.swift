@@ -561,6 +561,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
          rewardsView.translatesAutoresizingMaskIntoConstraints = false
          rewardsView.emojiFont = UIFont.systemFont(ofSize: 50)
          rewardsView.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        // Update the ride streak before displaying the current streak length
+        Profile.profile().updateCurrentRideStreakLength()
         if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
          rewardsView.emoji = Profile.profile().currentStreakJewel
          rewardsView.body = String(format: "%i day ride streak", currentStreakLength)
