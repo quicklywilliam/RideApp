@@ -524,12 +524,12 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         
         let modeShareActivitiesDisplay: [ActivityType: [String: Any]] = [
-            ActivityType.cycling: ["emoji":"🚲", "color":ColorPallete.shared.turquoise],
-            ActivityType.walking: ["emoji":"👟", "color":ColorPallete.shared.burntSienna],
-            ActivityType.automotive: ["emoji":"🚗", "color":ColorPallete.shared.maximumYellowRed],
-            ActivityType.running: ["emoji":"💨", "color":ColorPallete.shared.cardinal],
-            ActivityType.rail: ["emoji":"🚈", "color":ColorPallete.shared.indigo],
-            ActivityType.bus: ["emoji":"🚌", "color":ColorPallete.shared.deepBlue]
+            ActivityType.cycling: ["emoji":ActivityType.cycling.emoji, "color":ColorPallete.shared.turquoise],
+            ActivityType.walking: ["emoji":ActivityType.walking.emoji, "color":ColorPallete.shared.burntSienna],
+            ActivityType.automotive: ["emoji":ActivityType.automotive.emoji, "color":ColorPallete.shared.maximumYellowRed],
+            ActivityType.running: ["emoji":ActivityType.running.emoji, "color":ColorPallete.shared.cardinal],
+            ActivityType.rail: ["emoji":ActivityType.rail.emoji, "color":ColorPallete.shared.indigo],
+            ActivityType.bus: ["emoji": ActivityType.bus.emoji, "color":ColorPallete.shared.deepBlue]
         ]
         var chartColors:[UIColor] = []
         
@@ -550,6 +550,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         if smallModesFraction > 0 {
             // Add a slice of pie for everything that was less than 6%
             modeShareDataEntries.append(PieChartDataEntry(value:smallModesFraction, label:""))
+            chartColors.append(ColorPallete.shared.rrPurple)
         }
         
         let modeShareDataSet = PieChartDataSet(values: modeShareDataEntries, label: "Mode Share")
