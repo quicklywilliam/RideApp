@@ -65,7 +65,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 DDLogInfo(String(format: "Launched in background, beginning Route Manager Location Update Background task! Time remaining: %@", UIApplication.shared.backgroundTimeRemaining.debugDescription()))
                 self.locationUpdateBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                     DDLogInfo("Route Manager Location Update Background task expired!")
-
+                    
                     UIApplication.shared.endBackgroundTask(self.locationUpdateBackgroundTaskID)
                     self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
                 })
@@ -126,14 +126,14 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     private func enterBackgroundState() {
         DDLogStateChange("Entering background state")
         
-        #if DEBUG
-            if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
-                let notif = UILocalNotification()
-                notif.alertBody = "🐞 Entered background state!"
-                notif.category = "DEBUG_CATEGORY"
-                UIApplication.shared.presentLocalNotificationNow(notif)
-            }
-        #endif
+#if DEBUG
+        if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
+            let notif = UILocalNotification()
+            notif.alertBody = "🐞 Entered background state!"
+            notif.category = "DEBUG_CATEGORY"
+            UIApplication.shared.presentLocalNotificationNow(notif)
+        }
+#endif
         
         self.isLocationManagerUsingGPS = false
         self.mostRecentLocationWithSufficientSpeed = nil
@@ -192,7 +192,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             DDLogInfo(String(format: "Beginning Route Manager Location Update Background task! Time remaining: %@", UIApplication.shared.backgroundTimeRemaining.debugDescription()))
             self.locationUpdateBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                 DDLogInfo("Route Manager Location Update Background task expired!")
-
+                
                 UIApplication.shared.endBackgroundTask(self.locationUpdateBackgroundTaskID)
                 self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
             })
@@ -226,21 +226,21 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         
         if (abort || stoppedRoute.locationCount() <= 6) {
             // if it is aborted or it doesn't more than 6 points, toss it.
-            #if DEBUG
-                if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
-                    let notif = UILocalNotification()
-                    notif.alertBody = "🐞 Canceled Route"
-                    notif.category = "DEBUG_CATEGORY"
-                    UIApplication.shared.presentLocalNotificationNow(notif)
-                }
-            #endif
+#if DEBUG
+            if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
+                let notif = UILocalNotification()
+                notif.alertBody = "🐞 Canceled Route"
+                notif.category = "DEBUG_CATEGORY"
+                UIApplication.shared.presentLocalNotificationNow(notif)
+            }
+#endif
             stoppedRoute.cancel()
         } else {
             if (self.stopRouteAndDeliverNotificationBackgroundTaskID == UIBackgroundTaskIdentifier.invalid) {
                 DDLogInfo("Beginning Route Manager Stop Route Background task!")
                 self.stopRouteAndDeliverNotificationBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
                     DDLogInfo("Route Manager Background task expired!")
-
+                    
                     UIApplication.shared.endBackgroundTask(self.stopRouteAndDeliverNotificationBackgroundTaskID)
                     self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
                 })
@@ -252,21 +252,31 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             
             stoppedRoute.close()
             
-            APIClient.shared.uploadRoute(stoppedRoute, includeFullLocations: false).apiResponse() { (response) -> Void in
-                switch response.result {
-                case .success(_):
-                    DDLogInfo("Route summary was successfully sync'd.")
-                case .failure(_):
-                    DDLogInfo("Route summary failed to sync.")
-                }
-                
-                if (self.stopRouteAndDeliverNotificationBackgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
-                    DDLogInfo("Ending Route Manager Stop Route Background task!")
-                    
-                    UIApplication.shared.endBackgroundTask(self.stopRouteAndDeliverNotificationBackgroundTaskID)
-                    self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
-                }
+            // Resolve the postal code for the first location on this route, upload the route when that's done
+            DDLogInfo("Resolving postal code for stopped route")
+            if let startLoc = stoppedRoute.fetchFirstLocation() {
+                let geocoder = CLGeocoder()
+                geocoder.reverseGeocodeLocation(startLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+                    if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                        DDLogInfo("Placemark found for first location of route")
+                        let startingPlacemark = unwrappedPlacemarks[0]
+                        stoppedRoute.startingPostalCode = startingPlacemark.postalCode
+                        
+                    }
+                    else {
+                        DDLogInfo("No placemark found for first location of route, route will be uploaded without a postal code")
+                    }
+                    APIClient.shared.uploadRoute(stoppedRoute)
+                })
             }
+            
+            if (self.stopRouteAndDeliverNotificationBackgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
+                DDLogInfo("Ending Route Manager Stop Route Background task!")
+                
+                UIApplication.shared.endBackgroundTask(self.stopRouteAndDeliverNotificationBackgroundTaskID)
+                self.stopRouteAndDeliverNotificationBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
+            }
+            
             
         }
     }
@@ -365,44 +375,44 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         _ = route.saveLocationsAndUpdateLength()
         self.beginDeferringUpdatesIfAppropriate()
         
-        considerStoppingRoute: if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
-            guard !route.requiresManualStopping else {
-                break considerStoppingRoute
+    considerStoppingRoute: if let mostRecentLocationWithSufficientSpeed = self.mostRecentLocationWithSufficientSpeed, let mostRecentGPSLocation = self.mostRecentGPSLocation {
+        guard !route.requiresManualStopping else {
+            break considerStoppingRoute
+        }
+        
+        if (gotGPSSpeed == true && abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp)) > self.timeIntervalForConsideringStoppedRoute){
+            if (self.numberOfNonMovingContiguousGPSLocations >= self.minimumNumberOfNonMovingContiguousGPSLocations) {
+                if let startDate = self.startTimeOfPossibleWalkingSession, mostRecentGPSLocation.timestamp.timeIntervalSince(startDate) >= self.minimumTimeIntervalBeforeDeclaringWalkingSession {
+                    DDLogVerbose("Started Walking after stopping")
+                    self.stopGPSRouteAndEnterBackgroundState()
+                } else if (abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp)) > self.timeIntervalForStoppingRouteWithoutSubsequentWalking) {
+                    DDLogVerbose("Moving too slow for too long")
+                    self.stopGPSRouteAndEnterBackgroundState()
+                }
+            } else {
+                DDLogVerbose("Not enough slow locations to stop, waiting…")
             }
-            
-            if (gotGPSSpeed == true && abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp)) > self.timeIntervalForConsideringStoppedRoute){
-                if (self.numberOfNonMovingContiguousGPSLocations >= self.minimumNumberOfNonMovingContiguousGPSLocations) {
-                    if let startDate = self.startTimeOfPossibleWalkingSession, mostRecentGPSLocation.timestamp.timeIntervalSince(startDate) >= self.minimumTimeIntervalBeforeDeclaringWalkingSession {
-                        DDLogVerbose("Started Walking after stopping")
-                        self.stopGPSRouteAndEnterBackgroundState()
-                    } else if (abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp)) > self.timeIntervalForStoppingRouteWithoutSubsequentWalking) {
-                        DDLogVerbose("Moving too slow for too long")
-                        self.stopGPSRouteAndEnterBackgroundState()
-                    }
+        } else if (gotGPSSpeed == false) {
+            let timeIntervalSinceLastGPSMovement = abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp))
+            var maximumTimeIntervalBetweenGPSMovements = self.timeIntervalBeforeStoppedRouteDueToUsuableSpeedReadings
+            if (self.isDefferringLocationUpdates) {
+                // if we are deferring, give extra time. this is because we will sometime get
+                // bad locations (ie from startMonitoringSignificantLocationChanges) during our deferral period.
+                maximumTimeIntervalBetweenGPSMovements += self.timeIntervalForLocationTrackingDeferral
+            }
+            if (timeIntervalSinceLastGPSMovement > maximumTimeIntervalBetweenGPSMovements) {
+                if (route.locationCount() > 10) {
+                    DDLogVerbose("Went too long with unusable speeds.")
+                    self.stopGPSRouteAndEnterBackgroundState()
                 } else {
-                    DDLogVerbose("Not enough slow locations to stop, waiting…")
+                    // work around issue where a new trip may receive a state location, causing the trip to end prematurely
+                    DDLogVerbose("Received stale location with unusable speeds. Awaiting new update.")
                 }
-            } else if (gotGPSSpeed == false) {
-                let timeIntervalSinceLastGPSMovement = abs(mostRecentLocationWithSufficientSpeed.timestamp.timeIntervalSince(mostRecentGPSLocation.timestamp))
-                var maximumTimeIntervalBetweenGPSMovements = self.timeIntervalBeforeStoppedRouteDueToUsuableSpeedReadings
-                if (self.isDefferringLocationUpdates) {
-                    // if we are deferring, give extra time. this is because we will sometime get
-                    // bad locations (ie from startMonitoringSignificantLocationChanges) during our deferral period.
-                    maximumTimeIntervalBetweenGPSMovements += self.timeIntervalForLocationTrackingDeferral
-                }
-                if (timeIntervalSinceLastGPSMovement > maximumTimeIntervalBetweenGPSMovements) {
-                    if (route.locationCount() > 10) {
-                        DDLogVerbose("Went too long with unusable speeds.")
-                        self.stopGPSRouteAndEnterBackgroundState()
-                    } else {
-                        // work around issue where a new trip may receive a state location, causing the trip to end prematurely
-                        DDLogVerbose("Received stale location with unusable speeds. Awaiting new update.")
-                    }
-                } else {
-                    DDLogVerbose("Nothing but unusable speeds. Awaiting next update")
-                }
+            } else {
+                DDLogVerbose("Nothing but unusable speeds. Awaiting next update")
             }
         }
+    }
     }
     
     private func processLocations(_ locations:[CLLocation]) {
@@ -415,14 +425,14 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                     let loc = Location(recordedLocation: location, isActiveGPS: true)
                     locs.append(loc)
                 }
-            
+                
                 checkForGreenLightTriggers(locs, forRoute: route)
             }
         } else if (self.dateOfStoppingLocationManagerGPS != nil && abs(self.dateOfStoppingLocationManagerGPS!.timeIntervalSinceNow) < 2) {
             // sometimes turning off GPS will continue to delvier a few locations. thus, keep track of dateOfStoppingLocationManagerGPS to avoid
             // considering these updates as significiation location changes.
             DDLogVerbose("Skipping location received right after stopping GPS updates")
-
+            
             return
         } else {
             // we are not actively using GPS. we don't know what mode we are using and whether or not we should start a new currentRoute.
@@ -480,7 +490,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                         
                         strongSelf.currentRoute = Route()
                         strongSelf.currentRoute!.open()
-      
+                        
                         if prediction.activityType != .stationary {
                             strongSelf.currentRoute!.activityType = prediction.activityType
                         }
@@ -499,18 +509,18 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                     for aggregator in strongSelf.pendingAggregators {
                         if shouldAppendToCurrentRoute {
                             if let aggregatePredictedActivity = aggregator.aggregatePredictedActivity,
-                                let date = aggregator.fetchLastReading()?.date, let currentRoute = strongSelf.currentRoute,  strongSelf.routeQualifiesForResumption(route: currentRoute, fromActivityType: aggregatePredictedActivity.activityType, fromDate: date) {
+                               let date = aggregator.fetchLastReading()?.date, let currentRoute = strongSelf.currentRoute,  strongSelf.routeQualifiesForResumption(route: currentRoute, fromActivityType: aggregatePredictedActivity.activityType, fromDate: date) {
                                 currentRoute.addPredictionAggregator(aggregator)
                             }
                         } else {
                             if let aggregatePredictedActivity = aggregator.aggregatePredictedActivity,
-                                aggregatePredictedActivity.activityType ~= mostRecentRoute!.activityType {
+                               aggregatePredictedActivity.activityType ~= mostRecentRoute!.activityType {
                                 // if the mode ~= the last route, append there
                                 if let date = aggregator.fetchLastReading()?.date, let mostRecentRoute = mostRecentRoute, strongSelf.routeQualifiesForResumption(route: mostRecentRoute, fromActivityType: aggregatePredictedActivity.activityType, fromDate: date) {
                                     mostRecentRoute.addPredictionAggregator(aggregator)
                                 }
                             } else if let aggregatePredictedActivity = aggregator.aggregatePredictedActivity,
-                                aggregatePredictedActivity.activityType ~= strongSelf.currentRoute!.activityType {
+                                      aggregatePredictedActivity.activityType ~= strongSelf.currentRoute!.activityType {
                                 // as soon as the mode switches to ~= the current route, start prepending there instead
                                 shouldAppendToCurrentRoute = true
                                 if let date = aggregator.fetchLastReading()?.date, let currentRoute = strongSelf.currentRoute,  strongSelf.routeQualifiesForResumption(route: currentRoute, fromActivityType: aggregatePredictedActivity.activityType, fromDate: date) {
@@ -547,7 +557,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
             }
         }
     }
-
+    
     
     //
     // MARK: - Helper methods
@@ -652,14 +662,14 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         if (isPaused()) {
             let pausedUntilDate = self.pausedUntilDate()
             if (pausedUntilDate != nil && pausedUntilDate!.timeIntervalSinceNow <= 0.0) {
-                #if DEBUG
-                    if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
-                        let notif = UILocalNotification()
-                        notif.alertBody = "🐞 Automatically unpausing trip detection!"
-                        notif.category = "DEBUG_CATEGORY"
-                        UIApplication.shared.presentLocalNotificationNow(notif)
-                    }
-                #endif
+#if DEBUG
+                if UserDefaults.standard.bool(forKey: "DebugVerbosityMode") {
+                    let notif = UILocalNotification()
+                    notif.alertBody = "🐞 Automatically unpausing trip detection!"
+                    notif.category = "DEBUG_CATEGORY"
+                    UIApplication.shared.presentLocalNotificationNow(notif)
+                }
+#endif
                 DDLogInfo("Auto-resuming tracking!")
                 self.resumeTracking()
                 
@@ -742,9 +752,9 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 DDLogVerbose("Deferred mode canceled, continuing…")
             }
         }
-
+        
         DDLogVerbose("Finished deferring updates.")
-     
+        
         self.beginDeferringUpdatesIfAppropriate()
     }
     
@@ -761,9 +771,9 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 self.locationUpdateBackgroundTaskID = UIBackgroundTaskIdentifier.invalid
             }
             
-            #if DEBUG
-                DDLogInfo(String(format: "Restarting route manager background task, time remaining: %@", UIApplication.shared.backgroundTimeRemaining.debugDescription()))
-            #endif
+#if DEBUG
+            DDLogInfo(String(format: "Restarting route manager background task, time remaining: %@", UIApplication.shared.backgroundTimeRemaining.debugDescription()))
+#endif
             
             if (self.isLocationManagerUsingGPS) {
                 self.locationUpdateBackgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
@@ -797,7 +807,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 
                 if let route = self.currentRoute ?? Route.mostRecentRoute(), !route.isClosed {
                     DDLogStateChange("Ending route with arrival")
-
+                    
                     let loc = Location(visit: visit, isArriving: true)
                     loc.route = route
                     route.close()

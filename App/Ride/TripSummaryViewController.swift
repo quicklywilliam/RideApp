@@ -283,29 +283,9 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 self.selectedTrip.activityType = self.modeSelectorView.selectedMode
             }
         }
-        AnotherAPIClient.shared.uploadTrips([self.selectedTrip])
+        // TO DO COME BACK TO THIS!!!
+        //AnotherAPIClient.shared.uploadTrips([self.selectedTrip])
         self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
-//        if !self.modeSelectorView.isHidden {
-//            let timingDuration = 0.5
-//            CATransaction.begin()
-//            let transition = CATransition()
-//            transition.duration = timingDuration
-//            transition.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
-//            transition.type = CATransitionType.push
-//            transition.subtype = CATransitionSubtype.fromLeft
-//            self.modeSelectorView.layer.add(transition, forKey: "transition")
-//            self.modeSelectorView.isHidden = false
-//            self.changeModeButton.isHidden = false
-//            self.changeModeLabel.isHidden = true
-//
-//            CATransaction.commit()
-//
-//            DispatchQueue.main.asyncAfter(deadline: .now() + timingDuration) {
-//                NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
-//            }
-//
-//        }
-//
 
         
     }
