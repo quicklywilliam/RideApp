@@ -64,11 +64,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     func didCloseRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         trip.isInProgress = false
-        if let routeGeoJson = trip.geoJsonRouteString() {
-            trip.routeGeoJson = routeGeoJson
-            CoreDataManager.shared.saveContext()
-            RouteRecorder.deleteRouteWithTripGeojson(route)
-        }
+        CoreDataManager.shared.saveContext()
         
         // Ensure the ride streak is updated before adding the streak to the notification message
         Profile.profile().updateCurrentRideStreakLength()
@@ -102,6 +98,53 @@ class TripsManager : NSObject, RouteRecorderDelegate {
 
 public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
+    
+    
+    public func uploadTrips(_ trips: [Trip]) {
+        var trip_data: Array<[String: Any]> = []
+        for trip in trips {
+            if let route = trip.route {
+                guard (route.isClosed) else {
+                    DDLogWarn("Tried to upload route info on unclosed route!")
+                    continue
+                }
+            }
+            var trip_dict: [String: Any] = [
+                "id": trip.uuid,
+                "start_time": String(Int(trip.startDate.timeIntervalSince1970)),
+                "end_time": String(Int(trip.endDate.timeIntervalSince1970)),
+                "mode": trip.activityType.noun,
+                "device_id": UIDevice.current.identifierForVendor!.uuidString,
+                "postal_code": trip.startingPostalCode,
+                "timezone": NSTimeZone.system.identifier,
+                "distance": trip.length,
+            ]
+#if targetEnvironment(simulator)
+            trip_dict["uploaded_by_simulator"] = true
+#endif
+            trip_data.append(trip_dict)
+        }
+        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+        let parameters: [String: Any] = ["trips": trip_data]
+        
+        Alamofire.request("https://api.ridereport.com/v1/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseJSON { (response) in
+            DDLogInfo("Response successful?: \(response.result.isSuccess)")
+            DDLogInfo("Response String: \(String(describing: response.result.value))")
+            
+            var statusCode = response.response?.statusCode
+            if let error = response.result.error as? AFError {
+                statusCode = error._code // statusCode private
+                DDLogError("Request Error: \(String(describing: error.underlyingError))")
+            } else if let error = response.result.error as? URLError {
+                DDLogError("URLError occurred: \(error)")
+            } else {
+                DDLogError("Unknown error: \(String(describing: response.result.error))")
+            }
+            
+            DDLogError("Status Code: \(String(describing: statusCode))")
+        }
+        
+    }
     
     public func fetchStats() {
         let queryItems = [URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "device_id", value: UIDevice.current.identifierForVendor!.uuidString)]

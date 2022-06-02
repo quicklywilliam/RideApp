@@ -46,11 +46,9 @@
         <attribute name="closedDate" optional="YES" attributeType="Date" usesScalarValueType="NO" syncable="YES"/>
         <attribute name="creationDate" optional="YES" attributeType="Date" usesScalarValueType="NO" indexed="YES" syncable="YES"/>
         <attribute name="isClosed" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" indexed="YES" syncable="YES"/>
-        <attribute name="isSimplifiedGeoJsonStoredLocally" optional="YES" attributeType="Boolean" usesScalarValueType="NO" syncable="YES"/>
         <attribute name="isSummaryUploaded" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" syncable="YES"/>
         <attribute name="isUploaded" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" indexed="YES" syncable="YES"/>
         <attribute name="length" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES" syncable="YES"/>
-        <attribute name="startingPostalCode" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="uuid" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
         <relationship name="locations" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Location" inverseName="route" inverseEntity="Location" syncable="YES"/>
         <relationship name="predictionAggregators" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="PredictionAggregator" inverseName="route" inverseEntity="PredictionAggregator" syncable="YES"/>
@@ -65,7 +63,7 @@
         <element name="PredictedActivity" positionX="-36" positionY="144" width="128" height="105"/>
         <element name="Prediction" positionX="-45" positionY="135" width="128" height="89"/>
         <element name="PredictionAggregator" positionX="-45" positionY="135" width="128" height="104"/>
-        <element name="Route" positionX="-63" positionY="36" width="128" height="224"/>
+        <element name="Route" positionX="-63" positionY="36" width="128" height="194"/>
         <element name="RouteRecorderStore" positionX="-45" positionY="144" width="128" height="60"/>
     </elements>
 </model>

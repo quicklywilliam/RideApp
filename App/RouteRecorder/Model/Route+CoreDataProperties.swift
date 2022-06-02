@@ -17,9 +17,7 @@ extension Route {
     @NSManaged public internal(set) var isClosed: Bool
     @NSManaged public internal(set) var isUploaded: Bool
     @NSManaged public internal(set) var isSummaryUploaded: Bool
-    @NSManaged public internal(set) var  isSimplifiedGeoJsonStoredLocally: Bool
     @NSManaged public internal(set) var length: Float
-    @NSManaged public internal(set) var startingPostalCode: String?
     @NSManaged public internal(set) var uuid: String!
     @NSManaged public internal(set) var locations: Set<Location>
     @NSManaged public internal(set) var predictionAggregators: Set<PredictionAggregator>

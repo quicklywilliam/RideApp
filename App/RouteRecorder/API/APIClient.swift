@@ -30,12 +30,12 @@ extension DataRequest {
         queue: DispatchQueue? = nil,
         options: JSONSerialization.ReadingOptions = .allowFragments,
         completionHandler: @escaping (DataResponse<JSON>) -> Void) -> Self {
-            return response(
-                queue: queue,
-                responseSerializer: DataRequest.swiftyJSONResponseSerializer(options: options),
-                completionHandler: completionHandler
-            )
-        }
+        return response(
+            queue: queue,
+            responseSerializer: DataRequest.swiftyJSONResponseSerializer(options: options),
+            completionHandler: completionHandler
+        )
+    }
     
     /// Creates a response serializer that returns a SwiftyJSON instance result type constructed from the response data using
     /// `JSONSerialization` with the specified reading options.
@@ -45,21 +45,21 @@ extension DataRequest {
     /// - returns: A SwiftyJSON response serializer.
     public static func swiftyJSONResponseSerializer(
         options: JSONSerialization.ReadingOptions = .allowFragments) -> DataResponseSerializer<JSON> {
-            return DataResponseSerializer { _, response, data, error in
-                let result = Request.serializeResponseJSON(options: options, response: response, data: data, error: error)
-                switch result {
-                case .success(let value):
-                    return .success(JSON(value))
-                case .failure(let error):
-                    return .failure(error)
-                }
+        return DataResponseSerializer { _, response, data, error in
+            let result = Request.serializeResponseJSON(options: options, response: response, data: data, error: error)
+            switch result {
+            case .success(let value):
+                return .success(JSON(value))
+            case .failure(let error):
+                return .failure(error)
             }
         }
+    }
 }
 
 public class AuthenticatedAPIRequest {
     public typealias APIResponseBlock = (DataResponse<JSON>) -> Void
-    
+
     // a block that fires once at completion, unlike APIResponseBlocks which are appended
     public var requestCompletetionBlock: ()->Void = {}
     
@@ -94,7 +94,7 @@ public class AuthenticatedAPIRequest {
     
     public convenience init(clientAbortedWithResponse response: DataResponse<JSON>, completionHandler: APIResponseBlock = {(_) in }) {
         self.init()
-        
+
         completionHandler(response)
     }
     
@@ -127,10 +127,10 @@ public class AuthenticatedAPIRequest {
             headers["Idempotence-Key"] = theIdempotencyKey
         }
         
-#if DEBUG
-        headers["RR-development-client"] = "true"
-#endif
-        
+        #if DEBUG
+            headers["RR-development-client"] = "true"
+        #endif
+
         self.request = client.sessionManager.request(url, method: method, parameters: parameters, encoding: encoding, headers: headers)
         
         let handleHTTPResonseErrors = { (response: HTTPURLResponse?, json: JSON?) in
@@ -279,7 +279,7 @@ public class APIClient {
         }
         configuration.timeoutIntervalForRequest = 30
         configuration.timeoutIntervalForResource = 60
-        
+    
         let serverTrustPolicies : [String: ServerTrustPolicy] = [
             "api.ride.report": ServerTrustPolicy.pinPublicKeys(publicKeys: ServerTrustPolicy.publicKeys(), validateCertificateChain: true, validateHost: true)
         ]
@@ -294,7 +294,7 @@ public class APIClient {
     // MARK: - Routes
     //
     
-#if DEBUG
+    #if DEBUG
     @discardableResult public func getRouteLocations(withUUID uuid: String)->AuthenticatedAPIRequest {
         return AuthenticatedAPIRequest(client: self, method: .get, route: "routes/" + uuid + "/locations", completionHandler: { (response) -> Void in
             switch response.result {
@@ -322,7 +322,7 @@ public class APIClient {
             }
         })
     }
-#endif
+    #endif
     
     public func uploadPredictionAggregators(_ predictionAggregators: [PredictionAggregator]) {
         let routeURL = "/prediction_aggregators"
@@ -347,10 +347,10 @@ public class APIClient {
     
     public func uploadPredictionAggregators(forRoute route: Route) {
         let routeURL = "/prediction_aggregators"
-        
+
         var params: [String: Any] = [:]
         var predictionAggregatorsDictionaries : [Any?] = []
-        
+
         for aggregator in route.predictionAggregators {
             predictionAggregatorsDictionaries.append(aggregator.jsonDictionary() as Any?)
         }
@@ -365,18 +365,18 @@ public class APIClient {
             }
         }
     }
-    
+
     public func uploadTrainingData(predictionAggregators: [PredictionAggregator], withSurveyData surveyData:[String: Any] = [:]) {
         let accelerometerRouteURL = "training_data"
         var params = surveyData
         
         var predictionAggregatorsDictionaries : [Any?] = []
-        
+
         for aggregator in predictionAggregators {
             predictionAggregatorsDictionaries.append(aggregator.jsonDictionary() as Any?)
         }
         params["predictionAggregators"] = predictionAggregatorsDictionaries
-        
+
         _ = AuthenticatedAPIRequest(client: self, method: .post, route: accelerometerRouteURL, parameters:params , authenticated: false) { (response) in
             switch response.result {
             case .success(_):
@@ -385,50 +385,104 @@ public class APIClient {
                 DDLogWarn("Nope!")
             }
         }
-    }
+     }
     
-    @discardableResult public func uploadRoute(_ route: Route) {
+    @discardableResult public func uploadRoute(_ route: Route, includeFullLocations: Bool)->AuthenticatedAPIRequest {        
         guard (route.isClosed) else {
             DDLogWarn("Tried to upload route info on unclosed route!")
-            return
+            
+            return AuthenticatedAPIRequest(clientAbortedWithResponse: AuthenticatedAPIRequest.clientAbortedResponse())
         }
         
-        guard !(route.isSummaryUploaded) else {
+        guard !(route.isUploaded) else {
             DDLogWarn("Tried to upload route that was already uploaded!")
-            return
+            
+            return AuthenticatedAPIRequest(clientAbortedWithResponse: AuthenticatedAPIRequest.clientAbortedResponse())
         }
-        var route_data: Array<[String: Any]> = []
-        var route_dict: [String: Any] = [
-            "id": route.uuid,
-            "start_time": String(Int(route.startDate.timeIntervalSince1970)),
-            "end_time": String(Int(route.endDate.timeIntervalSince1970)),
-            "mode": route.activityType.noun,
-            "device_id": UIDevice.current.identifierForVendor!.uuidString,
-            "postal_code": route.startingPostalCode,
-            "timezone": NSTimeZone.system.identifier,
-            "distance": route.length,
-        ]
-#if targetEnvironment(simulator)
-        route_dict["uploaded_by_simulator"] = true
-#endif
-        route_data.append(route_dict)
         
-        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
-        let parameters: [String: Any] = ["trips": route_data]
+        if let existingRequest = self.routeRequests[route] {
+            // if an existing API request is in flight and we have local changes, wait to upload until after it completes
+            
+            if !route.isUploaded {
+                existingRequest.requestCompletetionBlock = {
+                    // we need to reset isUploaded since the changes were made after the request went out.
+                    self.uploadRoute(route, includeFullLocations: includeFullLocations)
+                }
+                return existingRequest
+            } else {
+                // if we dont have local changes, simply skip this
+                return AuthenticatedAPIRequest(clientAbortedWithResponse: AuthenticatedAPIRequest.clientAbortedResponse())
+            }
+        }
+        
+        let routeURL = "routes/" + route.uuid
+        
+        let method = Alamofire.HTTPMethod.put
+        var routeDict = [
+            "activityType": route.activityType.numberValue,
+            "creationDate": route.creationDate.JSONString(includingMilliseconds: true)
+        ] as [String : Any]
+        
+        if let closedDate = route.closedDate {
+            routeDict["closedDate"] = closedDate.JSONString(includingMilliseconds: true)
+        }
+
+        let summaryLocs = route.fetchOrGenerateSummaryLocations()
+        
+        if summaryLocs.count == 0 {
+            return AuthenticatedAPIRequest(clientAbortedWithResponse: AuthenticatedAPIRequest.clientAbortedResponse())
+        }
+        
+        var summaryLocations : [Any?] = []
+        
+        for location in summaryLocs {
+            summaryLocations.append((location).jsonDictionary())
+        }
+        routeDict["summaryLocations"] = summaryLocations
+        
+        if includeFullLocations {
+            guard route.locationCount() > 0 else {
+                DDLogWarn("No locations found when syncing route locations!")
+                return AuthenticatedAPIRequest(clientAbortedWithResponse: AuthenticatedAPIRequest.clientAbortedResponse())
+            }
+            
+            var locations : [Any?] = []
+
+            let locs = route.fetchOrderedLocations(includingInferred: true)
+            for location in locs {
+                locations.append((location).jsonDictionary())
+            }
+            routeDict["locations"] = locations
+        }
+        
+        routeDict["length"] = route.length
+
         DDLogInfo("Uploading route…")
         
-        Alamofire.request("https://api.ridereport.com/v1/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+        self.routeRequests[route] = AuthenticatedAPIRequest(client: self, method: method, route: routeURL, parameters: routeDict as [String : Any]?) { (response) in
+            self.routeRequests[route] = nil
             switch response.result {
             case .success(_):
                 DDLogInfo("Uploaded route")
-                
+
                 route.isSummaryUploaded = true
+                if includeFullLocations {
+                    route.isUploaded = true
+                }
                 
                 RouteRecorderDatabaseManager.shared.saveContext()
             case .failure(let error):
                 DDLogWarn(String(format: "Error syncing route: %@", error as CVarArg))
+
+                if let httpResponse = response.response, httpResponse.statusCode == 409 {
+                    // a route with that UUID exists. retry.
+                    route.generateUUID()
+                    self.uploadRoute(route, includeFullLocations: includeFullLocations)
+                }
             }
         }
+        
+        return self.routeRequests[route]!
     }
     
     public func triggerGreenLight(for zone: TriggerZoneCircularRegion, locations: [Location]) {
@@ -445,26 +499,26 @@ public class APIClient {
         _ = AuthenticatedAPIRequest(client: self, method: .post, route: greenLightRouteURL, parameters:params , authenticated: true) { (response) in
             switch response.result {
             case .success(_):
-#if DEBUG
-                // For testing, trigger a local notification that the API was hit
-                let notif = UILocalNotification()
-                notif.alertTitle = "🚦 Green Light Triggered!"
-                notif.alertBody = "Trigger zone id: " + zone.uuid
-                notif.category = "DEBUG_CATEGORY"
-                notif.soundName = "bell.aiff"
-                UIApplication.shared.presentLocalNotificationNow(notif)
-#endif
+                #if DEBUG
+                    // For testing, trigger a local notification that the API was hit
+                    let notif = UILocalNotification()
+                    notif.alertTitle = "🚦 Green Light Triggered!"
+                    notif.alertBody = "Trigger zone id: " + zone.uuid
+                    notif.category = "DEBUG_CATEGORY"
+                    notif.soundName = "bell.aiff"
+                    UIApplication.shared.presentLocalNotificationNow(notif)
+                #endif
             case .failure(_):
                 DDLogWarn("Failed to post green light trigger")
             }
         }
     }
-    
+
     //
     // MARK: - OAuth
     //
     
-    @discardableResult func logout()-> AuthenticatedAPIRequest {
+    @discardableResult func logout()-> AuthenticatedAPIRequest {        
         return AuthenticatedAPIRequest(client: APIClient.shared, method: .post, route: "logout") { (response) in
             switch response.result {
             case .success(_):
@@ -492,7 +546,7 @@ public class APIClient {
         if let delegate = self.delegate {
             delegate.didChangeAuthenticationStatus()
         }
-        
+
         self.authenticateIfNeeded()
     }
     

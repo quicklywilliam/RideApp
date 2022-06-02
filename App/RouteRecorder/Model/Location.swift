@@ -163,7 +163,7 @@ public class  Location: NSManagedObject {
         return filteredResults
     }
     
-    public func jsonDictionary() -> [String: Any] {
+    func jsonDictionary() -> [String: Any] {
         var locDict: [String: Any] = [
             "date": self.date.JSONString(includingMilliseconds: true),
             "horizontalAccuracy": self.horizontalAccuracy,
@@ -177,29 +177,6 @@ public class  Location: NSManagedObject {
         locDict["verticalAccuracy"] = verticalAccuracy
         
         return locDict
-    }
-    
-    public func geoJsonFeature() -> [String: Any] {
-        let routeDate = self.date.JSONString(includingMilliseconds: true)
-        let geojsonFeature: [String: Any] = [
-            "type": "Feature",
-            "properties": [
-                "date": routeDate,
-                "horizontalAccuracy": self.horizontalAccuracy,
-                "speed": self.speed,
-                "longitude": self.longitude,
-                "latitude": self.latitude,
-                "source": self.source.numberValue,
-                "course": course,
-                "altitude": altitude,
-                "verticalAccuracy": verticalAccuracy,
-            ],
-            "geometry": [
-                "type": "Point",
-                "coordinates": [self.longitude, self.latitude]
-            ]
-        ]
-        return geojsonFeature
     }
     
     public func timeIntervalSinceLocation(location: Location)->TimeInterval {

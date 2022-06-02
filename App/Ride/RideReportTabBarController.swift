@@ -27,6 +27,16 @@ class RideReportTabBarController : UITabBarController {
         self.popupView.addConstraint(NSLayoutConstraint(item: self.popupView, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.greaterThanOrEqual, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: 45.0))
         self.view.addConstraint(NSLayoutConstraint(item: self.view, attribute: NSLayoutConstraint.Attribute.bottomMargin, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.popupView, attribute: NSLayoutConstraint.Attribute.bottom, multiplier: 1.0, constant: self.tabBar.frame.size.height + 8))
         
+        
+        let moc = CoreDataManager.shared.currentManagedObjectContext()
+        let tripsFetch = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        do {
+            if let fetchedTrips: [Trip] = try moc.fetch(tripsFetch) as? [Trip] {
+                AnotherAPIClient.shared.uploadTrips(fetchedTrips)
+            }
+        } catch {
+            fatalError("Failed to fetch trips: \(error)")
+        }
         AnotherAPIClient.shared.fetchStats()
     }
     

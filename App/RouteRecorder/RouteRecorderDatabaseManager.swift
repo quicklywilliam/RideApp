@@ -105,40 +105,69 @@ class RouteRecorderDatabaseManager {
     
     
     private func generatePSC()->NSPersistentStoreCoordinator? {
-        // The persistent store coordinator for the application. This implementation creates and return a coordinator, having added the store for the application to it. This property is optional since there are legitimate error conditions that could cause the creation of the store to fail.
-        // Create the coordinator and store
-        
-        var coordinator: NSPersistentStoreCoordinator? = NSPersistentStoreCoordinator(managedObjectModel: self.managedObjectModel)
-        let options: [AnyHashable: Any]?  = [
-            NSMigratePersistentStoresAutomaticallyOption: true,
-            NSInferMappingModelAutomaticallyOption: true,
-            NSPersistentStoreTimeoutOption: NSNumber(value: 15),
-            NSPersistentStoreFileProtectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
-        
-        let url = self.applicationDocumentsDirectory.appendingPathComponent("RouteRecorder.sqlite")
-        
-        do {
-            if (self.usesInMemoryStore) {
-                // used for testing Core Data Stack
-                try coordinator!.addPersistentStore(ofType: NSInMemoryStoreType, configurationName: nil, at: nil, options: nil)
-            } else {
-                if  let metadata = try? NSPersistentStoreCoordinator.metadataForPersistentStore(ofType: NSSQLiteStoreType, at: url), let versions = metadata["NSStoreModelVersionIdentifiers"] as? NSArray, let firstVersionString = versions.firstObject as? String, let firstVersion = Int(firstVersionString), firstVersion >= 1 {
-                    try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
-                } else if !FileManager.default.fileExists(atPath: url.path) {
-                    try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
-                } else {
-                    hardResetDatabase(url: url)
-                    coordinator = self.persistentStoreCoordinator
+        if isICloudContainerAvailable() {
+            self.persistentContainer = NSPersistentCloudKitContainer(name: "RouteRecorder", managedObjectModel: self.managedObjectModel)
+            
+
+            // Create a store description for a CloudKit-backed local store
+            let cloudStoreLocation = self.applicationDocumentsDirectory.appendingPathComponent("RouteRecorder.sqlite")
+            let cloudStoreDescription =
+                NSPersistentStoreDescription(url: cloudStoreLocation)
+            cloudStoreDescription.configuration = self.managedObjectModel.configurations[0]
+            cloudStoreDescription.setOption(FileProtectionType.completeUntilFirstUserAuthentication as NSObject, forKey: NSPersistentStoreFileProtectionKey)
+            
+
+            // Set the container options on the cloud store
+            cloudStoreDescription.cloudKitContainerOptions =
+                NSPersistentCloudKitContainerOptions(
+                    containerIdentifier: "iCloud.com.Knock.RideReport")
+
+            // Update the container's list of store descriptions
+            self.persistentContainer?.persistentStoreDescriptions = [
+                cloudStoreDescription,
+            ]
+
+            // Load both stores
+            self.persistentContainer?.loadPersistentStores { cloudStoreDescription, error in
+                guard error == nil else {
+                    fatalError("Could not load persistent stores. \(error!)")
                 }
             }
-        } catch let error {
-            DDLogError("Error creating persistent store \(error as NSError), \((error as NSError).userInfo)")
-            
-            hardResetDatabase(url: url)
-            coordinator = self.persistentStoreCoordinator
+            return self.persistentContainer?.persistentStoreCoordinator
         }
-        
-        return coordinator
+        else {
+            var coordinator: NSPersistentStoreCoordinator? = NSPersistentStoreCoordinator(managedObjectModel: self.managedObjectModel)
+                   let options: [AnyHashable: Any]?  = [
+                       NSMigratePersistentStoresAutomaticallyOption: true,
+                       NSInferMappingModelAutomaticallyOption: true,
+                       NSPersistentStoreTimeoutOption: NSNumber(value: 15),
+                       NSPersistentStoreFileProtectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
+                   
+                   let url = self.applicationDocumentsDirectory.appendingPathComponent("RouteRecorder.sqlite")
+                   
+                   do {
+                       if (self.usesInMemoryStore) {
+                           // used for testing Core Data Stack
+                           try coordinator!.addPersistentStore(ofType: NSInMemoryStoreType, configurationName: nil, at: nil, options: nil)
+                       } else {
+                           if  let metadata = try? NSPersistentStoreCoordinator.metadataForPersistentStore(ofType: NSSQLiteStoreType, at: url), let versions = metadata["NSStoreModelVersionIdentifiers"] as? NSArray, let firstVersionString = versions.firstObject as? String, let firstVersion = Int(firstVersionString), firstVersion >= 1 {
+                               try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
+                           } else if !FileManager.default.fileExists(atPath: url.path) {
+                               try coordinator!.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: url, options: options)
+                           } else {
+                               hardResetDatabase(url: url)
+                               coordinator = self.persistentStoreCoordinator
+                           }
+                       }
+                   } catch let error {
+                       DDLogError("Error creating persistent store \(error as NSError), \((error as NSError).userInfo)")
+                       
+                       hardResetDatabase(url: url)
+                       coordinator = self.persistentStoreCoordinator
+                   }
+                   
+                   return coordinator
+        }
     }
     
     private func hardResetDatabase(url: URL) {
@@ -156,6 +185,7 @@ class RouteRecorderDatabaseManager {
     }
 
     var persistentStoreCoordinator: NSPersistentStoreCoordinator?
+    var persistentContainer: NSPersistentCloudKitContainer?
 
     private func generateMOC()->NSManagedObjectContext? {
         // Returns the managed object context for the application (which is already bound to the persistent store coordinator for the application.) This property is optional since there are legitimate error conditions that could cause the creation of the context to fail.

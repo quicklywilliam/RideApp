@@ -20,7 +20,7 @@ public protocol RouteRecorderDelegate: class {
 
 public class RouteRecorder {
     weak open var delegate: RouteRecorderDelegate?
-    
+
     public static private(set) var shared: RouteRecorder!
     
     public private(set) var locationManager: LocationManager!
@@ -65,7 +65,7 @@ public class RouteRecorder {
         RouteRecorderDatabaseManager.startup()
         KeychainManager.startup()
         APIClient.startup()
-        
+                
         if (UIApplication.shared.applicationState == UIApplication.State.active) {
             self.syncUnsyncedRoutes()
         }
@@ -89,17 +89,6 @@ public class RouteRecorder {
         } else {
             self.syncUnsyncedRoutes()
             self.deleteUploadedRoutes()
-        }
-    }
-    
-    public class func deleteRouteWithTripGeojson(_ route: Route) {
-        // mark the route as having simplified geojson and delete if isSummaryUploaded=true
-        route.isSimplifiedGeoJsonStoredLocally = true
-        RouteRecorderDatabaseManager.shared.saveContext()
-        
-        if route.isSummaryUploaded == true {
-            RouteRecorderDatabaseManager.shared.currentManagedObjectContext().delete(route)
-            RouteRecorderDatabaseManager.shared.saveContext()
         }
     }
     
@@ -129,26 +118,48 @@ public class RouteRecorder {
     }
     
     private func syncUnsyncedRoutes(includePredictionAggregators: Bool = false) {
+        return
+        
         if (UIApplication.shared.applicationState == UIApplication.State.active) {
-            self.uploadRoutes()
+            self.uploadRoutes(includeFullLocations: UIDevice.current.batteryState == UIDevice.BatteryState.charging || UIDevice.current.batteryState == UIDevice.BatteryState.full, includePredictionAggregators: includePredictionAggregators)
         }
     }
     
-    public func uploadRoutes() {
+    public func uploadRoutes(includeFullLocations: Bool = false, includePredictionAggregators: Bool = false, completionBlock: @escaping ()->Void = {}) {
+        return
+        
         self.didEncounterUnrecoverableErrorUploadingRoutes = false
-        self.uploadNextRoute()
+        self.uploadNextRoute(includeFullLocations: includeFullLocations, includePredictionAggregators: includePredictionAggregators, completionBlock: completionBlock)
     }
     
-    private func uploadNextRoute() {
-        if let route = (Route.nextUnuploadedSummaryRoute()), !self.didEncounterUnrecoverableErrorUploadingRoutes {
-            APIClient.shared.uploadRoute(route)
+    private func uploadNextRoute(includeFullLocations: Bool, includePredictionAggregators: Bool = false, completionBlock: @escaping ()->Void = {}) {
+        return
+        
+        if let route = (includeFullLocations ? Route.nextClosedUnuploadedRoute() : Route.nextUnuploadedSummaryRoute()), !self.didEncounterUnrecoverableErrorUploadingRoutes {
+            APIClient.shared.uploadRoute(route, includeFullLocations: includeFullLocations).apiResponse({ (response) -> Void in
+                switch response.result {
+                case .success(_): break
+                
+                case .failure(let error):
+                    DDLogWarn(String(format: "Error syncing route: %@", error as CVarArg))
+                    
+                    if let httpResponse = response.response, httpResponse.statusCode != 409 {
+                        self.didEncounterUnrecoverableErrorUploadingRoutes = true
+                        return
+                    }
+                }
+                if includePredictionAggregators == true {
+                   APIClient.shared.uploadPredictionAggregators(forRoute: route)
+                }
             
-            DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.6 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
-                self.uploadNextRoute()
+                DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.6 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
+                    self.uploadNextRoute(includeFullLocations: includeFullLocations, completionBlock: completionBlock)
+                })
             })
-            
+        } else {
+            completionBlock()
         }
     }
-        
-        
+    
+
 }
