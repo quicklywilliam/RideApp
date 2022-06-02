@@ -52,8 +52,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         self.tableView.rowHeight = UITableView.automaticDimension
         self.tableView.estimatedRowHeight = 48
         
-        self.tableView.separatorColor = UIColor.lightGray
-        self.tableView.separatorStyle = .singleLine
+        self.tableView.separatorStyle = .none
+        self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
         
         
         self.tableView.register(RoutesTableViewHeaderCell.self, forHeaderFooterViewReuseIdentifier: "RoutesViewTableSectionHeaderCell")
@@ -71,6 +71,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.coreDataDidLoad()
         }
         
+        if #available(iOS 15.0, *) {
+            self.tableView.sectionHeaderTopPadding = 0
+        }
     }
     
     private func loadFetchedResultsController() {
@@ -85,7 +88,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         fetchedRequest.predicate = NSPredicate(format: "(isOtherTripsRow == false AND bikeTrip != nil) OR otherTrips.@count >= 1")
         fetchedRequest.fetchBatchSize = 20
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "section.date", ascending: false), NSSortDescriptor(key: "isOtherTripsRow", ascending: true), NSSortDescriptor(key: "sortName", ascending: false)]
-
+        
         self.fetchedResultsController = NSFetchedResultsController(fetchRequest:fetchedRequest , managedObjectContext: context, sectionNameKeyPath: "section.date", cacheName:cacheName )
         self.fetchedResultsController!.delegate = self
         do {
@@ -166,8 +169,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         
         self.refreshEmptyTableView()
         if let navVC = self.navigationController {
-                 navVC.setNavigationBarHidden(true, animated: animated)
-             }
+            navVC.setNavigationBarHidden(true, animated: animated)
+        }
         
         
         self.reachability = Reachability.forLocalWiFi()
@@ -240,10 +243,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         
         if let sections = fetchedResultsController.sections, sections.count > 0 && sections[0].numberOfObjects > 0 {
             self.emptyTableView.isHidden = true
-            self.tableView.separatorStyle = .singleLine
         } else {
             self.emptyTableView.isHidden = false
-            self.tableView.separatorStyle = .none
         }
     }
     
@@ -269,9 +270,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange sectionInfo: NSFetchedResultsSectionInfo, atSectionIndex sectionIndex: Int, for type: NSFetchedResultsChangeType) {
         switch type {
         case .insert:
-            self.tableView!.insertSections(IndexSet(integer: sectionIndex + 1), with: .fade)
+            self.tableView!.insertSections(IndexSet(integer: sectionIndex), with: .fade)
         case .delete:
-            self.tableView!.deleteSections(IndexSet(integer: sectionIndex + 1), with: .fade)
+            self.tableView!.deleteSections(IndexSet(integer: sectionIndex), with: .fade)
         case .move, .update:
             // do nothing
             
@@ -282,22 +283,22 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     func controller(_ controller: NSFetchedResultsController<NSFetchRequestResult>, didChange anObject: Any, at indexPath: IndexPath?, for type: NSFetchedResultsChangeType, newIndexPath: IndexPath?) {
         switch(type) {
         case .update:
-            let indexPathPlusOne = IndexPath(row: indexPath!.row, section: indexPath!.section + 1)
+            let indexPathPlusOne = IndexPath(row: indexPath!.row, section: indexPath!.section)
             if let cell = self.tableView!.cellForRow(at: indexPathPlusOne) {
                 var newIndexPathPlusOne = indexPathPlusOne
                 if let newIndexPath = newIndexPath {
-                    newIndexPathPlusOne = IndexPath(row: newIndexPath.row, section: newIndexPath.section + 1)
+                    newIndexPathPlusOne = IndexPath(row: newIndexPath.row, section: newIndexPath.section)
                 }
                 configureCell(cell, indexPath: newIndexPathPlusOne)
             }
         case .insert:
-            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section + 1)], with: .fade)
+            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section)], with: .fade)
         case .delete:
-            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section + 1)], with: .fade)
+            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section)], with: .fade)
         case .move:
-            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section + 1)],
+            self.tableView!.insertRows(at: [IndexPath(row: newIndexPath!.row, section: newIndexPath!.section)],
                                        with: .fade)
-            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section + 1)],
+            self.tableView!.deleteRows(at: [IndexPath(row: indexPath!.row, section: indexPath!.section)],
                                        with: .fade)
         }
     }
@@ -368,7 +369,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         rewardsView.updateConstraints()
         stackView.axis = .vertical
         stackView.addArrangedSubview(rewardsView)
-    
+        
         
         let permissionsHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
         let doneButton = UIButton(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
@@ -406,7 +407,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         guard let fetchedResultsController = self.fetchedResultsController else {
             return
         }
-    
+        
         if let row = fetchedResultsController.object(at: IndexPath(row: 0, section: section)) as? TripsListRow {
             let section = row.section
             
@@ -436,7 +437,8 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         return 30
     }
-
+    
+    
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let reuseID = "RoutesViewTableSectionHeaderCell"
@@ -454,21 +456,29 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         guard let fetchedResultsController = self.fetchedResultsController, let sections = fetchedResultsController.sections else {
             return 0
         }
-
+        
         return fetchedResultsController.sections![section].numberOfObjects
     }
     
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let tableCell : UITableViewCell!
-
+        
         let reuseID = "RoutesViewTableCell"
         
         tableCell = self.tableView.dequeueReusableCell(withIdentifier: reuseID, for: indexPath as IndexPath)
         tableCell.contentView.autoresizingMask = .flexibleHeight
         tableCell.selectedBackgroundView?.backgroundColor = ColorPallete.shared.rrPrimaryLight
         configureCell(tableCell, indexPath: indexPath as IndexPath)
-        tableCell.accessoryType = .disclosureIndicator
+        
+        if let chevronImage = getDisclosureArrow(tableCell) {
+            tableCell.accessoryType = .none
+            let accessoryImageView = UIImageView(frame: CGRect(x: 0, y: 0, width: chevronImage.size.width + 8, height: chevronImage.size.height))
+            accessoryImageView.contentMode = .right
+            accessoryImageView.tintColor = ColorPallete.shared.primary
+            accessoryImageView.image = chevronImage
+            tableCell.accessoryView = accessoryImageView
+        }
         
         return tableCell
     }
@@ -484,14 +494,14 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         guard let stackView = tableCell.viewWithTag(1) as? UIStackView else {
             return
         }
-
+        
         stackView.translatesAutoresizingMaskIntoConstraints = false
-
+        
         for view in stackView.arrangedSubviews {
             stackView.removeArrangedSubview(view)
             view.removeFromSuperview()
         }
-
+        
         let rewardsView = TrophyView()
         rewardsView.translatesAutoresizingMaskIntoConstraints = false
         rewardsView.emojiFont = UIFont.systemFont(ofSize: 50)
@@ -503,7 +513,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             rewardsView.emoji = "💗"
             rewardsView.body = "Ride to start a ride streak"
         }
-
+        
         stackView.addArrangedSubview(rewardsView)
     }
     
@@ -589,13 +599,13 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 
                 rideSummaryView.setRewards(rewardDicts, animated: false)
             }
-
+            
         } else {
             otherTripsLabel.isHidden = false
             //rideSummaryView.isHidden = true
             rideSummaryView.setTripSummary(tripLength: 0, description: "")
             rideSummaryView.setRewards([])
-
+            
             if row.otherTrips.count == 1 {
                 otherTripsLabel.text = " 1 Other Trip"
             } else {
@@ -668,9 +678,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
-        if (indexPath.section <= 0) {
-            return nil
-        }
         guard let fetchedResultsController = self.fetchedResultsController else {
             return nil
         }
@@ -798,7 +805,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return false
         }
         
-        if (indexPath.section > sections.count) {
+        if (indexPath.section > sections.count - 1 ) {
             return false
         }
         
