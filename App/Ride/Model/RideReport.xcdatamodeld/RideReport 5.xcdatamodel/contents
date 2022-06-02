@@ -23,9 +23,9 @@
         <attribute name="isSynced" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
         <attribute name="length" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
         <attribute name="movingSpeed" optional="YES" attributeType="Double" usesScalarValueType="NO"/>
+        <attribute name="routeGeoJson" optional="YES" attributeType="String"/>
         <attribute name="startDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="startingPlacemarkName" optional="YES" attributeType="String"/>
-        <attribute name="startingPostalCode" optional="YES" attributeType="String"/>
         <attribute name="temperature" optional="YES" attributeType="Integer 16" usesScalarValueType="NO"/>
         <attribute name="uuid" optional="YES" attributeType="String"/>
         <relationship name="bikeTripOfTripsListRow" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="bikeTrip" inverseEntity="TripsListRow"/>

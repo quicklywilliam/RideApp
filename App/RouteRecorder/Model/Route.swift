@@ -109,8 +109,9 @@ public class  Route: NSManagedObject {
         let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Route")
         let closedPredicate = NSPredicate(format: "isClosed == YES")
         let ununploadedPredicate = NSPredicate(format: "isSummaryUploaded == NO")
+        let geoJsonSavedPredicate = NSPredicate(format: "isSimplifiedGeoJsonStoredLocally == YES")
         
-        fetchedRequest.predicate = NSCompoundPredicate(type: NSCompoundPredicate.LogicalType.and, subpredicates: [closedPredicate, ununploadedPredicate])
+        fetchedRequest.predicate = NSCompoundPredicate(type: NSCompoundPredicate.LogicalType.and, subpredicates: [closedPredicate, ununploadedPredicate, geoJsonSavedPredicate])
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
         fetchedRequest.fetchLimit = 1
         

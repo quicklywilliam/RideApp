@@ -785,11 +785,6 @@ public class  Trip: NSManagedObject {
             if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
                 let startingPlacemark = unwrappedPlacemarks[0]
                 self.startingPlacemarkName = startingPlacemark.subLocality
-                self.startingPostalCode = startingPlacemark.postalCode
-                
-                // Note that this is probably not the long-term place we want to be uploading trips, but we'd like this
-                // call to happen after the reverse geocoding api calls and this is the easiest place to put it right now.
-                AnotherAPIClient.shared.uploadTrips([self])
                 
                 geocoder.reverseGeocodeLocation(endLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
                     if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
@@ -880,6 +875,27 @@ public class  Trip: NSManagedObject {
             }
         }
         return String(format: "%@%@", self.climacon ?? "", tempString)
+    }
+    
+    func geoJsonRouteString()-> String? {
+        var geojsonFeatures: Array<[String: Any]> = []
+        if let simplifiedLocations: [Location] = self.route?.fetchOrGenerateSummaryLocations() {
+            for location in simplifiedLocations {
+                geojsonFeatures.append(location.geoJsonFeature())
+            }
+        }
+        let geojsonFeatureCollection: [String: Any] = [
+            "type": "FeatureCollection",
+            "features": geojsonFeatures,
+            ]
+        do {
+            let featureCollectionString = try JSONSerialization.data(withJSONObject: geojsonFeatureCollection, options: .prettyPrinted)
+            return String(data: featureCollectionString, encoding: String.Encoding.utf8)!
+        }
+        catch {
+            print("Failed to convert locations to  geojson")
+        }
+        return nil
     }
     
     func timeString()->String {
