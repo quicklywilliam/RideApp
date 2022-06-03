@@ -408,8 +408,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return
         }
         
-        if let row = fetchedResultsController.object(at: IndexPath(row: 0, section: section)) as? TripsListRow {
-            let section = row.section
+        if let row = fetchedResultsController.object(at: IndexPath(row: 0, section: section)) as? TripsListRow, let section = row.section {
             
             if (section.isInProgressSection) {
                 view.dateLabel.text = "  In Progress"
@@ -631,11 +630,11 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             return
         }
         
-        if let row = fetchedResultsController.object(at: IndexPath(row: indexPath.row, section: indexPath.section)) as? TripsListRow {
+        if let row = fetchedResultsController.object(at: IndexPath(row: indexPath.row, section: indexPath.section)) as? TripsListRow, let section = row.section {
             if let trip = row.bikeTrip {
                 self.performSegue(withIdentifier: "showTrip", sender: trip)
             } else {
-                self.performSegue(withIdentifier: "showOtherTripsView", sender: row.section.date)
+                self.performSegue(withIdentifier: "showOtherTripsView", sender: section.date)
             }
         }
     }

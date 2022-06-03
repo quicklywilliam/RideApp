@@ -15,6 +15,6 @@ extension TripsListRow {
     @NSManaged var sortName: String
     @NSManaged var bikeTrip: Trip?
     @NSManaged var otherTrips: [Trip]
-    @NSManaged var section: TripsListSection
+    @NSManaged var section: TripsListSection?
     @NSManaged var otherTripsRowOfSection: TripsListSection?
 }
