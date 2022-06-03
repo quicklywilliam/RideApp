@@ -47,7 +47,10 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     func didUpdateInProgressRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         
-        CoreDataManager.shared.saveContext()
+        if (UIApplication.shared.applicationState == UIApplication.State.active) {
+            // avoid saving the database and triggering cloudkit when we are in the background.
+            CoreDataManager.shared.saveContext()
+        }
     }
     
     func didCancelRoute(withUUID uuid: String) {
