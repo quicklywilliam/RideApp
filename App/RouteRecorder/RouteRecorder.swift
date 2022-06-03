@@ -92,12 +92,14 @@ public class RouteRecorder {
         }
     }
     
-    public class func deleteRouteWithTripGeojson(_ route: Route) {
-        // mark the route as having simplified geojson and delete if isSummaryUploaded=true
+    public class func setRouteTripGeoJsonStored(_ route: Route) {
         route.isSimplifiedGeoJsonStoredLocally = true
         RouteRecorderDatabaseManager.shared.saveContext()
-        
-        if route.isSummaryUploaded == true {
+    }
+    
+    public class func deleteUploadedRouteWithTripGeojson(_ route: Route) {
+        if route.isSummaryUploaded == true && route.isSimplifiedGeoJsonStoredLocally == true {
+            DDLogInfo("deleting route with id " + route.uuid)
             RouteRecorderDatabaseManager.shared.currentManagedObjectContext().delete(route)
             RouteRecorderDatabaseManager.shared.saveContext()
         }

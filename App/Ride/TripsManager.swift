@@ -67,7 +67,8 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         if let routeGeoJson = trip.geoJsonRouteString() {
             trip.routeGeoJson = routeGeoJson
             CoreDataManager.shared.saveContext()
-            RouteRecorder.deleteRouteWithTripGeojson(route)
+            RouteRecorder.setRouteTripGeoJsonStored(route)
+            RouteRecorder.deleteUploadedRouteWithTripGeojson(route)
         }
         
         // Ensure the ride streak is updated before adding the streak to the notification message

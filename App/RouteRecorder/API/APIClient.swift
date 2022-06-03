@@ -423,8 +423,10 @@ public class APIClient {
                 DDLogInfo("Uploaded route")
                 
                 route.isSummaryUploaded = true
-                
                 RouteRecorderDatabaseManager.shared.saveContext()
+                
+                // if we have successfully uploaded the route and we have saved the trip geojson, delete the route
+                RouteRecorder.deleteUploadedRouteWithTripGeojson(route)
             case .failure(let error):
                 DDLogWarn(String(format: "Error syncing route: %@", error as CVarArg))
             }
