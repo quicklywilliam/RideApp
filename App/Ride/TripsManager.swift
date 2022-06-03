@@ -104,6 +104,28 @@ class TripsManager : NSObject, RouteRecorderDelegate {
 public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
     
+    public func reclassifyTrip(_ trip: Trip) {
+        let trip_dict: [String: Any] = [
+            "id": trip.uuid,
+            "mode": trip.activityType.noun,
+        ]
+        
+        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+        DDLogInfo("Reclassifying trip with id " + trip.uuid)
+        let url = URL.init(string: "https://api.ridereport.com/v2/rideapp/trips")!.appendingPathComponent(trip.uuid)
+        
+        
+        Alamofire.request(url, method:.put, parameters: trip_dict,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+            switch response.result {
+            case .success(_):
+                DDLogInfo("Trip reclassified")
+                
+            case .failure(let error):
+                DDLogWarn(String(format: "Error syncing route: %@", error as CVarArg))
+            }
+        }
+    }
+    
     public func fetchStats() {
         let queryItems = [URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "device_id", value: UIDevice.current.identifierForVendor!.uuidString)]
         

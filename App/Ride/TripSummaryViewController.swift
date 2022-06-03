@@ -283,8 +283,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 self.selectedTrip.activityType = self.modeSelectorView.selectedMode
             }
         }
-        // TO DO COME BACK TO THIS!!!
-        //AnotherAPIClient.shared.uploadTrips([self.selectedTrip])
+    
+        AnotherAPIClient.shared.reclassifyTrip(self.selectedTrip)
         self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
 
         
