@@ -12,6 +12,8 @@ import EventKit
 import RouteRecorder
 import CocoaLumberjack
 
+let appTransactionAuthorName = "RideApp"
+
 class CoreDataManager {
     var isStartingUp : Bool = true
     private var usesInMemoryStore: Bool
@@ -231,8 +233,10 @@ class CoreDataManager {
             }
         }
         let managedObjectContext = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
-        managedObjectContext.mergePolicy = NSMergePolicy(merge: NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType)
+        managedObjectContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        managedObjectContext.transactionAuthor = appTransactionAuthorName
         managedObjectContext.persistentStoreCoordinator = self.persistentStoreCoordinator
+        managedObjectContext.automaticallyMergesChangesFromParent = true
         return managedObjectContext
     }
     
