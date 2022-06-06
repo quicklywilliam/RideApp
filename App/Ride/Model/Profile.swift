@@ -170,7 +170,8 @@ public class Profile: NSManagedObject {
         } else {
             if (Trip.bikeTripsToday() != nil) {
                 // the last streak expired but it is time to start a new one
-                self.currentStreakLength = NSNumber(value: Int32(currentStreakLength.intValue + 1))
+                // restart new streak at 1
+                self.currentStreakLength = NSNumber(value: 1)
                 self.currentStreakStartDate = Date()
             } else {
                 // no streak
