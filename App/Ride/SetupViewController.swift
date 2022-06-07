@@ -125,7 +125,7 @@ class SetupViewController: UINavigationController {
     func done(userInfo : [String: Any]? = nil) {
         UserDefaults.standard.set(true, forKey: "hasSeenSetup")
         UserDefaults.standard.synchronize()
-        ProfileAPIClient.shared.syncProfile(Profile.profile())
+        AnotherAPIClient.shared.syncProfile(Profile.profile())
         
         let lastPage = self.myViewControllers.last!
         lastPage.childViewControllerWillPresent(userInfo)

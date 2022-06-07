@@ -126,29 +126,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         RouteRecorder.shared.randomForestManager.startup()
         RouteRecorder.shared.classificationManager.startup(handler: {})
         
-        ProfileManager.startup()
         // Instantiate user profile
         Profile.profile()
         
         if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // For new users, we wait to start permission-needing managers
             // This avoids immediately presenting the privacy permission dialogs.
-            
             NotificationManager.startup()
-            
             if launchOptions?[UIApplication.LaunchOptionsKey.location] != nil {
                 DDLogInfo("Launched in background due to location update")
                 RouteRecorder.shared.routeManager.startup(true)
             } else {
                 RouteRecorder.shared.routeManager.startup(false)
             }
-            
             self.transitionToMainNavController()
         } else {
             // Otherwise SetupPermissionsViewController starts up the permission-needing managers
             self.transitionToSetup()
         }
-        
         
         return true
     }

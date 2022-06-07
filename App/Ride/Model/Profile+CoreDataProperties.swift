@@ -18,5 +18,4 @@ extension Profile {
     @NSManaged var voucherCode : String?
     @NSManaged var purchaseStore : String?
     @NSManaged var denverSubsidyProgramMember : Bool
-//    @NSManaged var userId: UUID!
 }

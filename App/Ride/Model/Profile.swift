@@ -45,8 +45,6 @@ public class Profile: NSManagedObject {
     
     public var userId: UUID {
         get {
-            willAccessValue(forKey: "userId")
-            defer { didAccessValue(forKey: "userId") }
             guard let userId = self.primitiveValue(forKey: "userId") as? UUID else {
                 let uid = UUID()
                 self.setPrimitiveValue(uid, forKey: "userId")

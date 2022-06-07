@@ -40,7 +40,7 @@ class SetupSubsidyInfoViewController: SetupChildViewController {
         
 
         self.bikeShopVC = self.storyboard!.instantiateViewController(withIdentifier: "bikeShopVC") as? BikeShopTableViewController
-        
+        Profile.profile().addObserver(self, forKeyPath: "purchaseStore", options: NSKeyValueObservingOptions.new, context: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -61,6 +61,7 @@ class SetupSubsidyInfoViewController: SetupChildViewController {
             self.selectStoreButton.setTitle("Please select store", for: .normal)
         }
     }
+    
     
     @IBAction func selectBikeShopButtonPressed(_ sender: Any) {
         self.customPresentViewController(Presentr(presentationType: .fullScreen), viewController: self.bikeShopVC!, animated: true, completion: nil)

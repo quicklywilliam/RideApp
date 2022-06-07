@@ -10,10 +10,6 @@ import Foundation
 import UIImageColors
 import UIKit
 
-let IsDenverProgramMemberDefaultsKey = "IsDenverProgramMember"
-let EbikeRebateIDDefaultsKey = "EbikeRebateID"
-let SelectedBikeShopDefaultsKey = "VoucherBikeShop"
-
 class SetupEbikeViewController: SetupChildViewController {
     @IBOutlet weak var bikeLabel: UILabel!
     
@@ -47,19 +43,21 @@ class SetupEbikeViewController: SetupChildViewController {
         self.continueButton.setTitleColor(.white, for: .highlighted)
         self.continueButton.layer.cornerRadius = 10.0
         
+        Profile.profile().denverSubsidyProgramMember = true
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
     }
     
     @IBAction func yesButtonPressed(_ sender: Any) {
-        UserDefaults.standard.setValue(true, forKey: IsDenverProgramMemberDefaultsKey)
+        Profile.profile().denverSubsidyProgramMember = true
+
         self.yesButton.layer.borderColor = ColorPallete.shared.primary.cgColor
         self.noButton.layer.borderColor = UIColor.lightGray.cgColor
         
     }
     @IBAction func noButtonPressed(_ sender: Any) {
-        UserDefaults.standard.setValue(false, forKey: IsDenverProgramMemberDefaultsKey)
+        Profile.profile().denverSubsidyProgramMember = false
         self.yesButton.layer.borderColor = UIColor.lightGray.cgColor
         self.noButton.layer.borderColor = ColorPallete.shared.primary.cgColor
         
