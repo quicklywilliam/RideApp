@@ -42,7 +42,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.noButton.titleLabel?.lineBreakMode = .byWordWrapping
         self.noButton.imageView?.image = UIImage(named: "setup_no_selected")
         
-        self.continueButton.backgroundColor = ColorPallete.shared.primary
+        self.continueButton.tintColor = ColorPallete.shared.primary
         self.continueButton.setTitleColor(.white, for: .normal)
         self.continueButton.setTitleColor(.white, for: .highlighted)
         self.continueButton.layer.cornerRadius = 10.0
