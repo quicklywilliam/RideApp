@@ -534,7 +534,7 @@
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="31" id="T3L-4r-cKb"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="tinted" image="forward-chevron.png" imagePlacement="trailing" title="Please select a store"/>
+                                <buttonConfiguration key="configuration" style="plain" image="forward-chevron.png" imagePlacement="trailing" title="Please select a store"/>
                                 <connections>
                                     <action selector="selectBikeShopButtonPressed:" destination="JwN-hh-n29" eventType="touchUpInside" id="Jeu-ro-fxC"/>
                                 </connections>

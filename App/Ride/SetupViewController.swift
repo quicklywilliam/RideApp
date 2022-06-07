@@ -47,7 +47,6 @@ class SetupViewController: UINavigationController {
             
             let setupEbikeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupEbikeVC") as! SetupChildViewController
             let setupVoucherVC = self.storyboard!.instantiateViewController(withIdentifier: "setupVoucherVC") as! SetupChildViewController
-            let setupSubsidyNavController = SetupSubsidyNavController()
             
             self.setupVC(vc: setupEbikeVC)
             self.myViewControllers.append(setupEbikeVC)

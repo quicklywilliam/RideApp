@@ -43,8 +43,6 @@
 		327DD9D12848E76E008044D7 /* SetupSubsidyInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */; };
 		327DD9D3284E709B008044D7 /* BikeShopTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */; };
 		327DD9D4284E709B008044D7 /* BikeShopTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */; };
-		327DD9D7284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */; };
-		327DD9D8284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */; };
 		327DD9DA284EC62E008044D7 /* DenverBikeShops.json in Resources */ = {isa = PBXBuildFile; fileRef = 327DD9D9284EC239008044D7 /* DenverBikeShops.json */; };
 		3293944720A4A95600A2571B /* Share.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944520A4A95600A2571B /* Share.storyboard */; };
 		3293944A20A4B79000A2571B /* Setup.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944820A4B79000A2571B /* Setup.storyboard */; };
@@ -526,7 +524,6 @@
 		327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupEbikeViewController.swift; sourceTree = "<group>"; };
 		327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupSubsidyInfoViewController.swift; sourceTree = "<group>"; };
 		327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BikeShopTableViewController.swift; sourceTree = "<group>"; };
-		327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupSubsidyNavController.swift; sourceTree = "<group>"; };
 		327DD9D9284EC239008044D7 /* DenverBikeShops.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DenverBikeShops.json; sourceTree = "<group>"; };
 		3293944620A4A95600A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Share.storyboard; sourceTree = "<group>"; };
 		3293944920A4B79000A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Setup.storyboard; sourceTree = "<group>"; };
@@ -1209,7 +1206,6 @@
 				3D65B9721D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift */,
 				327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */,
 				327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */,
-				327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */,
 			);
 			name = Setup;
 			sourceTree = "<group>";
@@ -2312,7 +2308,6 @@
 				322C4D4C2135F3810018E5C1 /* StressMapViewController.swift in Sources */,
 				3D78134D203DF5F6004D4983 /* BalloonMarker.swift in Sources */,
 				3D65E8E91F634197002D143A /* TripsListSection+CoreDataProperties.swift in Sources */,
-				327DD9D8284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */,
 				3D72BD9A1F58ABE80043ECBA /* Trip.swift in Sources */,
 				3D781354203DF5F6004D4983 /* RCounter.m in Sources */,
 				3DA8C1121F8EE1EC00BE1460 /* TrophyView.swift in Sources */,
@@ -2461,7 +2456,6 @@
 				3D7738051F589E6D00155DB8 /* FFTManager.cpp in Sources */,
 				84EA5BEC1A6F0BFF00C71F53 /* UILabel+HBAdditions.m in Sources */,
 				3D3DB2941FEC738800DFF9CF /* TrophyReward.swift in Sources */,
-				327DD9D7284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */,
 				3DF08F4D1F96AFF600EC3892 /* TrophyViewController.swift in Sources */,
 				8411B0881C20EC20002E8E80 /* DMActivityInstagram.m in Sources */,
 				3D72BD951F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,

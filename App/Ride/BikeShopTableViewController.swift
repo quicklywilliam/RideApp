@@ -11,7 +11,6 @@ import SwiftyJSON
 
 class BikeShopTableViewController: UITableViewController {
     var bikeShops: Array<[String: Any]> = []
-    var selectedBikeShop: String?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,6 +22,7 @@ class BikeShopTableViewController: UITableViewController {
         }
         let bikeShopJson = try? JSON(data: jsonData)
         self.bikeShops = bikeShopJson!["stores"].object as! Array<[String: Any]>
+    
     }
     
     
@@ -31,23 +31,45 @@ class BikeShopTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell()
-        let bikeShop =  self.bikeShops[indexPath.row]
-        let addresses: Array<String> = bikeShop["addresses"] as! Array<String>
-        cell.textLabel?.text = bikeShop["name"] as! String
-        cell.detailTextLabel?.text = addresses[0]
-        
-        if selectedBikeShop == bikeShop["name"] as! String {
-            cell.accessoryType = .checkmark
+        let selectedBikeShop = UserDefaults.standard.string(forKey: SelectedBikeShopDefaultsKey)
+        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: "bikeShopCell")
+        if indexPath.row == 0 {
+            cell.textLabel?.text = "I don't know"
+            if selectedBikeShop == "I don't know" {
+                cell.accessoryType = .checkmark
+            }
+            
+        }
+        else {
+            let bikeShop =  self.bikeShops[indexPath.row - 1]
+            let addresses: Array<String> = bikeShop["addresses"] as! Array<String>
+            cell.textLabel?.text = bikeShop["name"] as? String
+            cell.detailTextLabel?.text = addresses[0]
+            
+            if selectedBikeShop == bikeShop["name"] as? String {
+                cell.accessoryType = .checkmark
+            }
         }
         
         return cell
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let bikeShop =  self.bikeShops[indexPath.row]
-        self.selectedBikeShop = bikeShop["name"] as! String
+        var selectedBikeShop = ""
+        if indexPath.row == 0 {
+            // User selected I don't know
+            selectedBikeShop = "I don't know"
+        }
+        else {
+            let bikeShop =  self.bikeShops[indexPath.row - 1]
+            selectedBikeShop = bikeShop["name"] as! String
+        }
+        
+        UserDefaults.standard.set(selectedBikeShop, forKey: SelectedBikeShopDefaultsKey)
         tableView.reloadData()
+        
+        
+        self.dismiss(animated: true)
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -55,7 +77,8 @@ class BikeShopTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.bikeShops.count
+        // We'll return the number of bike shops plus one for an I don't know option
+        return self.bikeShops.count + 1
     }
     
 }
