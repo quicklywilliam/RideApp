@@ -1,0 +1,63 @@
+//
+//  ProfileManager.swift
+//  Ride
+//
+//  Created by Taylor Boudreau on 6/7/22.
+//  Copyright © 2022 Knock Softwae, Inc. All rights reserved.
+//
+
+import Foundation
+import CocoaLumberjack
+import Alamofire
+import CoreData
+
+class ProfileManager : NSObject {
+    static private(set) var shared : ProfileManager!
+
+    struct Static {
+        static var onceToken : Int = 0
+        static var sharedManager : ProfileManager?
+    }
+
+    class func startup() {
+        if (ProfileManager.shared == nil) {
+            ProfileManager.shared = ProfileManager()
+            ProfileManager.shared.startup()
+        }
+    }
+
+    private func startup() {
+
+    }
+}
+
+
+public class ProfileAPIClient {
+    public static let shared = ProfileAPIClient()
+
+    public func syncProfile(_ profile: Profile) {
+
+        let profileDict: [String: Any] = [
+            "user_id": profile.userId.uuidString,
+            "voucher_code": profile.voucherCode,
+            "purchase_store": profile.purchaseStore,
+            "denver_subsidy_program_member": profile.denverSubsidyProgramMember
+        ]
+        
+        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+        let url = URL.init(string: "https://api.ridereport.com/v2/rideapp/profiles")!
+
+
+        Alamofire.request(url, method:.post, parameters: profileDict,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+            switch response.result {
+            case .success(_):
+                DDLogInfo("Updating profile")
+
+            case .failure(let error):
+                DDLogWarn(String(format: "Error syncing profile: %@", error as CVarArg))
+            }
+        }
+
+
+    }
+}

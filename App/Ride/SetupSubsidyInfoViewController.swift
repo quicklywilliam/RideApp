@@ -41,7 +41,6 @@ class SetupSubsidyInfoViewController: SetupChildViewController {
 
         self.bikeShopVC = self.storyboard!.instantiateViewController(withIdentifier: "bikeShopVC") as? BikeShopTableViewController
         
-        UserDefaults.standard.addObserver(self, forKeyPath: SelectedBikeShopDefaultsKey, options: NSKeyValueObservingOptions.new, context: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -54,7 +53,7 @@ class SetupSubsidyInfoViewController: SetupChildViewController {
     }
     
     func updateSelectShopButtonState() {
-        let selectedBikeShop = UserDefaults.standard.string(forKey: SelectedBikeShopDefaultsKey)
+        let selectedBikeShop = Profile.profile().purchaseStore
         if selectedBikeShop != nil {
             self.selectStoreButton.setTitle(selectedBikeShop, for: .normal)
         }
@@ -73,7 +72,7 @@ class SetupSubsidyInfoViewController: SetupChildViewController {
     @IBAction func continueButtonPressed(_ sender: Any) {
         // We have already saved the bike shop info if the user entered it,
         // save the voucher ID before continuing
-        UserDefaults.standard.setValue(self.rebateIdTextField.text, forKey: EbikeRebateIDDefaultsKey)
+        Profile.profile().voucherCode = self.rebateIdTextField.text
         
         self.parentSetupViewController?.nextPage(sender: self, userInfo: nil, skipInterval: 0)
         

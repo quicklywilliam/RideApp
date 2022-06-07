@@ -15,4 +15,8 @@ extension Profile {
     @NSManaged var currentStreakLength : NSNumber?
     @NSManaged var longestStreakStartDate : Date?
     @NSManaged var longestStreakLength : NSNumber?
+    @NSManaged var voucherCode : String?
+    @NSManaged var purchaseStore : String?
+    @NSManaged var denverSubsidyProgramMember : Bool
+//    @NSManaged var userId: UUID!
 }

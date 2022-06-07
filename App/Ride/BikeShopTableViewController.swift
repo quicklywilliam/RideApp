@@ -31,7 +31,7 @@ class BikeShopTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let selectedBikeShop = UserDefaults.standard.string(forKey: SelectedBikeShopDefaultsKey)
+        let selectedBikeShop = Profile.profile().purchaseStore
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: "bikeShopCell")
         if indexPath.row == 0 {
             cell.textLabel?.text = "I don't know"
@@ -65,7 +65,7 @@ class BikeShopTableViewController: UITableViewController {
             selectedBikeShop = bikeShop["name"] as! String
         }
         
-        UserDefaults.standard.set(selectedBikeShop, forKey: SelectedBikeShopDefaultsKey)
+        Profile.profile().purchaseStore = selectedBikeShop
         tableView.reloadData()
         
         

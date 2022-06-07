@@ -43,6 +43,19 @@ public class Profile: NSManagedObject {
         }
     }
     
+    public var userId: UUID {
+        get {
+            willAccessValue(forKey: "userId")
+            defer { didAccessValue(forKey: "userId") }
+            guard let userId = self.primitiveValue(forKey: "userId") as? UUID else {
+                let uid = UUID()
+                self.setPrimitiveValue(uid, forKey: "userId")
+                return uid
+            }
+            return userId
+        }
+    }
+    
     public var currentStreakJewel: String {
         guard let streakLength = self.longestStreakLength else {
             return ""
@@ -206,6 +219,8 @@ public class Profile: NSManagedObject {
             
             if let results = results, let profileResult = results.first as? Profile {
                 Static.profile = profileResult
+
+                
             } else {
                 let context = CoreDataManager.shared.currentManagedObjectContext()
                 Static.profile = Profile(entity: NSEntityDescription.entity(forEntityName: "Profile", in: context)!, insertInto:context)

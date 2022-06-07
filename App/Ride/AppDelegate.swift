@@ -126,6 +126,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         RouteRecorder.shared.randomForestManager.startup()
         RouteRecorder.shared.classificationManager.startup(handler: {})
         
+        ProfileManager.startup()
         // Instantiate user profile
         Profile.profile()
         
