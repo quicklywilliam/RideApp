@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -13,11 +14,11 @@
             <objects>
                 <viewController storyboardIdentifier="setupPermissions" id="JSN-k8-2Yb" customClass="SetupPermissionsViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="rpN-6i-TQ7">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vhn-3o-faj">
-                                <rect key="frame" x="96" y="567.5" width="183" height="48"/>
+                                <rect key="frame" x="103.66666666666669" y="710.66666666666663" width="183" height="48"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="183" id="bSu-OQ-Lue"/>
                                     <constraint firstAttribute="height" constant="48" id="rQa-ZJ-X8i"/>
@@ -42,13 +43,13 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hey so, we need to ask your permission to do a couple things while your phone is locked." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="8" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="3Fg-Qu-NLO">
-                                <rect key="frame" x="37.5" y="276" width="300" height="115"/>
+                                <rect key="frame" x="39" y="364.66666666666669" width="312" height="114.66666666666669"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uzi-C3-YfN">
-                                <rect key="frame" x="118" y="567.5" width="139" height="48"/>
+                                <rect key="frame" x="125.66666666666669" y="710.66666666666663" width="139" height="48"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="48" id="PM2-gy-pEV"/>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="139" id="QBI-58-wT6"/>
@@ -73,7 +74,7 @@
                                 </connections>
                             </button>
                             <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Send notications after your ride fooo bar bar" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="N4T-ad-MYY">
-                                <rect key="frame" x="37.5" y="84.5" width="300" height="53"/>
+                                <rect key="frame" x="39" y="114.33333333333333" width="312" height="52.666666666666671"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="22"/>
                                 <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
@@ -150,11 +151,11 @@
             <objects>
                 <viewController storyboardIdentifier="setupFinished" id="Tem-5b-8NB" customClass="SetupFinishedViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Rqf-Ww-wUo">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You're set! Hop on your bike and Ride will start tracking trips automatically." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="13" translatesAutoresizingMaskIntoConstraints="NO" id="wjC-A5-4oV">
-                                <rect key="frame" x="37.5" y="301.5" width="300" height="64.5"/>
+                                <rect key="frame" x="39" y="400.66666666666669" width="312" height="43"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                 <color key="textColor" red="0.26274509800000001" green="0.26274509800000001" blue="0.26274509800000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
@@ -188,15 +189,15 @@
             <objects>
                 <viewController storyboardIdentifier="setupTerms" id="326-On-509" customClass="SetupTermsViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="7cW-Zb-E0S">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mTI-Gc-S80" customClass="SKView">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                                <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" text="placeholder placeholder placeholder placeholder placeholderplaceholder placeholder placeholder placeholder" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumFontSize="12" translatesAutoresizingMaskIntoConstraints="NO" id="UL8-8P-mSA">
-                                <rect key="frame" x="37.5" y="262" width="300" height="143.5"/>
+                                <rect key="frame" x="39" y="350.33333333333331" width="312" height="143.33333333333331"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="63" id="H6P-Gz-cQ1"/>
                                 </constraints>
@@ -205,7 +206,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JzU-pM-JS3">
-                                <rect key="frame" x="143" y="552" width="89" height="48"/>
+                                <rect key="frame" x="150.66666666666666" y="729" width="89" height="48"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
                                 <state key="normal" title="Sweet">
                                     <color key="titleColor" red="0.043137254901960784" green="0.52156862745098043" blue="0.40784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -267,7 +268,7 @@
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="lightContent"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" translucent="NO" prompted="NO"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="aIy-Zm-fp3">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                        <rect key="frame" x="0.0" y="44" width="390" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                 </navigationController>
@@ -280,11 +281,11 @@
             <objects>
                 <viewController storyboardIdentifier="SetupWatchActivitySyncingViewController" id="C9S-9a-hGF" customClass="SetupWatchActivitySyncingViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="o2q-hx-oti">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Save Rides to Apple Watch" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="14" translatesAutoresizingMaskIntoConstraints="NO" id="hmw-5B-hqO">
-                                <rect key="frame" x="16" y="318" width="343" height="31.5"/>
+                                <rect key="frame" x="16" y="406.33333333333331" width="358" height="31.333333333333314"/>
                                 <color key="backgroundColor" red="1" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="31.5" id="0rv-it-7RS"/>
@@ -294,7 +295,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ride will ask for gender, birth date and other data to help calculate energy burned." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="12" translatesAutoresizingMaskIntoConstraints="NO" id="cxO-Cm-RPc">
-                                <rect key="frame" x="16" y="403" width="343" height="33.5"/>
+                                <rect key="frame" x="16" y="491.33333333333331" width="358" height="33.666666666666686"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="63" id="gSa-yC-7f2"/>
                                 </constraints>
@@ -308,13 +309,13 @@
                                 </variation>
                             </label>
                             <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progressViewStyle="bar" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="lsj-vV-lf2">
-                                <rect key="frame" x="16" y="361.5" width="343" height="2.5"/>
+                                <rect key="frame" x="16" y="449.66666666666669" width="358" height="2.6666666666666856"/>
                                 <color key="tintColor" red="0.93333333330000001" green="0.51372549020000002" blue="0.074509803920000006" alpha="1" colorSpace="calibratedRGB"/>
                                 <color key="progressTintColor" red="0.93333333330000001" green="0.51372549020000002" blue="0.074509803920000006" alpha="1" colorSpace="calibratedRGB"/>
                                 <color key="trackTintColor" red="0.97254901959999995" green="1" blue="0.96470588239999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </progressView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="752" text="Trying to fill your rings? Ride can automatically log your rides as exercise on your Apple Watch." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="12" translatesAutoresizingMaskIntoConstraints="NO" id="Abv-tF-UsB">
-                                <rect key="frame" x="16" y="371" width="343" height="64.5"/>
+                                <rect key="frame" x="16" y="459.33333333333331" width="358" height="64.666666666666686"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="20" id="oBL-hT-H6b"/>
                                 </constraints>
@@ -323,7 +324,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5DC-rg-JBz">
-                                <rect key="frame" x="155.5" y="611" width="64" height="32"/>
+                                <rect key="frame" x="163" y="754" width="64" height="32"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="32" id="4Sd-Kh-fAM"/>
                                 </constraints>
@@ -337,7 +338,7 @@
                                 </connections>
                             </button>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cab-DK-z3m">
-                                <rect key="frame" x="56" y="20" width="263" height="263"/>
+                                <rect key="frame" x="41.333333333333343" y="64" width="307.33333333333326" height="307.33333333333331"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="cab-DK-z3m" secondAttribute="height" multiplier="1:1" id="QZf-3O-rWm"/>
@@ -345,7 +346,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Lvm-Tk-Sxb">
-                                <rect key="frame" x="80" y="455" width="215" height="48"/>
+                                <rect key="frame" x="87.666666666666686" y="543.66666666666663" width="215" height="48"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="J7k-Jv-Xgz">
                                         <rect key="frame" x="0.0" y="0.0" width="58" height="48"/>
@@ -388,7 +389,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="33F-Po-SA0">
-                                        <rect key="frame" x="57" y="0.0" width="101" height="48"/>
+                                        <rect key="frame" x="56.999999999999986" y="0.0" width="101.00000000000001" height="48"/>
                                         <constraints>
                                             <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="100" id="FCb-og-2uL"/>
                                             <constraint firstAttribute="height" constant="48" id="J2l-z4-J94"/>
@@ -489,5 +490,289 @@
             </objects>
             <point key="canvasLocation" x="1242" y="2749"/>
         </scene>
+        <!--Setup Subsidy Info View Controller-->
+        <scene sceneID="AC5-9O-v9m">
+            <objects>
+                <viewController storyboardIdentifier="setupVoucherVC" id="JwN-hh-n29" customClass="SetupSubsidyInfoViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="4z7-aP-gYS">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="🎁" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Mop-fP-56c">
+                                <rect key="frame" x="52" y="64" width="286" height="121"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="100"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Awesome! " textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kYL-Ec-9P0">
+                                <rect key="frame" x="52" y="195" width="286" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="Ibl-aY-Ut6"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="What store did you get your e-bike from?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uMg-AE-xLz">
+                                <rect key="frame" x="35" y="446" width="312" height="21"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="21" id="b1j-iq-Vsz"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Enter your e-bike rebate id:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vcr-sj-d8K">
+                                <rect key="frame" x="40" y="546" width="207" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5cz-AC-DQI">
+                                <rect key="frame" x="40" y="475" width="310" height="31"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="31" id="9Dv-MQ-ksD"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="31" id="T3L-4r-cKb"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="tinted" image="forward-chevron.png" imagePlacement="trailing" title="Please select a store"/>
+                                <connections>
+                                    <action selector="selectBikeShopButtonPressed:" destination="JwN-hh-n29" eventType="touchUpInside" id="Jeu-ro-fxC"/>
+                                </connections>
+                            </button>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="uAY-th-fdc">
+                                <rect key="frame" x="40" y="575" width="310" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="0W2-db-jL9"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MII-bi-KV2">
+                                <rect key="frame" x="40" y="709" width="125" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="cAc-Sg-B1e"/>
+                                    <constraint firstAttribute="width" constant="125" id="rw9-Ut-4Hj"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Skip"/>
+                                <connections>
+                                    <action selector="skipButtonPressed:" destination="JwN-hh-n29" eventType="touchUpInside" id="3pt-CH-XRi"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Gol-4z-iou">
+                                <rect key="frame" x="225" y="709" width="125" height="40"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Continue"/>
+                                <connections>
+                                    <action selector="continueButtonPressed:" destination="JwN-hh-n29" eventType="touchUpInside" id="GG1-NO-aHL"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Share your rebate ID to help get more bikes to your community. Get some swag, too! " textAlignment="center" lineBreakMode="wordWrap" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vgE-HW-vHH">
+                                <rect key="frame" x="67.666666666666686" y="345" width="255" height="61"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="255" id="bjW-XK-NWO"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="FLd-7I-zfA"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="uMg-AE-xLz" firstAttribute="top" secondItem="vgE-HW-vHH" secondAttribute="bottom" constant="40" id="15f-Hf-hRA"/>
+                            <constraint firstItem="Gol-4z-iou" firstAttribute="height" secondItem="MII-bi-KV2" secondAttribute="height" id="1Ld-wa-1JD"/>
+                            <constraint firstItem="FLd-7I-zfA" firstAttribute="trailing" secondItem="uAY-th-fdc" secondAttribute="trailing" constant="40" id="7WT-2N-f2O"/>
+                            <constraint firstItem="vgE-HW-vHH" firstAttribute="centerX" secondItem="FLd-7I-zfA" secondAttribute="centerX" id="AIF-cH-7et"/>
+                            <constraint firstItem="Gol-4z-iou" firstAttribute="leading" secondItem="MII-bi-KV2" secondAttribute="trailing" constant="60" id="BC6-f4-L4O"/>
+                            <constraint firstItem="vgE-HW-vHH" firstAttribute="top" secondItem="kYL-Ec-9P0" secondAttribute="bottom" constant="100" id="DPZ-5g-bcv"/>
+                            <constraint firstItem="uMg-AE-xLz" firstAttribute="leading" secondItem="FLd-7I-zfA" secondAttribute="leading" constant="35" id="EfR-j0-wzK"/>
+                            <constraint firstItem="vcr-sj-d8K" firstAttribute="top" secondItem="5cz-AC-DQI" secondAttribute="bottom" constant="40" id="OhG-Xs-QcL"/>
+                            <constraint firstItem="Mop-fP-56c" firstAttribute="trailing" secondItem="kYL-Ec-9P0" secondAttribute="trailing" id="OuR-OZ-B1y"/>
+                            <constraint firstItem="Mop-fP-56c" firstAttribute="leading" secondItem="kYL-Ec-9P0" secondAttribute="leading" id="RwW-Qh-UkG"/>
+                            <constraint firstItem="kYL-Ec-9P0" firstAttribute="top" secondItem="Mop-fP-56c" secondAttribute="bottom" constant="10" id="TI3-Kb-aIO"/>
+                            <constraint firstItem="MII-bi-KV2" firstAttribute="leading" secondItem="FLd-7I-zfA" secondAttribute="leading" constant="40" id="YOJ-c1-c5f"/>
+                            <constraint firstItem="Mop-fP-56c" firstAttribute="centerX" secondItem="FLd-7I-zfA" secondAttribute="centerX" id="e28-C7-wqq"/>
+                            <constraint firstItem="uAY-th-fdc" firstAttribute="top" secondItem="vcr-sj-d8K" secondAttribute="bottom" constant="8" symbolic="YES" id="fCL-8K-LrT"/>
+                            <constraint firstItem="Gol-4z-iou" firstAttribute="centerY" secondItem="MII-bi-KV2" secondAttribute="centerY" id="fKG-Pe-1uU"/>
+                            <constraint firstItem="Gol-4z-iou" firstAttribute="width" secondItem="MII-bi-KV2" secondAttribute="width" id="gHC-k5-S1R"/>
+                            <constraint firstItem="5cz-AC-DQI" firstAttribute="leading" secondItem="FLd-7I-zfA" secondAttribute="leading" constant="40" id="ho0-NR-H80"/>
+                            <constraint firstItem="FLd-7I-zfA" firstAttribute="trailing" secondItem="5cz-AC-DQI" secondAttribute="trailing" constant="40" id="j7s-R2-48i"/>
+                            <constraint firstItem="MII-bi-KV2" firstAttribute="top" secondItem="uAY-th-fdc" secondAttribute="bottom" constant="100" id="lbY-Et-WsB"/>
+                            <constraint firstItem="Mop-fP-56c" firstAttribute="leading" secondItem="FLd-7I-zfA" secondAttribute="leading" constant="52" id="mWG-67-Pkx"/>
+                            <constraint firstItem="FLd-7I-zfA" firstAttribute="trailing" secondItem="Gol-4z-iou" secondAttribute="trailing" constant="40" id="pVD-xH-M1x"/>
+                            <constraint firstItem="5cz-AC-DQI" firstAttribute="top" secondItem="uMg-AE-xLz" secondAttribute="bottom" constant="8" id="qAQ-a1-JnF"/>
+                            <constraint firstItem="vcr-sj-d8K" firstAttribute="leading" secondItem="uAY-th-fdc" secondAttribute="leading" id="t27-0d-Wix"/>
+                            <constraint firstItem="Mop-fP-56c" firstAttribute="top" secondItem="FLd-7I-zfA" secondAttribute="top" constant="20" id="uN4-5F-O2b"/>
+                            <constraint firstItem="5cz-AC-DQI" firstAttribute="leading" secondItem="vcr-sj-d8K" secondAttribute="leading" id="yAS-DN-lR8"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="eCC-3U-E26"/>
+                    <connections>
+                        <outlet property="continueButton" destination="Gol-4z-iou" id="UoG-DC-0Bd"/>
+                        <outlet property="rebateIdTextField" destination="uAY-th-fdc" id="z0o-Kv-DwW"/>
+                        <outlet property="selectStoreButton" destination="5cz-AC-DQI" id="3QV-5b-TLn"/>
+                        <outlet property="skipButton" destination="MII-bi-KV2" id="s2J-gE-WvE"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="juv-IA-Va0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="130.76923076923077" y="393.8388625592417"/>
+        </scene>
+        <!--Bike Shop Table View Controller-->
+        <scene sceneID="aJO-Jv-j9y">
+            <objects>
+                <tableViewController storyboardIdentifier="bikeShopVC" id="zUT-j2-8F2" customClass="BikeShopTableViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="gVX-7N-atJ">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="fRU-72-QUy">
+                                <rect key="frame" x="0.0" y="44.666666030883789" width="390" height="43.666667938232422"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="fRU-72-QUy" id="f5U-4m-dEl">
+                                    <rect key="frame" x="0.0" y="0.0" width="390" height="43.666667938232422"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="zUT-j2-8F2" id="g2p-nY-xTX"/>
+                            <outlet property="delegate" destination="zUT-j2-8F2" id="KYb-D0-Vtj"/>
+                        </connections>
+                    </tableView>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DUS-qx-ugY" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="986" y="389"/>
+        </scene>
+        <!--Setup Ebike View Controller-->
+        <scene sceneID="wWT-SL-uOy">
+            <objects>
+                <viewController storyboardIdentifier="setupEbikeVC" id="C1X-lx-hCj" customClass="SetupEbikeViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="HhK-hl-CYU">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Looks like you are in Colorado?" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6I4-Ok-UtR">
+                                <rect key="frame" x="120" y="223.66666666666666" width="150" height="49.999999999999972"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="Xvi-Wk-hfk"/>
+                                    <constraint firstAttribute="width" constant="150" id="mna-06-Qjp"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="RiH-Z1-FJc">
+                                <rect key="frame" x="45" y="489.66666666666674" width="300" height="85"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="85" id="g7H-he-Bww"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="plain" image="successIconLight.png" title="Yes, I received an e-bike through the Denver rebate program!" imagePadding="20"/>
+                                <connections>
+                                    <action selector="yesButtonPressed:" destination="C1X-lx-hCj" eventType="touchUpInside" id="Vqn-AB-NBV"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="DzI-k4-FmC">
+                                <rect key="frame" x="45" y="603" width="300" height="85"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="errorIconLight.png" title="No, I did not participate" imagePadding="20"/>
+                                <connections>
+                                    <action selector="noButtonPressed:" destination="C1X-lx-hCj" eventType="touchUpInside" id="Z98-zX-AcQ"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pok-Rf-GpK">
+                                <rect key="frame" x="57.666666666666657" y="348.66666666666669" width="275" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="NgT-jC-vAW"/>
+                                    <constraint firstAttribute="width" constant="275" id="ZSK-Gv-H00"/>
+                                </constraints>
+                                <attributedString key="attributedText">
+                                    <fragment content="Did you get your bike through the ">
+                                        <attributes>
+                                            <font key="NSFont" metaFont="system" size="17"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                    <fragment content="Denver">
+                                        <attributes>
+                                            <font key="NSFont" metaFont="systemBold" size="17"/>
+                                            <font key="NSOriginalFont" metaFont="systemBold" size="17"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                    <fragment content=" rebate program?">
+                                        <attributes>
+                                            <font key="NSFont" metaFont="system" size="17"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                </attributedString>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vwh-B8-V1N">
+                                <rect key="frame" x="45" y="730" width="300" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="cGJ-ZD-0aK"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="tinted" title="Continue"/>
+                                <connections>
+                                    <action selector="continueButtonPressed:" destination="C1X-lx-hCj" eventType="touchUpInside" id="QXW-ku-wLZ"/>
+                                </connections>
+                            </button>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="🌞" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="1yu-Av-XZj">
+                                <rect key="frame" x="120" y="64" width="150" height="150"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="04j-C4-Z5k"/>
+                                    <constraint firstAttribute="width" constant="150" id="vKA-Pd-4Yg"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="100"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="PmL-9h-PQd"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DzI-k4-FmC" firstAttribute="leading" secondItem="RiH-Z1-FJc" secondAttribute="leading" id="0Iw-aN-ahx"/>
+                            <constraint firstItem="RiH-Z1-FJc" firstAttribute="top" relation="greaterThanOrEqual" secondItem="pok-Rf-GpK" secondAttribute="top" constant="125" id="0Z6-Rs-QRC"/>
+                            <constraint firstItem="PmL-9h-PQd" firstAttribute="trailing" secondItem="RiH-Z1-FJc" secondAttribute="trailing" constant="45" id="2kz-cf-gCL"/>
+                            <constraint firstItem="DzI-k4-FmC" firstAttribute="width" secondItem="RiH-Z1-FJc" secondAttribute="width" id="3fz-Kz-wSk"/>
+                            <constraint firstItem="Vwh-B8-V1N" firstAttribute="top" secondItem="DzI-k4-FmC" secondAttribute="bottom" constant="42" id="8dL-y8-OIR"/>
+                            <constraint firstItem="6I4-Ok-UtR" firstAttribute="centerX" secondItem="PmL-9h-PQd" secondAttribute="centerX" id="9Sw-W4-Yi6"/>
+                            <constraint firstItem="pok-Rf-GpK" firstAttribute="centerX" secondItem="PmL-9h-PQd" secondAttribute="centerX" id="Clg-7m-3QG"/>
+                            <constraint firstItem="DzI-k4-FmC" firstAttribute="height" secondItem="RiH-Z1-FJc" secondAttribute="height" id="GFs-mc-hDo"/>
+                            <constraint firstItem="Vwh-B8-V1N" firstAttribute="leading" secondItem="DzI-k4-FmC" secondAttribute="leading" id="J2f-ee-SbL"/>
+                            <constraint firstItem="6I4-Ok-UtR" firstAttribute="top" secondItem="1yu-Av-XZj" secondAttribute="bottom" constant="9.6666666666666288" id="J9K-Ek-vdR"/>
+                            <constraint firstItem="RiH-Z1-FJc" firstAttribute="leading" secondItem="PmL-9h-PQd" secondAttribute="leading" constant="45" id="U0I-JF-JZd"/>
+                            <constraint firstItem="1yu-Av-XZj" firstAttribute="top" secondItem="PmL-9h-PQd" secondAttribute="top" constant="20" id="VKo-cP-JFE"/>
+                            <constraint firstItem="DzI-k4-FmC" firstAttribute="top" secondItem="RiH-Z1-FJc" secondAttribute="bottom" constant="28.333333333333258" id="ePo-KX-NDQ"/>
+                            <constraint firstItem="1yu-Av-XZj" firstAttribute="centerX" secondItem="PmL-9h-PQd" secondAttribute="centerX" id="ld6-0n-Gvq"/>
+                            <constraint firstItem="pok-Rf-GpK" firstAttribute="top" secondItem="6I4-Ok-UtR" secondAttribute="top" constant="125" id="pQ5-S6-gVH"/>
+                            <constraint firstItem="PmL-9h-PQd" firstAttribute="bottom" secondItem="Vwh-B8-V1N" secondAttribute="bottom" constant="40" id="yNv-0f-LBE"/>
+                            <constraint firstItem="Vwh-B8-V1N" firstAttribute="trailing" secondItem="DzI-k4-FmC" secondAttribute="trailing" id="z2f-yW-vxk"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="bikeLabel" destination="6I4-Ok-UtR" id="Uda-mp-NE0"/>
+                        <outlet property="continueButton" destination="Vwh-B8-V1N" id="lPZ-QQ-Wof"/>
+                        <outlet property="noButton" destination="DzI-k4-FmC" id="cU2-ui-A8a"/>
+                        <outlet property="yesButton" destination="RiH-Z1-FJc" id="G2y-SR-dtV"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="xOM-Lm-JOD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-732.30769230769226" y="393.8388625592417"/>
+        </scene>
     </scenes>
+    <resources>
+        <image name="errorIconLight.png" width="33" height="33.666667938232422"/>
+        <image name="forward-chevron.png" width="13" height="21"/>
+        <image name="successIconLight.png" width="33" height="33.666667938232422"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

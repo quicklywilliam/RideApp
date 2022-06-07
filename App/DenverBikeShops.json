@@ -1,0 +1,134 @@
+{
+    "stores": [
+        {
+            "name": "Bike Source",
+            "addresses": ["2628 Walnut Street, Denver, CO 80205"]
+        },
+        {
+            "name": "Campus Cycles",
+            "addresses": ["2102 South Washington Street, Denver, CO 80210"]
+        },
+        {
+            "name": "Crowley Cycles",
+            "addresses": ["2134 Curtis Street, Unit 302, Denver, CO 80205"]
+        },
+        {
+            "name": "Eazy E Bikez",
+            "addresses": ["9373 W Colfax Ave, Lakewood, CO 80215"]
+        },
+        {
+            "name": "eBikes USA",
+            "addresses": ["201 University Blvd Suite 123, Denver, CO 80206 "]
+        },
+        {
+            "name": "Epic Cycles Denver",
+            "addresses": ["5665 North Beeler Street, Suite 100, Denver, CO 80238"]
+        },
+        {
+            "name": "Elevation Cycles",
+            "addresses": ["821 Ash Street, Denver, CO 80220", "1500 Wynkoop Street, Suite 102, Denver, CO 80202"]
+        },
+        {
+            "name": "Fatte-bikes",
+            "addresses": ["2596 W Barberry Pl, Denver, CO 80204"]
+        },
+        {
+            "name": "Framework Cycles",
+            "addresses": ["3655 Navajo Street, Denver, CO 80211"]
+        },
+        {
+            "name": "Good Turn Cycles",
+            "addresses": ["1401 Zuni St Unit 101, Denver, CO 80204", "7301 S Santa Fe Dr #342, Littleton, CO 80120"]
+        },
+        {
+            "name": "Hardt Family Cyclery",
+            "addresses": ["10255 E 25th Ave Unit A1, Aurora, CO 80010"]
+        },
+        {
+            "name": "The HUB Bicycles Denver",
+            "addresses": ["3605 West Colfax Avenue, Denver, CO 80204"]
+        },
+        {
+            "name": "Pedego",
+            "addresses": ["575 Lincoln St Unit C, Denver, CO 80203", "6888 South University Boulevard, Centennial, CO 80122"]
+        },
+        {
+            "name": "Rad Power Bikes",
+            "addresses": ["6262 West 55th Avenue, Arvada, CO 80002"]
+        },
+        {
+            "name": "REI",
+            "addresses": ["1416 Platte Street, Denver, CO 80202 "]
+        },
+        {
+            "name": "SloHi Bikes",
+            "addresses": ["3217 E Colfax Ave, Denver, CO 80206", "4434 W 29th Ave, Denver, CO 80212"]
+        }
+    ],
+    "stores_short_address": [
+        {
+            "name": "Bike Source",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Campus Cycles",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Crowley Cycles",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Eazy E Bikez",
+            "addresses": ["Lakewood, CO"]
+        },
+        {
+            "name": "eBikes USA",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Epic Cycles Denver",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Elevation Cycles",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Fatte-bikes",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Framework Cycles",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Good Turn Cycles",
+            "addresses": ["Denver, CO", "Littleton, CO"]
+        },
+        {
+            "name": "Hardt Family Cyclery",
+            "addresses": ["Aurora, CO"]
+        },
+        {
+            "name": "The HUB Bicycles Denver",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "Pedego",
+            "addresses": ["Denver, CO", "Centennial, CO"]
+        },
+        {
+            "name": "Rad Power Bikes",
+            "addresses": ["Arvada, CO"]
+        },
+        {
+            "name": "REI",
+            "addresses": ["Denver, CO"]
+        },
+        {
+            "name": "SloHi Bikes",
+            "addresses": ["Denver, CO"]
+        }
+    ]
+}

@@ -158,11 +158,18 @@ class ColorPallete : NSObject {
         }
     }
     
-    var rrPrimaryLightGray: UIColor {
+    var rrLightGray: UIColor {
         get {
-            return UIColor(red: 249/255, green: 249/255, blue: 249/255, alpha: 1.0)
+            return UIColor(red: 240/255, green: 240/255, blue: 240/255, alpha: 1.0)
         }
     }
+    
+    var rrDarkGray: UIColor {
+        get {
+            return UIColor(red: 104/255, green: 115/255, blue: 127/255, alpha: 1.0)
+        }
+    }
+
     
     var rrOldGreen: UIColor {
             get {

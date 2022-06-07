@@ -47,7 +47,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                         strongSelf.currentPermissionsAsk = .askForLocations
                         strongSelf.nextPermission()
                     }
-                    
+                        
                     if (status == .denied) {
                         let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride needs permission to send notifications to deliver trip reports to your lock screen.", preferredStyle: UIAlertController.Style.alert)
                         alertController.addAction(UIAlertAction(title: "Go to Notification Settings", style: UIAlertAction.Style.default) { (_) in

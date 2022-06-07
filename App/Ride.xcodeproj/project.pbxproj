@@ -37,6 +37,15 @@
 		32468204212C8CF800EA2901 /* TriggerZoneCircularRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */; };
 		3264F262282C703800C706F7 /* stats.json in Resources */ = {isa = PBXBuildFile; fileRef = 3264F261282C703800C706F7 /* stats.json */; };
 		327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327215BD2152F5DD007A315F /* StopRouteTests.swift */; };
+		327DD9CD2848E75E008044D7 /* SetupEbikeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */; };
+		327DD9CE2848E75E008044D7 /* SetupEbikeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */; };
+		327DD9D02848E76E008044D7 /* SetupSubsidyInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */; };
+		327DD9D12848E76E008044D7 /* SetupSubsidyInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */; };
+		327DD9D3284E709B008044D7 /* BikeShopTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */; };
+		327DD9D4284E709B008044D7 /* BikeShopTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */; };
+		327DD9D7284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */; };
+		327DD9D8284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */; };
+		327DD9DA284EC62E008044D7 /* DenverBikeShops.json in Resources */ = {isa = PBXBuildFile; fileRef = 327DD9D9284EC239008044D7 /* DenverBikeShops.json */; };
 		3293944720A4A95600A2571B /* Share.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944520A4A95600A2571B /* Share.storyboard */; };
 		3293944A20A4B79000A2571B /* Setup.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944820A4B79000A2571B /* Setup.storyboard */; };
 		3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3293944B20A4B84C00A2571B /* ConnectedApp.storyboard */; };
@@ -514,6 +523,11 @@
 		32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerZoneCircularRegion.swift; sourceTree = "<group>"; };
 		3264F261282C703800C706F7 /* stats.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = stats.json; sourceTree = "<group>"; };
 		327215BD2152F5DD007A315F /* StopRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopRouteTests.swift; sourceTree = "<group>"; };
+		327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupEbikeViewController.swift; sourceTree = "<group>"; };
+		327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupSubsidyInfoViewController.swift; sourceTree = "<group>"; };
+		327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BikeShopTableViewController.swift; sourceTree = "<group>"; };
+		327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupSubsidyNavController.swift; sourceTree = "<group>"; };
+		327DD9D9284EC239008044D7 /* DenverBikeShops.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DenverBikeShops.json; sourceTree = "<group>"; };
 		3293944620A4A95600A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Share.storyboard; sourceTree = "<group>"; };
 		3293944920A4B79000A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Setup.storyboard; sourceTree = "<group>"; };
 		3293944C20A4B84C00A2571B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/ConnectedApp.storyboard; sourceTree = "<group>"; };
@@ -1187,11 +1201,15 @@
 		842599D61B90F3540038C3CA /* Setup */ = {
 			isa = PBXGroup;
 			children = (
+				327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */,
 				84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */,
 				84EA5BED1A6F226400C71F53 /* SetupPermissionsViewController.swift */,
 				84BD36FF1A706A0E0084B6AF /* SetupTermsViewController.swift */,
 				84BD37021A706C6D0084B6AF /* SetupFinishedViewController.swift */,
 				3D65B9721D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift */,
+				327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */,
+				327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */,
+				327DD9D6284E73D2008044D7 /* SetupSubsidyNavController.swift */,
 			);
 			name = Setup;
 			sourceTree = "<group>";
@@ -1332,6 +1350,7 @@
 		84D1554619D2733500316995 = {
 			isa = PBXGroup;
 			children = (
+				327DD9D9284EC239008044D7 /* DenverBikeShops.json */,
 				3264F261282C703800C706F7 /* stats.json */,
 				3D72BDAA1F58AD440043ECBA /* SharedFiles */,
 				841D87111BFD4E3000CE28CD /* Ride Report.entitlements */,
@@ -1809,6 +1828,7 @@
 				3D0D8B241CE2560E0059AC6B /* bell.aiff in Resources */,
 				32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */,
 				8411B0951C20EC20002E8E80 /* instagram@3x.png in Resources */,
+				327DD9DA284EC62E008044D7 /* DenverBikeShops.json in Resources */,
 				3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */,
 				3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */,
 				84D1555F19D2733500316995 /* Images.xcassets in Resources */,
@@ -2277,6 +2297,7 @@
 				3DD08F2F1ECE17F400246B78 /* WatchManager.swift in Sources */,
 				3D781359203DF628004D4983 /* TrophyProgress.swift in Sources */,
 				3D78131B203DF5CC004D4983 /* BrowserViewController.swift in Sources */,
+				327DD9D4284E709B008044D7 /* BikeShopTableViewController.swift in Sources */,
 				3D72BDE31F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
 				3D781312203DF5CC004D4983 /* RideReportTabBarController.swift in Sources */,
 				3D72BDBD1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
@@ -2291,6 +2312,7 @@
 				322C4D4C2135F3810018E5C1 /* StressMapViewController.swift in Sources */,
 				3D78134D203DF5F6004D4983 /* BalloonMarker.swift in Sources */,
 				3D65E8E91F634197002D143A /* TripsListSection+CoreDataProperties.swift in Sources */,
+				327DD9D8284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */,
 				3D72BD9A1F58ABE80043ECBA /* Trip.swift in Sources */,
 				3D781354203DF5F6004D4983 /* RCounter.m in Sources */,
 				3DA8C1121F8EE1EC00BE1460 /* TrophyView.swift in Sources */,
@@ -2319,7 +2341,9 @@
 				3DD08F121ECE17DB00246B78 /* NSObject+HBAdditions.m in Sources */,
 				3D7738071F589E6D00155DB8 /* FFTManager.cpp in Sources */,
 				3D72BD9D1F58ABE80043ECBA /* Trip+CoreDataProperties.swift in Sources */,
+				327DD9D12848E76E008044D7 /* SetupSubsidyInfoViewController.swift in Sources */,
 				3D781351203DF5F6004D4983 /* RideSummaryView.swift in Sources */,
+				327DD9CE2848E75E008044D7 /* SetupEbikeViewController.swift in Sources */,
 				3D78135A203DF628004D4983 /* TrophyReward.swift in Sources */,
 				3D78135F203DF6A9004D4983 /* DateValueFormatter.swift in Sources */,
 				3D72BDF01F58B0950043ECBA /* CoreDataManager.swift in Sources */,
@@ -2437,6 +2461,7 @@
 				3D7738051F589E6D00155DB8 /* FFTManager.cpp in Sources */,
 				84EA5BEC1A6F0BFF00C71F53 /* UILabel+HBAdditions.m in Sources */,
 				3D3DB2941FEC738800DFF9CF /* TrophyReward.swift in Sources */,
+				327DD9D7284E73D2008044D7 /* SetupSubsidyNavController.swift in Sources */,
 				3DF08F4D1F96AFF600EC3892 /* TrophyViewController.swift in Sources */,
 				8411B0881C20EC20002E8E80 /* DMActivityInstagram.m in Sources */,
 				3D72BD951F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,
@@ -2462,12 +2487,14 @@
 				3D19303B1EAE912200915813 /* RideNotificationView.swift in Sources */,
 				3D493C491E7C5EC800BB7B34 /* StatsViewController.swift in Sources */,
 				84EA5BDB1A6DA8DF00C71F53 /* RideSummaryView.swift in Sources */,
+				327DD9D02848E76E008044D7 /* SetupSubsidyInfoViewController.swift in Sources */,
 				3DB027711F91654400D7BB72 /* TrophyProgressButton.swift in Sources */,
 				3D65E8E41F634197002D143A /* TripsListSection.swift in Sources */,
 				3D65B9731D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift in Sources */,
 				3D65E8DE1F634197002D143A /* TripsListRow.swift in Sources */,
 				3D72BDE11F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
 				3DD15E161F97FA5700E32A0C /* TrophyCategoryViewController.swift in Sources */,
+				327DD9CD2848E75E008044D7 /* SetupEbikeViewController.swift in Sources */,
 				3D72BDA11F58ABE80043ECBA /* TripReward+CoreDataProperties.swift in Sources */,
 				3D72BDE61F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
 				32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */,
@@ -2477,6 +2504,7 @@
 				3D72BDEE1F58B0950043ECBA /* CoreDataManager.swift in Sources */,
 				844B94A01B8BE1A3009F4E27 /* BKPasscodeInputView.m in Sources */,
 				3DEF6A0E1FDF538400E5ABA7 /* TrophyCategory.swift in Sources */,
+				327DD9D3284E709B008044D7 /* BikeShopTableViewController.swift in Sources */,
 				84091CD91BD848A400264652 /* RCounter.m in Sources */,
 				84BD37001A706A0E0084B6AF /* SetupTermsViewController.swift in Sources */,
 				3D21CF531CA9D5DB002C7108 /* ReportModeClassificationViewController.swift in Sources */,

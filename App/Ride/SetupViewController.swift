@@ -43,6 +43,19 @@ class SetupViewController: UINavigationController {
         
         if (!UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // if they haven't seen setup, ask for permissions
+            
+            
+            let setupEbikeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupEbikeVC") as! SetupChildViewController
+            let setupVoucherVC = self.storyboard!.instantiateViewController(withIdentifier: "setupVoucherVC") as! SetupChildViewController
+            let setupSubsidyNavController = SetupSubsidyNavController()
+            
+            self.setupVC(vc: setupEbikeVC)
+            self.myViewControllers.append(setupEbikeVC)
+            
+            self.setupVC(vc: setupVoucherVC)
+            self.myViewControllers.append(setupVoucherVC)
+            
+            
             let setupPermissionVC = self.storyboard!.instantiateViewController(withIdentifier: "setupPermissions") as! SetupChildViewController
             self.setupVC(vc: setupPermissionVC)
             self.myViewControllers.append(setupPermissionVC)
