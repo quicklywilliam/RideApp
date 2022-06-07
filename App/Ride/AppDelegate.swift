@@ -126,6 +126,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         RouteRecorder.shared.randomForestManager.startup()
         RouteRecorder.shared.classificationManager.startup(handler: {})
         
+        // Instantiate user profile
+        Profile.profile()
+        
         if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // For new users, we wait to start permission-needing managers
             // This avoids immediately presenting the privacy permission dialogs.
