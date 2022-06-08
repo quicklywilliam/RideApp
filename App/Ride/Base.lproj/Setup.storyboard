@@ -104,10 +104,10 @@
                                 <exclude reference="J7b-E6-wZq"/>
                                 <exclude reference="FLO-qP-ULV"/>
                                 <exclude reference="GzQ-kM-Q3B"/>
-                                <exclude reference="2Z1-oe-T1E"/>
                                 <exclude reference="ibX-He-VNM"/>
                                 <exclude reference="juy-Kk-Wl3"/>
                                 <exclude reference="lJE-V0-uMv"/>
+                                <exclude reference="2Z1-oe-T1E"/>
                             </mask>
                         </variation>
                         <variation key="widthClass=compact">
@@ -120,10 +120,10 @@
                                 <exclude reference="J7b-E6-wZq"/>
                                 <exclude reference="FLO-qP-ULV"/>
                                 <include reference="GzQ-kM-Q3B"/>
-                                <include reference="2Z1-oe-T1E"/>
                                 <exclude reference="ibX-He-VNM"/>
                                 <exclude reference="juy-Kk-Wl3"/>
                                 <exclude reference="lJE-V0-uMv"/>
+                                <include reference="2Z1-oe-T1E"/>
                             </mask>
                         </variation>
                     </view>
@@ -673,7 +673,7 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="85" id="g7H-he-Bww"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="filled" image="successIconLight.png" imagePlacement="leading" title="Yes, I received an e-bike through the Denver rebate program!">
+                                <buttonConfiguration key="configuration" style="filled" image="successIconLight.png" imagePlacement="leading" title="Yes, I received an e-bike through the Denver rebate program!" imagePadding="20">
                                     <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
@@ -684,7 +684,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="DzI-k4-FmC">
                                 <rect key="frame" x="45" y="603" width="300" height="85"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" image="errorIconLight.png" imagePlacement="leading" title="No, I did not participate">
+                                <buttonConfiguration key="configuration" style="filled" image="errorIconLight.png" imagePlacement="leading" title="No, I did not participate" imagePadding="20">
                                     <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
