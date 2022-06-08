@@ -365,6 +365,9 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
             rewardsView.emoji = Profile.profile().currentStreakJewel
             rewardsView.body = String(format: "%i day ride streak", currentStreakLength)
+        } else if Trip.tripCount() == 0 {
+            rewardsView.emoji = "🐣"
+            rewardsView.body = "No Rides Yet"
         } else {
             rewardsView.emoji = "💗"
             rewardsView.body = "Ride to start a ride streak"
