@@ -14,6 +14,7 @@ import Mixpanel
 class SettingsViewController: UITableViewController, MFMailComposeViewControllerDelegate {
     @IBOutlet weak var pauseResueTableViewCell: UITableViewCell!
     @IBOutlet weak var sendReportTableViewCell: UITableViewCell!
+    @IBOutlet weak var deleteDataTableViewCell: UITableViewCell!
     @IBOutlet weak var debugCrazyPersonTableViewCell: UITableViewCell!
     @IBOutlet weak var debugContinousPredictionTableViewCell: UITableViewCell!
     @IBOutlet weak var manuallyStartRideTableViewCell: UITableViewCell!
@@ -142,6 +143,18 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         
         if (cell == self.sendReportTableViewCell) {
             self.sendLogFile()
+        } else if (cell == self.deleteDataTableViewCell) {
+            let alertController = UIAlertController(title: "As described in our Terms of Service, Ride App collects aggregate and anonymized data to help make biking better. We will never share your personal information. If you wish for us to remove any data we've collected, you can file a Data Deletion Request.", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+            alertController.addAction(UIAlertAction(title: "View Terms of Service", style: UIAlertAction.Style.default, handler: { (_) in
+                UIApplication.shared.open(URL(string: "https://ride.app/terms-of-service")!)
+                cell.isSelected = false
+            }))
+            alertController.addAction(UIAlertAction(title: "File Data Deletion Request", style: UIAlertAction.Style.destructive, handler: { (_) in
+                self.sendDataDeletionRequest()
+            }))
+            
+            alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
+            self.present(alertController, animated: true, completion: nil)
         } else if (cell == self.debugCrazyPersonTableViewCell) {
                 let debugVerbosityMode = UserDefaults.standard.bool(forKey: "DebugVerbosityMode")
                 UserDefaults.standard.set(!debugVerbosityMode, forKey: "DebugVerbosityMode")
@@ -236,6 +249,29 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             }
         }
         
+        
+        self.present(composer, animated:true, completion:nil)
+    }
+    
+    func sendDataDeletionRequest() {
+        guard MFMailComposeViewController.canSendMail() else {
+            let alertController = UIAlertController(title: "No email account", message: "Whoops, it looks like you don't have an email account configured on this iPhone. If you don't wish to set one up right now, you can file a data deletion request by emailing us at legal@ridereport.com.", preferredStyle: UIAlertController.Style.alert)
+            alertController.addAction(UIAlertAction(title: "Got it", style: UIAlertAction.Style.cancel, handler: nil))
+            self.present(alertController, animated: true, completion: nil)
+            
+            return
+        }
+        
+        
+        let uidToken = AnotherAPIClient.shared.userIdentificationToken
+        let body = String(format: "I hereby request that Knock Software Inc destroy all personal data records.\n\n\n\n\n=====================\n User Identifier Token:%@", uidToken)
+        
+        let composer = MFMailComposeViewController()
+        composer.setToRecipients(["legal@ridereport.com"])
+        composer.setSubject("Data Deletion Request")
+
+        composer.mailComposeDelegate = self
+        composer.setMessageBody(body as String, isHTML: false)
         
         self.present(composer, animated:true, completion:nil)
     }
