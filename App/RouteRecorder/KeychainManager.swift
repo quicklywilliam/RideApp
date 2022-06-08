@@ -63,7 +63,7 @@ public class KeychainManager {
     class func startup() {
         if (KeychainManager.shared == nil) {
             KeychainManager.shared = KeychainManager()
-            KeychainManager.shared.keychain = Keychain(service: "com.Knock.RideReport").accessibility(.afterFirstUnlock)
+            KeychainManager.shared.keychain = Keychain(service: "com.Knock.Ride").accessibility(.afterFirstUnlock)
         }
     }
 }

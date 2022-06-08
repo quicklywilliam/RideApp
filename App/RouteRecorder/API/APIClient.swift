@@ -14,7 +14,7 @@ import CocoaLumberjack
 import SwiftMessages
 import CoreLocation
 
-public let AuthenticatedAPIRequestErrorDomain = "com.Knock.RideReport.error"
+public let AuthenticatedAPIRequestErrorDomain = "com.Knock.Ride.error"
 let APIRequestBaseHeaders = ["Content-Type": "application/json", "Accept": "application/json, text/plain"]
 
 extension DataRequest {
@@ -271,7 +271,7 @@ public class APIClient {
     }
     
     init (useDefaultConfiguration: Bool = false) {
-        var configuration = URLSessionConfiguration.background(withIdentifier: "com.Knock.RideReport.background")
+        var configuration = URLSessionConfiguration.background(withIdentifier: "com.Knock.Ride.background")
         
         if useDefaultConfiguration {
             // used for testing

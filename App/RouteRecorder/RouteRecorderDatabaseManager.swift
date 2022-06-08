@@ -93,7 +93,7 @@ class RouteRecorderDatabaseManager {
     }()
     
     lazy var sharedGroupContainerDirectory: URL = {
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.Knock.RideReport")!
+        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.Knock.Ride")!
     }()
 
     lazy var managedObjectModel: NSManagedObjectModel = {

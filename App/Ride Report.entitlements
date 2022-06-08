@@ -10,7 +10,7 @@
 	<true/>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
-		<string>iCloud.com.Knock.RideReport</string>
+		<string>iCloud.com.Knock.Ride</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
