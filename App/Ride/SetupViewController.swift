@@ -64,8 +64,9 @@ class SetupViewController: UINavigationController {
             // defer this to allow the session to activate.
             hasAddedWatchkitToSetup = true
             if #available(iOS 10.0, *) {
-                if (WatchManager.shared.paired && !UserDefaults.standard.bool(forKey: "healthKitIsSetup")) {
+                if (false && WatchManager.shared.paired && !UserDefaults.standard.bool(forKey: "healthKitIsSetup")) {
                     // if the user has an Apple Watch, prompt them to connect Health App if they haven't already
+                    // NB: This feature is disabled for now.
                     let healthKitVC = self.storyboard!.instantiateViewController(withIdentifier: "SetupWatchActivitySyncingViewController") as! SetupChildViewController
                     self.setupVC(vc: healthKitVC)
                     self.myViewControllers.insert(healthKitVC, at: (self.myViewControllers.count - 1))
