@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import Mixpanel
 
 class SetupFinishedViewController: SetupChildViewController {
     
@@ -16,6 +17,7 @@ class SetupFinishedViewController: SetupChildViewController {
         let attributsBold = [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 24, weight: .bold)]
         let attributedString = NSMutableAttributedString(string: "You're ready to ride!", attributes:attributsBold)
         self.helperTextLabel.attributedText = attributedString
+        Mixpanel.mainInstance().track(event: "Finished setup")
     }
     
     override func viewDidAppear(_ animated: Bool) {

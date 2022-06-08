@@ -10,6 +10,7 @@ import Foundation
 import CocoaLumberjack
 import Alamofire
 import CoreData
+import Mixpanel
 
 
 
@@ -82,7 +83,6 @@ public class AnotherAPIClient {
     
     public func syncProfile(_ profile: Profile) {
 
-        CoreDataManager.shared.saveContext()
         let profileDict: [String: Any] = [
             "user_id": profile.userId.uuidString,
             "voucher_code": profile.voucherCode,
@@ -97,7 +97,14 @@ public class AnotherAPIClient {
         Alamofire.request(url, method:.post, parameters: profileDict,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
             switch response.result {
             case .success(_):
+                CoreDataManager.shared.saveContext()
                 DDLogInfo("Updating profile")
+                // Set properties on mixpanel user after we save the profile
+                Mixpanel.mainInstance().people.set(properties: [
+                    "user_id":profile.userId.uuidString,
+                    "purchase_store":profile.purchaseStore,
+                    "denver_subsidy_program_member": profile.denverSubsidyProgramMember
+                ])
 
             case .failure(let error):
                 DDLogWarn(String(format: "Error syncing profile: %@", error as CVarArg))

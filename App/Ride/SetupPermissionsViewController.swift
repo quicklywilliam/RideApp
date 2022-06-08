@@ -8,6 +8,7 @@
 
 import Foundation
 import RouteRecorder
+import Mixpanel
 
 enum CurrentPermissionAsk {
     case askForNotifications
@@ -28,12 +29,19 @@ class SetupPermissionsViewController: SetupChildViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        Mixpanel.mainInstance().track(event: "Started permissions view setup", properties:[
+            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus()),
+            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+        ])
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
         NotificationCenter.default.removeObserver(self)
+        Mixpanel.mainInstance().track(event: "Finished permissions view setup", properties:[
+            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus()), "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+        ])
     }
     
     private func requestNotificationsPermission() {

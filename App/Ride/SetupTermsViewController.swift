@@ -8,6 +8,7 @@
 
 import Foundation
 import SpriteKit
+import Mixpanel
 
 class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SKPhysicsContactDelegate, SKSceneDelegate {
     
@@ -124,6 +125,8 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
                 }
             }
         }
+        
+        Mixpanel.mainInstance().track(event: "Started terms view setup")
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -145,6 +148,7 @@ class SetupTermsViewController: SetupChildViewController, UITextViewDelegate, SK
             self.scene = nil
             nodesToMoveBack = []
         }
+        Mixpanel.mainInstance().track(event: "Finished terms view setup")
     }
     
     func didBegin(_ contact: SKPhysicsContact) {
