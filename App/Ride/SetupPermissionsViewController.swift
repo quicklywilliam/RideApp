@@ -29,22 +29,18 @@ class SetupPermissionsViewController: SetupChildViewController {
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        Mixpanel.mainInstance().track(event: "Started permissions view setup", properties:[
-            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus()),
-            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
-        ])
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
         NotificationCenter.default.removeObserver(self)
-        Mixpanel.mainInstance().track(event: "Finished permissions view setup", properties:[
-            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus()), "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
-        ])
     }
     
     private func requestNotificationsPermission() {
+        Mixpanel.mainInstance().track(event: "Started notifications permissions setup", properties:[
+            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+        ])
         self.helperTextLabel.delay(1.0) {
             NotificationManager.startup() { (status) in
                 DispatchQueue.main.async {
@@ -77,9 +73,15 @@ class SetupPermissionsViewController: SetupChildViewController {
                 }
             }
         }
+        Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
+            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+        ])
     }
     
     private func requestLocationsPermission() {
+        Mixpanel.mainInstance().track(event: "Started locations permissions setup", properties:[
+            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus())
+        ])
         self.currentPermissionsAsk = .askedForLocations
         
         self.helperTextLabel.delay(1.5) {
@@ -127,6 +129,9 @@ class SetupPermissionsViewController: SetupChildViewController {
                 }
             }
         }
+        Mixpanel.mainInstance().track(event: "Finished locations permissions setup", properties:[
+            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus())
+        ])
     }
     
     func nextPermission() {

@@ -76,7 +76,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.tableView.sectionHeaderTopPadding = 0
         }
         
-        Mixpanel.mainInstance().track(event: "Viewed trips table")
+        Mixpanel.mainInstance().track(event: "Opened trips table")
     }
     
     private func loadFetchedResultsController() {
