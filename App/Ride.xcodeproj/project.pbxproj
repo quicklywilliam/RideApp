@@ -230,7 +230,6 @@
 		3D781317203DF5CC004D4983 /* HelpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8451FA8A1B9E40B8008ACDCD /* HelpViewController.swift */; };
 		3D781318203DF5CC004D4983 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */; };
 		3D78131A203DF5CC004D4983 /* TripsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847A056E1A02E757008F5371 /* TripsViewController.swift */; };
-		3D78131B203DF5CC004D4983 /* BrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */; };
 		3D78131C203DF5CC004D4983 /* StatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D493C481E7C5EC800BB7B34 /* StatsViewController.swift */; };
 		3D78131D203DF5CC004D4983 /* RewardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* RewardsViewController.swift */; };
 		3D78131E203DF5CC004D4983 /* OtherTripsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D9F2EF01D11C71600BE4E0C /* OtherTripsViewController.swift */; };
@@ -412,7 +411,6 @@
 		84F137631B5DAE160023EC82 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F137621B5DAE160023EC82 /* libz.dylib */; };
 		84F1F8E61B66A3D400EA0B6E /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 84F1F8E51B66A3D400EA0B6E /* Reachability.m */; };
 		84F766BF1FE489FC00921697 /* EncouragementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F766BE1FE489FB00921697 /* EncouragementView.swift */; };
-		84FEF0121B9F7BF000F0BB89 /* BrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */; };
 		99BB0F8EDFD23D18E280C22F /* Pods_Ride_Report_UITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BCF83A7624351387D5264A4D /* Pods_Ride_Report_UITests.framework */; };
 /* End PBXBuildFile section */
 
@@ -763,7 +761,6 @@
 		84F1F8E41B66A3D400EA0B6E /* Reachability.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Reachability.h; sourceTree = "<group>"; };
 		84F1F8E51B66A3D400EA0B6E /* Reachability.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Reachability.m; sourceTree = "<group>"; };
 		84F766BE1FE489FB00921697 /* EncouragementView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EncouragementView.swift; sourceTree = "<group>"; };
-		84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BrowserViewController.swift; sourceTree = "<group>"; };
 		9B75EDF5D5AE16B4ADCD80DD /* Pods-Ride Report.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Ride Report.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Ride Report/Pods-Ride Report.debug.xcconfig"; sourceTree = "<group>"; };
 		9F63FC02E5C0578D87889BBF /* Pods-RouteRecorder.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RouteRecorder.release.xcconfig"; path = "Pods/Target Support Files/Pods-RouteRecorder/Pods-RouteRecorder.release.xcconfig"; sourceTree = "<group>"; };
 		ACF967AD7612C6A3410A16E0 /* Pods-Motion.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Motion.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Motion/Pods-Motion.debug.xcconfig"; sourceTree = "<group>"; };
@@ -1263,7 +1260,6 @@
 				8451FA8A1B9E40B8008ACDCD /* HelpViewController.swift */,
 				8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */,
 				847A056E1A02E757008F5371 /* TripsViewController.swift */,
-				84FEF0111B9F7BF000F0BB89 /* BrowserViewController.swift */,
 				3D493C481E7C5EC800BB7B34 /* StatsViewController.swift */,
 				8421419A1C3DDB86009DA851 /* RewardsViewController.swift */,
 				3D9F2EF01D11C71600BE4E0C /* OtherTripsViewController.swift */,
@@ -2297,7 +2293,6 @@
 				3D781361203DF6EE004D4983 /* DMActivityInstagram.m in Sources */,
 				3DD08F2F1ECE17F400246B78 /* WatchManager.swift in Sources */,
 				3D781359203DF628004D4983 /* TrophyProgress.swift in Sources */,
-				3D78131B203DF5CC004D4983 /* BrowserViewController.swift in Sources */,
 				327DD9D4284E709B008044D7 /* BikeShopTableViewController.swift in Sources */,
 				3D72BDE31F58AFDC0043ECBA /* Float+Meters.swift in Sources */,
 				3D781312203DF5CC004D4983 /* RideReportTabBarController.swift in Sources */,
@@ -2500,7 +2495,6 @@
 				3D72BDA11F58ABE80043ECBA /* TripReward+CoreDataProperties.swift in Sources */,
 				3D72BDE61F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
 				32CAA4EC20AB5A920011391C /* EmojiImageView.swift in Sources */,
-				84FEF0121B9F7BF000F0BB89 /* BrowserViewController.swift in Sources */,
 				3D3779A520004A7600A8B9D3 /* UIImage+HBAdditions.swift in Sources */,
 				3D33035A1C6ECF3800780D76 /* NSString+HBAdditions.swift in Sources */,
 				3D72BDEE1F58B0950043ECBA /* CoreDataManager.swift in Sources */,
