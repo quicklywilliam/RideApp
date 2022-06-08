@@ -129,8 +129,14 @@ public class AnotherAPIClient {
         }
     }
     
+    public var userIdentificationToken: String {
+        get {
+            return UIDevice.current.identifierForVendor!.uuidString
+        }
+    }
+    
     public func fetchStats() {
-        let queryItems = [URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "device_id", value: UIDevice.current.identifierForVendor!.uuidString)]
+        let queryItems = [URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "device_id", value: self.userIdentificationToken)]
         
         var urlComps = URLComponents(string: "https://api.ridereport.com/v1/rideapp/stats")!
         urlComps.queryItems = queryItems
