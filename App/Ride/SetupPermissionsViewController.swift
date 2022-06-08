@@ -8,6 +8,7 @@
 
 import Foundation
 import RouteRecorder
+import Mixpanel
 
 enum CurrentPermissionAsk {
     case askForNotifications
@@ -18,13 +19,22 @@ enum CurrentPermissionAsk {
     case finished
 }
 
+var mixpanelAuthStatusMapping = [
+    0: "notDetermined",
+    1: "restricted",
+    2: "denied",
+    3: "authorizedAlways",
+    4: "authorizedWhenInUse"
+]
+
+
 class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
     @IBOutlet weak var nextButton : UIButton!
     @IBOutlet weak var notificationDetailsLabel: UILabel!
     @IBOutlet weak var doneButton: UIButton!
     
-    private var currentPermissionsAsk: CurrentPermissionAsk = .askForNotifications
+    private var currentPermissionsAsk: CurrentPermissionAsk = .askForLocations
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -37,6 +47,9 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestNotificationsPermission() {
+        Mixpanel.mainInstance().track(event: "Started notifications permissions setup", properties:[
+            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+        ])
         self.helperTextLabel.delay(1.0) {
             NotificationManager.startup() { (status) in
                 DispatchQueue.main.async {
@@ -44,6 +57,9 @@ class SetupPermissionsViewController: SetupChildViewController {
                         guard let strongSelf = self else {
                             return
                         }
+                        Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
+                            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+                        ])
                         strongSelf.currentPermissionsAsk = .askForLocations
                         strongSelf.nextPermission()
                     }
@@ -72,6 +88,10 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestLocationsPermission() {
+        let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+        Mixpanel.mainInstance().track(event: "Started locations permissions setup", properties:[
+            "locationAuthorizationStatus":authStrValue
+        ])
         self.currentPermissionsAsk = .askedForLocations
         
         self.helperTextLabel.delay(1.5) {
@@ -80,7 +100,12 @@ class SetupPermissionsViewController: SetupChildViewController {
                     guard let strongSelf = self else {
                         return
                     }
-                    strongSelf.currentPermissionsAsk = .sayFinished
+                    
+                    let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+                    Mixpanel.mainInstance().track(event: "Finished locations permissions setup", properties:[
+                        "locationAuthorizationStatus":finalAuthStrValue
+                    ])
+                    strongSelf.currentPermissionsAsk = .askForNotifications
                     strongSelf.nextPermission()
                 }
                 
@@ -122,43 +147,48 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     func nextPermission() {
-        if self.currentPermissionsAsk == .askForNotifications {
+        if self.currentPermissionsAsk == .askForLocations {
             self.helperTextLabel.fadeOut()
             self.nextButton.fadeOut()
             self.notificationDetailsLabel.popIn()
+            self.notificationDetailsLabel.text = "1️⃣ Please allow the app to use location while using the app"
+            
+            if RouteManager.authorizationStatus() != .authorizedAlways {
+        
+                self.requestLocationsPermission()
+            } else {
+                self.currentPermissionsAsk = .askForNotifications
+                self.nextPermission()
+                
+                
+            }
+        }
+        else if self.currentPermissionsAsk == .askForNotifications {
+            self.notificationDetailsLabel.text = "✅ Use your location during your ride"
+            
             
             NotificationManager.updateAuthorizationStatus() {
                 DispatchQueue.main.async {
                     if NotificationManager.lastAuthorizationStatus != .authorized &&
-                       NotificationManager.lastAuthorizationStatus != .authorizedAlertsDenied {
-                        self.notificationDetailsLabel.text = "1️⃣ Send notifications after your ride"
-                        self.requestNotificationsPermission()
+                        NotificationManager.lastAuthorizationStatus != .authorizedAlertsDenied {
+                        self.notificationDetailsLabel.delay(0.5) {
+                            self.notificationDetailsLabel.text = "2️⃣ Send notifications after your ride"
+                            self.notificationDetailsLabel.popIn()
+                            self.requestNotificationsPermission()
+                        }
+                        
                     } else {
-                        self.currentPermissionsAsk = .askForLocations
+                        RouteRecorder.shared.routeManager.startup(false)
+                        
+                        self.currentPermissionsAsk = .sayFinished // location permission is not needed, for now
                         self.nextPermission()
                     }
                 }
             }
-        } else if self.currentPermissionsAsk == .askForLocations {
-            self.notificationDetailsLabel.text = "✅ Send notifications after your ride"
-
-            if RouteManager.authorizationStatus() != .authorizedAlways {
-                self.notificationDetailsLabel.delay(0.5) {
-                    self.notificationDetailsLabel.text = "2️⃣ Please allow the app to use location while using the app"
-                    self.notificationDetailsLabel.popIn()
-                }
-                
-                self.requestLocationsPermission()
-            } else {
-                RouteRecorder.shared.routeManager.startup(false)
-
-                self.currentPermissionsAsk = .sayFinished // location permission is not needed, for now
-                self.nextPermission()
-            }
         } else if self.currentPermissionsAsk == .sayFinished {
             self.currentPermissionsAsk = .finished
             
-            self.notificationDetailsLabel.text = "✅ Use your location during your ride"
+            self.notificationDetailsLabel.text = "✅ Send notifications after your ride"
             
             self.notificationDetailsLabel.delay(1.0) {
                 self.notificationDetailsLabel.fadeOut()
@@ -169,7 +199,7 @@ class SetupPermissionsViewController: SetupChildViewController {
     
     @IBAction func tappedDoneButton(_ sender: AnyObject) {
         var skipInterval = 0
-
+        
         self.parentSetupViewController?.nextPage(sender: self, userInfo: nil, skipInterval: skipInterval)
     }
     
