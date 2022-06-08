@@ -54,6 +54,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130", configuration: config)
         // Setup mixpanel for event tracking
         Mixpanel.initialize(token: "b3a579ad95730c6a7950739511e01e09")
+#else
+        Mixpanel.initialize(token: "")
 #endif
 
         self.fileLogger = DDFileLogger()
