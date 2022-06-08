@@ -536,6 +536,9 @@
                                     </label>
                                     <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="uAY-th-fdc">
                                         <rect key="frame" x="20" y="556" width="350" height="34"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="34" id="3Zv-ar-gOO"/>
+                                        </constraints>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         <textInputTraits key="textInputTraits" returnKeyType="done"/>
                                     </textField>
@@ -585,30 +588,29 @@
                                     </button>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstItem="uAY-th-fdc" firstAttribute="top" secondItem="vcr-sj-d8K" secondAttribute="bottom" constant="8" symbolic="YES" id="0DE-aa-kry"/>
                                     <constraint firstItem="MII-bi-KV2" firstAttribute="baseline" secondItem="Gol-4z-iou" secondAttribute="baseline" id="5Yh-mi-fNA"/>
                                     <constraint firstItem="vgE-HW-vHH" firstAttribute="centerX" secondItem="jQ5-Bu-j5I" secondAttribute="centerX" id="5h7-gc-Uxa"/>
+                                    <constraint firstItem="uAY-th-fdc" firstAttribute="trailing" secondItem="MII-bi-KV2" secondAttribute="trailing" id="5ka-ip-4vq"/>
                                     <constraint firstItem="vgE-HW-vHH" firstAttribute="top" secondItem="kYL-Ec-9P0" secondAttribute="bottom" constant="14" id="B9e-lE-kS1"/>
                                     <constraint firstItem="uMg-AE-xLz" firstAttribute="leading" secondItem="5cz-AC-DQI" secondAttribute="leading" id="ChB-PQ-oy8"/>
-                                    <constraint firstItem="vcr-sj-d8K" firstAttribute="leading" secondItem="uAY-th-fdc" secondAttribute="leading" id="DEX-5i-7rq"/>
                                     <constraint firstItem="uMg-AE-xLz" firstAttribute="leading" secondItem="CSj-fa-Rrq" secondAttribute="leading" constant="20" id="Das-eX-95s"/>
-                                    <constraint firstAttribute="trailing" secondItem="uAY-th-fdc" secondAttribute="trailing" constant="20" id="EcV-4g-rYi"/>
                                     <constraint firstItem="kYL-Ec-9P0" firstAttribute="centerX" secondItem="jQ5-Bu-j5I" secondAttribute="centerX" id="Gtg-l4-V6A"/>
+                                    <constraint firstItem="uAY-th-fdc" firstAttribute="centerX" secondItem="vgE-HW-vHH" secondAttribute="centerX" id="Knn-RE-50r"/>
                                     <constraint firstItem="uMg-AE-xLz" firstAttribute="trailing" secondItem="vcr-sj-d8K" secondAttribute="trailing" id="Ks4-QH-zUr"/>
+                                    <constraint firstItem="5cz-AC-DQI" firstAttribute="trailing" secondItem="uAY-th-fdc" secondAttribute="trailing" id="KzQ-hG-SUr"/>
                                     <constraint firstItem="vcr-sj-d8K" firstAttribute="top" secondItem="5cz-AC-DQI" secondAttribute="bottom" constant="71" id="LGg-Sp-O29"/>
-                                    <constraint firstItem="Gol-4z-iou" firstAttribute="top" secondItem="uAY-th-fdc" secondAttribute="bottom" constant="78" id="LWE-Na-9yL"/>
+                                    <constraint firstAttribute="trailing" secondItem="uAY-th-fdc" secondAttribute="trailing" constant="20" id="Mg9-mX-Lao"/>
                                     <constraint firstItem="CSj-fa-Rrq" firstAttribute="bottom" secondItem="MII-bi-KV2" secondAttribute="bottom" constant="58" id="QkY-QO-yt3"/>
-                                    <constraint firstItem="MII-bi-KV2" firstAttribute="trailing" secondItem="uAY-th-fdc" secondAttribute="trailing" id="TFx-gd-uem"/>
+                                    <constraint firstItem="uAY-th-fdc" firstAttribute="leading" secondItem="vcr-sj-d8K" secondAttribute="leading" id="RbQ-lq-YOf"/>
                                     <constraint firstItem="Mop-fP-56c" firstAttribute="top" secondItem="jQ5-Bu-j5I" secondAttribute="top" constant="39" id="VuS-Yw-hqt"/>
                                     <constraint firstItem="kYL-Ec-9P0" firstAttribute="top" secondItem="Mop-fP-56c" secondAttribute="bottom" constant="-5" id="YNo-Vf-PXn"/>
                                     <constraint firstItem="5cz-AC-DQI" firstAttribute="top" secondItem="uMg-AE-xLz" secondAttribute="bottom" constant="8" symbolic="YES" id="cRO-Tf-wOz"/>
                                     <constraint firstItem="Mop-fP-56c" firstAttribute="centerX" secondItem="jQ5-Bu-j5I" secondAttribute="centerX" id="duD-mR-gH5"/>
                                     <constraint firstItem="uMg-AE-xLz" firstAttribute="top" secondItem="vgE-HW-vHH" secondAttribute="bottom" constant="116" id="gpm-c5-RSx"/>
-                                    <constraint firstItem="5cz-AC-DQI" firstAttribute="trailing" secondItem="uAY-th-fdc" secondAttribute="trailing" id="hGR-uQ-hVo"/>
+                                    <constraint firstItem="uAY-th-fdc" firstAttribute="leading" secondItem="Gol-4z-iou" secondAttribute="leading" id="i87-gk-K7t"/>
                                     <constraint firstItem="5cz-AC-DQI" firstAttribute="leading" secondItem="vcr-sj-d8K" secondAttribute="leading" id="iO8-Ok-26O"/>
-                                    <constraint firstItem="uAY-th-fdc" firstAttribute="leading" secondItem="Gol-4z-iou" secondAttribute="leading" id="leP-tU-Y5u"/>
-                                    <constraint firstItem="uAY-th-fdc" firstAttribute="centerX" secondItem="vgE-HW-vHH" secondAttribute="centerX" id="ouv-Ni-28q"/>
                                     <constraint firstAttribute="bottom" secondItem="Gol-4z-iou" secondAttribute="bottom" constant="67" id="te1-5m-SOj"/>
+                                    <constraint firstItem="uAY-th-fdc" firstAttribute="top" secondItem="vcr-sj-d8K" secondAttribute="bottom" constant="8" symbolic="YES" id="uGG-2W-a3R"/>
                                 </constraints>
                                 <viewLayoutGuide key="contentLayoutGuide" id="8EB-X7-wQR"/>
                                 <viewLayoutGuide key="frameLayoutGuide" id="CSj-fa-Rrq"/>

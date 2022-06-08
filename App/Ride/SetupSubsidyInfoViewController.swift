@@ -66,11 +66,13 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
 
         if notification.name == UIResponder.keyboardWillHideNotification {
             self.scrollView.contentInset = .zero
+            self.scrollView.contentOffset = CGPoint.zero
         } else {
             self.scrollView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: keyboardViewEndFrame.height - view.safeAreaInsets.bottom + 20, right: 0)
         }
 
         self.scrollView.scrollIndicatorInsets = self.scrollView.contentInset
+       
 
     }
     

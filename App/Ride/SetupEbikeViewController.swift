@@ -57,12 +57,16 @@ class SetupEbikeViewController: SetupChildViewController {
 
         self.yesButton.layer.borderColor = ColorPallete.shared.primary.cgColor
         self.noButton.layer.borderColor = UIColor.lightGray.cgColor
+        self.noButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
+        self.yesButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
         
     }
     @IBAction func noButtonPressed(_ sender: Any) {
         Profile.profile().denverSubsidyProgramMember = false
         self.yesButton.layer.borderColor = UIColor.lightGray.cgColor
         self.noButton.layer.borderColor = ColorPallete.shared.primary.cgColor
+        self.noButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
+        self.yesButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
     }
     @IBAction func continueButtonPressed(_ sender: AnyObject) {
         self.next(sender)
