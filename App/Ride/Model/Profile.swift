@@ -48,6 +48,7 @@ public class Profile: NSManagedObject {
             guard let userId = self.primitiveValue(forKey: "userId") as? UUID else {
                 let uid = UUID()
                 self.setPrimitiveValue(uid, forKey: "userId")
+                CoreDataManager.shared.saveContext()
                 return uid
             }
             return userId

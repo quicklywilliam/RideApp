@@ -16,6 +16,7 @@ import CocoaLumberjack
 import CoreLocation
 import CoreData
 import UIImageColors
+import Mixpanel
 
 class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var seriesSegment: UISegmentedControl!
@@ -157,6 +158,8 @@ class StatsViewController: UIViewController, ChartViewDelegate {
                 
                 DDLogError("Status Code: \(String(describing: statusCode))") // the status code
             }
+        
+        Mixpanel.mainInstance().track(event: "Opened stats view")
         
     }
     

@@ -9,6 +9,7 @@
 import Foundation
 import UIImageColors
 import UIKit
+import Mixpanel
 
 class SetupEbikeViewController: SetupChildViewController {
     @IBOutlet weak var bikeLabel: UILabel!
@@ -41,9 +42,14 @@ class SetupEbikeViewController: SetupChildViewController {
         self.continueButton.layer.cornerRadius = 10.0
         
         Profile.profile().denverSubsidyProgramMember = true
+        Mixpanel.mainInstance().track(event: "Started ebike rebate survey form")
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        Mixpanel.mainInstance().track(event: "Finished ebike rebate survey form", properties:["selectedSubsidyProgramOption":Profile.profile().denverSubsidyProgramMember])
     }
     
     @IBAction func yesButtonPressed(_ sender: Any) {

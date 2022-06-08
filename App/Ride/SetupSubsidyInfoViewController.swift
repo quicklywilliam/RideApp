@@ -10,6 +10,7 @@ import Foundation
 import UIImageColors
 import UIKit
 import Presentr
+import Mixpanel
 
 
 class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDelegate {
@@ -48,6 +49,8 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
         let notificationCenter = NotificationCenter.default
         notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillHideNotification, object: nil)
         notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        
+        Mixpanel.mainInstance().track(event: "Started subsidy info setup form")
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -96,6 +99,7 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
     }
     @IBAction func skipButtonPressed(_ sender: Any) {
         self.parentSetupViewController?.nextPage(sender: self, userInfo: nil, skipInterval: 0)
+        Mixpanel.mainInstance().track(event: "Skipped subsidy info form")
     }
     
     @IBAction func continueButtonPressed(_ sender: Any) {
@@ -104,6 +108,6 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
         Profile.profile().voucherCode = self.rebateIdTextField.text
         
         self.parentSetupViewController?.nextPage(sender: self, userInfo: nil, skipInterval: 0)
-        
+        Mixpanel.mainInstance().track(event: "Finished subsidy info form", properties:["purchaseStore":Profile.profile().purchaseStore])
     }
 }

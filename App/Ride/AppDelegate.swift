@@ -52,6 +52,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 #if !targetEnvironment(simulator)
         // Setup rollbar for crash reporting
         Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130", configuration: config)
+        // Setup mixpanel for event tracking
         Mixpanel.initialize(token: "b3a579ad95730c6a7950739511e01e09")
 #endif
 
@@ -127,7 +128,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         RouteRecorder.shared.classificationManager.startup(handler: {})
         
         // Instantiate user profile
-        Profile.profile()
+        let profile = Profile.profile()
+        // Identify the user with mixpanel after we've initted the profile
+        Mixpanel.mainInstance().identify(distinctId: profile.userId.uuidString)
         
         if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // For new users, we wait to start permission-needing managers

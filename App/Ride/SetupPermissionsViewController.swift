@@ -8,6 +8,7 @@
 
 import Foundation
 import RouteRecorder
+import Mixpanel
 
 enum CurrentPermissionAsk {
     case askForNotifications
@@ -17,6 +18,15 @@ enum CurrentPermissionAsk {
     case sayFinished
     case finished
 }
+
+var mixpanelAuthStatusMapping = [
+    0: "notDetermined",
+    1: "restricted",
+    2: "denied",
+    3: "authorizedAlways",
+    4: "authorizedWhenInUse"
+]
+
 
 class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
@@ -37,6 +47,9 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestNotificationsPermission() {
+        Mixpanel.mainInstance().track(event: "Started notifications permissions setup", properties:[
+            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+        ])
         self.helperTextLabel.delay(1.0) {
             NotificationManager.startup() { (status) in
                 DispatchQueue.main.async {
@@ -44,6 +57,9 @@ class SetupPermissionsViewController: SetupChildViewController {
                         guard let strongSelf = self else {
                             return
                         }
+                        Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
+                            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+                        ])
                         strongSelf.currentPermissionsAsk = .askForLocations
                         strongSelf.nextPermission()
                     }
@@ -72,6 +88,10 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestLocationsPermission() {
+        let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+        Mixpanel.mainInstance().track(event: "Started locations permissions setup", properties:[
+            "locationAuthorizationStatus":authStrValue
+        ])
         self.currentPermissionsAsk = .askedForLocations
         
         self.helperTextLabel.delay(1.5) {
@@ -80,6 +100,11 @@ class SetupPermissionsViewController: SetupChildViewController {
                     guard let strongSelf = self else {
                         return
                     }
+                    
+                    let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+                    Mixpanel.mainInstance().track(event: "Finished locations permissions setup", properties:[
+                        "locationAuthorizationStatus":finalAuthStrValue
+                    ])
                     strongSelf.currentPermissionsAsk = .askForNotifications
                     strongSelf.nextPermission()
                 }
