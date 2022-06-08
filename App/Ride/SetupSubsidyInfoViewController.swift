@@ -12,12 +12,13 @@ import UIKit
 import Presentr
 
 
-class SetupSubsidyInfoViewController: SetupChildViewController {
+class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDelegate {
     
     @IBOutlet weak var selectStoreButton: UIButton!
     @IBOutlet weak var skipButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var rebateIdTextField: UITextField!
+    @IBOutlet weak var scrollView: UIScrollView!
     var bikeShopVC: BikeShopTableViewController?
     
     override func viewDidLoad() {
@@ -38,14 +39,41 @@ class SetupSubsidyInfoViewController: SetupChildViewController {
         self.selectStoreButton.imageView?.image = UIImage(named: "forward-chevron")
         self.selectStoreButton.layer.cornerRadius = 10.0
         
-
+        self.rebateIdTextField.delegate = self
+        
+        
         self.bikeShopVC = self.storyboard!.instantiateViewController(withIdentifier: "bikeShopVC") as? BikeShopTableViewController
         Profile.profile().addObserver(self, forKeyPath: "purchaseStore", options: NSKeyValueObservingOptions.new, context: nil)
+
+        let notificationCenter = NotificationCenter.default
+        notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillHideNotification, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.updateSelectShopButtonState()
+    }
+    
+    @objc func adjustForKeyboard(notification: Notification) {
+        guard let keyboardValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue else { return }
+
+        let keyboardScreenEndFrame = keyboardValue.cgRectValue
+        let keyboardViewEndFrame = view.convert(keyboardScreenEndFrame, from: view.window)
+
+        if notification.name == UIResponder.keyboardWillHideNotification {
+            self.scrollView.contentInset = .zero
+        } else {
+            self.scrollView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: keyboardViewEndFrame.height - view.safeAreaInsets.bottom + 20, right: 0)
+        }
+
+        self.scrollView.scrollIndicatorInsets = self.scrollView.contentInset
+
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
     }
     
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
