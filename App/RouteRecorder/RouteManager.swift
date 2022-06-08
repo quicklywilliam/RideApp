@@ -35,6 +35,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     private var mostRecentGPSLocation: CLLocation?
     private var mostRecentLocationWithSufficientSpeed: CLLocation?
     private var currentPredictionAggregator: PredictionAggregator?
+    public var currentLocation: CLLocation?
     
     // Constants
     let minimumSpeedToContinueMonitoring : CLLocationSpeed = 2 // ~5mph
@@ -759,6 +760,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     }
     
     public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        self.currentLocation = locations.first
         guard checkPausedAndResumeIfNeeded() else {
             return
         }
