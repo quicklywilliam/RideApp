@@ -60,7 +60,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                         Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
                             "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
                         ])
-                        strongSelf.currentPermissionsAsk = .askForLocations
+                        strongSelf.currentPermissionsAsk = .sayFinished
                         strongSelf.nextPermission()
                     }
                     
