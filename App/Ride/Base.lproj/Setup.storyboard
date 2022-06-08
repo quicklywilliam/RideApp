@@ -18,26 +18,20 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vhn-3o-faj">
-                                <rect key="frame" x="103.66666666666669" y="710.66666666666663" width="183" height="48"/>
+                                <rect key="frame" x="40" y="718.66666666666663" width="310" height="40"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="183" id="bSu-OQ-Lue"/>
-                                    <constraint firstAttribute="height" constant="48" id="rQa-ZJ-X8i"/>
+                                    <constraint firstAttribute="height" constant="40" id="rMY-2K-ezK"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
                                 <state key="normal" title="Let's Do This">
                                     <color key="titleColor" red="0.043137254901960784" green="0.52156862745098043" blue="0.40784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="titleShadowColor" red="0.5" green="0.5" blue="0.5" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </state>
-                                <variation key="default">
-                                    <mask key="constraints">
-                                        <exclude reference="rQa-ZJ-X8i"/>
-                                    </mask>
-                                </variation>
-                                <variation key="heightClass=regular-widthClass=compact">
-                                    <mask key="constraints">
-                                        <include reference="rQa-ZJ-X8i"/>
-                                    </mask>
-                                </variation>
+                                <buttonConfiguration key="configuration" style="filled" title="Let's Do This">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="17"/>
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" red="0.043137254899999998" green="0.52156862749999999" blue="0.40784313729999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="tappedDoItButton:" destination="JSN-k8-2Yb" eventType="touchUpInside" id="OKj-NW-lW7"/>
                                 </connections>
@@ -49,26 +43,21 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uzi-C3-YfN">
-                                <rect key="frame" x="125.66666666666669" y="710.66666666666663" width="139" height="48"/>
+                                <rect key="frame" x="40" y="718.66666666666663" width="310" height="40"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="48" id="PM2-gy-pEV"/>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="139" id="QBI-58-wT6"/>
+                                    <constraint firstAttribute="height" constant="40" id="gko-IG-5xd"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="30"/>
                                 <state key="normal" title="Whatever">
                                     <color key="titleColor" red="0.043137254901960784" green="0.52156862745098043" blue="0.40784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="titleShadowColor" red="0.5" green="0.5" blue="0.5" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </state>
-                                <variation key="default">
-                                    <mask key="constraints">
-                                        <exclude reference="PM2-gy-pEV"/>
-                                    </mask>
-                                </variation>
-                                <variation key="heightClass=regular-widthClass=compact">
-                                    <mask key="constraints">
-                                        <include reference="PM2-gy-pEV"/>
-                                    </mask>
-                                </variation>
+                                <buttonConfiguration key="configuration" style="filled" title="Whatever">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="17"/>
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" red="0.043137254899999998" green="0.52156862749999999" blue="0.40784313729999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="tappedDoneButton:" destination="JSN-k8-2Yb" eventType="touchUpInside" id="ryO-us-WRc"/>
                                 </connections>
@@ -93,9 +82,13 @@
                             <constraint firstItem="N4T-ad-MYY" firstAttribute="top" secondItem="GMb-5u-9lZ" secondAttribute="top" constant="40" id="J7b-E6-wZq"/>
                             <constraint firstItem="GMb-5u-9lZ" firstAttribute="bottom" secondItem="Vhn-3o-faj" secondAttribute="bottom" constant="40" id="KMf-Jl-9Rb"/>
                             <constraint firstItem="N4T-ad-MYY" firstAttribute="width" secondItem="rpN-6i-TQ7" secondAttribute="width" multiplier="4:5" id="PLq-Gs-hiZ"/>
+                            <constraint firstItem="GMb-5u-9lZ" firstAttribute="trailing" secondItem="Uzi-C3-YfN" secondAttribute="trailing" constant="40" id="Rvp-Hj-WwI"/>
                             <constraint firstItem="GMb-5u-9lZ" firstAttribute="bottom" secondItem="Vhn-3o-faj" secondAttribute="bottom" constant="51.5" id="ThB-mT-WFP"/>
+                            <constraint firstItem="GMb-5u-9lZ" firstAttribute="trailing" secondItem="Vhn-3o-faj" secondAttribute="trailing" constant="40" id="UyV-rp-89d"/>
+                            <constraint firstItem="Vhn-3o-faj" firstAttribute="leading" secondItem="GMb-5u-9lZ" secondAttribute="leading" constant="40" id="V08-c4-GuE"/>
                             <constraint firstItem="GMb-5u-9lZ" firstAttribute="centerX" secondItem="3Fg-Qu-NLO" secondAttribute="centerX" id="WVR-Ui-Rv9"/>
                             <constraint firstItem="GMb-5u-9lZ" firstAttribute="bottom" secondItem="Uzi-C3-YfN" secondAttribute="bottom" constant="51.5" id="cDc-db-hfo"/>
+                            <constraint firstItem="Uzi-C3-YfN" firstAttribute="leading" secondItem="GMb-5u-9lZ" secondAttribute="leading" constant="40" id="fY1-4N-PyS"/>
                             <constraint firstAttribute="centerY" secondItem="Vhn-3o-faj" secondAttribute="centerY" id="ibX-He-VNM"/>
                             <constraint firstItem="Vhn-3o-faj" firstAttribute="top" secondItem="3Fg-Qu-NLO" secondAttribute="bottom" constant="60" id="juy-Kk-Wl3"/>
                             <constraint firstItem="Vhn-3o-faj" firstAttribute="top" secondItem="3Fg-Qu-NLO" secondAttribute="bottom" constant="40" id="lJE-V0-uMv"/>
@@ -111,10 +104,10 @@
                                 <exclude reference="J7b-E6-wZq"/>
                                 <exclude reference="FLO-qP-ULV"/>
                                 <exclude reference="GzQ-kM-Q3B"/>
+                                <exclude reference="2Z1-oe-T1E"/>
                                 <exclude reference="ibX-He-VNM"/>
                                 <exclude reference="juy-Kk-Wl3"/>
                                 <exclude reference="lJE-V0-uMv"/>
-                                <exclude reference="2Z1-oe-T1E"/>
                             </mask>
                         </variation>
                         <variation key="widthClass=compact">
@@ -127,10 +120,10 @@
                                 <exclude reference="J7b-E6-wZq"/>
                                 <exclude reference="FLO-qP-ULV"/>
                                 <include reference="GzQ-kM-Q3B"/>
+                                <include reference="2Z1-oe-T1E"/>
                                 <exclude reference="ibX-He-VNM"/>
                                 <exclude reference="juy-Kk-Wl3"/>
                                 <exclude reference="lJE-V0-uMv"/>
-                                <include reference="2Z1-oe-T1E"/>
                             </mask>
                         </variation>
                     </view>
@@ -206,12 +199,20 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JzU-pM-JS3">
-                                <rect key="frame" x="150.66666666666666" y="729" width="89" height="48"/>
+                                <rect key="frame" x="40" y="729" width="310" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="mH9-4X-kWh"/>
+                                </constraints>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
                                 <state key="normal" title="Sweet">
                                     <color key="titleColor" red="0.043137254901960784" green="0.52156862745098043" blue="0.40784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="titleShadowColor" red="0.5" green="0.5" blue="0.5" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </state>
+                                <buttonConfiguration key="configuration" style="filled" title="Sweet">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="17"/>
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" red="0.043137254901960784" green="0.52156862745098043" blue="0.40784313725490196" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="next:" destination="326-On-509" eventType="touchUpInside" id="aBs-bL-X9d"/>
                                 </connections>
@@ -227,7 +228,9 @@
                             <constraint firstItem="UL8-8P-mSA" firstAttribute="width" secondItem="7cW-Zb-E0S" secondAttribute="width" multiplier="4:5" id="Gi1-tz-gv3"/>
                             <constraint firstItem="41H-6Z-f3d" firstAttribute="centerX" secondItem="UL8-8P-mSA" secondAttribute="centerX" id="Mv5-F8-8je"/>
                             <constraint firstItem="mTI-Gc-S80" firstAttribute="width" secondItem="7cW-Zb-E0S" secondAttribute="width" id="OvB-MH-n4W"/>
+                            <constraint firstItem="41H-6Z-f3d" firstAttribute="trailing" secondItem="JzU-pM-JS3" secondAttribute="trailing" constant="40" id="XfD-7h-Fpf"/>
                             <constraint firstItem="mTI-Gc-S80" firstAttribute="height" secondItem="7cW-Zb-E0S" secondAttribute="height" id="bVb-ib-xcK"/>
+                            <constraint firstItem="JzU-pM-JS3" firstAttribute="leading" secondItem="41H-6Z-f3d" secondAttribute="leading" constant="40" id="jt8-EE-I8a"/>
                             <constraint firstItem="JzU-pM-JS3" firstAttribute="top" secondItem="mTI-Gc-S80" secondAttribute="bottom" constant="-115" id="lLK-Pf-SvL"/>
                         </constraints>
                         <variation key="default">
@@ -259,7 +262,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="f4l-dN-SLF" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-324" y="2753"/>
+            <point key="canvasLocation" x="-324.61538461538458" y="2752.6066350710898"/>
         </scene>
         <!--Setup View Controller-->
         <scene sceneID="e1g-Jf-LbT">
@@ -670,7 +673,10 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="85" id="g7H-he-Bww"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="plain" image="successIconLight.png" title="Yes, I received an e-bike through the Denver rebate program!" imagePadding="20"/>
+                                <buttonConfiguration key="configuration" style="filled" image="successIconLight.png" imagePlacement="leading" title="Yes, I received an e-bike through the Denver rebate program!">
+                                    <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="yesButtonPressed:" destination="C1X-lx-hCj" eventType="touchUpInside" id="Vqn-AB-NBV"/>
                                 </connections>
@@ -678,7 +684,10 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="DzI-k4-FmC">
                                 <rect key="frame" x="45" y="603" width="300" height="85"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" image="errorIconLight.png" title="No, I did not participate" imagePadding="20"/>
+                                <buttonConfiguration key="configuration" style="filled" image="errorIconLight.png" imagePlacement="leading" title="No, I did not participate">
+                                    <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="noButtonPressed:" destination="C1X-lx-hCj" eventType="touchUpInside" id="Z98-zX-AcQ"/>
                                 </connections>
@@ -718,7 +727,7 @@
                                     <constraint firstAttribute="height" constant="40" id="cGJ-ZD-0aK"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="tinted" title="Continue"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Continue"/>
                                 <connections>
                                     <action selector="continueButtonPressed:" destination="C1X-lx-hCj" eventType="touchUpInside" id="QXW-ku-wLZ"/>
                                 </connections>

@@ -22,8 +22,6 @@ class SetupEbikeViewController: SetupChildViewController {
         super.viewDidLoad()
         
         self.yesButton.layer.borderColor = ColorPallete.shared.primary.cgColor
-        self.yesButton.setTitleColor(.black, for: .normal)
-        self.yesButton.setTitleColor(.black, for: .highlighted)
         self.yesButton.layer.cornerRadius = 10.0
         self.yesButton.layer.borderWidth = 2.0
         self.yesButton.titleLabel?.lineBreakMode = .byWordWrapping
@@ -32,15 +30,13 @@ class SetupEbikeViewController: SetupChildViewController {
         
         self.noButton.layer.borderColor = UIColor.lightGray.cgColor
         self.noButton.layer.borderWidth = 2.0
-        self.noButton.setTitleColor(.black, for: .normal)
-        self.noButton.setTitleColor(.black, for: .highlighted)
         self.noButton.layer.cornerRadius = 10.0
         self.noButton.titleLabel?.lineBreakMode = .byWordWrapping
         self.noButton.imageView?.image = UIImage(named: "setup_no_selected")
+        self.noButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: 100, bottom: 0, right: 0)
         
         self.continueButton.tintColor = ColorPallete.shared.primary
         self.continueButton.setTitleColor(.white, for: .normal)
-        self.continueButton.setTitleColor(.white, for: .highlighted)
         self.continueButton.layer.cornerRadius = 10.0
         
         Profile.profile().denverSubsidyProgramMember = true
