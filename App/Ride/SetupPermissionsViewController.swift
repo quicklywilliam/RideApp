@@ -19,6 +19,15 @@ enum CurrentPermissionAsk {
     case finished
 }
 
+var mixpanelAuthStatusMapping = [
+    0: "notDetermined",
+    1: "restricted",
+    2: "denied",
+    3: "authorizedAlways",
+    4: "authorizedWhenInUse"
+]
+
+
 class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
     @IBOutlet weak var nextButton : UIButton!
@@ -48,6 +57,9 @@ class SetupPermissionsViewController: SetupChildViewController {
                         guard let strongSelf = self else {
                             return
                         }
+                        Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
+                            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+                        ])
                         strongSelf.currentPermissionsAsk = .askForLocations
                         strongSelf.nextPermission()
                     }
@@ -73,14 +85,12 @@ class SetupPermissionsViewController: SetupChildViewController {
                 }
             }
         }
-        Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
-            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
-        ])
     }
     
     private func requestLocationsPermission() {
+        let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
         Mixpanel.mainInstance().track(event: "Started locations permissions setup", properties:[
-            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus())
+            "locationAuthorizationStatus":authStrValue
         ])
         self.currentPermissionsAsk = .askedForLocations
         
@@ -90,6 +100,11 @@ class SetupPermissionsViewController: SetupChildViewController {
                     guard let strongSelf = self else {
                         return
                     }
+                    
+                    let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+                    Mixpanel.mainInstance().track(event: "Finished locations permissions setup", properties:[
+                        "locationAuthorizationStatus":finalAuthStrValue
+                    ])
                     strongSelf.currentPermissionsAsk = .askForNotifications
                     strongSelf.nextPermission()
                 }
@@ -129,9 +144,6 @@ class SetupPermissionsViewController: SetupChildViewController {
                 }
             }
         }
-        Mixpanel.mainInstance().track(event: "Finished locations permissions setup", properties:[
-            "locationAuthorizationStatus":String(describing: RouteManager.authorizationStatus())
-        ])
     }
     
     func nextPermission() {
