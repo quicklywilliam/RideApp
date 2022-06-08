@@ -76,18 +76,18 @@ class SetupViewController: UINavigationController  {
                 }
             }
         }
-//        if (!hasAddedSubsidyToSetup && (RouteManager.authorizationStatus() == .authorizedAlways || RouteManager.authorizationStatus() == .authorizedWhenInUse)) {
-//            if let currentLocation = RouteRecorder.shared.routeManager.currentLocation {
-//                let denverCenterPoint = CLLocation(latitude: 39.7401943650473, longitude: -104.98775482177734)
-//                let portlandCenterPoint = CLLocation(latitude: 45.5234793, longitude: -122.6620265)
-//
-//                let distanceFromDenverCenter = currentLocation.distance(from: denverCenterPoint)
-//                let distanceFromPortlandCenter = currentLocation.distance(from: portlandCenterPoint)
-//
-//                // Check if location is within 100 miles of the denver or portland center
-//                if (distanceFromDenverCenter < 160934 || distanceFromPortlandCenter < 160934) {
-//                    // Add subsidy setup flow if location is within 100 miles of denver or portland center
-        if (!hasAddedSubsidyToSetup){
+        if (!hasAddedSubsidyToSetup && (RouteManager.authorizationStatus() == .authorizedAlways || RouteManager.authorizationStatus() == .authorizedWhenInUse)) {
+            if let currentLocation = RouteRecorder.shared.routeManager.currentLocation {
+                let denverCenterPoint = CLLocation(latitude: 39.7401943650473, longitude: -104.98775482177734)
+                let portlandCenterPoint = CLLocation(latitude: 45.5234793, longitude: -122.6620265)
+                
+                let distanceFromDenverCenter = currentLocation.distance(from: denverCenterPoint)
+                let distanceFromPortlandCenter = currentLocation.distance(from: portlandCenterPoint)
+                
+                // Check if location is within 100 miles of the denver or portland center
+                if (distanceFromDenverCenter < 160934 || distanceFromPortlandCenter < 160934) {
+                    // Add subsidy setup flow if location is within 100 miles of denver or portland center
+                    
                     hasAddedSubsidyToSetup = true
                     let setupEbikeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupEbikeVC") as! SetupChildViewController
                     let setupVoucherVC = self.storyboard!.instantiateViewController(withIdentifier: "setupVoucherVC") as! SetupChildViewController
@@ -98,8 +98,8 @@ class SetupViewController: UINavigationController  {
                     self.setupVC(vc: setupVoucherVC)
                     
                     self.myViewControllers.insert(setupVoucherVC, at: (self.myViewControllers.count - 1))
-//                }
-//            }
+                }
+            }
         }
         
         if let button = sender as? UIControl { button.isUserInteractionEnabled = false }
