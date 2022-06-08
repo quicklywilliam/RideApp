@@ -97,7 +97,6 @@ public class AnotherAPIClient {
         Alamofire.request(url, method:.post, parameters: profileDict,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
             switch response.result {
             case .success(_):
-                CoreDataManager.shared.saveContext()
                 DDLogInfo("Updating profile")
                 // Set properties on mixpanel user after we save the profile
                 Mixpanel.mainInstance().people.set(properties: [
