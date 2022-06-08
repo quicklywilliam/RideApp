@@ -17,6 +17,12 @@ import Mixpanel
 public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
     
+    public var userIdentificationToken: String {
+        get {
+            return UIDevice.current.identifierForVendor!.uuidString
+        }
+    }
+    
     public func reclassifyTrip(_ trip: Trip) {
         let trip_dict: [String: Any] = [
             "id": trip.uuid,
