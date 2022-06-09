@@ -10,6 +10,9 @@ import Foundation
 import SwiftyJSON
 import Mixpanel
 
+import UIKit
+
+
 class BikeShopTableViewController: UITableViewController {
     var bikeShops: Array<[String: Any]> = []
     
@@ -25,11 +28,36 @@ class BikeShopTableViewController: UITableViewController {
         self.bikeShops = bikeShopJson!["stores"].object as! Array<[String: Any]>
         
         Mixpanel.mainInstance().track(event: "Opened bike shop picker")
+        
+        self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
+    
     }
     
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+    }
+    
+    @objc func backButtonPressed(sender: Any) {
+        self.dismiss(animated: true)
+    }
+    
+    override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let navigationBar = UINavigationBar(frame: CGRect(x: 0, y: 0, width: self.view.frame.size.width, height: 50))
+        navigationBar.barTintColor = ColorPallete.shared.navBarBackgroundColor
+        self.view.addSubview(navigationBar)
+        
+        
+        let navigationItem = UINavigationItem(title: "Select a Bike Shop")
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Done", style: .done, target: self, action:#selector(backButtonPressed(sender:)))
+        navigationItem.rightBarButtonItem?.tintColor = ColorPallete.shared.primary
+        navigationBar.items = [navigationItem]
+        
+        return navigationBar
+    }
+    
+    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return 40
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -69,9 +97,6 @@ class BikeShopTableViewController: UITableViewController {
         
         Profile.profile().purchaseStore = selectedBikeShop
         tableView.reloadData()
-        
-        
-        self.dismiss(animated: true)
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
