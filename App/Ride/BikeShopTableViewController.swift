@@ -38,7 +38,7 @@ class BikeShopTableViewController: UITableViewController {
         super.viewWillAppear(animated)
     }
     
-    @objc func backButtonPressed(sender: Any) {
+    @objc func cancelButtonPressed(sender: Any) {
         self.dismiss(animated: true)
     }
     
@@ -49,15 +49,15 @@ class BikeShopTableViewController: UITableViewController {
         
         
         let navigationItem = UINavigationItem(title: "Select a Bike Shop")
-        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Done", style: .done, target: self, action:#selector(backButtonPressed(sender:)))
-        navigationItem.rightBarButtonItem?.tintColor = ColorPallete.shared.primary
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Cancel", style: .plain, target: self, action:#selector(cancelButtonPressed(sender:)))
+        navigationItem.leftBarButtonItem?.tintColor = ColorPallete.shared.primary
         navigationBar.items = [navigationItem]
         
         return navigationBar
     }
     
     override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return 40
+        return 45
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -97,6 +97,7 @@ class BikeShopTableViewController: UITableViewController {
         
         Profile.profile().purchaseStore = selectedBikeShop
         tableView.reloadData()
+        self.dismiss(animated: true)
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
