@@ -397,6 +397,10 @@ public class APIClient {
             DDLogWarn("Tried to upload route that was already uploaded!")
             return
         }
+        guard let userId = UserDefaults.standard.string(forKey: "userId") else {
+            DDLogWarn("UserId missing when uploading trip!")
+            return
+        }
         var route_data: Array<[String: Any]> = []
         var route_dict: [String: Any] = [
             "id": route.uuid,
@@ -404,6 +408,7 @@ public class APIClient {
             "end_time": String(Int(route.endDate.timeIntervalSince1970)),
             "mode": route.activityType.noun,
             "device_id": UIDevice.current.identifierForVendor!.uuidString,
+            "user_id": userId,
             "postal_code": route.startingPostalCode,
             "timezone": NSTimeZone.system.identifier,
             "distance": route.length,
@@ -417,7 +422,7 @@ public class APIClient {
         let parameters: [String: Any] = ["trips": route_data]
         DDLogInfo("Uploading route…")
         
-        Alamofire.request("https://api.ridereport.com/v1/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+        Alamofire.request("https://api.ridereport.com/v2/rideapp/trips", method:.post, parameters: parameters,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
             switch response.result {
             case .success(_):
                 DDLogInfo("Uploaded route")
