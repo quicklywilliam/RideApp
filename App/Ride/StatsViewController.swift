@@ -118,14 +118,15 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         
         // This is all copied from fetchStats from the TripManager. Refactor this when there's time because this is copy pasta'ed to the extreme.
-        let queryItems = [URLQueryItem(name: "token", value: "5f42226a-a103-4c6b-9cc9-9def80e60b7c"), URLQueryItem(name: "device_id", value: UIDevice.current.identifierForVendor!.uuidString)]
+        let queryItems = [URLQueryItem(name: "user_id", value: UserDefaults.standard.string(forKey: "userId"))]
+        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
         
-        var urlComps = URLComponents(string: "https://api.ridereport.com/v1/rideapp/stats")!
+        var urlComps = URLComponents(string: "https://api.ridereport.com/v2/rideapp/stats")!
         urlComps.queryItems = queryItems
         let statsURL = urlComps.url!
         print(statsURL)
         
-        Alamofire.request(statsURL)
+        Alamofire.request(statsURL, method:.get, headers: headers)
             .responseString { response in
                 DDLogInfo("Response successful?: \(response.result.isSuccess)")
                 DDLogInfo("Response String: \(String(describing: response.result.value))")

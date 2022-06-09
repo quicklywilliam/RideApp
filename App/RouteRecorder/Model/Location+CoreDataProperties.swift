@@ -13,7 +13,6 @@ import CoreData
 extension Location {
     @NSManaged public internal(set) var altitude: Double
     @NSManaged public internal(set) var course: Double
-    @NSManaged public internal(set) var date: Date
     @NSManaged public internal(set) var horizontalAccuracy: Double
     @NSManaged public internal(set) var latitude: Double
     @NSManaged public internal(set) var longitude: Double

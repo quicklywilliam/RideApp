@@ -15,6 +15,23 @@ import SwiftyJSON
 import CocoaLumberjack
 
 public class  Location: NSManagedObject {
+    public var date: Date {
+        get {
+            guard let date = self.primitiveValue(forKey: "date") as? Date else {
+                let date = Date()
+                self.setPrimitiveValue(date, forKey: "date")
+                return date
+            }
+            return date
+        }
+        
+        set {
+            self.willChangeValue(forKey:"date")
+            self.setPrimitiveValue(newValue, forKey: "date")
+            self.didChangeValue(forKey:"date")
+        }
+    }
+    
     var source : LocationSource {
         get {
             return LocationSource(rawValue: self.sourceInteger) ?? LocationSource.unknown
