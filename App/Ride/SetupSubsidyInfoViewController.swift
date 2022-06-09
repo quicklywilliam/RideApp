@@ -91,13 +91,11 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
     }
     
     func updateSelectShopButtonState() {
-        let selectedBikeShop = Profile.profile().purchaseStore
-        if selectedBikeShop != nil {
-            self.selectStoreLabel.text = selectedBikeShop
+        if Profile.profile().purchaseStore == nil {
+            Profile.profile().purchaseStore = "Rad Power Bikes"
         }
-        else {
-            self.selectStoreLabel.text = "Please select store"
-        }
+        self.selectStoreLabel.text = Profile.profile().purchaseStore
+        
     }
     
     
