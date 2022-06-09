@@ -15,11 +15,12 @@ import Mixpanel
 
 class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDelegate {
     
-    @IBOutlet weak var selectStoreButton: UIButton!
     @IBOutlet weak var skipButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
     @IBOutlet weak var rebateIdTextField: UITextField!
     @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet weak var selectStoreView: UIView!
+    @IBOutlet weak var selectStoreLabel: UILabel!
     var bikeShopVC: BikeShopTableViewController?
     
     override func viewDidLoad() {
@@ -34,12 +35,10 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
         self.continueButton.setTitleColor(.white, for: .normal)
         self.continueButton.layer.cornerRadius = 10.0
         
-        self.selectStoreButton.backgroundColor = ColorPallete.shared.rrLightGray
-        self.selectStoreButton.setTitleColor(ColorPallete.shared.rrDarkGray, for: .normal)
-        self.selectStoreButton.contentHorizontalAlignment = .left
-        self.selectStoreButton.imageView?.image = UIImage(named: "forward-chevron")
-        self.selectStoreButton.layer.cornerRadius = 10.0
-        
+        self.selectStoreView.backgroundColor = ColorPallete.shared.rrLightGray
+        self.selectStoreLabel.textColor = ColorPallete.shared.rrDarkGray
+        self.selectStoreView.layer.cornerRadius = 10.0
+       
         self.rebateIdTextField.delegate = self
         
         
@@ -50,12 +49,18 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
         notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillHideNotification, object: nil)
         notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
         
+        let tap = UITapGestureRecognizer(target: self, action: #selector(self.selectBikeShopButtonPressed(_:)))
+        self.selectStoreView.addGestureRecognizer(tap)
+        
         Mixpanel.mainInstance().track(event: "Started subsidy info setup form")
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.updateSelectShopButtonState()
+    }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
     }
     
     @objc func adjustForKeyboard(notification: Notification) {
@@ -88,10 +93,10 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
     func updateSelectShopButtonState() {
         let selectedBikeShop = Profile.profile().purchaseStore
         if selectedBikeShop != nil {
-            self.selectStoreButton.setTitle(selectedBikeShop, for: .normal)
+            self.selectStoreLabel.text = selectedBikeShop
         }
         else {
-            self.selectStoreButton.setTitle("Please select store", for: .normal)
+            self.selectStoreLabel.text = "Please select store"
         }
     }
     
