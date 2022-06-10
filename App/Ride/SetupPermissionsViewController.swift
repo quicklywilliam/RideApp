@@ -221,7 +221,7 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     @IBAction func tappedDoneButton(_ sender: AnyObject) {
-        var skipInterval = 0
+        let skipInterval = 0
         
         self.parentSetupViewController?.nextPage(sender: self, userInfo: nil, skipInterval: skipInterval)
     }
