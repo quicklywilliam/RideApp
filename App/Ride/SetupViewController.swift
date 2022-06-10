@@ -119,7 +119,7 @@ class SetupViewController: UINavigationController  {
             let nextPage = self.myViewControllers[pageNumber! + interval]
             nextPage.childViewControllerWillPresent(userInfo)
             let transition = CATransition()
-            transition.duration = 0.6
+            transition.duration = 0.3
             transition.type = CATransitionType.fade
             self.view.layer.add(transition, forKey: nil)
             self.setViewControllers([nextPage], animated: false)

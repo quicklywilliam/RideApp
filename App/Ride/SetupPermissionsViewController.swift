@@ -96,7 +96,7 @@ class SetupPermissionsViewController: SetupChildViewController {
         ])
         self.currentPermissionsAsk = .askedForLocations
         
-        self.helperTextLabel.delay(1.5) {
+        self.helperTextLabel.delay(0.5) {
             RouteRecorder.shared.routeManager.startup(false) {
                 let completionBlock = { [weak self] in
                     guard let strongSelf = self else {
@@ -173,14 +173,11 @@ class SetupPermissionsViewController: SetupChildViewController {
             }
         }
         else if self.currentPermissionsAsk == .askForNotifications {
-            self.notificationDetailsLabel.text = "Use your location during your ride"
-            self.emojiLabel.text = "✅"
-            
             NotificationManager.updateAuthorizationStatus() {
                 DispatchQueue.main.async {
                     if NotificationManager.lastAuthorizationStatus != .authorized &&
                         NotificationManager.lastAuthorizationStatus != .authorizedAlertsDenied {
-                        self.notificationDetailsLabel.delay(0.5) {
+                        self.notificationDetailsLabel.delay(0.3) {
                             let boldFontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16.0, weight: .bold)]
                             let notificationAttributedString = NSMutableAttributedString(string: "When you end your ride, we’ll push an ")
                             let boldString = NSAttributedString(string: "automatic ride summary.", attributes: boldFontAttributes)
@@ -206,9 +203,7 @@ class SetupPermissionsViewController: SetupChildViewController {
             }
         } else if self.currentPermissionsAsk == .sayFinished {
             self.currentPermissionsAsk = .finished
-            
-            self.notificationDetailsLabel.text = "Send notifications after your ride"
-            self.emojiLabel.text = "✅"
+        
             
             self.notificationDetailsLabel.delay(1.0) {
                 self.notificationDetailsLabel.fadeOut()
