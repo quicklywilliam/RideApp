@@ -67,6 +67,7 @@ class BikeShopTableViewController: UITableViewController {
             cell.textLabel?.text = "I don't know"
             if selectedBikeShop == "I don't know" {
                 cell.accessoryType = .checkmark
+                cell.textLabel?.font = UIFont.boldSystemFont(ofSize: 16)
             }
             
         }
@@ -78,6 +79,7 @@ class BikeShopTableViewController: UITableViewController {
             
             if selectedBikeShop == bikeShop["name"] as? String {
                 cell.accessoryType = .checkmark
+                cell.textLabel?.font = UIFont.boldSystemFont(ofSize: 16)
             }
         }
         

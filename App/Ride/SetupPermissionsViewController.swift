@@ -112,7 +112,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                 }
                 
                 if (RouteManager.authorizationStatus() == .denied || RouteManager.authorizationStatus() == .restricted) {
-                    let alertController = UIAlertController(title: "Location Services are disabled", message: "In order to log your bike trips automatically, Ride needs permission to use your locations. We promise not to drain your battery!", preferredStyle: UIAlertController.Style.alert)
+                    let alertController = UIAlertController(title: "Location Services are disabled", message: "Ride App needs these location permissions so it can automatically log your ride without you needing to launch the app.", preferredStyle: UIAlertController.Style.alert)
                     alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
                         let url = URL(string: UIApplication.openSettingsURLString)
                         if url != nil && UIApplication.shared.canOpenURL(url!) {
@@ -127,7 +127,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                     })
                     self.present(alertController, animated: true, completion: nil)
                 } else if (RouteManager.authorizationStatus() == .authorizedWhenInUse ){
-                    let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride needs permission to use your locations always. We promise not to drain your battery!", preferredStyle: UIAlertController.Style.alert)
+                    let alertController = UIAlertController(title: "Background Location Services are disabled", message: "Ride App needs these location permissions so it can automatically log your ride without you needing to launch the app.", preferredStyle: UIAlertController.Style.alert)
                     alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
                         let url = URL(string: UIApplication.openSettingsURLString)
                         if url != nil && UIApplication.shared.canOpenURL(url!) {
@@ -151,15 +151,16 @@ class SetupPermissionsViewController: SetupChildViewController {
     func nextPermission() {
         if self.currentPermissionsAsk == .askForLocations {
             
-            self.notificationDetailsLabel.text = "We need you to tap ‘Allow While Using App’ now, and ‘Always Allow’ when your phone asks you later."
-            self.emojiLabel.text = "🛰"
             
             let boldFontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16.0, weight: .bold)]
-            let helperTextAttributedString = NSMutableAttributedString(string: "Ride App needs these location permissions so it can automatically log your ride ")
-            let boldHelperString = NSAttributedString(string: "without you needing to launch the app.", attributes: boldFontAttributes)
-            helperTextAttributedString.append(boldHelperString)
-            helperTextAttributedString.append((NSAttributedString(string: " That's it.")))
-            self.helperTextLabel.attributedText = helperTextAttributedString
+            let notificationAttributedString = NSMutableAttributedString(string: "We need you to tap ")
+            let boldString = NSAttributedString(string: "‘Allow While Using App’", attributes: boldFontAttributes)
+            notificationAttributedString.append(boldString)
+            notificationAttributedString.append(NSAttributedString(string:" now, and ‘Always Allow’ when your phone asks you later."))
+            self.notificationDetailsLabel.attributedText = notificationAttributedString
+            self.emojiLabel.text = "🛰"
+            
+            self.helperTextLabel.text = ""
             
             if RouteManager.authorizationStatus() != .authorizedAlways {
         
@@ -187,11 +188,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                             notificationAttributedString.append(NSAttributedString(string:" That's it."))
                             self.notificationDetailsLabel.attributedText = notificationAttributedString
                             
-                            let helperTextAttributedString = NSMutableAttributedString(string: "p.s. we’ll ")
-                            let boldHelperString = NSAttributedString(string: "never do that thing ", attributes: boldFontAttributes)
-                            helperTextAttributedString.append(boldHelperString)
-                            helperTextAttributedString.append((NSAttributedString(string: "thing apps do where they suddenly start sending other rando notifications.")))
-                            self.helperTextLabel.attributedText = helperTextAttributedString
+                            self.helperTextLabel.text = ""
                             
                             self.emojiLabel.text = "🛎"
                             self.notificationDetailsLabel.popIn()

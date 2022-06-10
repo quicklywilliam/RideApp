@@ -15,9 +15,10 @@ class SetupTermsViewController: SetupChildViewController {
     override func viewDidLoad() {
         let termsString = NSMutableAttributedString(string: "By tapping Roger, you’re agreeing to our ")
         let termsLinkString = "terms and conditions"
-        let attributedString = NSMutableAttributedString(string: termsLinkString, attributes:[NSAttributedString.Key.link: URL(string: "https://ride.app/terms-of-service")!, NSAttributedString.Key.foregroundColor: UIColor.darkGray])
+        let attributedString = NSMutableAttributedString(string: termsLinkString, attributes:[NSAttributedString.Key.underlineStyle: 1, NSAttributedString.Key.underlineColor: ColorPallete.shared.rrDarkGray,])
         termsString.append(attributedString)
         termsString.append(NSAttributedString(string: ". Ride Report, our parent company, works with hundreds of local governments around the world, safely logging millions of trips."))
+        termsString.addAttribute(NSAttributedString.Key.foregroundColor, value: ColorPallete.shared.rrDarkGray, range: NSRange(location: 0,length: termsString.length))
 
         self.termsLabel.isUserInteractionEnabled = true
         self.termsLabel.attributedText = termsString

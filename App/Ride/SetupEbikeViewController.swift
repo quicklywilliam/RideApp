@@ -22,11 +22,11 @@ class SetupEbikeViewController: SetupChildViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.yesButton.layer.borderColor = ColorPallete.shared.primary.cgColor
+        self.yesButton.layer.borderColor = UIColor.lightGray.cgColor
         self.yesButton.layer.cornerRadius = 10.0
         self.yesButton.layer.borderWidth = 2.0
         self.yesButton.titleLabel?.lineBreakMode = .byWordWrapping
-        self.yesButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
+        self.yesButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
         self.yesButton.contentHorizontalAlignment = .left
 
         
@@ -40,6 +40,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.continueButton.tintColor = ColorPallete.shared.primary
         self.continueButton.setTitleColor(.white, for: .normal)
         self.continueButton.layer.cornerRadius = 10.0
+        self.continueButton.isEnabled = false
         
         Profile.profile().denverSubsidyProgramMember = true
         Mixpanel.mainInstance().track(event: "Started ebike rebate survey form")
@@ -59,6 +60,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.noButton.layer.borderColor = UIColor.lightGray.cgColor
         self.noButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
         self.yesButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
+        self.continueButton.isEnabled = true
         
     }
     @IBAction func noButtonPressed(_ sender: Any) {
@@ -67,6 +69,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.noButton.layer.borderColor = ColorPallete.shared.primary.cgColor
         self.noButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
         self.yesButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
+        self.continueButton.isEnabled = true
     }
     @IBAction func continueButtonPressed(_ sender: AnyObject) {
         if Profile.profile().denverSubsidyProgramMember == false {

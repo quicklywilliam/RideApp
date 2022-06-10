@@ -166,7 +166,7 @@ class ColorPallete : NSObject {
     
     var rrDarkGray: UIColor {
         get {
-            return UIColor(red: 104/255, green: 115/255, blue: 127/255, alpha: 1.0)
+            return self.hexStringToUIColor(hex: "667380")
         }
     }
 
