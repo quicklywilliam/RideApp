@@ -285,6 +285,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         }
     
         AnotherAPIClient.shared.reclassifyTrip(self.selectedTrip)
+        CoreDataManager.shared.saveContext()
         self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
 
         
