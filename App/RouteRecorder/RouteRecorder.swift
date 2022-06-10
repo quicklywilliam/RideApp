@@ -70,6 +70,9 @@ public class RouteRecorder {
             self.syncUnsyncedRoutes()
         }
         
+        // Delete old routes even if the app is launching into the background
+        self.deleteOldUploadedAndSimplfiedRoutes()
+        
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
             NotificationCenter.default.addObserver(self, selector: #selector(RouteRecorder.appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
@@ -84,11 +87,11 @@ public class RouteRecorder {
                 }
                 NotificationCenter.default.removeObserver(strongSelf, name: NSNotification.Name(rawValue: "RouteRecorderDatabaseManagerDidStartup"), object: nil)
                 strongSelf.syncUnsyncedRoutes()
-                strongSelf.deleteUploadedRoutes()
+                strongSelf.deleteOldUploadedAndSimplfiedRoutes()
             }
         } else {
             self.syncUnsyncedRoutes()
-            self.deleteUploadedRoutes()
+            self.deleteOldUploadedAndSimplfiedRoutes()
         }
     }
     
@@ -97,19 +100,11 @@ public class RouteRecorder {
         RouteRecorderDatabaseManager.shared.saveContext()
     }
     
-    public class func deleteUploadedRouteWithTripGeojson(_ route: Route) {
-        if route.isSummaryUploaded == true && route.isSimplifiedGeoJsonStoredLocally == true {
-            DDLogInfo("deleting route with id " + route.uuid)
-            RouteRecorderDatabaseManager.shared.currentManagedObjectContext().delete(route)
-            RouteRecorderDatabaseManager.shared.saveContext()
-        }
-    }
-    
-    private func deleteUploadedRoutes() {
+    private func deleteOldUploadedAndSimplfiedRoutes() {
         // Deletes routes with isUploaded=true or routes with isSummaryUploaded=true that are at least a week old
         let context = RouteRecorderDatabaseManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Route")
-        let uploadedRoutesPredicate = NSPredicate(format: "isSummaryUploaded == YES AND creationDate < %@", Date().daysFrom(-7) as CVarArg)
+        let uploadedRoutesPredicate = NSPredicate(format: "isSummaryUploaded == YES AND isSimplifiedGeoJsonStoredLocally == YES AND creationDate < %@", Date().daysFrom(-7) as CVarArg)
         fetchedRequest.predicate = uploadedRoutesPredicate
         
         let results: [AnyObject]?
@@ -126,6 +121,7 @@ public class RouteRecorder {
         
         for route in routes {
             RouteRecorderDatabaseManager.shared.currentManagedObjectContext().delete(route)
+            DDLogInfo("deleting route with id " + route.uuid)
         }
         RouteRecorderDatabaseManager.shared.saveContext()
     }
