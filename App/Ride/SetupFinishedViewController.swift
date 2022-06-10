@@ -14,9 +14,6 @@ class SetupFinishedViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
     
     override func viewDidLoad() {
-        let attributsBold = [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 24, weight: .bold)]
-        let attributedString = NSMutableAttributedString(string: "You're ready to ride!", attributes:attributsBold)
-        self.helperTextLabel.attributedText = attributedString
         Mixpanel.mainInstance().track(event: "Finished setup")
     }
     

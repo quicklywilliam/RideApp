@@ -35,14 +35,17 @@ class SetupViewController: UINavigationController  {
     }
     
     func setupViewControllersForGettingStarted() {
-        let setupTermsVC = self.storyboard!.instantiateViewController(withIdentifier: "setupTerms") as! SetupChildViewController
+        let setupWelcomeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupWelcomeVC") as! SetupChildViewController
+        self.setupVC(vc: setupWelcomeVC)
+        
+        let setupTermsVC = self.storyboard!.instantiateViewController(withIdentifier: "setupTermsVC") as! SetupChildViewController
         self.setupVC(vc: setupTermsVC)
         
         
         let setupFinished = self.storyboard!.instantiateViewController(withIdentifier: "setupFinished") as! SetupChildViewController
         self.setupVC(vc: setupFinished)
         
-        self.myViewControllers = [setupTermsVC]
+        self.myViewControllers = [setupWelcomeVC, setupTermsVC]
         
         if (!UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // if they haven't seen setup, ask for permissions
@@ -81,10 +84,10 @@ class SetupViewController: UINavigationController  {
             if let currentLocation = RouteRecorder.shared.routeManager.currentLocation {
                 let denverCenterPoint = CLLocation(latitude: 39.7401943650473, longitude: -104.98775482177734)
                 let portlandCenterPoint = CLLocation(latitude: 45.5234793, longitude: -122.6620265)
-                
+
                 let distanceFromDenverCenter = currentLocation.distance(from: denverCenterPoint)
                 let distanceFromPortlandCenter = currentLocation.distance(from: portlandCenterPoint)
-                
+
                 // Check if location is within 100 miles of the denver or portland center
                 if (distanceFromDenverCenter < 160934 || distanceFromPortlandCenter < 160934) {
                     // Add subsidy setup flow if location is within 100 miles of denver or portland center
@@ -99,8 +102,10 @@ class SetupViewController: UINavigationController  {
                     self.setupVC(vc: setupVoucherVC)
                     
                     self.myViewControllers.insert(setupVoucherVC, at: (self.myViewControllers.count - 1))
+
                 }
             }
+
         }
         
         if let button = sender as? UIControl { button.isUserInteractionEnabled = false }

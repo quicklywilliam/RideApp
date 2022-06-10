@@ -69,6 +69,13 @@ class SetupEbikeViewController: SetupChildViewController {
         self.yesButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
     }
     @IBAction func continueButtonPressed(_ sender: AnyObject) {
+        if Profile.profile().denverSubsidyProgramMember == false {
+            if let setupFinishedVC = self.parentSetupViewController?.myViewControllers.last {
+                self.parentSetupViewController?.myViewControllers.removeAll()
+                self.parentSetupViewController?.myViewControllers.append(setupFinishedVC)
+            }
+        }
         self.next(sender)
+        
     }
 }

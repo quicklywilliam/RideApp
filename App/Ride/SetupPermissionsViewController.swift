@@ -9,6 +9,7 @@
 import Foundation
 import RouteRecorder
 import Mixpanel
+import UIImageColors
 
 enum CurrentPermissionAsk {
     case askForNotifications
@@ -30,20 +31,21 @@ var mixpanelAuthStatusMapping = [
 
 class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
-    @IBOutlet weak var nextButton : UIButton!
     @IBOutlet weak var notificationDetailsLabel: UILabel!
-    @IBOutlet weak var doneButton: UIButton!
+    @IBOutlet weak var emojiLabel: UILabel!
     
     private var currentPermissionsAsk: CurrentPermissionAsk = .askForLocations
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        self.nextPermission()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
         NotificationCenter.default.removeObserver(self)
+        
     }
     
     private func requestNotificationsPermission() {
@@ -148,10 +150,16 @@ class SetupPermissionsViewController: SetupChildViewController {
     
     func nextPermission() {
         if self.currentPermissionsAsk == .askForLocations {
-            self.helperTextLabel.fadeOut()
-            self.nextButton.fadeOut()
-            self.notificationDetailsLabel.popIn()
-            self.notificationDetailsLabel.text = "1️⃣ Please allow the app to use location while using the app"
+            
+            self.notificationDetailsLabel.text = "We need you to tap ‘Allow While Using App’ now, and ‘Always Allow’ when your phone asks you later."
+            self.emojiLabel.text = "🛰"
+            
+            let boldFontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16.0, weight: .bold)]
+            let helperTextAttributedString = NSMutableAttributedString(string: "Ride App needs these location permissions so it can automatically log your ride ")
+            let boldHelperString = NSAttributedString(string: "without you needing to launch the app.", attributes: boldFontAttributes)
+            helperTextAttributedString.append(boldHelperString)
+            helperTextAttributedString.append((NSAttributedString(string: " That's it.")))
+            self.helperTextLabel.attributedText = helperTextAttributedString
             
             if RouteManager.authorizationStatus() != .authorizedAlways {
         
@@ -164,16 +172,30 @@ class SetupPermissionsViewController: SetupChildViewController {
             }
         }
         else if self.currentPermissionsAsk == .askForNotifications {
-            self.notificationDetailsLabel.text = "✅ Use your location during your ride"
-            
+            self.notificationDetailsLabel.text = "Use your location during your ride"
+            self.emojiLabel.text = "✅"
             
             NotificationManager.updateAuthorizationStatus() {
                 DispatchQueue.main.async {
                     if NotificationManager.lastAuthorizationStatus != .authorized &&
                         NotificationManager.lastAuthorizationStatus != .authorizedAlertsDenied {
                         self.notificationDetailsLabel.delay(0.5) {
-                            self.notificationDetailsLabel.text = "2️⃣ Send notifications after your ride"
+                            let boldFontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16.0, weight: .bold)]
+                            let notificationAttributedString = NSMutableAttributedString(string: "When you end your ride, we’ll push an ")
+                            let boldString = NSAttributedString(string: "automatic ride summary.", attributes: boldFontAttributes)
+                            notificationAttributedString.append(boldString)
+                            notificationAttributedString.append(NSAttributedString(string:" That's it."))
+                            self.notificationDetailsLabel.attributedText = notificationAttributedString
+                            
+                            let helperTextAttributedString = NSMutableAttributedString(string: "p.s. we’ll ")
+                            let boldHelperString = NSAttributedString(string: "never do that thing ", attributes: boldFontAttributes)
+                            helperTextAttributedString.append(boldHelperString)
+                            helperTextAttributedString.append((NSAttributedString(string: "thing apps do where they suddenly start sending other rando notifications.")))
+                            self.helperTextLabel.attributedText = helperTextAttributedString
+                            
+                            self.emojiLabel.text = "🛎"
                             self.notificationDetailsLabel.popIn()
+                            self.helperTextLabel.popIn()
                             self.requestNotificationsPermission()
                         }
                         
@@ -188,7 +210,8 @@ class SetupPermissionsViewController: SetupChildViewController {
         } else if self.currentPermissionsAsk == .sayFinished {
             self.currentPermissionsAsk = .finished
             
-            self.notificationDetailsLabel.text = "✅ Send notifications after your ride"
+            self.notificationDetailsLabel.text = "Send notifications after your ride"
+            self.emojiLabel.text = "✅"
             
             self.notificationDetailsLabel.delay(1.0) {
                 self.notificationDetailsLabel.fadeOut()
