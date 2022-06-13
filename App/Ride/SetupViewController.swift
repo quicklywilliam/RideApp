@@ -88,8 +88,10 @@ class SetupViewController: UINavigationController  {
                 let distanceFromDenverCenter = currentLocation.distance(from: denverCenterPoint)
                 let distanceFromPortlandCenter = currentLocation.distance(from: portlandCenterPoint)
 
-                // Check if location is within 100 miles of the denver or portland center
-                if (distanceFromDenverCenter < 160934 || distanceFromPortlandCenter < 160934) {
+                let isTestFlight = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+
+                // Check if location is within 100 miles of the denver, or portland center if the build is local or in testflight
+                if (distanceFromDenverCenter < 160934 || (distanceFromPortlandCenter < 160934 && isTestFlight)) {
                     // Add subsidy setup flow if location is within 100 miles of denver or portland center
                     
                     hasAddedSubsidyToSetup = true
