@@ -262,6 +262,10 @@ public class  Route: NSManagedObject {
             return nil
         }
         
+        guard let date = locs.first?.date else {
+            return nil
+        }
+        
         return locs.first
     }
     
