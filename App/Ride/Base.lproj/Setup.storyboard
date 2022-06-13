@@ -228,7 +228,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🧷" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumFontSize="11" translatesAutoresizingMaskIntoConstraints="NO" id="Cz2-ll-e2V">
-                                <rect key="frame" x="147.5" y="60" width="80" height="80"/>
+                                <rect key="frame" x="147.5" y="20" width="80" height="80"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="80" id="ksh-BR-CG6"/>
                                     <constraint firstAttribute="width" constant="80" id="osh-HS-upn"/>
@@ -238,7 +238,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a9a-tH-Z2a">
-                                <rect key="frame" x="110.5" y="164" width="154" height="29"/>
+                                <rect key="frame" x="110.5" y="124" width="154" height="29"/>
                                 <attributedString key="attributedText">
                                     <fragment content="Our ">
                                         <attributes>
@@ -282,7 +282,7 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="wordWrap" numberOfLines="15" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wCB-vJ-qAg">
-                                <rect key="frame" x="24" y="253" width="327" height="275"/>
+                                <rect key="frame" x="24" y="213" width="327" height="275"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="275" id="CXu-UF-s9u"/>
                                 </constraints>
@@ -402,7 +402,7 @@ Cg
                             <constraint firstItem="wCB-vJ-qAg" firstAttribute="top" secondItem="a9a-tH-Z2a" secondAttribute="bottom" constant="60" id="iO4-8P-89I"/>
                             <constraint firstItem="wCB-vJ-qAg" firstAttribute="centerX" secondItem="bIe-FE-PzR" secondAttribute="centerX" id="ivB-9I-yhi"/>
                             <constraint firstItem="Cz2-ll-e2V" firstAttribute="centerX" secondItem="bIe-FE-PzR" secondAttribute="centerX" id="o3t-xc-617"/>
-                            <constraint firstItem="Cz2-ll-e2V" firstAttribute="top" secondItem="bIe-FE-PzR" secondAttribute="top" constant="60" id="uLV-7p-5Zm"/>
+                            <constraint firstItem="Cz2-ll-e2V" firstAttribute="top" secondItem="bIe-FE-PzR" secondAttribute="top" constant="20" id="uLV-7p-5Zm"/>
                             <constraint firstItem="kb4-kx-gBH" firstAttribute="top" secondItem="K4j-bk-y46" secondAttribute="bottom" constant="27.666666666666629" id="uu8-n6-v8i"/>
                             <constraint firstItem="bIe-FE-PzR" firstAttribute="bottom" secondItem="kb4-kx-gBH" secondAttribute="bottom" constant="24" id="zSm-ee-Y1p"/>
                         </constraints>
