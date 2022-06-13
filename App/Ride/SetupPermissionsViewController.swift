@@ -157,10 +157,9 @@ class SetupPermissionsViewController: SetupChildViewController {
             let boldString = NSAttributedString(string: "‘Allow While Using App’", attributes: boldFontAttributes)
             notificationAttributedString.append(boldString)
             notificationAttributedString.append(NSAttributedString(string:" now, and ‘Always Allow’ when your phone asks you later."))
-            self.notificationDetailsLabel.attributedText = notificationAttributedString
+            self.helperTextLabel.attributedText = notificationAttributedString
+            self.notificationDetailsLabel.text = "Ride App uses your location to detect your bike rides. Your precise location never leaves your phone."
             self.emojiLabel.text = "🛰"
-            
-            self.helperTextLabel.text = ""
             
             if RouteManager.authorizationStatus() != .authorizedAlways {
         

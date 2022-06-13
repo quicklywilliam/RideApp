@@ -13,7 +13,7 @@ class SetupTermsViewController: SetupChildViewController {
     @IBOutlet weak var termsLabel: UILabel!
     
     override func viewDidLoad() {
-        let termsString = NSMutableAttributedString(string: "By tapping Roger, you’re agreeing to our ")
+        let termsString = NSMutableAttributedString(string: "By tapping 'Got it,' you’re agreeing to our ")
         let termsLinkString = "terms and conditions"
         let attributedString = NSMutableAttributedString(string: termsLinkString, attributes:[NSAttributedString.Key.underlineStyle: 1, NSAttributedString.Key.underlineColor: ColorPallete.shared.rrDarkGray,])
         termsString.append(attributedString)
@@ -27,6 +27,9 @@ class SetupTermsViewController: SetupChildViewController {
         // Gesture recognizer Label
         self.termsLabel.isUserInteractionEnabled = true
         self.termsLabel.addGestureRecognizer(tap)
+        
+        self.rogerButton.backgroundColor = ColorPallete.shared.primary
+        self.rogerButton.layer.cornerRadius = 10.0
     }
     
     @objc func termsLinkTapped(sender: Any) {

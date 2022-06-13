@@ -13,6 +13,7 @@ import Mixpanel
 class SetupWelcomeViewController: SetupChildViewController, UITextViewDelegate, SKPhysicsContactDelegate, SKSceneDelegate {
     
     @IBOutlet weak var helperTextLabel : UILabel!
+    @IBOutlet weak var nextButton : UIButton!
     //@IBOutlet weak var spriteKitView: SKView!
     private var scene: SKScene!
     private var imageDictionary : [String: UIImage] = [:] // storing this works around a crash on iOS 8.4 devices
@@ -24,6 +25,9 @@ class SetupWelcomeViewController: SetupChildViewController, UITextViewDelegate, 
     let imageSize = CGSize(width: 80.0, height: 80.0)
     
     override func viewDidLoad() {
+        
+        self.nextButton.backgroundColor = ColorPallete.shared.primary
+        self.nextButton.layer.cornerRadius = 10.0
       //  self.spriteKitView.layer.opacity = 0.4
         
 //        let attributsBold = [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 24, weight: .bold)]

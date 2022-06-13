@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Ride</string>
+	<string>Ride App</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -127,7 +127,7 @@
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Tap &apos;Always Allow&apos; to log your bike rides automatically!</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>$(PRODUCT_NAME) needs location permissions so it can automatically log your ride without you needing to launch the app.</string>
+	<string>Location is used to detect your rides.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>$(PRODUCT_NAME) uses your motion activity to automatically log your bike rides.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
