@@ -67,7 +67,7 @@ class SetupPermissionsViewController: SetupChildViewController {
                     }
                     
                     if (status == .denied) {
-                        let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride needs permission to send notifications to deliver trip reports to your lock screen.", preferredStyle: UIAlertController.Style.alert)
+                        let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride App needs permission to send notifications to deliver trip reports to your lock screen.", preferredStyle: UIAlertController.Style.alert)
                         alertController.addAction(UIAlertAction(title: "Go to Notification Settings", style: UIAlertAction.Style.default) { (_) in
                             let url = URL(string: UIApplication.openSettingsURLString)
                             if url != nil && UIApplication.shared.canOpenURL(url!) {

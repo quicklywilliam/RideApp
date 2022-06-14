@@ -319,7 +319,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     @objc func locationPermissionsButtonTapped(sender: Any) {
-        let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride needs permission to use your locations always.", preferredStyle: UIAlertController.Style.alert)
+        let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride App needs permission to use your locations always.", preferredStyle: UIAlertController.Style.alert)
         alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
             guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else {
                 return
@@ -343,7 +343,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     
     @objc func wifiButtonTaped(sender: Any) {
         // We can't link out direction to the system settings app in iOS without calling APIs, so we're really just informing the user here.
-        let alertController = UIAlertController(title: "Ride works best when Wi-Fi is on", message: "You can turn on Wi-Fi in your system settings.", preferredStyle: UIAlertController.Style.alert)
+        let alertController = UIAlertController(title: "Ride App works best when Wi-Fi is on", message: "You can turn on Wi-Fi in your system settings.", preferredStyle: UIAlertController.Style.alert)
         alertController.addAction(UIAlertAction(title: "Got it", style: UIAlertAction.Style.default) { (_) in
             
         })
