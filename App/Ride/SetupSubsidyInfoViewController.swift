@@ -28,10 +28,12 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
         
         
         self.skipButton.tintColor =  ColorPallete.shared.rrLightGray
+        self.skipButton.backgroundColor =  ColorPallete.shared.rrLightGray
         self.skipButton.setTitleColor(.black, for: .normal)
         self.skipButton.layer.cornerRadius = 10.0
         
         self.continueButton.tintColor = ColorPallete.shared.primary
+        self.continueButton.backgroundColor = ColorPallete.shared.primary
         self.continueButton.setTitleColor(.white, for: .normal)
         self.continueButton.layer.cornerRadius = 10.0
         

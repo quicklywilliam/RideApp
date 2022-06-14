@@ -40,6 +40,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.noButton.contentHorizontalAlignment = .left
         
         self.continueButton.tintColor = ColorPallete.shared.primary
+        self.continueButton.backgroundColor = ColorPallete.shared.primary
         self.continueButton.setTitleColor(.white, for: .normal)
         self.continueButton.layer.cornerRadius = 10.0
         self.continueButton.isEnabled = false
