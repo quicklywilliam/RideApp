@@ -151,9 +151,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             }))
             alertController.addAction(UIAlertAction(title: "File Data Deletion Request", style: UIAlertAction.Style.destructive, handler: { (_) in
                 self.sendDataDeletionRequest()
+                cell.isSelected = false
             }))
             
-            alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: nil))
+            alertController.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: { (_) in
+                cell.isSelected = false
+            }))
             self.present(alertController, animated: true, completion: nil)
         } else if (cell == self.debugCrazyPersonTableViewCell) {
                 let debugVerbosityMode = UserDefaults.standard.bool(forKey: "DebugVerbosityMode")
