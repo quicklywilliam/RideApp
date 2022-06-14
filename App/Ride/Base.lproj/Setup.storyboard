@@ -893,7 +893,7 @@ You are making a difference!</string>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="85" id="g7H-he-Bww"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="filled" image="successIconLight.png" imagePlacement="leading" imagePadding="20">
+                                <buttonConfiguration key="configuration" style="filled" image="setup_yes_selected" imagePlacement="leading" imagePadding="20">
                                     <attributedString key="attributedTitle">
                                         <fragment content="Yes">
                                             <attributes>
@@ -919,7 +919,7 @@ You are making a difference!</string>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="DzI-k4-FmC">
                                 <rect key="frame" x="45" y="450" width="285" height="85"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" image="errorIconLight.png" imagePlacement="leading" imagePadding="20">
+                                <buttonConfiguration key="configuration" style="filled" image="setup_no_selected" imagePlacement="leading" imagePadding="20">
                                     <attributedString key="attributedTitle">
                                         <fragment content="No">
                                             <attributes>
@@ -1008,10 +1008,10 @@ You are making a difference!</string>
         </scene>
     </scenes>
     <resources>
-        <image name="errorIconLight.png" width="33" height="33.5"/>
         <image name="forward-chevron" width="13" height="21"/>
         <image name="launch_image" width="512" height="512"/>
-        <image name="successIconLight.png" width="33" height="33.5"/>
+        <image name="setup_no_selected" width="48" height="48"/>
+        <image name="setup_yes_selected" width="48" height="48"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
