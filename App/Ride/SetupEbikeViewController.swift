@@ -17,6 +17,8 @@ class SetupEbikeViewController: SetupChildViewController {
     @IBOutlet weak var yesButton: UIButton!
     @IBOutlet weak var noButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
+    let no_image = UIImage(named: "setup_no_selected")?.withRenderingMode(.alwaysOriginal)
+    let yes_image = UIImage(named: "setup_yes_selected")?.withRenderingMode(.alwaysOriginal)
     
     
     override func viewDidLoad() {
@@ -26,7 +28,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.yesButton.layer.cornerRadius = 10.0
         self.yesButton.layer.borderWidth = 2.0
         self.yesButton.titleLabel?.lineBreakMode = .byWordWrapping
-        self.yesButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
+        self.yesButton.setImage(no_image, for: .normal)
         self.yesButton.contentHorizontalAlignment = .left
 
         
@@ -34,7 +36,7 @@ class SetupEbikeViewController: SetupChildViewController {
         self.noButton.layer.borderWidth = 2.0
         self.noButton.layer.cornerRadius = 10.0
         self.noButton.titleLabel?.lineBreakMode = .byWordWrapping
-        self.noButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
+        self.noButton.setImage(no_image, for: .normal)
         self.noButton.contentHorizontalAlignment = .left
         
         self.continueButton.tintColor = ColorPallete.shared.primary
@@ -58,8 +60,8 @@ class SetupEbikeViewController: SetupChildViewController {
 
         self.yesButton.layer.borderColor = ColorPallete.shared.primary.cgColor
         self.noButton.layer.borderColor = UIColor.lightGray.cgColor
-        self.noButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
-        self.yesButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
+        self.noButton.setImage(no_image, for: .normal)
+        self.yesButton.setImage(yes_image, for: .normal)
         self.continueButton.isEnabled = true
         
     }
@@ -67,8 +69,8 @@ class SetupEbikeViewController: SetupChildViewController {
         Profile.profile().denverSubsidyProgramMember = false
         self.yesButton.layer.borderColor = UIColor.lightGray.cgColor
         self.noButton.layer.borderColor = ColorPallete.shared.primary.cgColor
-        self.noButton.setImage(UIImage(named: "setup_yes_selected"), for: .normal)
-        self.yesButton.setImage(UIImage(named: "setup_no_selected"), for: .normal)
+        self.noButton.setImage(yes_image, for: .normal)
+        self.yesButton.setImage(no_image, for: .normal)
         self.continueButton.isEnabled = true
     }
     @IBAction func continueButtonPressed(_ sender: AnyObject) {
