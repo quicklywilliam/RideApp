@@ -26,11 +26,13 @@ class AnimatedHandshakeEmojiLabel : UILabel {
     
     private var animationTimer: Timer?
     
-    @IBInspectable var duration: TimeInterval = 2.0 {
+    @IBInspectable var animationInterval: TimeInterval = 3.5 {
         didSet {
             self.reloadAnimations()
         }
     }
+    
+    @IBInspectable var animationDuration: TimeInterval = 0.5
     
     var timingFunction: CAMediaTimingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut) {
         didSet {
@@ -79,7 +81,7 @@ class AnimatedHandshakeEmojiLabel : UILabel {
     
     func reloadAnimations() {
         self.animationTimer?.invalidate()
-        animationTimer = Timer.scheduledTimer(timeInterval: self.duration, target: self, selector: #selector(animateThumb), userInfo: nil, repeats: true)
+        animationTimer = Timer.scheduledTimer(timeInterval: self.animationInterval, target: self, selector: #selector(animateThumb), userInfo: nil, repeats: true)
     }
 
     func animate() {
@@ -95,7 +97,7 @@ class AnimatedHandshakeEmojiLabel : UILabel {
     @objc func animateThumb() {
         let fadeAnimation = CATransition()
         fadeAnimation.type = .fade
-        fadeAnimation.duration = 1.0
+        fadeAnimation.duration = self.animationDuration
         fadeAnimation.isRemovedOnCompletion = true
         self.layer.add(fadeAnimation, forKey: nil)
         
