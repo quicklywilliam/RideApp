@@ -18,6 +18,19 @@ import CoreData
 import UIImageColors
 import Mixpanel
 
+extension Date: Strideable {
+    public func distance(to other: Date) -> TimeInterval {
+        return other.timeIntervalSinceReferenceDate - self.timeIntervalSinceReferenceDate
+    }
+
+    public func advanced(by n: TimeInterval) -> Date {
+        return self + n
+    }
+}
+
+
+
+
 class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var seriesSegment: UISegmentedControl!
     @IBOutlet weak var barChartView: BarChartView!
@@ -41,108 +54,98 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     
     private var reachabilityManager: NetworkReachabilityManager?
     
-    override func viewDidLoad() {
-        self.navigationItem.title = "Achievements"
-        
-        seriesSegment.selectedSegmentIndex = 2
-        
-        lineChartView.drawBordersEnabled = false
-        lineChartView.legend.enabled = false
-        lineChartView.chartDescription = nil
-        lineChartView.pinchZoomEnabled = false
-        lineChartView.dragEnabled = true
-        lineChartView.gridBackgroundColor = UIColor.white
-        lineChartView.noDataText = ""
-        
-        barChartView.drawBordersEnabled = false
-        barChartView.legend.enabled = false
-        barChartView.chartDescription = nil
-        barChartView.pinchZoomEnabled = false
-        barChartView.dragEnabled = true
-        barChartView.gridBackgroundColor = UIColor.white
-        barChartView.noDataText = ""
-        
-        rollupsLabel.text = ""
-        yaxisLabel.transform = CGAffineTransform(rotationAngle: .pi/2)
-        
-        for axis in [lineChartView.xAxis, barChartView.xAxis] {
-            axis.drawAxisLineEnabled = false
-            axis.drawGridLinesEnabled = false
-            axis.drawLabelsEnabled = true
-            axis.labelFont = UIFont.systemFont(ofSize: 12)
-            axis.labelPosition = .bottom
-            axis.labelTextColor = ColorPallete.shared.rrDark
-        }
-        for axis in [lineChartView.leftAxis, barChartView.leftAxis] {
-            axis.enabled = false
-            axis.drawAxisLineEnabled = false
-            axis.drawGridLinesEnabled = false
-            axis.drawLabelsEnabled = false
-            axis.spaceBottom = 0
-        }
-        for axis in [lineChartView.rightAxis, barChartView.rightAxis] {
-            axis.drawAxisLineEnabled = false
-            axis.drawGridLinesEnabled = true
-            axis.spaceBottom = 0
-            
-            axis.gridColor = ColorPallete.shared.rrDark
-            axis.gridLineDashLengths = [3, 2]
-            axis.drawLabelsEnabled = true
-            axis.labelCount = 5
-            axis.labelFont = UIFont.boldSystemFont(ofSize: 12)
-            axis.labelTextColor = ColorPallete.shared.rrDark
-        }
-        
-        for pieChart in [piechart1!, piechart2!] {
-            pieChart.delegate = self
-            pieChart.legend.enabled = false
-            pieChart.chartDescription = nil
-            pieChart.holeRadiusPercent = 0.4
-            pieChart.transparentCircleRadiusPercent = 0.54
-            pieChart.noDataText = ""
-            pieChart.drawEntryLabelsEnabled = true
-            pieChart.drawCenterTextEnabled = true
-        }
-        
-        piechart1.extraLeftOffset = 0
-        piechart1.extraRightOffset = 14
-        piechart2.extraLeftOffset = 14
-        piechart2.extraRightOffset = 0
-        
-        reachabilityManager = NetworkReachabilityManager()
-        
-        let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(StatsViewController.bobbleChick))
-        self.bobbleChickView.addGestureRecognizer(tapRecognizer)
-        
-        seriesSegment.selectedSegmentIndex = 0
-        
-        
-        let trips = Trip.allBikeTrips() as! [Trip]
+    private func calculateStats() {
+        let trips = Trip.allTrips() as! [Trip]
         //        stats_response = {"series": {"month": [], "week": [], "day": []}}  # type: ignore
-        let statsDict = [
+        var statsDict = [
             "series": [
-                "month": [],
-                "week": [],
-                "day": []
+                "month": [:],
+                "week": [:],
+                "day": [:]
                 
             ]
         ]
         
         if (trips.count == 0) {
-            return statsDict
+            //break?
+            
         } else {
             
-        
-            //        earliest_trip = trips.first()  # type: ignore
-            //        latest_trip = trips.last()  # type: ignore
-            let earliestTrip = trips.first()
-            let latestTrip = trips.last()
-
+            guard let earliestTrip = trips.first, let latestTrip = trips.last else {
+                //If we don't have a first and last trip, we have no trips
+                return
+            }
             
-    //        earliest_date = earliest_trip.start_time.astimezone(tz_for_stats).date()
-    //        latest_date = latest_trip.start_time.astimezone(tz_for_stats).date()
-            let earliestDate = earliestTrip.date
-            let latestDate = latestTrip.date
+            let earliestDate = earliestTrip.startDate
+            let latestDate = latestTrip.startDate
+            
+            //2022-04-01 00:00:00
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "y-M-d hh:mm:ss"
+            
+            // Iterate by 1 day over date range of trips
+            let dayDurationInSeconds: TimeInterval = 60*60*24
+            for date in stride(from: earliestDate, to: latestDate, by: dayDurationInSeconds) {
+                
+                let startOfDate = Calendar.current.startOfDay(for: date)
+                
+                let startOfMonth = startOfDate.startOfMonth()
+                let startOfWeek = startOfDate.startOfWeek()
+                
+                // Add item in each series for each date
+                
+                
+                statsDict["series"]!["month"]![dateFormatter.string(from: startOfMonth)] = [
+                    "calories": 0,
+                    "meters": 0.0,
+                    "moving_speed_rides": 0,
+                    "mean_trip_moving_speed": NSNull(),
+                    "weather_emoji": NSNull(),
+                    "mean_overall_moving_speed": NSNull(),
+                    "rides": 0,
+                    "trips": 0,
+                    "bucket_start_date": startOfMonth,
+                    "bucket_end_date": startOfMonth.endOfMonth()
+                ]
+                statsDict["series"]!["week"]![dateFormatter.string(from: startOfWeek)] = [
+                    "calories": 0,
+                    "meters": 0.0,
+                    "moving_speed_rides": 0,
+                    "mean_trip_moving_speed": NSNull(),
+                    "weather_emoji": NSNull(),
+                    "mean_overall_moving_speed": NSNull(),
+                    "rides": 0,
+                    "trips": 0,
+                    "bucket_start_date": startOfWeek,
+                    "bucket_end_date": startOfWeek.endOfWeek()
+                ]
+                statsDict["series"]!["day"]![dateFormatter.string(from: startOfDate)] = [
+                    "calories": 0,
+                    "meters": 0.0,
+                    "moving_speed_rides": 0,
+                    "mean_trip_moving_speed": NSNull(),
+                    "weather_emoji": NSNull(),
+                    "mean_overall_moving_speed": NSNull(),
+                    "rides": 0,
+                    "trips": 0,
+                    "bucket_start_date": startOfDate,
+                    "bucket_end_date": startOfWeek.endOfWeek()
+                ]
+                
+            }
+            
+            for trip in trips {
+                for (monthString, monthBucketDict) in statsDict["series"]!["month"]! {
+                    var thing = 0
+//                    if (trip.startDate > monthBucketDict["bucket_start_date"] as! Date && trip.startDate < monthBucketDict["bucket_end_date"] as! Date) {
+//                        statsDict["series"]!["month"]![monthString]!["meters"] as! Float += trip.length
+//                        if (trip.activityType == .cycling) {
+//                            statsDict["series"]!["month"]![monthString]!["rides"] as! Int += 1
+//                        }
+//                        statsDict["series"]!["month"]![monthString]!["trips"] as! Int += 1
+//                    }
+                }
+            }
 //
 //        month_bucket_start_dates = _stats_month_iter(earliest_date, latest_date)
 //        # Populate monthly buckets
@@ -250,6 +253,86 @@ class StatsViewController: UIViewController, ChartViewDelegate {
 //                            bucket["meters"] += trip.distance
         }
 //
+    }
+    
+    override func viewDidLoad() {
+        self.navigationItem.title = "Achievements"
+        calculateStats()
+        
+        seriesSegment.selectedSegmentIndex = 2
+        
+        lineChartView.drawBordersEnabled = false
+        lineChartView.legend.enabled = false
+        lineChartView.chartDescription = nil
+        lineChartView.pinchZoomEnabled = false
+        lineChartView.dragEnabled = true
+        lineChartView.gridBackgroundColor = UIColor.white
+        lineChartView.noDataText = ""
+        
+        barChartView.drawBordersEnabled = false
+        barChartView.legend.enabled = false
+        barChartView.chartDescription = nil
+        barChartView.pinchZoomEnabled = false
+        barChartView.dragEnabled = true
+        barChartView.gridBackgroundColor = UIColor.white
+        barChartView.noDataText = ""
+        
+        rollupsLabel.text = ""
+        yaxisLabel.transform = CGAffineTransform(rotationAngle: .pi/2)
+        
+        for axis in [lineChartView.xAxis, barChartView.xAxis] {
+            axis.drawAxisLineEnabled = false
+            axis.drawGridLinesEnabled = false
+            axis.drawLabelsEnabled = true
+            axis.labelFont = UIFont.systemFont(ofSize: 12)
+            axis.labelPosition = .bottom
+            axis.labelTextColor = ColorPallete.shared.rrDark
+        }
+        for axis in [lineChartView.leftAxis, barChartView.leftAxis] {
+            axis.enabled = false
+            axis.drawAxisLineEnabled = false
+            axis.drawGridLinesEnabled = false
+            axis.drawLabelsEnabled = false
+            axis.spaceBottom = 0
+        }
+        for axis in [lineChartView.rightAxis, barChartView.rightAxis] {
+            axis.drawAxisLineEnabled = false
+            axis.drawGridLinesEnabled = true
+            axis.spaceBottom = 0
+            
+            axis.gridColor = ColorPallete.shared.rrDark
+            axis.gridLineDashLengths = [3, 2]
+            axis.drawLabelsEnabled = true
+            axis.labelCount = 5
+            axis.labelFont = UIFont.boldSystemFont(ofSize: 12)
+            axis.labelTextColor = ColorPallete.shared.rrDark
+        }
+        
+        for pieChart in [piechart1!, piechart2!] {
+            pieChart.delegate = self
+            pieChart.legend.enabled = false
+            pieChart.chartDescription = nil
+            pieChart.holeRadiusPercent = 0.4
+            pieChart.transparentCircleRadiusPercent = 0.54
+            pieChart.noDataText = ""
+            pieChart.drawEntryLabelsEnabled = true
+            pieChart.drawCenterTextEnabled = true
+        }
+        
+        piechart1.extraLeftOffset = 0
+        piechart1.extraRightOffset = 14
+        piechart2.extraLeftOffset = 14
+        piechart2.extraRightOffset = 0
+        
+        reachabilityManager = NetworkReachabilityManager()
+        
+        let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(StatsViewController.bobbleChick))
+        self.bobbleChickView.addGestureRecognizer(tapRecognizer)
+        
+        seriesSegment.selectedSegmentIndex = 0
+        
+        
+        
 
         // This is all copied from fetchStats from the TripManager. Refactor this when there's time because this is copy pasta'ed to the extreme.
         let queryItems = [URLQueryItem(name: "user_id", value: UserDefaults.standard.string(forKey: "userId"))]
