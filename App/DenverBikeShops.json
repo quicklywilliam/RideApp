@@ -1,10 +1,6 @@
 {
     "stores": [
         {
-            "name": "Rad Power Bikes",
-            "addresses": ["6262 West 55th Avenue, Arvada, CO 80002"]
-        },
-        {
             "name": "Bike Source",
             "addresses": ["2628 Walnut Street, Denver, CO 80205"]
         },
@@ -55,6 +51,10 @@
         {
             "name": "Pedego",
             "addresses": ["575 Lincoln St Unit C, Denver, CO 80203", "6888 South University Boulevard, Centennial, CO 80122"]
+        },
+        {
+            "name": "Rad Power Bikes",
+            "addresses": ["6262 West 55th Avenue, Arvada, CO 80002"]
         },
         {
             "name": "REI",

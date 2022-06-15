@@ -59,7 +59,6 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.updateSelectShopButtonState()
     }
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -93,10 +92,10 @@ class SetupSubsidyInfoViewController: SetupChildViewController, UITextFieldDeleg
     }
     
     func updateSelectShopButtonState() {
-        if Profile.profile().purchaseStore == nil {
-            Profile.profile().purchaseStore = "Rad Power Bikes"
+        if Profile.profile().purchaseStore != nil {
+            self.selectStoreLabel.text = Profile.profile().purchaseStore
         }
-        self.selectStoreLabel.text = Profile.profile().purchaseStore
+        
         
     }
     
