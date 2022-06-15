@@ -117,6 +117,140 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         seriesSegment.selectedSegmentIndex = 0
         
         
+        let trips = Trip.allBikeTrips() as! [Trip]
+        //        stats_response = {"series": {"month": [], "week": [], "day": []}}  # type: ignore
+        let statsDict = [
+            "series": [
+                "month": [],
+                "week": [],
+                "day": []
+                
+            ]
+        ]
+        
+        if (trips.count == 0) {
+            return statsDict
+        } else {
+            
+        
+            //        earliest_trip = trips.first()  # type: ignore
+            //        latest_trip = trips.last()  # type: ignore
+            let earliestTrip = trips.first()
+            let latestTrip = trips.last()
+
+            
+    //        earliest_date = earliest_trip.start_time.astimezone(tz_for_stats).date()
+    //        latest_date = latest_trip.start_time.astimezone(tz_for_stats).date()
+            let earliestDate = earliestTrip.date
+            let latestDate = latestTrip.date
+//
+//        month_bucket_start_dates = _stats_month_iter(earliest_date, latest_date)
+//        # Populate monthly buckets
+//        for month_start_date in month_bucket_start_dates:
+//            first_date_month = date(month_start_date[1], month_start_date[0], 1)
+//            stats_response["series"]["month"].append(
+//                {
+//                    "calories": 0,
+//                    "meters": 0,
+//                    "moving_speed_rides": 0,
+//                    "mean_trip_moving_speed": None,
+//                    "weather_emoji": None,
+//                    "date": datetime(
+//                        first_date_month.year, first_date_month.month, 1
+//                    ).strftime("%Y-%m-%d %H:%M:%S"),
+//                    "mean_overall_moving_speed": None,
+//                    "rides": 0,
+//                    "trips": 0,
+//                    "bucket_start_date": datetime(
+//                        first_date_month.year, first_date_month.month, 1
+//                    ).date(),
+//                    "bucket_end_date": (first_date_month + timedelta(days=32)).replace(
+//                        day=1
+//                    ),
+//                }
+//            )
+//
+//        week_bucket_start_dates = _stats_week_iter(earliest_date, latest_date)
+//        for week_start_date in week_bucket_start_dates:
+//            stats_response["series"]["week"].append(
+//                {
+//                    "calories": 0,
+//                    "meters": 0,
+//                    "moving_speed_rides": 0,
+//                    "mean_trip_moving_speed": None,
+//                    "weather_emoji": None,
+//                    "date": datetime(
+//                        week_start_date.year, week_start_date.month, week_start_date.day
+//                    ).strftime("%Y-%m-%d %H:%M:%S"),
+//                    "mean_overall_moving_speed": None,
+//                    "rides": 0,
+//                    "trips": 0,
+//                    "bucket_start_date": week_start_date,
+//                    "bucket_end_date": week_start_date + timedelta(days=7),
+//                }
+//            )
+//
+//        day_bucket_start_dates = list(daterange(earliest_date, latest_date))
+//        for day in day_bucket_start_dates:
+//            stats_response["series"]["day"].append(
+//                {
+//                    "calories": 0,
+//                    "meters": 0,
+//                    "moving_speed_rides": 0,
+//                    "mean_trip_moving_speed": None,
+//                    "weather_emoji": None,
+//                    "date": datetime(day.year, day.month, day.day).strftime(
+//                        "%Y-%m-%d %H:%M:%S"
+//                    ),
+//                    "mean_overall_moving_speed": None,
+//                    "rides": 0,
+//                    "trips": 0,
+//                    "bucket_start_date": day,
+//                    "bucket_end_date": day + timedelta(days=1),
+//                }
+//            )
+//
+//        for trip in trips:  # type: ignore
+//            trip_date = trip.start_time.astimezone(tz_for_stats).date()
+//
+//            for bucket in stats_response["series"]["month"]:
+//                if (
+//                    trip_date >= bucket["bucket_start_date"]
+//                    and trip_date < bucket["bucket_end_date"]
+//                ):
+//                    # Add/update trip if it's in this bucket
+//                    bucket["trips"] += 1
+//                    if trip.mode and "bike" in trip.mode.lower():
+//                        bucket["rides"] += 1
+//                        if trip.distance:
+//                            bucket["meters"] += trip.distance
+//
+//            for bucket in stats_response["series"]["week"]:
+//                if (
+//                    trip_date >= bucket["bucket_start_date"]
+//                    and trip_date < bucket["bucket_end_date"]
+//                ):
+//                    # Add/update trip if it's in this bucket
+//                    bucket["trips"] += 1
+//                    if trip.mode and "bike" in trip.mode.lower():
+//                        bucket["rides"] += 1
+//                        if trip.distance:
+//                            bucket["meters"] += trip.distance
+//
+//            for bucket in stats_response["series"]["day"]:
+//                if (
+//                    trip_date >= bucket["bucket_start_date"]
+//                    and trip_date < bucket["bucket_end_date"]
+//                ):
+//                    # Add/update trip if it's in this bucket
+//                    bucket["trips"] += 1
+//                    if trip.mode and "bike" in trip.mode.lower():
+//                        bucket["rides"] += 1
+//                        if trip.distance:
+//                            bucket["meters"] += trip.distance
+        }
+//
+
         // This is all copied from fetchStats from the TripManager. Refactor this when there's time because this is copy pasta'ed to the extreme.
         let queryItems = [URLQueryItem(name: "user_id", value: UserDefaults.standard.string(forKey: "userId"))]
         let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
