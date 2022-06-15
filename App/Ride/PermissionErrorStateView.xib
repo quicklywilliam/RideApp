@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_0" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PermissionErrorStatesView" customModule="Ride_Report" customModuleProvider="target">
+            <connections>
+                <outlet property="changeButton" destination="9Ao-LY-392" id="Kwo-HU-WAW"/>
+                <outlet property="changeButtonHeightConstraint" destination="Sgc-5q-f1N" id="9ag-xI-Yb4"/>
+                <outlet property="emojiLabel" destination="3Wx-Ep-T81" id="pSb-kX-CzP"/>
+                <outlet property="messageLabel" destination="jGz-Vh-XNc" id="Pu6-0N-ZSk"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="J7z-fI-hOQ" customClass="PermissionErrorStatesView" customModule="Ride_Report" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🛰" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Wx-Ep-T81">
+                    <rect key="frame" x="172.66666666666666" y="52" width="45" height="48"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="40"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ride App needs &quot;Always allow&quot; location permssions so it can automatically log your ride without you needing to launch the app." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jGz-Vh-XNc">
+                    <rect key="frame" x="16" y="108" width="358" height="69"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="69" id="cA4-ev-Zf3"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9Ao-LY-392">
+                    <rect key="frame" x="24" y="185" width="342" height="31"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="31" id="Sgc-5q-f1N"/>
+                    </constraints>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Change in Settings"/>
+                    <buttonConfiguration key="configuration" style="filled" title="Change in Settings">
+                        <color key="baseBackgroundColor" red="0.043137254899999998" green="0.52156862749999999" blue="0.40784313729999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    </buttonConfiguration>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="iSg-Na-emj"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="jGz-Vh-XNc" firstAttribute="leading" secondItem="iSg-Na-emj" secondAttribute="leading" constant="16" id="6RP-G5-A9m"/>
+                <constraint firstItem="3Wx-Ep-T81" firstAttribute="top" secondItem="iSg-Na-emj" secondAttribute="top" constant="8" id="9k8-E6-2Fz"/>
+                <constraint firstItem="iSg-Na-emj" firstAttribute="trailing" secondItem="jGz-Vh-XNc" secondAttribute="trailing" constant="16" id="LhS-VX-3aZ"/>
+                <constraint firstItem="9Ao-LY-392" firstAttribute="top" secondItem="jGz-Vh-XNc" secondAttribute="bottom" constant="8" symbolic="YES" id="PUb-42-QEP"/>
+                <constraint firstItem="3Wx-Ep-T81" firstAttribute="centerX" secondItem="iSg-Na-emj" secondAttribute="centerX" id="SDp-Lx-mfc"/>
+                <constraint firstItem="9Ao-LY-392" firstAttribute="centerX" secondItem="iSg-Na-emj" secondAttribute="centerX" id="cHh-JY-6Kk"/>
+                <constraint firstItem="9Ao-LY-392" firstAttribute="leading" secondItem="iSg-Na-emj" secondAttribute="leading" constant="24" id="hv7-2i-1Dg"/>
+                <constraint firstItem="jGz-Vh-XNc" firstAttribute="top" secondItem="3Wx-Ep-T81" secondAttribute="bottom" constant="8" symbolic="YES" id="l2H-4C-o2Y"/>
+                <constraint firstItem="iSg-Na-emj" firstAttribute="trailing" secondItem="9Ao-LY-392" secondAttribute="trailing" constant="24" id="sRZ-oK-GIv"/>
+            </constraints>
+            <nil key="simulatedTopBarMetrics"/>
+            <nil key="simulatedBottomBarMetrics"/>
+            <point key="canvasLocation" x="-95.384615384615387" y="-47.630331753554501"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

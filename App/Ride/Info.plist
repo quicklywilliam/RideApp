@@ -123,9 +123,9 @@
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>$(PRODUCT_NAME) saves workouts, energy burned and cycling distance to the Health App.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Tap &apos;Always Allow&apos; to log your bike rides automatically!</string>
+	<string>Tap 'Always Allow' to log your bike rides automatically!</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Tap &apos;Always Allow&apos; to log your bike rides automatically!</string>
+	<string>Tap 'Always Allow' to log your bike rides automatically!</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Location is used to detect your rides.</string>
 	<key>NSMotionUsageDescription</key>

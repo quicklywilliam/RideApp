@@ -45,6 +45,10 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     
     private var fetchedResultsController : NSFetchedResultsController<NSFetchRequestResult>?
     
+    private var permissionsHeaderView: PermissionErrorStatesView!
+    private var statusBar: UIView!
+    private var rewardsView: TrophyView?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -54,12 +58,14 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         self.tableView.estimatedRowHeight = 48
         
         self.tableView.separatorStyle = .none
-        self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
         
         
         self.tableView.register(RoutesTableViewHeaderCell.self, forHeaderFooterViewReuseIdentifier: "RoutesViewTableSectionHeaderCell")
         
         self.emptyTableView.isHidden = true
+        
+        self.permissionsHeaderView = PermissionErrorStatesView(frame: CGRect(x: 0, y: 0, width: self.view.frame.size.width, height: 200))
+        self.statusBar = UIView(frame: UIApplication.shared.keyWindow?.windowScene?.statusBarManager?.statusBarFrame ?? CGRect.zero)
         
         if (CoreDataManager.shared.isStartingUp) {
             NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "CoreDataManagerDidStartup"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
@@ -170,7 +176,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        self.refreshEmptyTableView()
         if let navVC = self.navigationController {
             navVC.setNavigationBarHidden(true, animated: animated)
         }
@@ -183,10 +188,15 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.tableView.deselectRow(at: index, animated: false)
         }
         self.reloadHeaderView()
+        self.refreshEmptyTableView()
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
+        self.statusBar.removeFromSuperview()
     }
     
     @objc
@@ -246,8 +256,21 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         
         if let sections = fetchedResultsController.sections, sections.count > 0 && sections[0].numberOfObjects > 0 {
             self.emptyTableView.isHidden = true
+            self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
         } else {
             self.emptyTableView.isHidden = false
+            self.tableView.backgroundColor = UIColor.white
+            
+            // if we're showing the empty table view we need a separator at the bottom of the rewards view
+            if let rewardsView = self.rewardsView {
+                let separatorView = UIView()
+                separatorView.backgroundColor = UIColor.lightGray
+                separatorView.translatesAutoresizingMaskIntoConstraints = false
+                rewardsView.addSubview(separatorView)
+                NSLayoutConstraint(item: separatorView, attribute: .width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: rewardsView, attribute: .width, multiplier: 1, constant: 0).isActive = true
+                NSLayoutConstraint(item: separatorView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant:  1/UIScreen.main.scale).isActive = true
+                NSLayoutConstraint(item: separatorView, attribute: .bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: rewardsView, attribute: .bottom, multiplier: 1, constant: 0).isActive = true
+            }
         }
     }
     
@@ -319,8 +342,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     @objc func locationPermissionsButtonTapped(sender: Any) {
-        let alertController = UIAlertController(title: "Background Location Services are disabled", message: "In order to log your bike trips automatically, Ride App needs permission to use your locations always.", preferredStyle: UIAlertController.Style.alert)
-        alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
             guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else {
                 return
             }
@@ -330,24 +351,11 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                     print("Settings opened: \(success)") // Prints true
                 })
             }
-        })
-        alertController.addAction(UIAlertAction(title: "Enable Later", style: UIAlertAction.Style.destructive) { (_) in
-        })
-        self.present(alertController, animated: true, completion: nil)
     }
     
     @objc func detectionPausedButtonTapped(sender: Any) {
-        // open the settings tab
-        self.tabBarController?.selectedIndex = 2
-    }
-    
-    @objc func wifiButtonTaped(sender: Any) {
-        // We can't link out direction to the system settings app in iOS without calling APIs, so we're really just informing the user here.
-        let alertController = UIAlertController(title: "Ride App works best when Wi-Fi is on", message: "You can turn on Wi-Fi in your system settings.", preferredStyle: UIAlertController.Style.alert)
-        alertController.addAction(UIAlertAction(title: "Got it", style: UIAlertAction.Style.default) { (_) in
-            
-        })
-        self.present(alertController, animated: true, completion: nil)
+        RouteRecorder.shared.routeManager.resumeTracking()
+        self.reloadHeaderView()
     }
     
     private func permissionsConfiguredCorrectly() -> Bool {
@@ -356,54 +364,86 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
         return false
     }
+
     
     private func configureTableHeaderView() -> UIView {
-        let rewardsView = TrophyView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
+        self.rewardsView = TrophyView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
         let stackView = UIStackView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
-        rewardsView.emojiFont = UIFont.systemFont(ofSize: 50)
-        rewardsView.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        self.rewardsView!.emojiFont = UIFont.systemFont(ofSize: 50)
+        self.rewardsView!.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
         if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
-            rewardsView.emoji = Profile.profile().currentStreakJewel
-            rewardsView.body = String(format: "%i day ride streak", currentStreakLength)
+            self.rewardsView!.emoji = Profile.profile().currentStreakJewel
+            self.rewardsView!.body = String(format: "%i day ride streak", currentStreakLength)
         } else if Trip.tripCount() == 0 {
-            rewardsView.emoji = "🐣"
-            rewardsView.body = "No Rides Yet"
+            self.rewardsView!.emoji = "🐣"
+            self.rewardsView!.body = "No Rides Yet"
         } else {
-            rewardsView.emoji = "💗"
-            rewardsView.body = "Ride to start a ride streak"
+            self.rewardsView!.emoji = "💗"
+            self.rewardsView!.body = "Ride to start a ride streak"
         }
-        rewardsView.updateConstraints()
+        self.rewardsView!.updateConstraints()
         stackView.axis = .vertical
-        stackView.addArrangedSubview(rewardsView)
         
+        let separatorView = UIView()
+        separatorView.backgroundColor = UIColor.lightGray
+        separatorView.translatesAutoresizingMaskIntoConstraints = false
         
-        let permissionsHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
-        let doneButton = UIButton(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 44.0))
-        doneButton.center.x = permissionsHeaderView.center.x
-        doneButton.setTitleColor(UIColor.black, for: .normal)
-        doneButton.titleLabel?.font = .systemFont(ofSize: 16, weight: .bold)
-        
-        permissionsHeaderView.addSubview(doneButton)
-        
+
         if (RouteManager.authorizationStatus() != .authorizedAlways) {
-            doneButton.setTitle("🚫 Enable Background Location", for: .normal)
-            doneButton.backgroundColor = UIColor(red: 250/255, green: 228/255, blue: 206/255, alpha: 1.0)
-            doneButton.addTarget(self, action: #selector(locationPermissionsButtonTapped(sender:)), for: .touchUpInside)
+            self.permissionsHeaderView.changeButton.isHidden = false
+            self.permissionsHeaderView.changeButton.addTarget(self, action: #selector(locationPermissionsButtonTapped(sender:)), for: .touchUpInside)
+            self.permissionsHeaderView.messageLabel.text = "Ride App needs 'Always' location permssions so it can automatically log your rides without you needing to launch the app."
+            self.permissionsHeaderView.emojiLabel.text = "🛰"
+            self.permissionsHeaderView.changeButton.setTitle("Change in Settings", for: .normal)
+            self.permissionsHeaderView.changeButtonHeightConstraint.constant = 31
+            self.permissionsHeaderView.frame = CGRect(x: 0, y: 0, width: self.view.frame.size.width, height: 200)
+            
         }
         else if (RouteRecorder.shared.routeManager.isPaused()) {
-            doneButton.setTitle("⏸ Ride Detection Paused", for: .normal)
-            doneButton.backgroundColor = UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
-            doneButton.addTarget(self, action: #selector(detectionPausedButtonTapped(sender:)), for: .touchUpInside)
+            self.permissionsHeaderView.changeButton.isHidden = false
+            
+            self.permissionsHeaderView.changeButton.addTarget(self, action: #selector(detectionPausedButtonTapped(sender:)), for: .touchUpInside)
+            self.permissionsHeaderView.emojiLabel.text = "▶️"
+            self.permissionsHeaderView.changeButton.setTitle("Resume Trip Detection", for: .normal)
+            self.permissionsHeaderView.changeButtonHeightConstraint.constant = 31
+            
+            if let datePausedUntil = RouteRecorder.shared.routeManager.pausedUntilDate() {
+                self.permissionsHeaderView.messageLabel.text = "Ride App is paused. Your trips will not be logged until " + datePausedUntil.colloquialDate() + "."
+            }
+            else {
+                self.permissionsHeaderView.messageLabel.text = "Ride App is paused. Your trips will not be logged until you resume trip detection."
+            }
+            
+            self.permissionsHeaderView.frame = CGRect(x: 0, y: 0, width: self.view.frame.size.width, height: 200)
         }
         else if (!UIDevice.current.isWiFiEnabled) {
-            doneButton.setTitle("🚫 Enable Wi-Fi", for: .normal)
-            doneButton.backgroundColor = UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
-            doneButton.addTarget(self, action: #selector(wifiButtonTaped(sender:)), for: .touchUpInside)
+            self.permissionsHeaderView.changeButton.isHidden = true
+            self.permissionsHeaderView.emojiLabel.text = "📡"
+            self.permissionsHeaderView.changeButtonHeightConstraint.constant = 0
+            self.permissionsHeaderView.messageLabel.text = "Ride App works best when Wi-Fi is on. You can turn on Wi-Fi in your system settings."
+            self.permissionsHeaderView.frame = CGRect(x: 0, y: 0, width: self.view.frame.size.width, height: 140)
         }
         if( !self.permissionsConfiguredCorrectly()){
+            self.permissionsHeaderView.backgroundView.backgroundColor = ColorPallete.shared.warningColor
+            self.statusBar.backgroundColor = ColorPallete.shared.warningColor
+            let separatorView = UIView()
+            separatorView.backgroundColor = UIColor.lightGray
+            separatorView.translatesAutoresizingMaskIntoConstraints = false
+            self.permissionsHeaderView.addSubview(separatorView)
+            NSLayoutConstraint(item: separatorView, attribute: .width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.permissionsHeaderView, attribute: .width, multiplier: 1, constant: 0).isActive = true
+            NSLayoutConstraint(item: separatorView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant:  1/UIScreen.main.scale).isActive = true
+            NSLayoutConstraint(item: separatorView, attribute: .bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.permissionsHeaderView, attribute: .bottom, multiplier: 1, constant: 0).isActive = true
+            
             stackView.addArrangedSubview(permissionsHeaderView)
-            stackView.frame.size.height = rewardsView.frame.self.height + permissionsHeaderView.frame.size.height
+            stackView.frame.size.height = self.rewardsView!.frame.self.height + permissionsHeaderView.frame.size.height
+            UIApplication.shared.keyWindow?.addSubview(self.statusBar)
         }
+        else{
+            self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
+            self.statusBar.removeFromSuperview()
+        }
+        stackView.addArrangedSubview(self.rewardsView!)
+        
         return stackView
     }
     private func configureHeaderView(_ headerView: UITableViewHeaderFooterView, forHeaderInSection section: Int) {

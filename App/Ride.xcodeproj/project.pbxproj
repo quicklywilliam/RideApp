@@ -57,6 +57,8 @@
 		32D3C3982852D09F00A4D68D /* SetupTermsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D3C3972852D09F00A4D68D /* SetupTermsViewController.swift */; };
 		32D3C3992852D09F00A4D68D /* SetupTermsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D3C3972852D09F00A4D68D /* SetupTermsViewController.swift */; };
 		32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32DA7B8F20F3D44400880F4E /* Maps.storyboard */; };
+		32F15E3E2857A69700C889A4 /* PermissionErrorStateView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32F15E3D2857A69700C889A4 /* PermissionErrorStateView.xib */; };
+		32F15E432857B01C00C889A4 /* PermissionErrorStatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F15E422857B01C00C889A4 /* PermissionErrorStatesView.swift */; };
 		32F5EAC12836871900D26FF3 /* Launch Screen Storyboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 32F5EAC02836871900D26FF3 /* Launch Screen Storyboard.storyboard */; };
 		32F6D59720F00A4B005912FC /* StressMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59620F00A4B005912FC /* StressMapViewController.swift */; };
 		32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F6D59820F00B36005912FC /* RouteMapViewController.swift */; };
@@ -538,6 +540,8 @@
 		32CAA4EB20AB5A920011391C /* EmojiImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiImageView.swift; sourceTree = "<group>"; };
 		32D3C3972852D09F00A4D68D /* SetupTermsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupTermsViewController.swift; sourceTree = "<group>"; };
 		32DA7B9020F3D44400880F4E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Maps.storyboard; sourceTree = "<group>"; };
+		32F15E3D2857A69700C889A4 /* PermissionErrorStateView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PermissionErrorStateView.xib; sourceTree = "<group>"; };
+		32F15E422857B01C00C889A4 /* PermissionErrorStatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionErrorStatesView.swift; sourceTree = "<group>"; };
 		32F5EAC02836871900D26FF3 /* Launch Screen Storyboard.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen Storyboard.storyboard"; sourceTree = "<group>"; };
 		32F6D59620F00A4B005912FC /* StressMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressMapViewController.swift; sourceTree = "<group>"; };
 		32F6D59820F00B36005912FC /* RouteMapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapViewController.swift; sourceTree = "<group>"; };
@@ -952,6 +956,14 @@
 			name = Map;
 			sourceTree = "<group>";
 		};
+		32F15E3F2857AFB400C889A4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				32F15E422857B01C00C889A4 /* PermissionErrorStatesView.swift */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
 		3D0D561B1F5A13A700410679 /* API */ = {
 			isa = PBXGroup;
 			children = (
@@ -1079,6 +1091,7 @@
 		3D77384C1F58A06900155DB8 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				32F15E3F2857AFB400C889A4 /* Views */,
 				84D1555419D2733500316995 /* AppDelegate.swift */,
 				3293945120A4B9BD00A2571B /* Settings.storyboard */,
 				84D1555B19D2733500316995 /* Main.storyboard */,
@@ -1336,6 +1349,7 @@
 			children = (
 				3D0D8B231CE2560E0059AC6B /* bell.aiff */,
 				849FB1F51B87F1250002306F /* ride.report.cer */,
+				32F15E3D2857A69700C889A4 /* PermissionErrorStateView.xib */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -1833,6 +1847,7 @@
 				3293944D20A4B84C00A2571B /* ConnectedApp.storyboard in Resources */,
 				3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */,
 				84D1555F19D2733500316995 /* Images.xcassets in Resources */,
+				32F15E3E2857A69700C889A4 /* PermissionErrorStateView.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2523,6 +2538,7 @@
 				3D9705B91FE9C7F100F9F2EA /* UIViewController+Injection.swift in Sources */,
 				84D1555519D2733500316995 /* AppDelegate.swift in Sources */,
 				84F1F8E61B66A3D400EA0B6E /* Reachability.m in Sources */,
+				32F15E432857B01C00C889A4 /* PermissionErrorStatesView.swift in Sources */,
 				84EA5BEE1A6F226400C71F53 /* SetupPermissionsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -3202,7 +3218,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 241;
+				CURRENT_PROJECT_VERSION = 243;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 9NRH28TN93;
 				ENABLE_BITCODE = NO;
@@ -3252,7 +3268,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Ride Report.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 241;
+				CURRENT_PROJECT_VERSION = 243;
 				DEVELOPMENT_TEAM = 9NRH28TN93;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (

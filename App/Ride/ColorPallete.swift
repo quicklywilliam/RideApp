@@ -219,6 +219,18 @@ class ColorPallete : NSObject {
             return UIColor(red: 249/255, green: 249/255, blue: 249/255, alpha: 1.0)
         }
     }
+    
+    var warningColor : UIColor {
+        get {
+            return UIColor(red: 253/255, green: 243/255, blue: 207/255, alpha: 1.0)
+        }
+    }
+    
+    var errorColor : UIColor {
+        get {
+            return UIColor(red: 250/255, green: 228/255, blue: 206/255, alpha: 1.0)
+        }
+    }
 
 }
 
