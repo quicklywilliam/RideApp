@@ -22,12 +22,34 @@ extension Date: Strideable {
     public func distance(to other: Date) -> TimeInterval {
         return other.timeIntervalSinceReferenceDate - self.timeIntervalSinceReferenceDate
     }
-
+    
     public func advanced(by n: TimeInterval) -> Date {
         return self + n
     }
 }
 
+extension Date {
+    func startOfWeek() -> Date {
+        return Calendar.current.dateComponents([.calendar, .yearForWeekOfYear, .weekOfYear], from: self).date!
+    }
+    
+    func endOfWeek() -> Date {
+        return Calendar.current.date(byAdding: .day, value: 7, to: self.startOfWeek())!
+    }
+    
+    func endOfDate() -> Date {
+        return Calendar.current.date(byAdding: .day, value: 1, to: self)!
+    }
+    
+    func startOfMonth() -> Date {
+        return Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: Calendar.current.startOfDay(for: self)))!
+    }
+    
+    func endOfMonth() -> Date {
+        return Calendar.current.date(byAdding: DateComponents(month: 1, day: -1), to: self.startOfMonth())!
+    }
+    
+}
 
 
 
@@ -54,10 +76,27 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     
     private var reachabilityManager: NetworkReachabilityManager?
     
-    private func calculateStats() {
+    struct StatsValue: Codable {
+        public var calories: Int = 0
+        public var meters: Float = 0.0
+        public var moving_speed_rides: Int = 0
+        public var mean_trip_moving_speed: Float?
+        public var weather_emoji: String?
+        public var mean_overall_moving_speed: Float?
+        public var rides: Int = 0
+        public var trips: Int = 0
+        public var date: String
+        public var bucket_start_date: Date?
+        public var bucket_end_date: Date?
+        
+        private enum CodingKeys : String, CodingKey {
+            case calories, meters, moving_speed_rides, mean_trip_moving_speed, weather_emoji, mean_overall_moving_speed, rides, trips, date
+        }
+    }
+    
+    private func calculateStats() -> String {
         let trips = Trip.allTrips() as! [Trip]
-        //        stats_response = {"series": {"month": [], "week": [], "day": []}}  # type: ignore
-        var statsDict = [
+        var statsDict: [String: [String:[Date: StatsValue]]] = [
             "series": [
                 "month": [:],
                 "week": [:],
@@ -67,13 +106,12 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         ]
         
         if (trips.count == 0) {
-            //break?
-            
+            return ""
         } else {
             
-            guard let earliestTrip = trips.first, let latestTrip = trips.last else {
+            guard let earliestTrip = trips.last, let latestTrip = trips.first else {
                 //If we don't have a first and last trip, we have no trips
-                return
+                return ""
             }
             
             let earliestDate = earliestTrip.startDate
@@ -86,178 +124,80 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             // Iterate by 1 day over date range of trips
             let dayDurationInSeconds: TimeInterval = 60*60*24
             for date in stride(from: earliestDate, to: latestDate, by: dayDurationInSeconds) {
-                
                 let startOfDate = Calendar.current.startOfDay(for: date)
-                
                 let startOfMonth = startOfDate.startOfMonth()
                 let startOfWeek = startOfDate.startOfWeek()
                 
-                // Add item in each series for each date
-                
-                
-                statsDict["series"]!["month"]![dateFormatter.string(from: startOfMonth)] = [
-                    "calories": 0,
-                    "meters": 0.0,
-                    "moving_speed_rides": 0,
-                    "mean_trip_moving_speed": NSNull(),
-                    "weather_emoji": NSNull(),
-                    "mean_overall_moving_speed": NSNull(),
-                    "rides": 0,
-                    "trips": 0,
-                    "bucket_start_date": startOfMonth,
-                    "bucket_end_date": startOfMonth.endOfMonth()
-                ]
-                statsDict["series"]!["week"]![dateFormatter.string(from: startOfWeek)] = [
-                    "calories": 0,
-                    "meters": 0.0,
-                    "moving_speed_rides": 0,
-                    "mean_trip_moving_speed": NSNull(),
-                    "weather_emoji": NSNull(),
-                    "mean_overall_moving_speed": NSNull(),
-                    "rides": 0,
-                    "trips": 0,
-                    "bucket_start_date": startOfWeek,
-                    "bucket_end_date": startOfWeek.endOfWeek()
-                ]
-                statsDict["series"]!["day"]![dateFormatter.string(from: startOfDate)] = [
-                    "calories": 0,
-                    "meters": 0.0,
-                    "moving_speed_rides": 0,
-                    "mean_trip_moving_speed": NSNull(),
-                    "weather_emoji": NSNull(),
-                    "mean_overall_moving_speed": NSNull(),
-                    "rides": 0,
-                    "trips": 0,
-                    "bucket_start_date": startOfDate,
-                    "bucket_end_date": startOfWeek.endOfWeek()
-                ]
+                statsDict["series"]!["month"]?[startOfMonth] = StatsValue(
+                    date: dateFormatter.string(for:startOfMonth)!,
+                    bucket_start_date: startOfMonth,
+                    bucket_end_date: startOfMonth.endOfMonth()
+                )
+                statsDict["series"]!["week"]?[startOfWeek] = StatsValue(
+                    date: dateFormatter.string(for:startOfWeek)!,
+                    bucket_start_date: startOfWeek,
+                    bucket_end_date: startOfWeek.endOfWeek()
+                )
+                statsDict["series"]!["day"]?[startOfDate] = StatsValue(
+                    date: dateFormatter.string(for:startOfDate)!,
+                    bucket_start_date: startOfDate,
+                    bucket_end_date: startOfDate.endOfDate()
+                )
                 
             }
             
             for trip in trips {
-                for (monthString, monthBucketDict) in statsDict["series"]!["month"]! {
-                    var thing = 0
-//                    if (trip.startDate > monthBucketDict["bucket_start_date"] as! Date && trip.startDate < monthBucketDict["bucket_end_date"] as! Date) {
-//                        statsDict["series"]!["month"]![monthString]!["meters"] as! Float += trip.length
-//                        if (trip.activityType == .cycling) {
-//                            statsDict["series"]!["month"]![monthString]!["rides"] as! Int += 1
-//                        }
-//                        statsDict["series"]!["month"]![monthString]!["trips"] as! Int += 1
-//                    }
+                for (monthStatsKey, monthStatsValue) in statsDict["series"]!["month"]! {
+                    if (trip.startDate > monthStatsValue.bucket_start_date! && trip.startDate < monthStatsValue.bucket_end_date!) {
+                        if (trip.activityType == .cycling) {
+                            statsDict["series"]!["month"]![monthStatsKey]?.meters = monthStatsValue.meters + trip.length
+                            statsDict["series"]!["month"]![monthStatsKey]?.rides = monthStatsValue.rides + 1
+                        }
+                        statsDict["series"]!["month"]![monthStatsKey]?.trips = monthStatsValue.trips + 1
+                    }
+                }
+                for (weekStatsKey, weekStatsValue) in statsDict["series"]!["week"]! {
+                    if (trip.startDate > weekStatsValue.bucket_start_date! && trip.startDate < weekStatsValue.bucket_end_date!) {
+                        if (trip.activityType == .cycling) {
+                            statsDict["series"]!["week"]![weekStatsKey]?.meters = weekStatsValue.meters + trip.length
+                            statsDict["series"]!["week"]![weekStatsKey]?.rides = weekStatsValue.rides + 1
+                        }
+                        statsDict["series"]!["week"]![weekStatsKey]?.trips = weekStatsValue.trips + 1
+                    }
+                }
+                for (dayStatsKey, dayStatsValue) in statsDict["series"]!["day"]! {
+                    if (trip.startDate > dayStatsValue.bucket_start_date! && trip.startDate < dayStatsValue.bucket_end_date!) {
+                        if (trip.activityType == .cycling) {
+                            statsDict["series"]!["day"]![dayStatsKey]?.meters = dayStatsValue.meters + trip.length
+                            statsDict["series"]!["day"]![dayStatsKey]?.rides = dayStatsValue.rides + 1
+                        }
+                        statsDict["series"]!["day"]![dayStatsKey]?.trips = dayStatsValue.trips + 1
+
+                    }
                 }
             }
-//
-//        month_bucket_start_dates = _stats_month_iter(earliest_date, latest_date)
-//        # Populate monthly buckets
-//        for month_start_date in month_bucket_start_dates:
-//            first_date_month = date(month_start_date[1], month_start_date[0], 1)
-//            stats_response["series"]["month"].append(
-//                {
-//                    "calories": 0,
-//                    "meters": 0,
-//                    "moving_speed_rides": 0,
-//                    "mean_trip_moving_speed": None,
-//                    "weather_emoji": None,
-//                    "date": datetime(
-//                        first_date_month.year, first_date_month.month, 1
-//                    ).strftime("%Y-%m-%d %H:%M:%S"),
-//                    "mean_overall_moving_speed": None,
-//                    "rides": 0,
-//                    "trips": 0,
-//                    "bucket_start_date": datetime(
-//                        first_date_month.year, first_date_month.month, 1
-//                    ).date(),
-//                    "bucket_end_date": (first_date_month + timedelta(days=32)).replace(
-//                        day=1
-//                    ),
-//                }
-//            )
-//
-//        week_bucket_start_dates = _stats_week_iter(earliest_date, latest_date)
-//        for week_start_date in week_bucket_start_dates:
-//            stats_response["series"]["week"].append(
-//                {
-//                    "calories": 0,
-//                    "meters": 0,
-//                    "moving_speed_rides": 0,
-//                    "mean_trip_moving_speed": None,
-//                    "weather_emoji": None,
-//                    "date": datetime(
-//                        week_start_date.year, week_start_date.month, week_start_date.day
-//                    ).strftime("%Y-%m-%d %H:%M:%S"),
-//                    "mean_overall_moving_speed": None,
-//                    "rides": 0,
-//                    "trips": 0,
-//                    "bucket_start_date": week_start_date,
-//                    "bucket_end_date": week_start_date + timedelta(days=7),
-//                }
-//            )
-//
-//        day_bucket_start_dates = list(daterange(earliest_date, latest_date))
-//        for day in day_bucket_start_dates:
-//            stats_response["series"]["day"].append(
-//                {
-//                    "calories": 0,
-//                    "meters": 0,
-//                    "moving_speed_rides": 0,
-//                    "mean_trip_moving_speed": None,
-//                    "weather_emoji": None,
-//                    "date": datetime(day.year, day.month, day.day).strftime(
-//                        "%Y-%m-%d %H:%M:%S"
-//                    ),
-//                    "mean_overall_moving_speed": None,
-//                    "rides": 0,
-//                    "trips": 0,
-//                    "bucket_start_date": day,
-//                    "bucket_end_date": day + timedelta(days=1),
-//                }
-//            )
-//
-//        for trip in trips:  # type: ignore
-//            trip_date = trip.start_time.astimezone(tz_for_stats).date()
-//
-//            for bucket in stats_response["series"]["month"]:
-//                if (
-//                    trip_date >= bucket["bucket_start_date"]
-//                    and trip_date < bucket["bucket_end_date"]
-//                ):
-//                    # Add/update trip if it's in this bucket
-//                    bucket["trips"] += 1
-//                    if trip.mode and "bike" in trip.mode.lower():
-//                        bucket["rides"] += 1
-//                        if trip.distance:
-//                            bucket["meters"] += trip.distance
-//
-//            for bucket in stats_response["series"]["week"]:
-//                if (
-//                    trip_date >= bucket["bucket_start_date"]
-//                    and trip_date < bucket["bucket_end_date"]
-//                ):
-//                    # Add/update trip if it's in this bucket
-//                    bucket["trips"] += 1
-//                    if trip.mode and "bike" in trip.mode.lower():
-//                        bucket["rides"] += 1
-//                        if trip.distance:
-//                            bucket["meters"] += trip.distance
-//
-//            for bucket in stats_response["series"]["day"]:
-//                if (
-//                    trip_date >= bucket["bucket_start_date"]
-//                    and trip_date < bucket["bucket_end_date"]
-//                ):
-//                    # Add/update trip if it's in this bucket
-//                    bucket["trips"] += 1
-//                    if trip.mode and "bike" in trip.mode.lower():
-//                        bucket["rides"] += 1
-//                        if trip.distance:
-//                            bucket["meters"] += trip.distance
+            
+            var serializingStatsDict: [String: [String:[StatsValue]]] = [:]
+            // "Series" key and dict of "day", "week", "month"
+            for (seriesKey, periodDicts) in statsDict {
+                serializingStatsDict[seriesKey] = [:]
+                // "day", "week", "month" key and dict of start of period "date" values
+                for (periodKey, periodDict) in periodDicts {
+                    // flatten the dict to an array of StatsValue struct values for serialization
+                    serializingStatsDict[seriesKey]?[periodKey] = Array(periodDict.values)
+                }
+            }
+            
+            guard let jsonData = try? JSONEncoder().encode(serializingStatsDict) else {
+                return ""
+            }
+            let jsonString = String(data: jsonData, encoding: .utf8)!
+            return jsonString
         }
-//
     }
     
     override func viewDidLoad() {
         self.navigationItem.title = "Achievements"
-        calculateStats()
         
         seriesSegment.selectedSegmentIndex = 2
         
@@ -331,52 +271,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         seriesSegment.selectedSegmentIndex = 0
         
-        
-        
-
-        // This is all copied from fetchStats from the TripManager. Refactor this when there's time because this is copy pasta'ed to the extreme.
-        let queryItems = [URLQueryItem(name: "user_id", value: UserDefaults.standard.string(forKey: "userId"))]
-        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
-        
-        var urlComps = URLComponents(string: "https://api.ridereport.com/v2/rideapp/stats")!
-        urlComps.queryItems = queryItems
-        let statsURL = urlComps.url!
-        print(statsURL)
-        
-        Alamofire.request(statsURL, method:.get, headers: headers)
-            .responseString { response in
-                DDLogInfo("Response successful?: \(response.result.isSuccess)")
-                DDLogInfo("Response String: \(String(describing: response.result.value))")
-                
-                var statusCode = response.response?.statusCode
-                if response.result.isSuccess {
-                    // Write the stats from the server to our documents directory
-                    let pathWithFilename = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-                    do {
-                        if let response_string = response.result.value {
-                            try response_string.write(to: pathWithFilename,
-                                                      atomically: true,
-                                                      encoding: .utf8)
-                        }
-                        // Reload data once we have a successful response
-                        self.reloadData()
-                        
-                    } catch {
-                        DDLogError("Failed to write stats json to disk")
-                    }
-                }
-                else if let error = response.result.error as? AFError {
-                    statusCode = error._code // statusCode private
-                    DDLogError("Request Error: \(String(describing: error.underlyingError))")
-                } else if let error = response.result.error as? URLError {
-                    DDLogError("URLError occurred: \(error)")
-                } else {
-                    DDLogError("Unknown error: \(String(describing: response.result.error))")
-                }
-                
-                DDLogError("Status Code: \(String(describing: statusCode))") // the status code
-            }
-        
         Mixpanel.mainInstance().track(event: "Opened stats view")
         
     }
@@ -404,14 +298,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     private func reloadData() {
-        let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-        //let path = Bundle.main.url(forResource: "stats", withExtension: "json")!
-        guard let jsonData = try? Data(contentsOf: url) else {
-            return
-        }
-        statsJson = try? JSON(data: jsonData)
-        
-        
+        statsJson = try? JSON(parseJSON: self.calculateStats())
         
         self.reloadSeriesChartData()
         self.reloadRollups()
@@ -838,18 +725,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         let colors2: [UIColor] = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
         
         var otherModesEntry: Double = 0
-        //        if let modeJson = statsDict["mode"]?.array {
-        //            for entry in modeJson {
-        //                if let fraction = entry["fraction"].double, let label = entry["label"].string, fraction > 0 {
-        //                    if fraction > 0.06 {
-        //                        let data = PieChartDataEntry(value: fraction, label: label)
-        //                        entryData2.append(data)
-        //                    } else {
-        //                        otherModesEntry += fraction
-        //                    }
-        //                }
-        //            }
-        //        }
         
         if (otherModesEntry > 0) {
             let data = PieChartDataEntry(value: otherModesEntry, label: "")

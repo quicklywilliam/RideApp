@@ -230,22 +230,6 @@ extension Date {
     {
         return self.isEqualToDay(Date.yesterday())
     }
-    
-    func startOfWeek() -> Date {
-        return Calendar.current.dateComponents([.calendar, .yearForWeekOfYear, .weekOfYear], from: self).date!
-    }
-    
-    func endOfWeek() -> Date {
-        return Calendar.current.date(byAdding: .day, value: 7, to: self.startOfWeek())!
-    }
-
-    func startOfMonth() -> Date {
-        return Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: Calendar.current.startOfDay(for: self)))!
-    }
-    
-    func endOfMonth() -> Date {
-        return Calendar.current.date(byAdding: DateComponents(month: 1, day: -1), to: self.startOfMonth())!
-    }
 }
 
 extension TimeInterval {
