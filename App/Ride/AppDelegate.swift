@@ -221,6 +221,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
     }
+
+    func applicationWillEnterForeground(_ application: UIApplication) {
+        // Upsert the profile to the server whenever the app is entering the foreground
+        AnotherAPIClient.shared.syncProfile(Profile.profile())
+    }
    
     func applicationWillTerminate(_ application: UIApplication) {
         let notif = UILocalNotification()
