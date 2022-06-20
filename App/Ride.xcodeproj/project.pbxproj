@@ -38,7 +38,6 @@
 		322C4D4F2135F3B10018E5C1 /* RedeemRewardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D125EB71EB012C200DA2E6E /* RedeemRewardViewController.swift */; };
 		322C4D532135FEDE0018E5C1 /* DMActivityInstagram.m in Sources */ = {isa = PBXBuildFile; fileRef = 8411B0611C20EC20002E8E80 /* DMActivityInstagram.m */; };
 		32468204212C8CF800EA2901 /* TriggerZoneCircularRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */; };
-		3264F262282C703800C706F7 /* stats.json in Resources */ = {isa = PBXBuildFile; fileRef = 3264F261282C703800C706F7 /* stats.json */; };
 		327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327215BD2152F5DD007A315F /* StopRouteTests.swift */; };
 		327DD9CD2848E75E008044D7 /* SetupEbikeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */; };
 		327DD9CE2848E75E008044D7 /* SetupEbikeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */; };
@@ -525,7 +524,6 @@
 		2E531BFADB3FF661B0CC787A /* Pods_Ride_Report.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Ride_Report.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		322C4D272135E8720018E5C1 /* Pods_Ride_Report_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Pods_Ride_Report_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		32468202212C8BE400EA2901 /* TriggerZoneCircularRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriggerZoneCircularRegion.swift; sourceTree = "<group>"; };
-		3264F261282C703800C706F7 /* stats.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = stats.json; sourceTree = "<group>"; };
 		327215BD2152F5DD007A315F /* StopRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopRouteTests.swift; sourceTree = "<group>"; };
 		327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupEbikeViewController.swift; sourceTree = "<group>"; };
 		327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupSubsidyInfoViewController.swift; sourceTree = "<group>"; };
@@ -1366,7 +1364,6 @@
 			isa = PBXGroup;
 			children = (
 				327DD9D9284EC239008044D7 /* DenverBikeShops.json */,
-				3264F261282C703800C706F7 /* stats.json */,
 				3D72BDAA1F58AD440043ECBA /* SharedFiles */,
 				841D87111BFD4E3000CE28CD /* Ride Report.entitlements */,
 				8445317919FEEC8C0096F26E /* CoreLocation.framework */,
@@ -1838,7 +1835,6 @@
 				84D1555D19D2733500316995 /* Main.storyboard in Resources */,
 				3293944720A4A95600A2571B /* Share.storyboard in Resources */,
 				32F5EAC12836871900D26FF3 /* Launch Screen Storyboard.storyboard in Resources */,
-				3264F262282C703800C706F7 /* stats.json in Resources */,
 				849FB1F61B87F1250002306F /* ride.report.cer in Resources */,
 				3D0D8B241CE2560E0059AC6B /* bell.aiff in Resources */,
 				32DA7B9120F3D44400880F4E /* Maps.storyboard in Resources */,

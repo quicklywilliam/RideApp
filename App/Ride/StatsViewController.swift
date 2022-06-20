@@ -18,6 +18,41 @@ import CoreData
 import UIImageColors
 import Mixpanel
 
+extension Date: Strideable {
+    public func distance(to other: Date) -> TimeInterval {
+        return other.timeIntervalSinceReferenceDate - self.timeIntervalSinceReferenceDate
+    }
+    
+    public func advanced(by n: TimeInterval) -> Date {
+        return self + n
+    }
+}
+
+extension Date {
+    func startOfWeek() -> Date {
+        return Calendar.current.dateComponents([.calendar, .yearForWeekOfYear, .weekOfYear], from: self).date!
+    }
+    
+    func endOfWeek() -> Date {
+        return Calendar.current.date(byAdding: .day, value: 7, to: self.startOfWeek())!
+    }
+    
+    func endOfDate() -> Date {
+        return Calendar.current.date(byAdding: .day, value: 1, to: self)!
+    }
+    
+    func startOfMonth() -> Date {
+        return Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: Calendar.current.startOfDay(for: self)))!
+    }
+    
+    func endOfMonth() -> Date {
+        return Calendar.current.date(byAdding: DateComponents(month: 1, day: -1), to: self.startOfMonth())!
+    }
+    
+}
+
+
+
 class StatsViewController: UIViewController, ChartViewDelegate {
     @IBOutlet weak var seriesSegment: UISegmentedControl!
     @IBOutlet weak var barChartView: BarChartView!
@@ -40,6 +75,107 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     private var statsJson: JSON?
     
     private var reachabilityManager: NetworkReachabilityManager?
+    
+    struct StatsValue: Codable {
+        public var calories: Int = 0
+        public var meters: Float = 0.0
+        public var moving_speed_rides: Int = 0
+        public var mean_trip_moving_speed: Float?
+        public var weather_emoji: String?
+        public var mean_overall_moving_speed: Float?
+        public var rides: Int = 0
+        public var trips: Int? = nil
+        public var date: String
+        public var bucket_start_date: Date?
+        public var bucket_end_date: Date?
+        
+        private enum CodingKeys : String, CodingKey {
+            case calories, meters, moving_speed_rides, mean_trip_moving_speed, weather_emoji, mean_overall_moving_speed, rides, trips, date
+        }
+    }
+    
+    private func calculateStats() -> String {
+        // We're only showing bike trips in the stats graphs
+        // So we won't fetch all trips or increment the count for all trips here.
+        let trips = Trip.allBikeTrips() as! [Trip]
+        var statsDict: [String: [String:[Date: StatsValue]]] = [
+            "series": [
+                "month": [:],
+                "week": [:],
+                "day": [:]
+                
+            ]
+        ]
+        
+        if (trips.count == 0) {
+            return ""
+        }
+            
+        guard let earliestTrip = trips.last, let latestTrip = trips.first else {
+            //If we don't have a first and last trip, we have no trips
+            return ""
+        }
+        
+        let earliestDate = earliestTrip.startDate
+        let latestDate = latestTrip.startDate
+        
+        //2022-04-01 00:00:00
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "y-M-d hh:mm:ss"
+        
+        // Iterate by 1 day over date range of trips
+        let dayDurationInSeconds: TimeInterval = 60*60*24
+        for date in stride(from: earliestDate, to: latestDate, by: dayDurationInSeconds) {
+            let startOfDate = Calendar.current.startOfDay(for: date)
+            let startOfMonth = startOfDate.startOfMonth()
+            let startOfWeek = startOfDate.startOfWeek()
+            
+            statsDict["series"]!["month"]?[startOfMonth] = StatsValue(
+                date: dateFormatter.string(for:startOfMonth)!,
+                bucket_start_date: startOfMonth,
+                bucket_end_date: startOfMonth.endOfMonth()
+            )
+            statsDict["series"]!["week"]?[startOfWeek] = StatsValue(
+                date: dateFormatter.string(for:startOfWeek)!,
+                bucket_start_date: startOfWeek,
+                bucket_end_date: startOfWeek.endOfWeek()
+            )
+            statsDict["series"]!["day"]?[startOfDate] = StatsValue(
+                date: dateFormatter.string(for:startOfDate)!,
+                bucket_start_date: startOfDate,
+                bucket_end_date: startOfDate.endOfDate()
+            )
+            
+        }
+        
+        for trip in trips {
+            for periodKey in ["month", "week", "day"] {
+                for (periodStatsKey, periodStatsValue) in statsDict["series"]![periodKey]! {
+                    if (trip.startDate > periodStatsValue.bucket_start_date! && trip.startDate < periodStatsValue.bucket_end_date!) {
+                        statsDict["series"]![periodKey]![periodStatsKey]?.meters = periodStatsValue.meters + trip.length
+                        statsDict["series"]![periodKey]![periodStatsKey]?.rides = periodStatsValue.rides + 1
+                    }
+                }
+            }
+        }
+        
+        var serializingStatsDict: [String: [String:[StatsValue]]] = [:]
+        // "Series" key and dict of "day", "week", "month"
+        for (seriesKey, periodDicts) in statsDict {
+            serializingStatsDict[seriesKey] = [:]
+            // "day", "week", "month" key and dict of start of period "date" values
+            for (periodKey, periodDict) in periodDicts {
+                // flatten the dict to an array of StatsValue struct values for serialization
+                serializingStatsDict[seriesKey]?[periodKey] = Array(periodDict.values)
+            }
+        }
+        
+        guard let jsonData = try? JSONEncoder().encode(serializingStatsDict) else {
+            return ""
+        }
+        let jsonString = String(data: jsonData, encoding: .utf8)!
+        return jsonString
+    }
     
     override func viewDidLoad() {
         self.navigationItem.title = "Achievements"
@@ -116,50 +252,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         
         seriesSegment.selectedSegmentIndex = 0
         
-        
-        // This is all copied from fetchStats from the TripManager. Refactor this when there's time because this is copy pasta'ed to the extreme.
-        let queryItems = [URLQueryItem(name: "user_id", value: UserDefaults.standard.string(forKey: "userId"))]
-        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
-        
-        var urlComps = URLComponents(string: "https://api.ridereport.com/v2/rideapp/stats")!
-        urlComps.queryItems = queryItems
-        let statsURL = urlComps.url!
-        print(statsURL)
-        
-        Alamofire.request(statsURL, method:.get, headers: headers)
-            .responseString { response in
-                DDLogInfo("Response successful?: \(response.result.isSuccess)")
-                DDLogInfo("Response String: \(String(describing: response.result.value))")
-                
-                var statusCode = response.response?.statusCode
-                if response.result.isSuccess {
-                    // Write the stats from the server to our documents directory
-                    let pathWithFilename = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-                    do {
-                        if let response_string = response.result.value {
-                            try response_string.write(to: pathWithFilename,
-                                                      atomically: true,
-                                                      encoding: .utf8)
-                        }
-                        // Reload data once we have a successful response
-                        self.reloadData()
-                        
-                    } catch {
-                        DDLogError("Failed to write stats json to disk")
-                    }
-                }
-                else if let error = response.result.error as? AFError {
-                    statusCode = error._code // statusCode private
-                    DDLogError("Request Error: \(String(describing: error.underlyingError))")
-                } else if let error = response.result.error as? URLError {
-                    DDLogError("URLError occurred: \(error)")
-                } else {
-                    DDLogError("Unknown error: \(String(describing: response.result.error))")
-                }
-                
-                DDLogError("Status Code: \(String(describing: statusCode))") // the status code
-            }
-        
         Mixpanel.mainInstance().track(event: "Opened stats view")
         
     }
@@ -187,14 +279,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
     }
     
     private func reloadData() {
-        let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("stats.json")
-        //let path = Bundle.main.url(forResource: "stats", withExtension: "json")!
-        guard let jsonData = try? Data(contentsOf: url) else {
-            return
-        }
-        statsJson = try? JSON(data: jsonData)
-        
-        
+        statsJson = try? JSON(parseJSON: self.calculateStats())
         
         self.reloadSeriesChartData()
         self.reloadRollups()
@@ -621,18 +706,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         let colors2: [UIColor] = [ColorPallete.shared.turquoise, ColorPallete.shared.burntSienna, ColorPallete.shared.maximumYellowRed, ColorPallete.shared.cardinal, ColorPallete.shared.indigo]
         
         var otherModesEntry: Double = 0
-        //        if let modeJson = statsDict["mode"]?.array {
-        //            for entry in modeJson {
-        //                if let fraction = entry["fraction"].double, let label = entry["label"].string, fraction > 0 {
-        //                    if fraction > 0.06 {
-        //                        let data = PieChartDataEntry(value: fraction, label: label)
-        //                        entryData2.append(data)
-        //                    } else {
-        //                        otherModesEntry += fraction
-        //                    }
-        //                }
-        //            }
-        //        }
         
         if (otherModesEntry > 0) {
             let data = PieChartDataEntry(value: otherModesEntry, label: "")
