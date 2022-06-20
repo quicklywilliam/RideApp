@@ -54,6 +54,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130", configuration: config)
         // Setup mixpanel for event tracking
         Mixpanel.initialize(token: "b3a579ad95730c6a7950739511e01e09")
+        Mixpanel.mainInstance().flushOnBackground = false
+        Mixpanel.mainInstance().flushInterval = 0
 #else
         Mixpanel.initialize(token: "")
 #endif
@@ -223,8 +225,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func applicationWillEnterForeground(_ application: UIApplication) {
+        // Send any queued events to mixpanel
+        Mixpanel.mainInstance().flush()
+        
         // Upsert the profile to the server whenever the app is entering the foreground
         AnotherAPIClient.shared.syncProfile(Profile.profile())
+    }
+    
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        // Send any queued events to mixpanel once when backgrounding the app
+        Mixpanel.mainInstance().flush()
     }
    
     func applicationWillTerminate(_ application: UIApplication) {
