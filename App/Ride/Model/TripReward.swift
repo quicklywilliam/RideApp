@@ -10,8 +10,24 @@ import Foundation
 import CoreData
 import SwiftyJSON
 import CoreLocation
+import CocoaLumberjack
+
+@objc public enum RewardType : Int16 {
+    case unknown = 0
+    case count
+    case streak
+}
 
 public class  TripReward : NSManagedObject {
+    var rewardType : RewardType {
+        get {
+            return RewardType(rawValue: self.rewardTypeInteger) ?? RewardType.unknown
+        }
+        set {
+            self.rewardTypeInteger = newValue.rawValue
+        }
+    }
+    
     var earnedAtCoordinate: CLLocationCoordinate2D? {
         get {
             guard earnedAtLatitude != -1 && earnedAtLongitude != -1 else {
@@ -34,18 +50,18 @@ public class  TripReward : NSManagedObject {
     }
     
     private static var stupidHackDelimterString = "%%%"
-    var displaySafeEmoji: String {
+    var displayEmoji: String {
         let components = self.emoji.components(separatedBy: TripReward.stupidHackDelimterString)
         if components.count != 1 {
             return "💵"
         }
         
-        if self.emoji == "" || self.emoji.containsUnsupportEmoji() {
+        if self.emoji == "" || self.emoji.containsUnsupportEmoji {
             // support for older versions of iOS without a given emoji
             return "🏆"
         }
         
-        return self.emoji
+        return self.emoji.preferredSkinTonedEmoji
     }
     
     class func reward(dictionary: [String: Any])->TripReward? {
@@ -81,6 +97,48 @@ public class  TripReward : NSManagedObject {
         self.descriptionText = descriptionText
         
         self.trip = trip
+    }
+    
+    class func longestStreak()-> TripReward? {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<TripReward>(entityName: "TripReward")
+        fetchedRequest.predicate = NSPredicate(format: "rewardTypeInteger == %i", RewardType.streak.rawValue)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "rewardValue", ascending: false)]
+        fetchedRequest.fetchLimit = 1
+
+        let results: [TripReward]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        
+        if (results == nil || results!.count == 0) {
+            return nil
+        }
+        
+        return results!.first
+    }
+    
+    class func streakOfDay(day: Date) -> TripReward? {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<TripReward>(entityName: "TripReward")
+        fetchedRequest.predicate = NSPredicate(format: "rewardTypeInteger == %i AND trip.startDate > %@", RewardType.streak.rawValue, Date().beginingOfDay() as CVarArg)
+        
+        let results: [TripReward]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        
+        if (results == nil || results!.count == 0) {
+            return nil
+        }
+        
+        return results!.first
     }
     
     class func tripRewardCountsGroupedByAttribute(_ attribute: String, additionalAttributes: [String]? = nil) -> [[String: AnyObject]] {

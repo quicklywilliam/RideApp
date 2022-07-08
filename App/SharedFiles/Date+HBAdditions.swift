@@ -178,6 +178,14 @@ extension Date {
         return Calendar.current.date(from: dayComponents)!
     }
     
+    func endOfDay() -> Date {
+        // subtract a second from the beginning of tomorrow
+        var dayComponents = DateComponents()
+        dayComponents.second = -1
+        
+        return (Calendar.current as NSCalendar).date(byAdding: dayComponents, to:self.daysFrom(1).beginingOfDay(), options: [])!
+    }
+    
     func isEqualToDay(_ date:Date) -> Bool
     {
         let selfComponents = (Calendar.autoupdatingCurrent as NSCalendar).components([.year, .month, .day], from: self);

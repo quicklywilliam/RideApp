@@ -67,15 +67,14 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     func didCloseRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         trip.isInProgress = false
+        trip.generateRewards()
+        
         if let routeGeoJson = trip.geoJsonRouteString() {
             trip.routeGeoJson = routeGeoJson
             CoreDataManager.shared.saveContext()
             RouteRecorder.setRouteTripGeoJsonStored(route)
         }
-        
-        // Ensure the ride streak is updated before adding the streak to the notification message
-        Profile.profile().updateCurrentRideStreakLength()
-        
+                
         guard let lastLoc = route.fetchLastLocation() else {
             trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
             return

@@ -121,7 +121,7 @@ import Kingfisher
                 layer.path = UIBezierPath(roundedRect: borderRect, cornerRadius: 5).cgPath
             }
         } else {
-            self.backgroundColor = ColorPallete.shared.navBarBackgroundColor
+            self.backgroundColor = UIColor.clear
             bodyLabel.textColor = self.bodyColor
             
             if let layer = self.borderLayer {

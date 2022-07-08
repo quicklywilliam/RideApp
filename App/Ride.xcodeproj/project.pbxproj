@@ -351,6 +351,9 @@
 		8411B0881C20EC20002E8E80 /* DMActivityInstagram.m in Sources */ = {isa = PBXBuildFile; fileRef = 8411B0611C20EC20002E8E80 /* DMActivityInstagram.m */; };
 		8411B0931C20EC20002E8E80 /* instagram@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8411B0731C20EC20002E8E80 /* instagram@2x.png */; };
 		8411B0951C20EC20002E8E80 /* instagram@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 8411B0751C20EC20002E8E80 /* instagram@3x.png */; };
+		841623312878BA0800BCD720 /* Trip+RewardHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841623302878BA0800BCD720 /* Trip+RewardHelpers.swift */; };
+		841623322878BA0800BCD720 /* Trip+RewardHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841623302878BA0800BCD720 /* Trip+RewardHelpers.swift */; };
+		841623332878BA0800BCD720 /* Trip+RewardHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841623302878BA0800BCD720 /* Trip+RewardHelpers.swift */; };
 		842141951C3DD9D2009DA851 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 842141941C3DD9D2009DA851 /* SpriteKit.framework */; };
 		8421419B1C3DDB86009DA851 /* RewardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* RewardsViewController.swift */; };
 		8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */; };
@@ -702,6 +705,8 @@
 		8411B0611C20EC20002E8E80 /* DMActivityInstagram.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DMActivityInstagram.m; sourceTree = "<group>"; };
 		8411B0731C20EC20002E8E80 /* instagram@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "instagram@2x.png"; sourceTree = "<group>"; };
 		8411B0751C20EC20002E8E80 /* instagram@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "instagram@3x.png"; sourceTree = "<group>"; };
+		841623302878BA0800BCD720 /* Trip+RewardHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Trip+RewardHelpers.swift"; path = "Ride/Model/Trip+RewardHelpers.swift"; sourceTree = "<group>"; };
+		841623342878D41800BCD720 /* RideReport 6.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "RideReport 6.xcdatamodel"; sourceTree = "<group>"; };
 		841D87111BFD4E3000CE28CD /* Ride Report.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Ride Report.entitlements"; sourceTree = "<group>"; };
 		842141941C3DD9D2009DA851 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
 		8421419A1C3DDB86009DA851 /* RewardsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RewardsViewController.swift; sourceTree = "<group>"; };
@@ -1298,6 +1303,7 @@
 				3D72BE131F58C47A0043ECBA /* Profile+CoreDataProperties.swift */,
 				3D72BD771F58ABE80043ECBA /* RideReport.xcdatamodeld */,
 				3D72BD791F58ABE80043ECBA /* Trip.swift */,
+				841623302878BA0800BCD720 /* Trip+RewardHelpers.swift */,
 				3D72BD7A1F58ABE80043ECBA /* Trip+CoreDataProperties.swift */,
 				3D72BD7B1F58ABE80043ECBA /* TripReward.swift */,
 				3D72BD7C1F58ABE80043ECBA /* TripReward+CoreDataProperties.swift */,
@@ -2323,6 +2329,7 @@
 				1EA46E42284FD846007FCEFE /* ApiClient.swift in Sources */,
 				3D72BDE81F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
 				3D78131C203DF5CC004D4983 /* StatsViewController.swift in Sources */,
+				841623332878BA0800BCD720 /* Trip+RewardHelpers.swift in Sources */,
 				3DD08F1A1ECE17DB00246B78 /* CollectionTypeAdditions.swift in Sources */,
 				3D781352203DF5F6004D4983 /* TrophyProgressButton.swift in Sources */,
 				322C4D4C2135F3810018E5C1 /* StressMapViewController.swift in Sources */,
@@ -2439,6 +2446,7 @@
 				3D634F751ECCEEB2008B1894 /* BalloonMarker.swift in Sources */,
 				327215BE2152F5DD007A315F /* StopRouteTests.swift in Sources */,
 				322C4D452135F2BB0018E5C1 /* TrophyReward.swift in Sources */,
+				841623322878BA0800BCD720 /* Trip+RewardHelpers.swift in Sources */,
 				3D634F781ECCEEB2008B1894 /* ClearButton.swift in Sources */,
 				3D72BD961F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,
 				3D72BDE71F58B03B0043ECBA /* CLLocationSpeed+HBAdditions.swift in Sources */,
@@ -2490,6 +2498,7 @@
 				3D4CA9F01FD0C36D00BCFD33 /* RideReportTabBarController.swift in Sources */,
 				8409C4A81C518B2400999446 /* HealthKitManager.swift in Sources */,
 				32D3C3982852D09F00A4D68D /* SetupTermsViewController.swift in Sources */,
+				841623312878BA0800BCD720 /* Trip+RewardHelpers.swift in Sources */,
 				84EA5BE11A6DE84900C71F53 /* SetupViewController.swift in Sources */,
 				3DF07A711DA5B9D20015005C /* NSLocale+Additions.swift in Sources */,
 				8451FA781B9E24FF008ACDCD /* SettingsViewController.swift in Sources */,
@@ -3394,13 +3403,14 @@
 		3D72BD771F58ABE80043ECBA /* RideReport.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (
+				841623342878D41800BCD720 /* RideReport 6.xcdatamodel */,
 				845F3AA02829EC6000060465 /* RideReport 5.xcdatamodel */,
 				3D1FAE24208571AA007985D5 /* RideReport 4.xcdatamodel */,
 				3D7A0B59204F12130034A5B2 /* RideReport 3.xcdatamodel */,
 				3D32DC8B203CF74F0092F4BE /* RideReport 2.xcdatamodel */,
 				3D72BD781F58ABE80043ECBA /* RideReport.xcdatamodel */,
 			);
-			currentVersion = 845F3AA02829EC6000060465 /* RideReport 5.xcdatamodel */;
+			currentVersion = 841623342878D41800BCD720 /* RideReport 6.xcdatamodel */;
 			name = RideReport.xcdatamodeld;
 			path = Ride/Model/RideReport.xcdatamodeld;
 			sourceTree = "<group>";

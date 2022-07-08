@@ -13,11 +13,10 @@ struct MultiSkintoneHandshakeEmoji {
     private static let rightwardBaseEmoji = "🫱"
     private static let leftwardBaseEmoji = "🫲"
     private static let zeroWidthJoin = "‍"
-    private static let skinToneModifiers = [ "🏻", "🏼", "🏽", "🏾", "🏿"]
     
     static var randomHandShake: String {
         get {
-            return rightwardBaseEmoji + skinToneModifiers[Int(arc4random_uniform(UInt32(skinToneModifiers.count)))] + zeroWidthJoin + leftwardBaseEmoji + skinToneModifiers[Int(arc4random_uniform(UInt32(skinToneModifiers.count)))]
+            return rightwardBaseEmoji + String.emojiSkinToneModifiers[Int(arc4random_uniform(UInt32(String.emojiSkinToneModifiers.count)))] + zeroWidthJoin + leftwardBaseEmoji + String.emojiSkinToneModifiers[Int(arc4random_uniform(UInt32(String.emojiSkinToneModifiers.count)))]
         }
     }
 }

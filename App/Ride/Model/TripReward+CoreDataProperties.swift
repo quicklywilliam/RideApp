@@ -14,6 +14,8 @@ extension TripReward {
     @NSManaged public var descriptionText: String
     @NSManaged public var emoji: String
     @NSManaged public var rewardUUID: String?
+    @NSManaged public var rewardTypeInteger: Int16
+    @NSManaged public var rewardValue: NSNumber?
     @NSManaged public var iconURLString: String?
     @NSManaged public var trip: Trip
     @NSManaged public var earnedAtLatitude: Double

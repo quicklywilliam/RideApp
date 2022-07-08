@@ -21,7 +21,54 @@ extension Character {
 }
 
 extension String {
-    func containsUnsupportEmoji()->Bool {
+    static let emojiSkinToneModifiers = [ "🏻", "🏼", "🏽", "🏾", "🏿"]
+    
+    
+    // Emoji Skin Tone Support based on https://crunchybagel.com/using-emoji-skin-tone-modifiers-in-swift/
+
+    var supportsSkinTones: Bool {
+        if self.count == 0 {
+            return false
+        }
+
+        // Just pick one of the available modifiers, doesn't matter which one
+        let randomSkinTonedEmoji = self.deSkintonedEmoji + String.emojiSkinToneModifiers[0]
+
+        // If it can be modified the visible length will remain 1
+        return randomSkinTonedEmoji.emojiVisibleLength == 1
+    }
+    
+    var emojiVisibleLength: Int {
+           var count = 0
+
+           enumerateSubstrings(in: startIndex..<endIndex, options: .byComposedCharacterSequences) { (_, _, _, _) in
+               count = count + 1
+           }
+
+           return count
+       }
+    
+    var deSkintonedEmoji: String {
+        if self.count == 0 {
+            return ""
+        }
+
+        return String(self.unicodeScalars.first!)
+    }
+    
+    var preferredSkinTonedEmoji: String {
+        if !self.supportsSkinTones {
+            return self
+        }
+        
+        if let skinTone = UserDefaults.standard.string(forKey: "preferredSkinTone") {
+            return self + skinTone
+        }
+            
+        return self
+    }
+    
+    var containsUnsupportEmoji: Bool {
         for c in self {
             if (c.isUnsupportedEmoji()) {
                 return true

@@ -487,7 +487,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         //            rollupsKey = "thisyear"
         //        }
         //
-        if Trip.tripCount() == 0 {
+        if Trip.tripCount(activityType: .cycling) == 0 {
             self.bobbleChickView.delay(0.2) {
                 self.bobbleChick()
             }
@@ -580,34 +580,8 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             let margin: CGFloat = 16
             let chartWidth = (self.view.frame.size.width - (CGFloat(numCharts + 1)) * margin)/CGFloat(numCharts)
             
-            Profile.profile().updateCurrentRideStreakLength()
-            
-            if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
-                if (Trip.bikeTripsToday() == nil) {
-                    if (Date().isBeforeNoon()) {
-                        self.rollupsLabel.text = String(format: "💗  Keep your %i day streak rolling", currentStreakLength)
-                    } else {
-                        self.rollupsLabel.text = String(format: "💔  Don't end your %i day streak!", currentStreakLength)
-                    }
-                } else {
-                    if currentStreakLength == 1 {
-                        if (Trip.bikeTripsToday() == nil) {
-                            self.rollupsLabel.text = "🐣  You rode yesterday"
-                        } else {
-                            self.rollupsLabel.text = "🐣  You rode today"
-                        }
-                    } else if currentStreakLength == 2 {
-                        if (Trip.bikeTripsToday() == nil) {
-                            self.rollupsLabel.text = "💗  Ride today to start a ride streak!"
-                        } else {
-                            self.rollupsLabel.text = "💗  Ride tomorrow to start a ride streak"
-                        }
-                    } else {
-                        self.rollupsLabel.text = String(format: "%@  %i day ride streak", Profile.profile().currentStreakJewel, currentStreakLength)
-                    }
-                }
-            } else {
-                self.rollupsLabel.text = "🐣  No rides today"
+            if let longestStreak = TripReward.longestStreak(), let count = longestStreak.rewardValue?.intValue  {
+                self.rollupsLabel.text = String(format: "%@ Longest Streak: %i days!", longestStreak.emoji, count)
             }
         }
         

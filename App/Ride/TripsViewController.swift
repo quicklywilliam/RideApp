@@ -109,6 +109,15 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func coreDataDidLoad() {
+        if (Profile.profile().tripMigrationNumber == 0) {
+            for trip in Trip.allBikeTrips() {
+                trip.generateRewards()
+            }
+            
+            Profile.profile().tripMigrationNumber = 1
+            CoreDataManager.shared.saveContext()
+        }
+        
         self.reloadSectionIdentifiersIfNeeded()
         self.tableView.dataSource = self
         self.tableView.delegate = self
@@ -128,7 +137,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             
             strongSelf.tableView.reloadData()
             
-            let firstTripIndex = IndexPath(row: 0, section: 1)
+            let firstTripIndex = IndexPath(row: 0, section: 0)
             if let currentTableCell = strongSelf.tableView.cellForRow(at: firstTripIndex) {
                 if let oldTableCell = strongSelf.cellToReAnimateOnAppActivate,
                    let rideSummaryView = currentTableCell.viewWithTag(1) as? RideSummaryView, oldTableCell != currentTableCell {
@@ -148,7 +157,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 return
             }
             
-            let firstTripIndex = IndexPath(row: 0, section: 1)
+            let firstTripIndex = IndexPath(row: 0, section: 0)
             if let tableCell = strongSelf.tableView.cellForRow(at: firstTripIndex),
                let rideSummaryView = tableCell.viewWithTag(1) as? RideSummaryView {
                 rideSummaryView.hideRewards()
@@ -371,10 +380,27 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         let stackView = UIStackView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
         self.rewardsView!.emojiFont = UIFont.systemFont(ofSize: 50)
         self.rewardsView!.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
-        if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
-            self.rewardsView!.emoji = Profile.profile().currentStreakJewel
-            self.rewardsView!.body = String(format: "%i day ride streak", currentStreakLength)
-        } else if Trip.tripCount() == 0 {
+        if let currentStreak = TripReward.streakOfDay(day: Date()) {
+            self.rewardsView!.emoji = currentStreak.displayEmoji
+            self.rewardsView!.body = currentStreak.descriptionText
+        } else if let yesterdayStreak = TripReward.streakOfDay(day: Date().daysFrom(-1)) {
+            if (Date().isBeforeNoon()) {
+                self.rewardsView!.emoji = "💗"
+
+                if let count = yesterdayStreak.rewardValue?.intValue {
+                    self.rewardsView!.body = String(format: "Keep your %i day streak rolling", count)
+                } else {
+                    self.rewardsView!.body = "Keep your streak rolling!"
+                }
+            } else {
+                self.rewardsView!.emoji = "💔"
+                if let count = yesterdayStreak.rewardValue?.intValue {
+                    self.rewardsView!.body = String(format: "Don't end your %i day streak!", count)
+                } else {
+                    self.rewardsView!.body = "Don't end your streak end!"
+                }
+            }
+        } else if Trip.tripCount(activityType: .cycling) == 0 {
             self.rewardsView!.emoji = "🐣"
             self.rewardsView!.body = "No Rides Yet"
         } else {
@@ -535,36 +561,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         tableCell.contentView.isHidden = true
     }
     
-    func configureRewardsCell(_ tableCell: UITableViewCell) {
-        guard let stackView = tableCell.viewWithTag(1) as? UIStackView else {
-            return
-        }
-        
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        
-        for view in stackView.arrangedSubviews {
-            stackView.removeArrangedSubview(view)
-            view.removeFromSuperview()
-        }
-        
-        let rewardsView = TrophyView()
-         rewardsView.translatesAutoresizingMaskIntoConstraints = false
-         rewardsView.emojiFont = UIFont.systemFont(ofSize: 50)
-         rewardsView.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
-        // Update the ride streak before displaying the current streak length
-        Profile.profile().updateCurrentRideStreakLength()
-
-        if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
-            rewardsView.emoji = Profile.profile().currentStreakJewel
-            rewardsView.body = String(format: "%i day ride streak", currentStreakLength)
-        } else {
-            rewardsView.emoji = "💗"
-            rewardsView.body = "Ride to start a ride streak"
-        }
-        
-        stackView.addArrangedSubview(rewardsView)
-    }
-    
     func beatHeart(_ view: UIView) {
         CATransaction.begin()
         
@@ -638,14 +634,22 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                         rewardDict["object"] = reward
                         rewardDict["reward_uuid"] = reward.rewardUUID
                         rewardDict["icon_url_string"] = reward.iconURLString
-                        rewardDict["emoji"] = reward.displaySafeEmoji
+                        rewardDict["emoji"] = reward.displayEmoji
                         rewardDict["description"] = reward.descriptionText
                         rewardDicts.append(rewardDict)
                     }
                 }
                 rideSummaryView.setTripSummary(tripLength: trip.length, description: trip.displayStringWithTime())
                 
-                rideSummaryView.setRewards(rewardDicts, animated: false)
+                var shouldAnimate = false
+                if (indexPath.row == 0 && indexPath.section == 0) {
+                   // animate only the most recent trip, and only once per viewWillAppear
+                   if (self.shouldShowRewardsAnimation) {
+                       self.shouldShowRewardsAnimation = false
+                       shouldAnimate = true
+                   }
+                }
+                rideSummaryView.setRewards(rewardDicts, animated: shouldAnimate)
             }
             
         } else {
@@ -763,6 +767,28 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.tableView.setEditing(false, animated: true)
             
             let alertController = UIAlertController(title: "🐞 Tools", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+            alertController.addAction(UIAlertAction(title: "🏁 Simulate Ride End", style: UIAlertAction.Style.default, handler: { (_) in
+                trip.sendTripCompletionNotificationLocally(secondsFromNow:5.0)
+            }))
+            alertController.addAction(UIAlertAction(title: "❤️ Sync to Health App", style: UIAlertAction.Style.default, handler: { (_) in
+                var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
+                backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
+                    UIApplication.shared.endBackgroundTask(backgroundTaskID)
+                    backgroundTaskID = UIBackgroundTaskIdentifier.invalid
+                })
+                
+                DispatchQueue.main.asyncAfter(deadline: .now() + 30.0) { () -> Void in
+                    trip.isSavedToHealthKit = false
+                    CoreDataManager.shared.saveContext()
+                    HealthKitManager.shared.saveOrUpdateTrip(trip) {_ in
+                        if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
+                            
+                            UIApplication.shared.endBackgroundTask(backgroundTaskID)
+                        }
+                    }
+                }
+            }))
+            
             if let route = trip.route {
                 alertController.addAction(UIAlertAction(title: "⬆️ Upload Prediction Aggregators", style: UIAlertAction.Style.default, handler: { (_) in
                     APIClient.shared.uploadPredictionAggregators(forRoute: route)
@@ -774,9 +800,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 alertController.addAction(UIAlertAction(title: "〰 Re-simplifiy", style: UIAlertAction.Style.default, handler: { (_) in
                     route.resimplify()
                 }))
-                alertController.addAction(UIAlertAction(title: "🏁 Simulate Ride End", style: UIAlertAction.Style.default, handler: { (_) in
-                    trip.sendTripCompletionNotificationLocally(secondsFromNow:5.0)
-                }))
+         
                 alertController.addAction(UIAlertAction(title: "⚙️ Re-Classify", style: UIAlertAction.Style.default, handler: { (_) in
                     //                    for prediction in route.predictionAggregators {
                     //                        RouteRecorder.shared.randomForestManager.classify(prediction)
@@ -784,24 +808,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                     //                    route.calculateAggregatePredictedActivityType()
                 }))
                 
-                alertController.addAction(UIAlertAction(title: "❤️ Sync to Health App", style: UIAlertAction.Style.default, handler: { (_) in
-                    var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
-                    backgroundTaskID = UIApplication.shared.beginBackgroundTask(expirationHandler: { () -> Void in
-                        UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                        backgroundTaskID = UIBackgroundTaskIdentifier.invalid
-                    })
-                    
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 30.0) { () -> Void in
-                        trip.isSavedToHealthKit = false
-                        CoreDataManager.shared.saveContext()
-                        HealthKitManager.shared.saveOrUpdateTrip(trip) {_ in
-                            if (backgroundTaskID != UIBackgroundTaskIdentifier.invalid) {
-                                
-                                UIApplication.shared.endBackgroundTask(backgroundTaskID)
-                            }
-                        }
-                    }
-                }))
                 alertController.addAction(UIAlertAction(title: "🔁 Replay", style: .default, handler: { (_) in
                     var cllocs: [CLLocation] = []
                     for location in route.fetchOrderedLocationsForReplay() {
@@ -833,10 +839,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                         self.present(alertController, animated: true, completion: nil)
                     }
                 }))
-            } else {
-                alertController.addAction(UIAlertAction(title: "⬇️ Download Route", style: .default) { (_) in
-                    APIClient.shared.getRouteLocations(withUUID: trip.uuid)
-                })
             }
             
             alertController.addAction(UIAlertAction(title: "Dismiss", style: UIAlertAction.Style.cancel, handler: nil))

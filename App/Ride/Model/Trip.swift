@@ -175,9 +175,12 @@ public class  Trip: NSManagedObject {
         return trip
     }
     
-    class func tripCount() -> Int {
+    class func tripCount(activityType: ActivityType? = nil) -> Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
+        if let activityType = activityType {
+            fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", activityType.rawValue)
+        }
         
         if let count = try? context.count(for: fetchedRequest) {
             return count
@@ -186,16 +189,16 @@ public class  Trip: NSManagedObject {
         return 0
     }
     
-    class func allBikeTrips(_ limit: Int = 0) -> [AnyObject] {
+    class func allBikeTrips(_ limit: Int = 0) -> [Trip] {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.cycling.rawValue)
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: false)]
         if (limit != 0) {
             fetchedRequest.fetchLimit = limit
         }
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -209,15 +212,15 @@ public class  Trip: NSManagedObject {
         return results!
     }
     
-    class func allTrips(_ limit: Int = 0) -> [AnyObject] {
+    class func allTrips(_ limit: Int = 0) -> [Trip] {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: false)]
         if (limit != 0) {
             fetchedRequest.fetchLimit = limit
         }
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -231,16 +234,16 @@ public class  Trip: NSManagedObject {
         return results!
     }
     
-    class func allTripsWithUUIDs(_ limit: Int = 0) -> [AnyObject] {
+    class func allTripsWithUUIDs(_ limit: Int = 0) -> [Trip] {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.predicate = NSPredicate(format: "uuid != \"\" AND uuid != nil")
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: false)]
         if (limit != 0) {
             fetchedRequest.fetchLimit = limit
         }
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -254,13 +257,13 @@ public class  Trip: NSManagedObject {
         return results!
     }
     
-    class func weekTrips() -> [AnyObject]? {
+    class func weekTrips() -> [Trip]? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: false)]
         fetchedRequest.predicate = NSPredicate(format: "startDate > %@", Date().daysFrom(-7) as CVarArg)
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -277,11 +280,11 @@ public class  Trip: NSManagedObject {
     
     class func tripWithUUID(_ uuid: String) -> Trip! {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.predicate = NSPredicate(format: "uuid == [c] %@", uuid)
         fetchedRequest.fetchLimit = 1
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -293,15 +296,16 @@ public class  Trip: NSManagedObject {
             return nil
         }
         
-        return (results!.first as! Trip)
+        return results!.first
     }
     
-    class func bikeTripsToday() -> [Trip]? {
+    class func bikeTripsOfDay(day: Date) -> [Trip]? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
-        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate > %@", ActivityType.cycling.rawValue, Date().beginingOfDay() as CVarArg)
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate > %@", ActivityType.cycling.rawValue, day.beginingOfDay() as CVarArg)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: true)]
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -313,17 +317,17 @@ public class  Trip: NSManagedObject {
             return nil
         }
         
-        return results! as? [Trip]
+        return results!
     }
     
     class func leastRecentBikeTrip() -> Trip? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.cycling.rawValue)
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: true)]
         fetchedRequest.fetchLimit = 1
         
-        let results: [AnyObject]?
+        let results: [Trip]?
         do {
             results = try context.fetch(fetchedRequest)
         } catch let error {
@@ -335,13 +339,13 @@ public class  Trip: NSManagedObject {
             return nil
         }
         
-        return (results!.first as! Trip)
+        return results!.first
     }
     
     class func numberOfTripsForActivity(activity: ActivityType) -> Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", activity.rawValue)
         
@@ -354,7 +358,7 @@ public class  Trip: NSManagedObject {
     class var numberOfCycledTrips : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.cycling.rawValue)
         
@@ -368,7 +372,7 @@ public class  Trip: NSManagedObject {
     class var numberOfAutomotiveTrips : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.automotive.rawValue)
         
@@ -382,7 +386,7 @@ public class  Trip: NSManagedObject {
     class var numberOfBusTrips : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.bus.rawValue)
         
@@ -396,7 +400,7 @@ public class  Trip: NSManagedObject {
     class var numberOfCycledTripsLast30Days : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate > %@", ActivityType.cycling.rawValue, Date().daysFrom(-30) as CVarArg)
         
@@ -410,7 +414,7 @@ public class  Trip: NSManagedObject {
     class var numberOfAutomotiveTripsLast30Days : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate > %@", ActivityType.automotive.rawValue, Date().daysFrom(-30) as CVarArg)
         
@@ -424,7 +428,7 @@ public class  Trip: NSManagedObject {
     class var numberOfBusTripsLast30Days : Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
         fetchedRequest.resultType = NSFetchRequestResultType.countResultType
         fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate > %@", ActivityType.bus.rawValue, Date().daysFrom(-30) as CVarArg)
         
@@ -699,7 +703,7 @@ public class  Trip: NSManagedObject {
                 var rewardDict: [String: Any] = [:]
                 rewardDict["reward_uuid"] = reward.rewardUUID
                 rewardDict["icon_url_string"] = reward.iconURLString
-                rewardDict["emoji"] = reward.displaySafeEmoji
+                rewardDict["emoji"] = reward.displayEmoji
                 rewardDict["description"] = reward.descriptionText
                 rewardDicts.append(rewardDict)
             }
@@ -817,12 +821,9 @@ public class  Trip: NSManagedObject {
         
         message = String(format: "%@ %@ %@%@.", self.climacon ?? "", self.activityType.emoji, self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
-        if let currentStreakLength = Profile.profile().currentStreakLength?.intValue, currentStreakLength > 0 {
-            message += String(format: " %@ %i day ride streak!", Profile.profile().currentStreakJewel, currentStreakLength)
-        }
         if let rewards = self.tripRewards.allObjects as? [TripReward] {
             if let reward = rewards.first {
-                    message += (" " + reward.displaySafeEmoji + " " + reward.descriptionText)
+                    message += (" " + reward.displayEmoji + " " + reward.descriptionText)
             }
         }
         
@@ -923,7 +924,7 @@ public class  Trip: NSManagedObject {
         var description = String(format: "%@ %@%@.", self.climacon ?? "", self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
         for reward in self.tripRewards.allObjects as! [TripReward] {
-            description += ("\n\n" + reward.displaySafeEmoji + " " + reward.descriptionText)
+            description += ("\n\n" + reward.displayEmoji + " " + reward.descriptionText)
         }
         
         return description
@@ -950,9 +951,9 @@ public class  Trip: NSManagedObject {
         return message
     }
     
-    var isFirstBikeTripToday: Bool {
-        if let tripsToday = Trip.bikeTripsToday() {
-            return tripsToday.contains(self) && tripsToday.count == 1
+    var isFirstBikeTripOfDay: Bool {
+        if let tripsOfDay = Trip.bikeTripsOfDay(day: self.startDate) {
+            return tripsOfDay.first == self
         }
         
         return false
