@@ -320,6 +320,28 @@ public class  Trip: NSManagedObject {
         return results!
     }
     
+    class func mostRecentBikeTrip() -> Trip? {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i", ActivityType.cycling.rawValue)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: false)]
+        fetchedRequest.fetchLimit = 1
+        
+        let results: [Trip]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        
+        if (results == nil || results!.count == 0) {
+            return nil
+        }
+        
+        return results!.first
+    }
+    
     class func leastRecentBikeTrip() -> Trip? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")

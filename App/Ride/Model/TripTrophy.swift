@@ -72,24 +72,30 @@ public class  TripTrophy : NSManagedObject {
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
         var predicates = [NSPredicate(format: "trophyTypeInteger == %i", trophyDefinition.type.rawValue)]
         var trophyProgress = TrophyProgress()
+        let latestTrip = Trip.mostRecentBikeTrip()
+
         
         switch trophyDefinition.type {
             case .count:
                 trophyProgress.body = trophyDefinition.formatString
+                trophyProgress.progress = Double(latestTrip?.countOfBikeTrip() ?? 0) / Double(trophyDefinition.exactValue ?? Int.max)
             case .countRecurring:
                 guard let recurringValue = trophyDefinition.recurringValue else {
                     return trophyProgress
                 }
                 trophyProgress.body = String(format: "%i rides", recurringValue)
+                trophyProgress.progress = Double(latestTrip?.countOfBikeTrip() ?? 0) / Double(trophyDefinition.recurringValue ?? Int.max)
             case .streak:
                 guard let minValue = trophyDefinition.minValue else {
                     return trophyProgress
                 }
                 trophyProgress.body = String(format: trophyDefinition.formatString, minValue)
-                
+                trophyProgress.progress = Double(TripTrophy.longestStreak()?.trophyValue ?? 0) / Double(trophyDefinition.minValue ?? Int.max)
                 // for a ride streak, only count the first time in a given streak that they reached the threshold!
                 predicates.append(NSPredicate(format: "trophyValue == %i", minValue))
             case .impressiveDistance:
+                let distanceOfTrips = latestTrip?.distanceOfTripsUpToTrip() ?? 0
+                trophyProgress.progress = Double(distanceOfTrips) / Double(trophyDefinition.recurringValue ?? Int.max)
                 trophyProgress.body = trophyDefinition.formatString
             default:
                 return trophyProgress
@@ -128,6 +134,9 @@ public class  TripTrophy : NSManagedObject {
         var nextUpCount: Int = Int.max
         
         var encouragements: [TrophyDefinition] = []
+        let currentStreak = TripTrophy.streakOfDay(day: Date())
+        let latestTrip = Trip.mostRecentBikeTrip()
+        let bikeTripCount = latestTrip?.countOfBikeTrip()
  
         for category in trophyDex.trophyCategories {
             for definition in category.trophyDefinitions {
@@ -135,16 +144,31 @@ public class  TripTrophy : NSManagedObject {
                     switch definition.type {
                     case .count:
                         if nextUp == nil || (definition.exactValue ?? 0) < nextUpCount {
-                            nextUp = definition
-                            nextUpCount = definition.exactValue ?? Int.max
+                            if let exactValue = definition.exactValue, let bikeTripCount = bikeTripCount, Int(Double(bikeTripCount) * 1.25) >= exactValue {
+                                // if they are within 25% of the next count trophy
+                                nextUp = definition
+                                nextUpCount = exactValue
+                            }
                         }
                     case .streak:
                         if nextUp == nil || (definition.minValue ?? 0) < nextUpCount {
-                            nextUp = definition
-                            nextUpCount = definition.minValue ?? Int.max
+                            if let currentStreak = currentStreak, let minValue = definition.minValue, let trophyValue = currentStreak.trophyValue, Int(trophyValue.doubleValue * 1.25) >= minValue {
+                                // if they are on a streak and within 25% of the next one
+                                nextUp = definition
+                                nextUpCount = minValue
+                            }
                         }
-                    case .countRecurring, .impressiveDistance:
+                    case .countRecurring:
                         if nextUp == nil || (definition.recurringValue ?? 0) < nextUpCount {
+                            if let recurringValue = definition.recurringValue, let bikeTripCount = bikeTripCount, Int(Double(bikeTripCount) * 1.25) >= recurringValue {
+                                // if they are within 25% of the next recurring count trophy
+                                nextUp = definition
+                                nextUpCount = recurringValue
+                            }
+                        }
+                    case .impressiveDistance:
+                        if nextUp == nil || (definition.recurringValue ?? 0) < nextUpCount {
+                            // always show one of these so we aways have at least one Encouragement
                             nextUp = definition
                             nextUpCount = definition.recurringValue ?? Int.max
                         }

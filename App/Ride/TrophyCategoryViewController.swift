@@ -55,7 +55,7 @@ class TrophyCategoryViewController: UICollectionViewController {
         
         trophyProgressButton.trophyDefinition = trophyDefinition
 
-        trophyDescript.text = trophyDefinition.trophyProgress.body ?? TrophyDefinition.emptyBodyPlaceholderString
+        trophyDescript.text = trophyDefinition.trophyProgress.encouragementName ?? TrophyDefinition.emptyBodyPlaceholderString
         
         return cell
     }

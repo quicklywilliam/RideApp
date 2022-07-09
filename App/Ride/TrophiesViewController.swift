@@ -144,9 +144,9 @@ class TrophiesViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.row == 0 {
-            self.performSegue(withIdentifier: "showStatsViewController", sender: self)
-        } else if indexPath.row == 1 {
             // shouldn't be possible to select this row
+        } else if indexPath.row == 1 {
+            self.performSegue(withIdentifier: "showStatsViewController", sender: self)
         } else if indexPath.section - 2 < trophyCategoryRows.count {
             let category = trophyCategoryRows[indexPath.row - 2]
             
