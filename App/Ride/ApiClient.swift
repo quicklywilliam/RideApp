@@ -81,6 +81,7 @@ public class AnotherAPIClient {
                 switch response.result {
                 case .success(let json):
                     let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
+                    Trophydex.invalidateTrophyDexCache()
                     try? json.write(to: url, atomically: true, encoding: .utf8)
                 case .failure(let error):
                     DDLogWarn(String(format: "Error retriving getting trophy data: %@", error as CVarArg))

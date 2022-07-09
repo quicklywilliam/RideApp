@@ -124,25 +124,24 @@ public protocol TrophyProgressButtonDelegate: class {
             return
         }
         
-        if let trophyProgress = trophyDefinition.trophyProgress {
-            let progressToShow = trophyProgress.count >= 1 ? 1 : trophyProgress.progress // don't show the progress indicator if you've earned the trophy at least once
+        let trophyProgress = trophyDefinition.trophyProgress
+        let progressToShow = trophyProgress.count >= 1 ? 1 : trophyProgress.progress // don't show the progress indicator if you've earned the trophy at least once
 
-            let piePath = UIBezierPath()
-            let centerPoint = CGPoint(x: badgeDimension/2, y:badgeDimension/2)
-            piePath.move(to: centerPoint)
-            piePath.addArc(withCenter: centerPoint, radius:badgeDimension/2 + 50, startAngle:CGFloat(-Double.pi/2), endAngle: CGFloat(-Double.pi/2 + Double.pi * 2 * progressToShow), clockwise:true)
-            piePath.close()
-            let maskLayer = CAShapeLayer()
-            maskLayer.fillColor = UIColor.black.cgColor
-            maskLayer.bounds = CGRect(x: 0, y: 0, width: 0, height: 0)
-            maskLayer.position = CGPoint(x: 0, y: 0)
-            maskLayer.path = piePath.cgPath
-            emojiImageView.layer.mask = maskLayer
+        let piePath = UIBezierPath()
+        let centerPoint = CGPoint(x: badgeDimension/2, y:badgeDimension/2)
+        piePath.move(to: centerPoint)
+        piePath.addArc(withCenter: centerPoint, radius:badgeDimension/2 + 50, startAngle:CGFloat(-Double.pi/2), endAngle: CGFloat(-Double.pi/2 + Double.pi * 2 * progressToShow), clockwise:true)
+        piePath.close()
+        let maskLayer = CAShapeLayer()
+        maskLayer.fillColor = UIColor.black.cgColor
+        maskLayer.bounds = CGRect(x: 0, y: 0, width: 0, height: 0)
+        maskLayer.position = CGPoint(x: 0, y: 0)
+        maskLayer.path = piePath.cgPath
+        emojiImageView.layer.mask = maskLayer
 
-            
-            badgeView.text = String(format: "%i", trophyProgress.count)
-            badgeView.isHidden = (!showsCount || trophyProgress.count <= 1 || (trophyProgress.count == 1 && trophyProgress.progress > 0))
-        }
+        
+        badgeView.text = String(format: "%i", trophyProgress.count)
+        badgeView.isHidden = (!showsCount || trophyProgress.count <= 1 || (trophyProgress.count == 1 && trophyProgress.progress > 0))
     }
     
     private func reloadEmojiUI() {

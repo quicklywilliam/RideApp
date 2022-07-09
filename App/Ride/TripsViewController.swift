@@ -113,15 +113,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func coreDataDidLoad() {
-        if (Profile.profile().tripMigrationNumber == 1) {
-            for trip in Trip.allBikeTrips() {
-                trip.generateTrophies()
-            }
-            
-            Profile.profile().tripMigrationNumber = 2
-            CoreDataManager.shared.saveContext()
-        }
-        
         self.reloadSectionIdentifiersIfNeeded()
         self.tableView.dataSource = self
         self.tableView.delegate = self

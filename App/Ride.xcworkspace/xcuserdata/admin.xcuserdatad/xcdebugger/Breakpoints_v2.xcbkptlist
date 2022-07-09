@@ -18,17 +18,49 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "FAEF8F8D-159B-4307-B3AA-1946B7B7374A"
-            shouldBeEnabled = "No"
+            uuid = "9CB807FE-4CDC-452B-868D-05ABF2614132"
+            shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Ride/TrophiesViewController.swift"
+            filePath = "Ride/Model/Trip+TrophyHelpers.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "208"
-            endingLineNumber = "208"
-            landmarkName = "configureEncouragementsCell(_:json:)"
+            startingLineNumber = "122"
+            endingLineNumber = "122"
+            landmarkName = "distanceOfTripsUpToTrip()"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "9CB807FE-4CDC-452B-868D-05ABF2614132 - 1eefcaad7307552"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Ride_Report.Trip.distanceOfTripsUpToTrip() -&gt; Swift.Float"
+                  moduleName = "Ride Report"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/admin/dev/Ride/App/Ride/Model/Trip+TrophyHelpers.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "122"
+                  endingLineNumber = "122"
+                  offsetFromSymbolStart = "1532">
+               </Location>
+               <Location
+                  uuid = "9CB807FE-4CDC-452B-868D-05ABF2614132 - 1eefcaad7307552"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Ride_Report.Trip.distanceOfTripsUpToTrip() -&gt; Swift.Float"
+                  moduleName = "Ride Report"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/admin/dev/Ride/App/Ride/Model/Trip+TrophyHelpers.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "122"
+                  endingLineNumber = "122"
+                  offsetFromSymbolStart = "1568">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

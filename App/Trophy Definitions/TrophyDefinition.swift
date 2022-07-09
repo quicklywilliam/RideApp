@@ -33,7 +33,7 @@ public struct TrophyDefinition {
     
     private var _trophyProgress: TrophyProgress? = nil
     
-    var trophyProgress: TrophyProgress? {
+    var trophyProgress: TrophyProgress {
         if let trophyProgress = _trophyProgress {
             return trophyProgress
         }

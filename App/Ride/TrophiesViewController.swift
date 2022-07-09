@@ -76,15 +76,9 @@ class TrophiesViewController: UITableViewController {
         trophyCategoryRows = []
         self.shouldHideStatSeries = false
         
-        let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
-        guard let jsonData = try? Data(contentsOf: url) else {
-            return
-        }
-        
-        let json = try? JSON(data: jsonData)
         statsJson = JSON(parseJSON: TripStats.stats)
         
-        guard let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, let version = Int(versionString), let requiredVersion = json?["requiredIOSClientVersion"].int, version >= requiredVersion else {
+        guard Trophydex.currentVersionIsSupport else {
             let alertController = UIAlertController(title: "Ride App needs to be updated", message: "Please update your Ride app to view your trophies.", preferredStyle: UIAlertController.Style.alert)
             alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertAction.Style.default) { _ in
                 if let appURL = URL(string: "itms://itunes.apple.com/us/app/ride-app-automatic-ride-mapper/id1628665501") {
@@ -99,7 +93,7 @@ class TrophiesViewController: UITableViewController {
             return
         }
         
-        if let jsonArray = json?["content"].array {
+        if let jsonArray = Trophydex.trophyCategoriesJSON {
             trophyCategoryRows = jsonArray
             
             self.tableView.reloadData()

@@ -179,10 +179,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         
         self.shouldShowTrophyProgressView = true
         
-        let trophyCount = 1
-        if trophyCount > 0 {
+        if trophyDefinition.trophyProgress.count > 0 {
             // trophy that is not a reward but has been earned
-            self.descriptionLabel.text = trophyDefinition.trophyProgress?.body ?? ""
+            self.descriptionLabel.text = trophyDefinition.trophyProgress.body ?? ""
         } else {
             // trophy not has been earned
             self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyDefinition.emptyBodyPlaceholderString
@@ -272,9 +271,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     static func detailStringForTrophy(trophyDefiniton: TrophyDefinition) -> String {
         var detailString = ""
         
-        guard let trophyProgress = trophyDefiniton.trophyProgress else {
-            return detailString
-        }
+        let trophyProgress = trophyDefiniton.trophyProgress
         
         if trophyProgress.count < 1 {
             if trophyProgress.progress > 0 {
