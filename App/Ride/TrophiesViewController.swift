@@ -241,21 +241,23 @@ class TrophiesViewController: UITableViewController {
         trophiesView.spacing = trophySpacing
         trophiesView.distribution = .fill
         
-        var i = 0
-        for trophyDefinition in trophyCategory.trophyDefinitions {
+        var trophies = trophyCategory.trophyDefinitions
+        
+        let configureTrophyViewNeededBlock: (_: TrophyDefinition, _: Int)->() = { (trophyDefinition, index) in
             var trophyButton: TrophyBadgeButton!
-            if i >= trophiesView.arrangedSubviews.count {
+            if index >= trophiesView.arrangedSubviews.count {
                 trophyButton = TrophyBadgeButton()
                 trophyButton.translatesAutoresizingMaskIntoConstraints = false
                 trophyButton.setContentHuggingPriority(UILayoutPriority(rawValue: 1000), for: .horizontal)
                 trophiesView.addArrangedSubview(trophyButton)
-            } else if let button = trophiesView.arrangedSubviews[i] as? TrophyBadgeButton  {
+            } else if let button = trophiesView.arrangedSubviews[index] as? TrophyBadgeButton  {
                 trophyButton = button
             }
-            else {
-                continue
-            }
             
+            guard trophyButton != nil else {
+                return
+            }
+    
             trophyButton.trophyDefinition = trophyDefinition
             trophyButton.removeTarget(nil, action: nil, for: .touchUpInside)
             trophyButton.addAction(for: .touchUpInside) {
@@ -267,6 +269,27 @@ class TrophiesViewController: UITableViewController {
                 self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
                 trophyVC.trophyDefinition = trophyDefinition
             }
+
+        }
+        
+        var i = 0
+        var withHeldTrophyCount = 0
+        
+        for trophyDefinition in trophies {
+            // start with next unearned trophy
+            if (trophyDefinition.trophyProgress.count == 0) {
+                configureTrophyViewNeededBlock(trophyDefinition, 0)
+                trophies.remove(at: i)
+                withHeldTrophyCount = 1
+                break
+            }
+            i += 1
+        }
+        
+        i = withHeldTrophyCount
+        
+        for trophyDefinition in trophies {
+            configureTrophyViewNeededBlock(trophyDefinition, i)
             
             i += 1
             if i >= self.trophiesPerRow {

@@ -129,59 +129,34 @@ public class  TripTrophy : NSManagedObject {
         guard let trophyDex = Trophydex.trophyDex else {
             return []
         }
-        
-        var nextUp: TrophyDefinition?
-        var nextUpCount: Int = Int.max
-        
+                
         var encouragements: [TrophyDefinition] = []
-        let currentStreak = TripTrophy.streakOfDay(day: Date())
-        let latestTrip = Trip.mostRecentBikeTrip()
-        let bikeTripCount = latestTrip?.countOfBikeTrip()
  
         for category in trophyDex.trophyCategories {
-            for definition in category.trophyDefinitions {
+        categoryLoop: for definition in category.trophyDefinitions {
                 if definition.trophyProgress.count == 0 {
                     switch definition.type {
-                    case .count:
-                        if nextUp == nil || (definition.exactValue ?? 0) < nextUpCount {
-                            if let exactValue = definition.exactValue, let bikeTripCount = bikeTripCount, Int(Double(bikeTripCount) * 1.25) >= exactValue {
-                                // if they are within 25% of the next count trophy
-                                nextUp = definition
-                                nextUpCount = exactValue
-                            }
+                    case .count, .countRecurring:
+                        if definition.trophyProgress.progress >= 0.75 {
+                            // if they are over 7% of the way to the next count trophy
+                            encouragements.append(definition)
                         }
+                        break categoryLoop
                     case .streak:
-                        if nextUp == nil || (definition.minValue ?? 0) < nextUpCount {
-                            if let currentStreak = currentStreak, let minValue = definition.minValue, let trophyValue = currentStreak.trophyValue, Int(trophyValue.doubleValue * 1.25) >= minValue {
-                                // if they are on a streak and within 25% of the next one
-                                nextUp = definition
-                                nextUpCount = minValue
-                            }
+                        if let currentStreak = TripTrophy.streakOfDay(day: Date()), let minValue = definition.minValue, let trophyValue = currentStreak.trophyValue, Int(trophyValue.doubleValue * 1.25) >= minValue {
+                            // if they are on a streak and within 25% of the next one
+                            encouragements.append(definition)
                         }
-                    case .countRecurring:
-                        if nextUp == nil || (definition.recurringValue ?? 0) < nextUpCount {
-                            if let recurringValue = definition.recurringValue, let bikeTripCount = bikeTripCount, Int(Double(bikeTripCount) * 1.25) >= recurringValue {
-                                // if they are within 25% of the next recurring count trophy
-                                nextUp = definition
-                                nextUpCount = recurringValue
-                            }
-                        }
+                        break categoryLoop
                     case .aggregateDistance:
-                        if nextUp == nil || (definition.recurringValue ?? 0) < nextUpCount {
-                            // always show one of these so we aways have at least one Encouragement
-                            nextUp = definition
-                            nextUpCount = definition.recurringValue ?? Int.max
-                        }
+                        // always show one of these so we aways have at least one Encouragement
+                        encouragements.append(definition)
+                        break categoryLoop
                     default:
                         break
                     }
                 }
             }
-            if let nextUp = nextUp {
-                encouragements.append(nextUp)
-            }
-            nextUp = nil
-            nextUpCount = Int.max
         }
         
         return encouragements
