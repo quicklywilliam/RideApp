@@ -35,6 +35,12 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
         }
     }
     
+    var trophyDefintion: TrophyDefinition? = nil {
+        didSet {
+            refreshUI()
+        }
+    }
+    
     var trophyReward: TrophyReward? = nil {
         didSet {
             refreshUI()
@@ -105,18 +111,18 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             return
         }
         
-        self.miniTrophyProgressButton.trophyDefinition = trophyProgress.definition
+        //self.miniTrophyProgressButton.trophyDefinition = trophyProgress.definition
         self.miniTrophyProgressButton.showsCount = false
         self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
         
-        if let _ = trophyProgress.definition?.moreInfoUrl {
+        if let _ = trophyDefintion?.moreInfoUrl {
             moreInfoTextView.isHidden = false
         } else {
             moreInfoTextView.isHidden = true
         }
         
-        if let reward = trophyReward, let rewardInstance = reward.instances.first, let trophyDefintion = trophyProgress.definition, case .coupon(let title, let message, _) = rewardInstance.type  {
+        if let reward = trophyReward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
             if let expiresDate = rewardInstance.expires  {
                 if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                     // if it's coming up in a week
@@ -128,8 +134,8 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 expiresLabel.isHidden = true
             }
             
-            let detailText = TrophyViewController.detailStringForTrophy(trophyDefiniton: trophyDefintion)
-            if detailText.count > 0 {
+            if let trophyDefintion = trophyDefintion, trophyProgress.count > 0 {
+                let detailText = TrophyViewController.detailStringForTrophy(trophyDefiniton: trophyDefintion)
                 detailLabel.isHidden = false
                 detailLabel.text = detailText
             } else {
@@ -181,7 +187,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             return
         }
         
-        if let url = trophyProgress?.definition?.moreInfoUrl {
+        if let url = trophyDefintion?.moreInfoUrl {
             if #available(iOS 10.0, *) {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
             }

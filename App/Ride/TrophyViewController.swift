@@ -182,10 +182,10 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         let trophyCount = 1
         if trophyCount > 0 {
             // trophy that is not a reward but has been earned
-            self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyProgress.emptyBodyPlaceholderString
+            self.descriptionLabel.text = trophyDefinition.instructions ?? ""
         } else {
             // trophy not has been earned
-            self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyProgress.emptyBodyPlaceholderString
+            self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyDefinition.emptyBodyPlaceholderString
         }
         
         
@@ -272,39 +272,38 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     static func detailStringForTrophy(trophyDefiniton: TrophyDefinition) -> String {
         var detailString = ""
         
-        let trophyCount = 1
-        let trophyProgress = 0.0
-        var lastEarnedDate: Date?
-        lastEarnedDate = Date()
+        guard let trophyProgress = trophyDefiniton.trophyProgress else {
+            return detailString
+        }
         
-        if trophyCount < 1 {
-            if trophyProgress > 0 {
-                detailString = String(format: "You are %i%% of the way to earning this trophy.", Int(trophyProgress * 100))
+        if trophyProgress.count < 1 {
+            if trophyProgress.progress > 0 {
+                detailString = String(format: "You are %i%% of the way to earning this trophy.", Int(trophyProgress.progress * 100))
             } else {
                 detailString = "You have not earned this trophy."
             }
         } else {
-            if trophyProgress > 0 && trophyProgress < 1 {
+            if trophyProgress.progress > 0 && trophyProgress.progress < 1 {
                 let formatter = NumberFormatter()
                 formatter.numberStyle = .ordinal
-                guard let countOrdinal = formatter.string(from: NSNumber(value: trophyCount + 1)) else {
+                guard let countOrdinal = formatter.string(from: NSNumber(value: trophyProgress.count + 1)) else {
                     return ""
                 }
                 
-                detailString = String(format: "You are %i%% of the way to earning this trophy for your %@ time.", Int(trophyProgress * 100), countOrdinal)
-                if let lastEarnedDate = lastEarnedDate {
+                detailString = String(format: "You are %i%% of the way to earning this trophy for your %@ time.", Int(trophyProgress.progress * 100), countOrdinal)
+                if let lastEarnedDate = trophyProgress.lastEarned {
                     detailString += String(format:" You last earned this trophy %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
                 }
-            } else if trophyCount == 1 {
-                if let lastEarnedDate = lastEarnedDate {
+            } else if trophyProgress.count == 1 {
+                if let lastEarnedDate = trophyProgress.lastEarned {
                     detailString = String(format:"You earned this trophy %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
                 } else {
                     detailString = "You have earned this trophy."
                 }
-            } else if trophyCount == 2 {
+            } else if trophyProgress.count == 2 {
                 detailString = String(format: "You have earned this trophy twice")
                 
-                if let lastEarnedDate = lastEarnedDate {
+                if let lastEarnedDate = trophyProgress.lastEarned {
                     detailString += String(format:", most recently %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
                 } else {
                     detailString += "."
@@ -312,12 +311,12 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             } else {
                 let formatter = NumberFormatter()
                 formatter.numberStyle = .spellOut
-                guard let countSpelled = formatter.string(from: NSNumber(value: trophyCount)) else {
+                guard let countSpelled = formatter.string(from: NSNumber(value: trophyProgress.count)) else {
                     return ""
                 }
                 
                 detailString = String(format: "You have earned this trophy %@ times", countSpelled)
-                if let lastEarnedDate = lastEarnedDate {
+                if let lastEarnedDate = trophyProgress.lastEarned {
                     detailString += String(format:", most recently %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
                 } else {
                     detailString += "."

@@ -68,6 +68,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         trip.isInProgress = false
         trip.generateTrophies()
+        TripStats.invalidateStats()
         
         if let routeGeoJson = trip.geoJsonRouteString() {
             trip.routeGeoJson = routeGeoJson

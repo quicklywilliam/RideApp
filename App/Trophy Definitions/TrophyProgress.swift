@@ -10,9 +10,6 @@ import Foundation
 import SwiftyJSON
 
 public struct TrophyProgress {
-    public static let emptyBodyPlaceholderString = "???"
-    
-    var definition: TrophyDefinition? = nil
     var progress: Double = 0
     var count: Int = 0
     
@@ -22,35 +19,4 @@ public struct TrophyProgress {
     var lastEarned: Date? = nil
     
     var reward: TrophyReward? = nil
-    
-    init?(_ dictionary: JSON) {        
-        self.body = dictionary["description"].string
-        
-        if let dateString = dictionary["last_earned"].string, let date = Date.dateFromJSONString(dateString) {
-            self.lastEarned = date
-        }
-        
-        self.instructions = dictionary["instructions"].string
-        
-        if let urlString = dictionary["image_url"].string {
-            self.imageURL = URL(string: urlString)
-        } else {
-            self.imageURL = nil
-        }
-        
-        
-        self.reward = TrophyReward(dictionary["reward"])
-        
-        if let count = dictionary["count"].int {
-            self.count = count
-        } else {
-            self.count = 0
-        }
-        
-        if let progress = dictionary["progress"].double {
-            self.progress = progress
-        } else {
-            self.progress = 0.0
-        }
-    }
 }

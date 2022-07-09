@@ -94,20 +94,6 @@ extension Trip {
         return trophy
     }
     
-    class func trophyCountForTrophyDefiniton(trophyDefinition: TrophyDefinition)-> Int {
-        let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
-        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i", trophyDefinition.type.rawValue)
-        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "trophyValue", ascending: false)]
-        fetchedRequest.fetchLimit = 1
-
-        if let count = try? context.count(for: fetchedRequest) {
-            return count
-        }
-        
-        return 0
-    }
-    
     func countOfBikeTrip() -> Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")

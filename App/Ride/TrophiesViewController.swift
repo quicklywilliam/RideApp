@@ -16,6 +16,7 @@ class TrophiesViewController: UITableViewController {
     private static let minimumTrophySpacing: CGFloat = 10.0
     
     public var trophyCategoryRows: [JSON] = []
+    public var statsJson: JSON? = nil
     private var reachabilityManager: NetworkReachabilityManager?
     private var trophiesPerRow: Int!
     private var trophySpacing: CGFloat = 10.0
@@ -81,6 +82,7 @@ class TrophiesViewController: UITableViewController {
         }
         
         let json = try? JSON(data: jsonData)
+        statsJson = JSON(parseJSON: TripStats.stats)
         
         guard let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, let version = Int(versionString), let requiredVersion = json?["requiredIOSClientVersion"].int, version >= requiredVersion else {
             let alertController = UIAlertController(title: "Ride App needs to be updated", message: "Please update your Ride app to view your trophies.", preferredStyle: UIAlertController.Style.alert)
@@ -113,7 +115,7 @@ class TrophiesViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return trophyCategoryRows.count
+        return trophyCategoryRows.count + 1 // 1 extra for the stats views
     }
     
     //
@@ -121,31 +123,20 @@ class TrophiesViewController: UITableViewController {
     //
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.section < trophyCategoryRows.count {
-            let jsonRow = trophyCategoryRows[indexPath.row]
+        if indexPath.row == 0 {
+            var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EmptyTableViewCell", for: indexPath)
+            if let statsJson = statsJson, !self.shouldHideStatSeries {
+                tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
+                self.configureStatsSeriesCell(tableCell, json: statsJson)
+            }
+            return tableCell
+        } else if indexPath.row - 1 < trophyCategoryRows.count {
+            let jsonRow = trophyCategoryRows[indexPath.row - 1]
             
             let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "TrophyCategoryCell", for: indexPath)
             
             self.configureTrophyCategoryCell(tableCell, json: jsonRow)
             return tableCell
-            
-//            if let type = jsonRow["type"].string {
-//                if type == "category" {
-//
-//                } else if type == "stats_series" {
-//                    var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EmptyTableViewCell", for: indexPath)
-//                    if !self.shouldHideStatSeries {
-//                        tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
-//                        self.configureStatsSeriesCell(tableCell, json: jsonRow)
-//                    }
-//                    return tableCell
-//                } else if type == "encouragements" {
-//                    let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
-//                    tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
-//                    self.configureEncouragementsCell(tableCell, json: jsonRow)
-//                    return tableCell
-//                }
-//            }
         }  
         
         // if it's not a type we know about, render a 0 height cell to skip over it.
@@ -153,20 +144,14 @@ class TrophiesViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if indexPath.section < trophyCategoryRows.count {
-            let jsonRow = trophyCategoryRows[indexPath.row]
+        if indexPath.row == 0 {
+            self.performSegue(withIdentifier: "showStatsViewController", sender: self)
+        } else if indexPath.section - 1 < trophyCategoryRows.count {
+            let jsonRow = trophyCategoryRows[indexPath.row - 1]
             
             if let trophyCategory = TrophyCategory(jsonRow) {
                 self.performSegue(withIdentifier: "showTrophyCategoryViewController", sender: trophyCategory)
             }
-            
-//            guard let type = jsonRow["type"].string else {
-//                return
-//            }
-//
-//            if type == "stats_series" {
-//                self.performSegue(withIdentifier: "showStatsViewController", sender: self)
-//            }
         }
     }
     
@@ -337,8 +322,8 @@ class TrophiesViewController: UITableViewController {
     }
     
     func configureStatsSeriesCell(_ tableCell: UITableViewCell, json: JSON) {
-        let timePeriod: Double = 12
-        let timeInterval: Double = 30*24*3600.0
+        let timePeriod: Double = 20
+        let timeInterval: Double = 7*24*3600.0
         
         guard let lineChartView = tableCell.viewWithTag(1) as? LineChartView,
             let label = tableCell.viewWithTag(3) as? UILabel,
@@ -346,7 +331,7 @@ class TrophiesViewController: UITableViewController {
             return
         }
         
-        label.text = json["name"].string ?? ""
+        label.text = "Weekly Rides"
         
         button.backgroundColor = UIColor.clear
         if let chevronImage = getDisclosureArrow(tableCell) {
@@ -393,7 +378,7 @@ class TrophiesViewController: UITableViewController {
             return
         }
         
-        guard let period = json["content"].array else {
+        guard let series = json["series"].dictionary, let period = series["week"]?.array else {
             lineChartView.data = nil
             
             return
@@ -402,16 +387,19 @@ class TrophiesViewController: UITableViewController {
         var entryData: [ChartDataEntry] = []
         var colors: [UIColor] = []
         
-        for entry in period {
-            if let entryDict = entry.dictionary, let meters = entry["meters"].float,
+        let periodSorted = period.sorted { lhs, rhs in
+            lhs["date"].string! < rhs["date"].string!
+        }
+        
+        for entry in periodSorted {
+            if let entryDict = entry.dictionary, let rides = entry["rides"].float,
                 let dateString = entry["date"].string, let date = Date.dateFromJSONString(dateString) {
-                colors.append(meters > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey)
-                entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(meters.localizedMajorUnit), data: entryDict as NSDictionary))
+                colors.append(rides > 0 ? ColorPallete.shared.primaryLight : ColorPallete.shared.unknownGrey)
+                entryData.append(ChartDataEntry(x: date.timeIntervalSinceReferenceDate/timeInterval, y: Double(rides), data: entryDict as NSDictionary))
             }
         }
         
         let data = LineChartData()
-        
         // a dotted line to the last value
         if entryData.count >= 2 {
             if let lastEntry = entryData.popLast(), let secondToLastEntry = entryData.last {
@@ -436,7 +424,8 @@ class TrophiesViewController: UITableViewController {
         ds1.highlightColor = ColorPallete.shared.primaryLight
         ds1.highlightLineWidth = 2.0
         data.addDataSet(ds1)
-        
+
+
         
         if (entryData.count == 0 || (entryData.count == 1 && entryData.first?.y == 0)) {
             lineChartView.xAxis.axisMinimum = Date().addingTimeInterval(-1 * timeInterval*timePeriod).timeIntervalSinceReferenceDate/timeInterval
@@ -449,7 +438,7 @@ class TrophiesViewController: UITableViewController {
         }
         
         lineChartView.data = data
-        lineChartView.setVisibleXRange(minXRange: timePeriod, maxXRange: timePeriod)
+        lineChartView.setVisibleXRange(minXRange: Double(entryData.count), maxXRange: timePeriod)
         lineChartView.moveViewToX(entryData.last?.x ?? 0)
         if self.statsAnimationState == .needsAnimation {
             self.statsAnimationState = .animated
@@ -457,7 +446,7 @@ class TrophiesViewController: UITableViewController {
         }
         lineChartView.isHidden = false
         
-        lineChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MMM")
+        lineChartView.xAxis.valueFormatter = DateValueFormatter(timeInterval: timeInterval, dateFormat: "MM/dd")
         lineChartView.xAxis.granularityEnabled = true
     }
     

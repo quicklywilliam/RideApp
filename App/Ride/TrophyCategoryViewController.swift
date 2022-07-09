@@ -51,11 +51,11 @@ class TrophyCategoryViewController: UICollectionViewController {
                 return cell
         }
         
-        let trophyProgress = trophyCategory.trophyDefinitions[indexPath.row]
+        let trophyDefinition = trophyCategory.trophyDefinitions[indexPath.row]
         
-//        trophyProgressButton.trophyProgress = trophyProgress
-//
-//        trophyDescript.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
+        trophyProgressButton.trophyDefinition = trophyDefinition
+
+        trophyDescript.text = trophyDefinition.instructions ?? TrophyDefinition.emptyBodyPlaceholderString
         
         return cell
     }
@@ -69,7 +69,7 @@ class TrophyCategoryViewController: UICollectionViewController {
             return
         }
         
-        let trophyProgress = trophyCategory.trophyDefinitions[indexPath.row]
+        let trophyDefinition = trophyCategory.trophyDefinitions[indexPath.row]
 
         let storyBoard = UIStoryboard(name: "Main", bundle: nil)
         guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
@@ -77,6 +77,6 @@ class TrophyCategoryViewController: UICollectionViewController {
         }
         
         customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)                                                                                                                                 
-        //trophyVC.trophyProgress = trophyProgress
+        trophyVC.trophyDefinition = trophyDefinition
     }
 }

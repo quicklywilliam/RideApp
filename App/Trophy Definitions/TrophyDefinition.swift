@@ -18,6 +18,8 @@ import SwiftyJSON
 }
 
 public struct TrophyDefinition {
+    public static let emptyBodyPlaceholderString = "???"
+    
     let formatString: String!
     var emoji: String = ""
     var instructions: String? = nil
@@ -28,6 +30,16 @@ public struct TrophyDefinition {
     var maxValue: Int16?
     var minValue: Int16?
     var moreInfoUrl: URL? = nil
+    
+    private var _trophyProgress: TrophyProgress? = nil
+    
+    var trophyProgress: TrophyProgress? {
+        if let trophyProgress = _trophyProgress {
+            return trophyProgress
+        }
+        
+        return TripTrophy.trophyProgressForTrophyDefiniton(trophyDefinition: self)
+    }
     
     init?(_ dictionary: JSON) {
         guard let emoji = dictionary["emoji"].string else {

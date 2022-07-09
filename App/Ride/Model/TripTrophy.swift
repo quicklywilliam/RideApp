@@ -67,6 +67,54 @@ public class  TripTrophy : NSManagedObject {
         self.trip = trip
     }
     
+    class func trophyProgressForTrophyDefiniton(trophyDefinition: TrophyDefinition)-> TrophyProgress? {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
+        var predicates = [NSPredicate(format: "trophyTypeInteger == %i", trophyDefinition.type.rawValue)]
+        var trophyProgress = TrophyProgress()
+        
+        if trophyDefinition.type == .count {
+            trophyProgress.body = trophyDefinition.formatString
+        } else if trophyDefinition.type == .countRecurring {
+            guard let recurringValue = trophyDefinition.recurringValue else {
+                return nil
+            }
+            trophyProgress.body = String(format: "%i rides", recurringValue)
+        } else if trophyDefinition.type == .streak {
+            guard let minValue = trophyDefinition.minValue else {
+                return nil
+            }
+            trophyProgress.body = String(format: trophyDefinition.formatString, minValue)
+            
+            // for a ride streak, only count the first time in a given streak that they reached the threshold!
+            predicates.append(NSPredicate(format: "trophyValue == %i", minValue))
+        } else {
+            return nil
+        }
+        predicates.append(NSPredicate(format: "emoji == %@", trophyDefinition.emoji))
+
+        fetchedRequest.predicate = NSCompoundPredicate(type: NSCompoundPredicate.LogicalType.and, subpredicates: predicates)
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            trophyProgress.count = count
+        }
+        
+        let results: [TripTrophy]?
+        fetchedRequest.fetchLimit = 1
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "trip.startDate", ascending: false)]
+
+        do {
+            results = try context.fetch(fetchedRequest)
+            if results!.count > 0 {
+                trophyProgress.lastEarned = results!.first?.trip.startDate
+            }
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+        }
+        
+        return trophyProgress
+    }
+    
     class func longestStreak()-> TripTrophy? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
