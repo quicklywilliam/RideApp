@@ -109,7 +109,7 @@ class TrophiesViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return trophyCategoryRows.count + 1 // 1 extra for the stats views
+        return trophyCategoryRows.count + 2 // 2 extra for the encouragement and stats views
     }
     
     //
@@ -124,8 +124,13 @@ class TrophiesViewController: UITableViewController {
                 self.configureStatsSeriesCell(tableCell, json: statsJson)
             }
             return tableCell
-        } else if indexPath.row - 1 < trophyCategoryRows.count {
-            let trophyCategory = trophyCategoryRows[indexPath.row - 1]
+        } else if indexPath.row == 1 {
+            var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
+            tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
+            self.configureEncouragementsCell(tableCell, trophyEncouragements: Trophydex.trophyDex?.trophyEncouragements ?? [])
+            return tableCell
+        } else if indexPath.row - 2 < trophyCategoryRows.count {
+            let trophyCategory = trophyCategoryRows[indexPath.row - 2]
             
             let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "TrophyCategoryCell", for: indexPath)
             
@@ -140,8 +145,10 @@ class TrophiesViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.row == 0 {
             self.performSegue(withIdentifier: "showStatsViewController", sender: self)
-        } else if indexPath.section - 1 < trophyCategoryRows.count {
-            let category = trophyCategoryRows[indexPath.row - 1]
+        } else if indexPath.row == 1 {
+            // shouldn't be possible to select this row
+        } else if indexPath.section - 2 < trophyCategoryRows.count {
+            let category = trophyCategoryRows[indexPath.row - 2]
             
             self.performSegue(withIdentifier: "showTrophyCategoryViewController", sender: category)
         }
@@ -162,24 +169,19 @@ class TrophiesViewController: UITableViewController {
         return nil
     }
     
-    func configureEncouragementsCell(_ tableCell: UITableViewCell, json: JSON) {
+    func configureEncouragementsCell(_ tableCell: UITableViewCell, trophyEncouragements: [TrophyEncouragement]) {
         guard let scrollView = tableCell.viewWithTag(1) as? UIScrollView,
             let encouragementsStackView = tableCell.viewWithTag(2) as? UIStackView else {
                 return
         }
-        
-        guard let contentArray = json["content"].array else {
-            return
-        }
-        
+       
         var i = 0
-        for content in contentArray {
+        for encouragement in trophyEncouragements {
             guard let type = content["type"].string else {
                 break
             }
 
             if type == "trophy_encouragement" {
-                let trophyDefinition = TrophyDefinition(content["trophy_definition"])
                 var encouragementView: EncouragementView!
                 if i >= encouragementsStackView.arrangedSubviews.count {
                     encouragementView = EncouragementView()
@@ -190,9 +192,9 @@ class TrophiesViewController: UITableViewController {
                     encouragementView = encouragementsStackView.arrangedSubviews[i] as! EncouragementView
                 }
                 
-                encouragementView.title = content["title"].string
-                encouragementView.subtitle = content["subtitle"].string
-                encouragementView.header = content["header"].string
+                encouragementView.title = encouragement.body
+                encouragementView.subtitle = encouragement.category.name
+                encouragementView.header = encouragement.trophyDefinition?.instructions
                 encouragementView.trophyDefinition = trophyDefinition
                 
                 encouragementView.removeTarget(nil, action: nil, for: .touchUpInside)

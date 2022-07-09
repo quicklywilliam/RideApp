@@ -25,10 +25,10 @@ public struct TrophyDefinition {
     var instructions: String? = nil
     var iconURL: URL? = nil
     var type: TrophyType!
-    var exactValue: Int16?
-    var recurringValue: Int16?
-    var maxValue: Int16?
-    var minValue: Int16?
+    var exactValue: Int?
+    var recurringValue: Int?
+    var maxValue: Int?
+    var minValue: Int?
     var moreInfoUrl: URL? = nil
     
     private var _trophyProgress: TrophyProgress? = nil
@@ -68,10 +68,10 @@ public struct TrophyDefinition {
         self.formatString = formatString
         self.type = TrophyType(rawValue: typeInt)
         self.instructions = dictionary["instructions"].string
-        self.exactValue = dictionary["exact_value"].int16
-        self.recurringValue = dictionary["recurring_value"].int16
-        self.maxValue = dictionary["max_value"].int16
-        self.minValue = dictionary["min_value"].int16
+        self.exactValue = dictionary["exact_value"].int
+        self.recurringValue = dictionary["recurring_value"].int
+        self.maxValue = dictionary["max_value"].int
+        self.minValue = dictionary["min_value"].int
     }
     
 }

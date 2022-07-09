@@ -18,64 +18,55 @@ extension Trip {
             return
         }
         
+        guard let trophyDex = Trophydex.trophyDex else {
+            // no trophy dex, no trophies
+            return
+        }
+        
         // Delete Existing Trophies
         for trophy in self.tripTrophies.allObjects as! [TripTrophy] {
             self.managedObjectContext?.delete(trophy)
         }
         
         let count = self.countOfBikeTrip()
-        
-        //  Simple count-based Trophies
-        if (count == 1) {
-            self.generateTrophy(emoji: "🐣", description: "Your first ride!", type: .count, value: count)
-        } else if (count == 5) {
-            self.generateTrophy(emoji: "🖐", description: "Five rides!", type: .count, value: count)
-        } else if (count == 23) {
-            self.generateTrophy(emoji: "🤪", description: "Your 23rd ride! Here's a trophy, randomly.", type: .count, value: count)
-        }
-        
-        //  Recurring count-based Trophies (priority goes from largest and most impressive to least)
-        if (count % 1000 == 0) {
-            self.generateTrophy(emoji: "🙌", description: String(format: "Holy moly, that's your %ith ride!", count), type: .count, value: count)
-        } else if (count % 100 == 0) {
-            self.generateTrophy(emoji: "💯", description: String(format: "Whoa, your %ith ride!", count), type: .count, value: count)
-        } else if (count % 10 == 0 && count <= 200) {
-            self.generateTrophy(emoji: "🎉", description: String(format: "Your %ith ride!", count), type: .count, value: count)
-        }
-        
-//        Ride Streaks
-        
+
+        var streakLength: Int? = nil
         if self.isFirstBikeTripOfDay { // only trophy one streak trophy per day
-            let streakLength = self.streakLength()
-            
-            if streakLength > 1 {
-                var emoji = ""
-                // Priority goes from largest and most impressive to least
-                if streakLength >= 100 {
-                    emoji = "🏆"
-                } else if streakLength >= 50 {
-                    emoji = "🏅"
-                } else if streakLength >= 25 {
-                    emoji = "🚀"
-                } else if streakLength >= 14 {
-                    emoji = "🔥"
-                } else if streakLength >= 10 {
-                    emoji = "💙"
-                } else if streakLength >= 7 {
-                    emoji = "💚"
-                } else if streakLength >= 5 {
-                    emoji = "💛"
-                } else if streakLength >= 3 {
-                    emoji = "💜"
-                } else {
-                    emoji = "❤️"
+            // avoid calculating this if we dont need to, it's expensive
+            streakLength = self.streakLength()
+        }
+        let distanceOfTrips = distanceOfTripsUpToTrip()
+        
+        for category in trophyDex.trophyCategories {
+            for definition in category.trophyDefinitions {
+                switch definition.type {
+                case .count:
+                    if let exactValue = definition.exactValue, count == exactValue {
+                        self.generateTrophy(emoji: definition.emoji, description: definition.formatString, type: definition.type, value: count)
+                    }
+                case .countRecurring:
+                    if let recurringValue = definition.recurringValue, count % recurringValue == 0 {
+                        self.generateTrophy(emoji: definition.emoji, description: String(format: definition.formatString, count), type: definition.type, value: count)
+                    }
+                case .streak:
+                    if let minValue = definition.minValue,
+                        let streakLength = streakLength, streakLength >= minValue {
+                        if let maxValue = definition.maxValue, streakLength > maxValue { // max is optional
+                            break
+                        }
+                        self.generateTrophy(emoji: definition.emoji, description: String(format: definition.formatString, streakLength), type: definition.type, value: streakLength)
+                    }
+                case .impressiveDistance:
+                    if let recurringValue = definition.recurringValue, distanceOfTrips > Float(recurringValue) && // if the trip is long enough
+                        floor(distanceOfTrips/Float(recurringValue)) - floor((distanceOfTrips - self.length)/Float(recurringValue)) == 1 // and if the trip is the one that took us over the limit
+                    {
+                        self.generateTrophy(emoji: definition.emoji, description: definition.formatString, type: definition.type, value: Int(floor(distanceOfTrips/Float(recurringValue))))
+                    }
+                default:
+                    break
                 }
-                
-                self.generateTrophy(emoji: emoji, description: String(format: "%i day ride streak!", streakLength), type: .streak, value: streakLength)
             }
         }
-        
-        // Impressive Distances
         
         
         CoreDataManager.shared.saveContext()
