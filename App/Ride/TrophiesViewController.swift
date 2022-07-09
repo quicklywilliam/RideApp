@@ -118,16 +118,16 @@ class TrophiesViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.row == 0 {
+            var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
+            tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
+            self.configureEncouragementsCell(tableCell, encouragedTrophies: Trophydex.trophyDex?.encouragedTrophies ?? [])
+            return tableCell
+        } else if indexPath.row == 1 {
             var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EmptyTableViewCell", for: indexPath)
             if let statsJson = statsJson, !self.shouldHideStatSeries {
                 tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
                 self.configureStatsSeriesCell(tableCell, json: statsJson)
             }
-            return tableCell
-        } else if indexPath.row == 1 {
-            var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
-            tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
-            self.configureEncouragementsCell(tableCell, trophyEncouragements: Trophydex.trophyDex?.trophyEncouragements ?? [])
             return tableCell
         } else if indexPath.row - 2 < trophyCategoryRows.count {
             let trophyCategory = trophyCategoryRows[indexPath.row - 2]
@@ -169,49 +169,38 @@ class TrophiesViewController: UITableViewController {
         return nil
     }
     
-    func configureEncouragementsCell(_ tableCell: UITableViewCell, trophyEncouragements: [TrophyEncouragement]) {
+    func configureEncouragementsCell(_ tableCell: UITableViewCell, encouragedTrophies: [TrophyDefinition]) {
         guard let scrollView = tableCell.viewWithTag(1) as? UIScrollView,
             let encouragementsStackView = tableCell.viewWithTag(2) as? UIStackView else {
                 return
         }
        
         var i = 0
-        for encouragement in trophyEncouragements {
-            guard let type = content["type"].string else {
-                break
-            }
-
-            if type == "trophy_encouragement" {
-                var encouragementView: EncouragementView!
-                if i >= encouragementsStackView.arrangedSubviews.count {
-                    encouragementView = EncouragementView()
-                    encouragementView.frame = CGRect(x: 0, y: 0, width: self.view.frame.size.width - 30 - TrophiesViewController.marginX, height: scrollView.frame.size.height)
-                    encouragementView.translatesAutoresizingMaskIntoConstraints = false
-                    encouragementsStackView.addArrangedSubview(encouragementView)
-                } else {
-                    encouragementView = encouragementsStackView.arrangedSubviews[i] as! EncouragementView
-                }
-                
-                encouragementView.title = encouragement.body
-                encouragementView.subtitle = encouragement.category.name
-                encouragementView.header = encouragement.trophyDefinition?.instructions
-                encouragementView.trophyDefinition = trophyDefinition
-                
-                encouragementView.removeTarget(nil, action: nil, for: .touchUpInside)
-                encouragementView.addAction(for: .touchUpInside) {
-                    let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-                    guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController, let trophyDefinition = trophyDefinition else {
-                        return
-                    }
-                    
-                    self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
-                    trophyVC.trophyDefinition = trophyDefinition
-                }
-                
-                i += 1
+        for trophy in encouragedTrophies {
+            var encouragementView: EncouragementView!
+            if i >= encouragementsStackView.arrangedSubviews.count {
+                encouragementView = EncouragementView()
+                encouragementView.frame = CGRect(x: 0, y: 0, width: self.view.frame.size.width - 30 - TrophiesViewController.marginX, height: scrollView.frame.size.height)
+                encouragementView.translatesAutoresizingMaskIntoConstraints = false
+                encouragementsStackView.addArrangedSubview(encouragementView)
             } else {
-                // skip the cell
+                encouragementView = encouragementsStackView.arrangedSubviews[i] as! EncouragementView
             }
+            
+            encouragementView.trophyDefinition = trophy
+            
+            encouragementView.removeTarget(nil, action: nil, for: .touchUpInside)
+            encouragementView.addAction(for: .touchUpInside) {
+                let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+                guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
+                    return
+                }
+                
+                self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
+                trophyVC.trophyDefinition = trophy
+            }
+            
+            i += 1
         }
         
         while i < encouragementsStackView.arrangedSubviews.count {

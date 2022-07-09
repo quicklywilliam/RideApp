@@ -21,8 +21,10 @@ public struct TrophyDefinition {
     public static let emptyBodyPlaceholderString = "???"
     
     let formatString: String!
+
     var emoji: String = ""
-    var instructions: String? = nil
+    var encouragementInstructions: String? = nil
+    var encouragementName: String? = nil
     var iconURL: URL? = nil
     var type: TrophyType!
     var exactValue: Int?
@@ -30,6 +32,7 @@ public struct TrophyDefinition {
     var maxValue: Int?
     var minValue: Int?
     var moreInfoUrl: URL? = nil
+    var trophyCategory: TrophyCategory!
     
     private var _trophyProgress: TrophyProgress? = nil
     
@@ -41,7 +44,7 @@ public struct TrophyDefinition {
         return TripTrophy.trophyProgressForTrophyDefiniton(trophyDefinition: self)
     }
     
-    init?(_ dictionary: JSON) {
+    init?(_ dictionary: JSON, category: TrophyCategory) {
         guard let emoji = dictionary["emoji"].string else {
             return nil
         }
@@ -53,6 +56,8 @@ public struct TrophyDefinition {
         guard let formatString = dictionary["format_string"].string else {
             return nil
         }
+        
+        trophyCategory = category
         
         if let urlString = dictionary["icon_url"].string {
             self.iconURL = URL(string: urlString)
@@ -67,7 +72,8 @@ public struct TrophyDefinition {
         self.emoji = emoji
         self.formatString = formatString
         self.type = TrophyType(rawValue: typeInt)
-        self.instructions = dictionary["instructions"].string
+        self.encouragementInstructions = dictionary["encouragement_instructions"].string
+        self.encouragementName = dictionary["encouragement_title"].string
         self.exactValue = dictionary["exact_value"].int
         self.recurringValue = dictionary["recurring_value"].int
         self.maxValue = dictionary["max_value"].int

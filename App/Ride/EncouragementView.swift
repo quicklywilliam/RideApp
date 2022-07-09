@@ -17,27 +17,14 @@ import BadgeSwift
     private let minimumColorValue: CGFloat = 0.84
     
     private let emojiImageSize: CGFloat = 80
-    
-    var title: String? = "" {
-        didSet {
-            self.encouragementTitleLabel.text = title
-        }
-    }
-    
-    var subtitle: String? = "" {
-        didSet {
-            self.subLabel.text = subtitle
-        }
-    }
-    
-    var header: String? = "" {
-        didSet {
-            self.headerLabel.text = header
-        }
-    }
+
     
     var trophyDefinition: TrophyDefinition? = nil {
         didSet {
+            self.encouragementTitleLabel.text = trophyDefinition?.encouragementName
+            self.subLabel.text = trophyDefinition?.encouragementInstructions
+            self.headerLabel.text = trophyDefinition?.trophyCategory.name
+            
             self.reloadEmojiImagesAndThenGradientBackgroundAndLabelColors()
         }
     }

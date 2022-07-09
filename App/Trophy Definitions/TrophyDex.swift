@@ -19,6 +19,7 @@ struct Trophydex {
             }
             
             _trophyDex = trophyDex
+            _trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
             
             DispatchQueue.main.async {
                 if (Trophydex.currentVersionIsSupport && Profile.profile().lastTrophyMigrationVersionNumber < _trophyDex!.versionNumber) {
@@ -31,6 +32,8 @@ struct Trophydex {
                     CoreDataManager.shared.saveContext()
                 }
             }
+            
+            
         }
         
         return _trophyDex
@@ -52,6 +55,7 @@ struct Trophydex {
     let versionNumber: Int16
     let requiredIOClientVersion: Int16
     var trophyCategories: [TrophyCategory] = []
+    var encouragedTrophies: [TrophyDefinition] = []
 
     
     static func invalidateTrophyDexCache() {

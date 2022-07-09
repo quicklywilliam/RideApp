@@ -119,6 +119,50 @@ public class  TripTrophy : NSManagedObject {
         return trophyProgress
     }
     
+    class func generateEncouragedTrophies()-> [TrophyDefinition] {
+        guard let trophyDex = Trophydex.trophyDex else {
+            return []
+        }
+        
+        var nextUp: TrophyDefinition?
+        var nextUpCount: Int = Int.max
+        
+        var encouragements: [TrophyDefinition] = []
+ 
+        for category in trophyDex.trophyCategories {
+            for definition in category.trophyDefinitions {
+                if definition.trophyProgress.count == 0 {
+                    switch definition.type {
+                    case .count:
+                        if nextUp == nil || (definition.exactValue ?? 0) < nextUpCount {
+                            nextUp = definition
+                            nextUpCount = definition.exactValue ?? Int.max
+                        }
+                    case .streak:
+                        if nextUp == nil || (definition.minValue ?? 0) < nextUpCount {
+                            nextUp = definition
+                            nextUpCount = definition.minValue ?? Int.max
+                        }
+                    case .countRecurring, .impressiveDistance:
+                        if nextUp == nil || (definition.recurringValue ?? 0) < nextUpCount {
+                            nextUp = definition
+                            nextUpCount = definition.recurringValue ?? Int.max
+                        }
+                    default:
+                        break
+                    }
+                }
+            }
+            if let nextUp = nextUp {
+                encouragements.append(nextUp)
+            }
+            nextUp = nil
+            nextUpCount = Int.max
+        }
+        
+        return encouragements
+    }
+    
     class func longestStreak()-> TripTrophy? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")

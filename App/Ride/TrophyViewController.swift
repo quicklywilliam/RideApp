@@ -184,7 +184,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             self.descriptionLabel.text = trophyDefinition.trophyProgress.body ?? ""
         } else {
             // trophy not has been earned
-            self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyDefinition.emptyBodyPlaceholderString
+            self.descriptionLabel.text = trophyDefinition.encouragementInstructions ?? TrophyDefinition.emptyBodyPlaceholderString
         }
         
         

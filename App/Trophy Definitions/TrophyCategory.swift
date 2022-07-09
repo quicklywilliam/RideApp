@@ -22,7 +22,7 @@ public struct TrophyCategory {
         self.name = name
         
         for trophyJson in trophyJsons {
-            if let troph = TrophyDefinition(trophyJson) {
+            if let troph = TrophyDefinition(trophyJson, category: self) {
                 trophyDefinitions.append(troph)
             }
         }
