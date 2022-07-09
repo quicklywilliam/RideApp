@@ -75,6 +75,9 @@ extension Trip {
             }
         }
         
+        // Impressive Distances
+        
+        
         CoreDataManager.shared.saveContext()
     }
     
@@ -92,6 +95,34 @@ extension Trip {
         
         
         return trophy
+    }
+    
+    func distanceOfTripsUpToTrip() -> Float {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Trip")
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate <= %@", ActivityType.cycling.rawValue, self.startDate as CVarArg)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: true)]
+        fetchedRequest.resultType = .dictionaryResultType
+        
+        let expressionDescription = NSExpressionDescription()
+        expressionDescription.name = "sumOfLengths"
+        expressionDescription.expression = NSExpression(forKeyPath: "@sum.length")
+        expressionDescription.expressionResultType = .floatAttributeType
+        
+        fetchedRequest.propertiesToFetch = [expressionDescription]
+        
+        let results: [AnyObject]?
+        do {
+            results = try context.fetch(fetchedRequest)
+        } catch let error {
+            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
+            results = nil
+        }
+        if let results = results, let first = results.first as? Dictionary<String, Any>, let sumOfLengths = first["sumOfLengths"] as? NSNumber {
+            return sumOfLengths.floatValue
+        }
+        
+        return 0
     }
     
     func countOfBikeTrip() -> Int {
