@@ -286,13 +286,13 @@ class EmojiImageView: ImageView {
     private var cornerRadius: CGFloat {
         get {
             let magicCornerRadiusRatio: CGFloat = 10/57 // https://hicksdesign.co.uk/journal/ios-icon-corner-radii
-            return CGFloat(TrophyProgressButton.defaultBadgeDimension * magicCornerRadiusRatio)
+            return CGFloat(TrophyBadgeButton.defaultBadgeDimension * magicCornerRadiusRatio)
         }
     }
     
     private var borderWidth: CGFloat {
         get {
-            return TrophyProgressButton.defaultBadgeDimension/35.0
+            return TrophyBadgeButton.defaultBadgeDimension/35.0
         }
     }
     

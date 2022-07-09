@@ -23,13 +23,19 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     @IBOutlet weak var couponTitleLabel: UILabel!
     @IBOutlet weak var detailLabel: UILabel!
     @IBOutlet weak var expiresLabel: UILabel!
-    @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
+    @IBOutlet weak var miniTrophyProgressButton: TrophyBadgeButton!
     @IBOutlet weak var topStackView: UIStackView!
     @IBOutlet weak var moreInfoTextView: UITextView!
     
     private var dateFormatter : DateFormatter!
     
     var trophyProgress: TrophyProgress? = nil {
+        didSet {
+            refreshUI()
+        }
+    }
+    
+    var trophyReward: TrophyReward? = nil {
         didSet {
             refreshUI()
         }
@@ -99,18 +105,18 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             return
         }
         
-        self.miniTrophyProgressButton.trophyProgress = trophyProgress
+        self.miniTrophyProgressButton.trophyDefinition = trophyProgress.definition
         self.miniTrophyProgressButton.showsCount = false
         self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
         
-        if let _ = trophyProgress.moreInfoUrl {
+        if let _ = trophyProgress.definition?.moreInfoUrl {
             moreInfoTextView.isHidden = false
         } else {
             moreInfoTextView.isHidden = true
         }
         
-        if let reward = trophyProgress.reward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
+        if let reward = trophyReward, let rewardInstance = reward.instances.first, let trophyDefintion = trophyProgress.definition, case .coupon(let title, let message, _) = rewardInstance.type  {
             if let expiresDate = rewardInstance.expires  {
                 if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                     // if it's coming up in a week
@@ -122,7 +128,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 expiresLabel.isHidden = true
             }
             
-            let detailText = TrophyViewController.detailStringFromTrophyProgress(trophyProgress: trophyProgress)
+            let detailText = TrophyViewController.detailStringForTrophy(trophyDefiniton: trophyDefintion)
             if detailText.count > 0 {
                 detailLabel.isHidden = false
                 detailLabel.text = detailText
@@ -175,7 +181,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             return
         }
         
-        if let url = trophyProgress?.moreInfoUrl {
+        if let url = trophyProgress?.definition?.moreInfoUrl {
             if #available(iOS 10.0, *) {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
             }

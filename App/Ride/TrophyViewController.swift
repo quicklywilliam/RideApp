@@ -16,8 +16,8 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     private static let viewSizePercentageWidth: CGFloat = 0.8
     private static let viewSizeHeight: CGFloat = 475
     
-    @IBOutlet weak var miniTrophyProgressButton: TrophyProgressButton!
-    @IBOutlet weak var trophyProgressButton: TrophyProgressButton!
+    @IBOutlet weak var miniTrophyProgressButton: TrophyBadgeButton!
+    @IBOutlet weak var trophyProgressButton: TrophyBadgeButton!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var rewardExpiresLabel: UILabel!
     @IBOutlet weak var detailLabel: UILabel!
@@ -37,7 +37,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     private var shouldShowTrophyProgressView = true
     private var sparkleInColor: UIColor?
     
-    var trophyProgress: TrophyProgress? = nil {
+    var trophyDefinition: TrophyDefinition? = nil {
         didSet {
             refreshUI()
         }
@@ -77,9 +77,9 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         
         refreshUI()
         
-        if trophyProgress != nil && trophyProgress!.count >= 1 {
-            self.trophyProgressButton.layer.opacity = 0.0
-        }
+//        if trophyDefinition != nil && trophyDefinition!.count >= 1 {
+//            self.trophyProgressButton.layer.opacity = 0.0
+//        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -105,23 +105,23 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        guard let trophyProgress = trophyProgress else {
+        guard let _ = trophyDefinition else {
             return
         }
         
-        if shouldShowTrophyProgressView {
-            if trophyProgress.count >= 1 {
-                self.trophyProgressButton.fadeIn()
-                if let color = sparkleInColor {
-                    self.view.sparkle(color, inRect: self.trophyProgressButton.frame.insetBy(dx: sparkleDX, dy: sparkleDY))
-                } else {
-                    shouldSparkleIn = true
-                }
-            } else {
-                self.trophyProgressButton.isHidden = false
-                self.rewardImageView.image = nil
-            }
-        }
+//        if shouldShowTrophyProgressView {
+//            if trophyProgress.count >= 1 {
+//                self.trophyProgressButton.fadeIn()
+//                if let color = sparkleInColor {
+//                    self.view.sparkle(color, inRect: self.trophyProgressButton.frame.insetBy(dx: sparkleDX, dy: sparkleDY))
+//                } else {
+//                    shouldSparkleIn = true
+//                }
+//            } else {
+//                self.trophyProgressButton.isHidden = false
+//                self.rewardImageView.image = nil
+//            }
+//        }
     }
     
     static func lastEarnedSubstring(fromDate date: Date)->String{
@@ -137,7 +137,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             return
         }
         
-        if let url = trophyProgress?.moreInfoUrl {
+        if let url = trophyDefinition?.moreInfoUrl {
             if #available(iOS 10.0, *) {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
             }
@@ -148,7 +148,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
     }
     
     private func refreshUI() {
-        guard let trophyProgress = trophyProgress else {
+        guard let trophyDefinition = trophyDefinition else {
             self.activityIndicator.startAnimating()
             return
         }
@@ -157,10 +157,10 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
         
-        self.trophyProgressButton.trophyProgress = trophyProgress
+        self.trophyProgressButton.trophyDefinition = trophyDefinition
         self.trophyProgressButton.showsCount = false
         
-        self.miniTrophyProgressButton.trophyProgress = trophyProgress
+        self.miniTrophyProgressButton.trophyDefinition = trophyDefinition
         self.miniTrophyProgressButton.showsCount = false
         self.miniTrophyProgressButton.isHidden = true
         
@@ -179,86 +179,17 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         
         self.shouldShowTrophyProgressView = true
         
-        if let imageURL = trophyProgress.imageURL {
-            self.trophyProgressButton.isHidden = true
-            self.shouldShowTrophyProgressView = false
-            self.rewardImageView.isHidden = false
-            self.miniTrophyProgressButton.isHidden = false
-            self.rewardImageView.kf.setImage(with: imageURL)
-        }
-        
-        if let reward = trophyProgress.reward {
-            if let orgName = reward.organizationName, orgName.count > 0 {
-                self.rewardOrganizationName.isHidden = false
-                self.rewardOrganizationName.text = orgName
-            }
-
-            if reward.instances.count > 0 {
-                self.redeeemRewardButton.isHidden = false
-            }
-            else {
-                self.redeeemRewardButton.isHidden = true
-            }
-            
-            if trophyProgress.count > 0, let description = reward.description, description.count > 0 {
-                self.descriptionLabel.isHidden = false
-                self.descriptionLabel.text = description
-            }
-            else if trophyProgress.count == 0 {
-                self.descriptionLabel.text = trophyProgress.instructions ?? TrophyProgress.emptyBodyPlaceholderString
-            }
-            else {
-                self.descriptionLabel.isHidden = true
-            }
-
-            
-            if self.borderLayer == nil {
-                let borderWidth: CGFloat = 4
-
-                let borderLayer = CAShapeLayer()
-                borderLayer.fillColor = UIColor.clear.cgColor
-                borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
-                borderLayer.lineWidth = borderWidth
-                borderLayer.lineJoin = CAShapeLayerLineJoin.round
-                borderLayer.lineDashPattern = [10,6]
-                
-                self.view.clipsToBounds = false
-                var frame = self.view.frame
-                frame.origin.x = 0
-                frame.origin.y = 0
-                frame.size.height = TrophyViewController.viewSizeHeight
-                
-                if let presentingVC = self.presentingViewController {
-                    frame.size.width = frame.size.width < presentingVC.view.frame.size.width ? frame.size.width : frame.size.width * TrophyViewController.viewSizePercentageWidth
-                }
-
-                let borderRect = frame
-                
-                borderLayer.bounds = borderRect
-                borderLayer.position = CGPoint(x: frame.size.width/2, y: frame.size.height/2)
-                borderLayer.path = UIBezierPath(roundedRect: borderRect, cornerRadius: 5).cgPath
-                
-                self.view.layer.addSublayer(borderLayer)
-                self.borderLayer = borderLayer
-            }
-            
-        } else if let borderLayer = self.borderLayer {
-            self.borderLayer = nil
-            borderLayer.removeFromSuperlayer()
-        }
-        
-        if trophyProgress.reward == nil, trophyProgress.count == 0 {
-            // trophy that is a reward and has not been earned
-            self.descriptionLabel.text = trophyProgress.instructions ?? TrophyProgress.emptyBodyPlaceholderString
-        }
-        else if trophyProgress.reward == nil, trophyProgress.count > 0 {
+        let trophyCount = 1
+        if trophyCount > 0 {
             // trophy that is not a reward but has been earned
-            self.descriptionLabel.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
+            self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyProgress.emptyBodyPlaceholderString
+        } else {
+            // trophy not has been earned
+            self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyProgress.emptyBodyPlaceholderString
         }
         
         
-        
-        if let _ = trophyProgress.moreInfoUrl {
+        if let _ = trophyDefinition.moreInfoUrl {
             moreInfoTextView.isHidden = false
         } else {
             moreInfoTextView.isHidden = true
@@ -281,54 +212,56 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             self.topStackView.addConstraint(NSLayoutConstraint(item: frontStretchingView, attribute: .width, relatedBy: .equal, toItem: rearStretchingView, attribute: .width, multiplier: 1.0, constant: 0.0))
         }
         
-        self.detailLabel.text = TrophyViewController.detailStringFromTrophyProgress(trophyProgress: trophyProgress)
+        rewardExpiresLabel.isHidden = true
         
-        if let reward = trophyProgress.reward, let instance = reward.instances.first {
-            let dateFormatter = DateFormatter()
-            dateFormatter.locale = Locale.current
-            dateFormatter.dateFormat = "MMM d ''yy"
-            
-            self.rewardExpiresLabel.isHidden = false
-
-            if instance.voided {
-                self.redeeemRewardButton.isEnabled = false
-                self.redeeemRewardButton.setTitle("VOID", for: .disabled)
-                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
-                self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
-                
-                if let expiresDate = instance.expires {
-                    if expiresDate < Date() {
-                        self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
-                    }
-                    else {
-                        // This probably means the coupon was voided because it was redeemed, so the future expiration date is just confusing. 
-                        self.rewardExpiresLabel.isHidden = true
-                    }
-                }
-                else if instance.voided {
-                    self.rewardExpiresLabel.text = "Redeemed."
-                }
-                else {
-                    self.rewardExpiresLabel.isHidden = true
-                }
-            } else {
-                self.redeeemRewardButton.isEnabled = true
-                self.redeemContentView.bringSubviewToFront(self.redeemContentView)
-                if let expiresDate = instance.expires {
-
-                    if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
-                        // if it's coming up in a week
-                        self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed
-                    }
-                    
-                    self.rewardExpiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate) + "."
-                } else {
-                    self.rewardExpiresLabel.isHidden = true
-                }
-            }
-        } else {
-            self.rewardExpiresLabel.isHidden = true
-        }
+        self.detailLabel.text = TrophyViewController.detailStringForTrophy(trophyDefiniton: trophyDefinition)
+        
+//        if let reward = trophyProgress.reward, let instance = reward.instances.first {
+//            let dateFormatter = DateFormatter()
+//            dateFormatter.locale = Locale.current
+//            dateFormatter.dateFormat = "MMM d ''yy"
+//            
+//            self.rewardExpiresLabel.isHidden = false
+//
+//            if instance.voided {
+//                self.redeeemRewardButton.isEnabled = false
+//                self.redeeemRewardButton.setTitle("VOID", for: .disabled)
+//                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
+//                self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
+//                
+//                if let expiresDate = instance.expires {
+//                    if expiresDate < Date() {
+//                        self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
+//                    }
+//                    else {
+//                        // This probably means the coupon was voided because it was redeemed, so the future expiration date is just confusing. 
+//                        self.rewardExpiresLabel.isHidden = true
+//                    }
+//                }
+//                else if instance.voided {
+//                    self.rewardExpiresLabel.text = "Redeemed."
+//                }
+//                else {
+//                    self.rewardExpiresLabel.isHidden = true
+//                }
+//            } else {
+//                self.redeeemRewardButton.isEnabled = true
+//                self.redeemContentView.bringSubviewToFront(self.redeemContentView)
+//                if let expiresDate = instance.expires {
+//
+//                    if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
+//                        // if it's coming up in a week
+//                        self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed
+//                    }
+//                    
+//                    self.rewardExpiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate) + "."
+//                } else {
+//                    self.rewardExpiresLabel.isHidden = true
+//                }
+//            }
+//        } else {
+//            self.rewardExpiresLabel.isHidden = true
+//        }
         
     }
     
@@ -336,36 +269,42 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         self.dismiss(animated: true, completion: nil)
     }
     
-    static func detailStringFromTrophyProgress(trophyProgress: TrophyProgress) -> String {
+    static func detailStringForTrophy(trophyDefiniton: TrophyDefinition) -> String {
         var detailString = ""
-        if trophyProgress.count < 1 {
-            if trophyProgress.progress > 0 {
-                detailString = String(format: "You are %i%% of the way to earning this trophy.", Int(trophyProgress.progress * 100))
+        
+        let trophyCount = 1
+        let trophyProgress = 0.0
+        var lastEarnedDate: Date?
+        lastEarnedDate = Date()
+        
+        if trophyCount < 1 {
+            if trophyProgress > 0 {
+                detailString = String(format: "You are %i%% of the way to earning this trophy.", Int(trophyProgress * 100))
             } else {
                 detailString = "You have not earned this trophy."
             }
         } else {
-            if trophyProgress.progress > 0 && trophyProgress.progress < 1 {
+            if trophyProgress > 0 && trophyProgress < 1 {
                 let formatter = NumberFormatter()
                 formatter.numberStyle = .ordinal
-                guard let countOrdinal = formatter.string(from: NSNumber(value: trophyProgress.count + 1)) else {
+                guard let countOrdinal = formatter.string(from: NSNumber(value: trophyCount + 1)) else {
                     return ""
                 }
                 
-                detailString = String(format: "You are %i%% of the way to earning this trophy for your %@ time.", Int(trophyProgress.progress * 100), countOrdinal)
-                if let lastEarnedDate = trophyProgress.lastEarned {
+                detailString = String(format: "You are %i%% of the way to earning this trophy for your %@ time.", Int(trophyProgress * 100), countOrdinal)
+                if let lastEarnedDate = lastEarnedDate {
                     detailString += String(format:" You last earned this trophy %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
                 }
-            } else if trophyProgress.count == 1 {
-                if let lastEarnedDate = trophyProgress.lastEarned {
+            } else if trophyCount == 1 {
+                if let lastEarnedDate = lastEarnedDate {
                     detailString = String(format:"You earned this trophy %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
                 } else {
                     detailString = "You have earned this trophy."
                 }
-            } else if trophyProgress.count == 2 {
+            } else if trophyCount == 2 {
                 detailString = String(format: "You have earned this trophy twice")
                 
-                if let lastEarnedDate = trophyProgress.lastEarned {
+                if let lastEarnedDate = lastEarnedDate {
                     detailString += String(format:", most recently %@.", TrophyViewController.lastEarnedSubstring(fromDate: lastEarnedDate))
                 } else {
                     detailString += "."
@@ -373,12 +312,12 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
             } else {
                 let formatter = NumberFormatter()
                 formatter.numberStyle = .spellOut
-                guard let countSpelled = formatter.string(from: NSNumber(value: trophyProgress.count)) else {
+                guard let countSpelled = formatter.string(from: NSNumber(value: trophyCount)) else {
                     return ""
                 }
                 
                 detailString = String(format: "You have earned this trophy %@ times", countSpelled)
-                if let lastEarnedDate = trophyProgress.lastEarned {
+                if let lastEarnedDate = lastEarnedDate {
                     detailString += String(format:", most recently %@.", lastEarnedSubstring(fromDate: lastEarnedDate))
                 } else {
                     detailString += "."

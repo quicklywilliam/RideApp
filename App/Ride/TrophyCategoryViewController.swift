@@ -33,7 +33,7 @@ class TrophyCategoryViewController: UICollectionViewController {
             return 0
         }
         
-        return trophyCategory.trophyProgresses.count
+        return trophyCategory.trophyDefinitions.count
     }
     
     override func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -45,17 +45,17 @@ class TrophyCategoryViewController: UICollectionViewController {
             return cell
         }
         
-        guard let trophyProgressButton = cell.viewWithTag(1) as? TrophyProgressButton,
+        guard let trophyProgressButton = cell.viewWithTag(1) as? TrophyBadgeButton,
             let trophyDescript = cell.viewWithTag(2) as? UILabel,
-            indexPath.row < trophyCategory.trophyProgresses.count else {
+            indexPath.row < trophyCategory.trophyDefinitions.count else {
                 return cell
         }
         
-        let trophyProgress = trophyCategory.trophyProgresses[indexPath.row]
+        let trophyProgress = trophyCategory.trophyDefinitions[indexPath.row]
         
-        trophyProgressButton.trophyProgress = trophyProgress
-    
-        trophyDescript.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
+//        trophyProgressButton.trophyProgress = trophyProgress
+//
+//        trophyDescript.text = trophyProgress.body ?? TrophyProgress.emptyBodyPlaceholderString
         
         return cell
     }
@@ -65,11 +65,11 @@ class TrophyCategoryViewController: UICollectionViewController {
             return
         }
         
-        guard indexPath.row < trophyCategory.trophyProgresses.count else {
+        guard indexPath.row < trophyCategory.trophyDefinitions.count else {
             return
         }
         
-        let trophyProgress = trophyCategory.trophyProgresses[indexPath.row]
+        let trophyProgress = trophyCategory.trophyDefinitions[indexPath.row]
 
         let storyBoard = UIStoryboard(name: "Main", bundle: nil)
         guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController else {
@@ -77,6 +77,6 @@ class TrophyCategoryViewController: UICollectionViewController {
         }
         
         customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)                                                                                                                                 
-        trophyVC.trophyProgress = trophyProgress
+        //trophyVC.trophyProgress = trophyProgress
     }
 }

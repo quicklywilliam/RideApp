@@ -100,7 +100,7 @@ class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKScene
         self.scene!.physicsWorld.gravity = CGVector(dx: 0,dy: -9.8)
         self.scene!.physicsWorld.contactDelegate = self
         
-        let bikeTripEmojiCounts = TripReward.tripRewardCountsGroupedByAttribute("emoji", additionalAttributes: ["descriptionText"])
+        let bikeTripEmojiCounts = TripTrophy.tripTrophyCountsGroupedByAttribute("emoji", additionalAttributes: ["descriptionText"])
         let fontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 48)]
         
         let imageSize = CGSize(width: 52.0, height: 52.0) // upscale so we can grow it

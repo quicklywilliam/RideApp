@@ -11,8 +11,7 @@ import CocoaLumberjack
 import Alamofire
 import CoreData
 import Mixpanel
-
-
+import SwiftyJSON
 
 public class AnotherAPIClient {
     public static let shared = AnotherAPIClient()
@@ -76,4 +75,17 @@ public class AnotherAPIClient {
 
 
     }
+    
+    func getTrophydex(completionHandler: @escaping ()->Void) {
+        Alamofire.request("https://raw.githubusercontent.com/RideReport/TrophyDataSpecification/main/trophy_categories.json", method:.get) .responseString { (response) in
+                switch response.result {
+                case .success(let json):
+                    let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
+                    try? json.write(to: url, atomically: true, encoding: .utf8)
+                case .failure(let error):
+                    DDLogWarn(String(format: "Error retriving getting trophy data: %@", error as CVarArg))
+                }
+                completionHandler()
+            }
+        }
 }

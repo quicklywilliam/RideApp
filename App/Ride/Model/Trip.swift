@@ -459,141 +459,6 @@ public class  Trip: NSManagedObject {
         CoreDataManager.shared.saveContext()
     }
     
-    func loadSummaryFromAPNDictionary(_ summary: [AnyHashable: Any]) {
-        self.isSummarySynced = true
-
-        if let climacon = summary["weatherEmoji"] as? String {
-            self.climacon = climacon
-        }
-        
-        if let temp = summary["temperature"] as? NSNumber {
-            self.temperature = temp
-        } else {
-            self.temperature = nil
-        }
-        
-        if let movingSpeed = summary["movingSpeed"] as? NSNumber {
-            self.movingSpeed = movingSpeed
-        } else {
-            self.movingSpeed = nil
-        }
-        
-        if let calories = summary["calories"] as? NSNumber {
-            self.calories = calories.doubleValue
-        } else {
-            self.calories = nil
-        }
-        
-        if let startPlaceName = summary["startPlaceName"] as? String {
-            self.startingPlacemarkName = startPlaceName
-        }
-        
-        if let endPlaceName = summary["endPlaceName"] as? String {
-            self.endingPlacemarkName = endPlaceName
-        }
-        
-        for reward in self.tripRewards.allObjects as! [TripReward] {
-            self.managedObjectContext?.delete(reward)
-        }
-        
-        if let rewardEmoji = summary["rewardEmoji"] as? String,
-            let rewardDescription = summary["rewardDescription"] as? String, rewardDescription != "" && rewardEmoji != "" {
-            let _ = TripReward(trip: self, emoji: rewardEmoji, descriptionText: rewardDescription)
-        } else if let rewards = summary["rewards"] as? [AnyObject] {
-            for reward in rewards {
-                if let dict = reward as? [String: Any], let reward = TripReward.reward(dictionary: dict) {
-                    reward.trip = self
-                }
-            }
-        }
-    }
-    
-    @discardableResult class func createOrUpdateFromJSON(_ tripJson: JSON)->Trip? {
-        guard let uuid = tripJson["uuid"].string,
-            let activityTypeNumber = tripJson["activityType"].number,
-            let length = tripJson["length"].number,
-            let activityType = ActivityType(rawValue: activityTypeNumber.int16Value),
-            let startDateString = tripJson["startDate"].string,
-            let startDate = Date.dateFromJSONString(startDateString),
-            let endDateString = tripJson["endDate"].string,
-            let endDate = Date.dateFromJSONString(endDateString) else {
-                return nil
-        }
-            
-        var trip: Trip! = Trip.tripWithUUID(uuid)
-        if (trip == nil) {
-            trip = Trip()
-            trip.uuid = uuid
-        }
-        
-        trip.startDate = startDate
-        trip.endDate = endDate
-   
-        trip.activityType = activityType
-        trip.length = length.floatValue
-        
-        if let displayDataURLString = tripJson["displayDataURL"].string {
-            trip.displayDataURLString = displayDataURLString
-        }
-        
-        if let summary = tripJson["summary"].dictionary {
-            trip.loadSummaryFromJSON(summary)
-        }
-        
-        return trip
-    }
-    
-    func loadSummaryFromJSON(_ summary: [String: JSON]) {
-        if let ready = summary["ready"]?.boolValue {
-            self.isSummarySynced = ready
-        }
-        
-        if let climacon = summary["weatherEmoji"]?.string {
-            self.climacon = climacon
-        }
-        
-        if let temp = summary["temperature"]?.int {
-            self.temperature = NSNumber(value: temp)
-        } else {
-            self.temperature = nil
-        }
-        
-        if let speed = summary["movingSpeed"]?.double {
-            self.movingSpeed = NSNumber(value: speed)
-        } else {
-            self.movingSpeed = nil
-        }
-        
-        if let cals = summary["calories"]?.double {
-            self.calories = cals
-        } else {
-            self.calories = nil
-        }
-        
-        if let startPlaceName = summary["startPlaceName"]?.string {
-            self.startingPlacemarkName = startPlaceName
-        }
-        
-        if let endPlaceName = summary["endPlaceName"]?.string {
-            self.endingPlacemarkName = endPlaceName
-        }
-        
-        for reward in self.tripRewards.allObjects as! [TripReward] {
-            self.managedObjectContext?.delete(reward)
-        }
-        
-        if let rewardEmoji = summary["rewardEmoji"]?.string,
-            let rewardDescription = summary["rewardDescription"]?.string, rewardDescription != "" && rewardEmoji != "" {
-            let _ = TripReward(trip: self, emoji: rewardEmoji, descriptionText: rewardDescription)
-        } else if let rewards = summary["rewards"]?.array {
-            for reward in rewards {
-                if let dict = reward.dictionaryObject, let reward = TripReward.reward(dictionary: dict) {
-                    reward.trip = self
-                }
-            }
-        }
-    }
-    
     func clearTripInProgressNotification() {
         if #available(iOS 10.0, *) {
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [self.tripStateNotificationIdentifier])
@@ -697,18 +562,18 @@ public class  Trip: NSManagedObject {
         
         var userInfo: [String: Any] = ["uuid" : self.uuid, "description" : self.displayStringWithTime(), "length" : self.length]
         
-        var rewardDicts: [[String: Any]] = []
-        for element in self.tripRewards {
-            if let reward = element as? TripReward {
-                var rewardDict: [String: Any] = [:]
-                rewardDict["reward_uuid"] = reward.rewardUUID
-                rewardDict["icon_url_string"] = reward.iconURLString
-                rewardDict["emoji"] = reward.displayEmoji
-                rewardDict["description"] = reward.descriptionText
-                rewardDicts.append(rewardDict)
+        var trophyDicts: [[String: Any]] = []
+        for element in self.tripTrophies {
+            if let trophy = element as? TripTrophy {
+                var trophyDict: [String: Any] = [:]
+                trophyDict["trophy_uuid"] = trophy.trophyUUID
+                trophyDict["icon_url_string"] = trophy.iconURLString
+                trophyDict["emoji"] = trophy.displayEmoji
+                trophyDict["description"] = trophy.descriptionText
+                trophyDicts.append(trophyDict)
             }
         }
-        userInfo["rewards"] = rewardDicts
+        userInfo["trophies"] = trophyDicts
         
         if #available(iOS 10.0, *) {
             var backgroundTaskID: UIBackgroundTaskIdentifier = UIBackgroundTaskIdentifier.invalid
@@ -821,16 +686,16 @@ public class  Trip: NSManagedObject {
         
         message = String(format: "%@ %@ %@%@.", self.climacon ?? "", self.activityType.emoji, self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
-        if let rewards = self.tripRewards.allObjects as? [TripReward] {
-            if let reward = rewards.first {
-                    message += (" " + reward.displayEmoji + " " + reward.descriptionText)
+        if let trophies = self.tripTrophies.allObjects as? [TripTrophy] {
+            if let trophy = trophies.first {
+                    message += (" " + trophy.displayEmoji + " " + trophy.descriptionText)
             }
         }
         
         
-        if self.tripRewards.count > 1 {
+        if self.tripTrophies.count > 1 {
             var countEmoji = ""
-            switch self.tripRewards.count {
+            switch self.tripTrophies.count {
                 case 2:
                     countEmoji = "2️⃣"
                 case 3:
@@ -850,7 +715,7 @@ public class  Trip: NSManagedObject {
                 case 10:
                     countEmoji = "🔟"
                 default:
-                    countEmoji = String(self.tripRewards.count)
+                    countEmoji = String(self.tripTrophies.count)
             }
             
             message += (" ❎" + countEmoji + " combo!")
@@ -923,8 +788,8 @@ public class  Trip: NSManagedObject {
         let areaDescriptionString = self.areaDescriptionString
         var description = String(format: "%@ %@%@.", self.climacon ?? "", self.length.distanceString(), (areaDescriptionString != "") ? (" " + areaDescriptionString) : "")
         
-        for reward in self.tripRewards.allObjects as! [TripReward] {
-            description += ("\n\n" + reward.displayEmoji + " " + reward.descriptionText)
+        for trophy in self.tripTrophies.allObjects as! [TripTrophy] {
+            description += ("\n\n" + trophy.displayEmoji + " " + trophy.descriptionText)
         }
         
         return description

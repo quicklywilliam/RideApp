@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="15702" systemVersion="19D76" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="27">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="20086" systemVersion="21F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="27">
     <entity name="Profile" representedClassName=".Profile" syncable="YES">
         <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="gender" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
@@ -25,7 +25,7 @@
         <attribute name="uuid" optional="YES" attributeType="String"/>
         <relationship name="bikeTripOfTripsListRow" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="bikeTrip" inverseEntity="TripsListRow"/>
         <relationship name="otherTripOfTripsListRow" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TripsListRow" inverseName="otherTrips" inverseEntity="TripsListRow"/>
-        <relationship name="tripRewards" toMany="YES" deletionRule="Cascade" ordered="YES" destinationEntity="TripReward" inverseName="trip" inverseEntity="TripReward"/>
+        <relationship name="tripRewards" toMany="YES" deletionRule="Cascade" ordered="YES" destinationEntity="TripTrophy" inverseName="trip" inverseEntity="TripTrophy"/>
         <fetchIndex name="byActivityTypeIntegerIndex">
             <fetchIndexElement property="activityTypeInteger" type="Binary" order="ascending"/>
         </fetchIndex>
@@ -38,13 +38,6 @@
         <fetchIndex name="byUuidIndex">
             <fetchIndexElement property="uuid" type="Binary" order="ascending"/>
         </fetchIndex>
-    </entity>
-    <entity name="TripReward" representedClassName=".TripReward" syncable="YES">
-        <attribute name="descriptionText" attributeType="String"/>
-        <attribute name="earnedAtLatitude" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
-        <attribute name="earnedAtLongitude" optional="YES" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
-        <attribute name="emoji" attributeType="String"/>
-        <relationship name="trip" maxCount="1" deletionRule="Nullify" destinationEntity="Trip" inverseName="tripRewards" inverseEntity="Trip"/>
     </entity>
     <entity name="TripsListRow" representedClassName="TripsListRow" syncable="YES">
         <attribute name="isOtherTripsRow" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
@@ -59,11 +52,18 @@
         <relationship name="otherTripsRow" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="otherTripsRowOfSection" inverseEntity="TripsListRow"/>
         <relationship name="rows" toMany="YES" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="section" inverseEntity="TripsListRow"/>
     </entity>
+    <entity name="TripTrophy" representedClassName=".TripTrophy" syncable="YES">
+        <attribute name="descriptionText" attributeType="String"/>
+        <attribute name="earnedAtLatitude" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute name="earnedAtLongitude" optional="YES" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute name="emoji" attributeType="String"/>
+        <relationship name="trip" maxCount="1" deletionRule="Nullify" destinationEntity="Trip" inverseName="tripRewards" inverseEntity="Trip"/>
+    </entity>
     <elements>
-        <element name="Profile" positionX="-63" positionY="-18" width="128" height="88"/>
-        <element name="Trip" positionX="-9" positionY="99" width="128" height="343"/>
-        <element name="TripReward" positionX="-27" positionY="90" width="128" height="120"/>
-        <element name="TripsListRow" positionX="-45" positionY="135" width="128" height="135"/>
-        <element name="TripsListSection" positionX="-36" positionY="144" width="128" height="90"/>
+        <element name="Profile" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="Trip" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="TripTrophy" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="TripsListRow" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="TripsListSection" positionX="0" positionY="0" width="0" height="0"/>
     </elements>
 </model>

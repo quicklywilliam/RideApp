@@ -1,5 +1,5 @@
 //
-//  TrophyProgressView.swift
+//  TrophyBadgeButton.swift
 //  Ride Report
 //
 //  Created by William Henderson on 10/11/17.
@@ -17,7 +17,7 @@ public protocol TrophyProgressButtonDelegate: class {
     func didFinishInitialRendering(color: UIColor?)
 }
 
-@IBDesignable public class TrophyProgressButton : UIButton {
+@IBDesignable public class TrophyBadgeButton : UIButton {
     weak open var delegate: TrophyProgressButtonDelegate?
     
     public static var versionNumber = 1
@@ -25,7 +25,7 @@ public protocol TrophyProgressButtonDelegate: class {
     
     @IBInspectable var countLabelSize: CGFloat = 16
     @IBInspectable var emojiFontSize: CGFloat = 50
-    @IBInspectable var badgeDimension: CGFloat = TrophyProgressButton.defaultBadgeDimension
+    @IBInspectable var badgeDimension: CGFloat = TrophyBadgeButton.defaultBadgeDimension
     
     private var didCallDidFinishInitialRendering = false
     
@@ -60,7 +60,7 @@ public protocol TrophyProgressButtonDelegate: class {
         }
     }
     
-    var trophyProgress: TrophyProgress? = nil {
+    var trophyDefinition: TrophyDefinition? = nil {
         didSet {
             reloadCountProgressUI()
             reloadImageViews()
@@ -75,15 +75,15 @@ public protocol TrophyProgressButtonDelegate: class {
 
     private var emojiSaturatedCacheKey: String {
         get {
-            guard let trophyProgress = self.trophyProgress else {
+            guard let trophyDefinition = self.trophyDefinition else {
                 return ""
             }
             
-            if let iconURL = trophyProgress.iconURL {
-                return String(format: "%@-%.0f-%.0f-%i", iconURL.lastPathComponent, self.countLabelSize, self.emojiFontSize, TrophyProgressButton.versionNumber)
+            if let iconURL = trophyDefinition.iconURL {
+                return String(format: "%@-%.0f-%.0f-%i", iconURL.lastPathComponent, self.countLabelSize, self.emojiFontSize, TrophyBadgeButton.versionNumber)
             }
             
-            return String(format: "%@-%.0f-%.0f-%i", trophyProgress.emoji, self.countLabelSize, self.emojiFontSize, TrophyProgressButton.versionNumber)
+            return String(format: "%@-%.0f-%.0f-%i", trophyDefinition.emoji, self.countLabelSize, self.emojiFontSize, TrophyBadgeButton.versionNumber)
         }
     }
     
@@ -119,32 +119,32 @@ public protocol TrophyProgressButtonDelegate: class {
     }
     
     private func reloadCountProgressUI() {
-        guard let trophyProgress = self.trophyProgress else {
+        guard let trophyDefinition = self.trophyDefinition else {
             badgeView.isHidden = true
             return
         }
         
-        let progressToShow = trophyProgress.count >= 1 ? 1 : trophyProgress.progress // don't show the progress indicator if you've earned the trophy at least once
-        
-        let piePath = UIBezierPath()
-        let centerPoint = CGPoint(x: badgeDimension/2, y:badgeDimension/2)
-        piePath.move(to: centerPoint)
-        piePath.addArc(withCenter: centerPoint, radius:badgeDimension/2 + 50, startAngle:CGFloat(-Double.pi/2), endAngle: CGFloat(-Double.pi/2 + Double.pi * 2 * progressToShow), clockwise:true)
-        piePath.close()
-        let maskLayer = CAShapeLayer()
-        maskLayer.fillColor = UIColor.black.cgColor
-        maskLayer.bounds = CGRect(x: 0, y: 0, width: 0, height: 0)
-        maskLayer.position = CGPoint(x: 0, y: 0)
-        maskLayer.path = piePath.cgPath
-        emojiImageView.layer.mask = maskLayer
+//        let progressToShow = trophyProgress.count >= 1 ? 1 : trophyProgress.progress // don't show the progress indicator if you've earned the trophy at least once
+//
+//        let piePath = UIBezierPath()
+//        let centerPoint = CGPoint(x: badgeDimension/2, y:badgeDimension/2)
+//        piePath.move(to: centerPoint)
+//        piePath.addArc(withCenter: centerPoint, radius:badgeDimension/2 + 50, startAngle:CGFloat(-Double.pi/2), endAngle: CGFloat(-Double.pi/2 + Double.pi * 2 * progressToShow), clockwise:true)
+//        piePath.close()
+//        let maskLayer = CAShapeLayer()
+//        maskLayer.fillColor = UIColor.black.cgColor
+//        maskLayer.bounds = CGRect(x: 0, y: 0, width: 0, height: 0)
+//        maskLayer.position = CGPoint(x: 0, y: 0)
+//        maskLayer.path = piePath.cgPath
+//        emojiImageView.layer.mask = maskLayer
 
         
-        badgeView.text = String(format: "%i", trophyProgress.count)
-        badgeView.isHidden = (!showsCount || trophyProgress.count <= 1 || (trophyProgress.count == 1 && trophyProgress.progress > 0))
+        //badgeView.text = String(format: "%i", trophyProgress.count)
+        //badgeView.isHidden = (!showsCount || trophyProgress.count <= 1 || (trophyProgress.count == 1 && trophyProgress.progress > 0))
     }
     
     private func reloadEmojiUI() {
-        guard let trophyProgress = self.trophyProgress else {
+        guard let trophyDefinition = self.trophyDefinition else {
             emojiProgressImageView.image = nil
             emojiImageView.image = nil
             badgeView.text = ""
@@ -152,7 +152,7 @@ public protocol TrophyProgressButtonDelegate: class {
             return
         }
         
-        guard trophyProgress.emoji != "" else {
+        guard trophyDefinition.emoji != "" else {
             emojiProgressImageView.image = nil
             emojiImageView.image = nil
             badgeView.text = ""
@@ -166,25 +166,9 @@ public protocol TrophyProgressButtonDelegate: class {
             }
         }
         
-        if (self.showsRewardsBorder && self.trophyProgress?.reward != nil) {
-            if self.borderLayer == nil {
-                let borderLayer = CAShapeLayer()
-                borderLayer.fillColor = UIColor.clear.cgColor
-                borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
-                borderLayer.lineWidth = self.rewardBorderWidth
-                borderLayer.lineJoin = CAShapeLayerLineJoin.round
-                borderLayer.lineDashPattern = [8,5]
-                
-                self.layer.addSublayer(borderLayer)
-                self.borderLayer = borderLayer
-            }
-            self.repostionBorderLayer()
-            self.bringSubviewToFront(self.badgeView)
-        } else {
-            if let layer = self.borderLayer {
-                layer.removeFromSuperlayer()
-                self.borderLayer = nil
-            }
+        if let layer = self.borderLayer {
+            layer.removeFromSuperlayer()
+            self.borderLayer = nil
         }
     }
     
@@ -262,16 +246,16 @@ public protocol TrophyProgressButtonDelegate: class {
     
         var saturatedImageData = ComputedImageData()
         saturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
-        saturatedImageData.emoji = self.trophyProgress?.emoji
-        saturatedImageData.iconURL = self.trophyProgress?.iconURL
+        saturatedImageData.emoji = self.trophyDefinition?.emoji
+        saturatedImageData.iconURL = self.trophyDefinition?.iconURL
         saturatedImageData.saturated = true
         saturatedImageData.identifier = self.emojiSaturatedCacheKey
         saturatedImageData.emojiFontSize = self.emojiFontSize
         
         var desaturatedImageData = ComputedImageData()
         desaturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
-        desaturatedImageData.emoji = self.trophyProgress?.emoji
-        desaturatedImageData.iconURL = self.trophyProgress?.iconURL
+        desaturatedImageData.emoji = self.trophyDefinition?.emoji
+        desaturatedImageData.iconURL = self.trophyDefinition?.iconURL
         desaturatedImageData.saturated = false
         desaturatedImageData.identifier = self.emojiDesaturatedCacheKey
         desaturatedImageData.emojiFontSize = self.emojiFontSize

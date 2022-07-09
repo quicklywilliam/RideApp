@@ -10,7 +10,7 @@ import Foundation
 import UIKit
 
 protocol RideSummaryViewDelegate: class {
-    func didTapReward(withAssociatedObject: Any)
+    func didTapTrophy(withAssociatedObject: Any)
 }
 
 @IBDesignable public class RideSummaryView : UIView {
@@ -23,7 +23,7 @@ protocol RideSummaryViewDelegate: class {
 
     private var chevronImageView: UIImageView?
     private var tripSummaryView: RideSummaryComponentView?
-    private var rewardViews: [TrophyView]!
+    private var trophyViews: [TrophyView]!
     public var tripLength: Float = -1.0
     
     var chevronImage: UIImage? = nil {
@@ -47,7 +47,7 @@ protocol RideSummaryViewDelegate: class {
         self.translatesAutoresizingMaskIntoConstraints = false
         self.backgroundColor = UIColor.clear
         
-        rewardViews = []
+        trophyViews = []
     }
     
     public override func updateConstraints() {
@@ -96,7 +96,7 @@ protocol RideSummaryViewDelegate: class {
         var viewDict: [String: Any] = ["tripSummaryView": summaryView]
         var visualFormat = "V:|-[tripSummaryView]"
         var i = 0
-        for componentView in rewardViews {
+        for componentView in trophyViews {
             let stringI = "comp" + String(i)
             viewDict[stringI] = componentView
             if i == 0 {
@@ -138,15 +138,15 @@ protocol RideSummaryViewDelegate: class {
         tripSummaryView?.bodyLabel.text = description
     }
     
-    public func setRewards(_ rewards: [[String: Any]], animated: Bool = false) {
-        if let oldRewardViews = rewardViews {
-            rewardViews = []
+    public func setTrophies(_ trophies: [[String: Any]], animated: Bool = false) {
+        if let oldTrophyViews = trophyViews {
+            trophyViews = []
             
-            for rewardView in oldRewardViews {
-                rewardView.removeFromSuperview()
+            for trophyView in oldTrophyViews {
+                trophyView.removeFromSuperview()
             }
         } else {
-            rewardViews = []
+            trophyViews = []
         }
 
         defer {
@@ -156,59 +156,59 @@ protocol RideSummaryViewDelegate: class {
         var i: Int = 0
         var colors = [ColorPallete.shared.notificationActionBlue, ColorPallete.shared.pink, ColorPallete.shared.primary, ColorPallete.shared.orange, ColorPallete.shared.turquoise, ColorPallete.shared.badRed, ColorPallete.shared.brightBlue]
         
-        for rewardDict in rewards {
-            if let displaySafeEmoji = rewardDict["emoji"] as? String,
-                let descriptionText = rewardDict["description"] as? String {
-                let rewardView = TrophyView()
-                if let object = rewardDict["object"] {
-                    rewardView.associatedObject = object
+        for trophyDict in trophies {
+            if let displaySafeEmoji = trophyDict["emoji"] as? String,
+                let descriptionText = trophyDict["description"] as? String {
+                let trophyView = TrophyView()
+                if let object = trophyDict["object"] {
+                    trophyView.associatedObject = object
                 }
                 
-                if let rewardUUID = rewardDict["reward_uuid"] as? String, !rewardUUID.isEmpty {
-                    rewardView.drawsDottedOutline = true
-                    let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(RideSummaryView.didTapReward(sender:)))
-                    rewardView.addGestureRecognizer(tapRecognizer)
+                if let trophyUUID = trophyDict["trophy_uuid"] as? String, !trophyUUID.isEmpty {
+                    trophyView.drawsDottedOutline = true
+                    let tapRecognizer = UITapGestureRecognizer(target: self, action: #selector(RideSummaryView.didTapTrophy(sender:)))
+                    trophyView.addGestureRecognizer(tapRecognizer)
                 }
                
                 if (animated) {
-                    rewardView.isHidden = true
+                    trophyView.isHidden = true
                     let v = i // capture state in delayed scope
                     self.delay(0.3 + Double(i) * 0.5, completionHandler: {
-                        let animationRect = CGRect(x: rewardView.frame.origin.x - 8, y: rewardView.frame.origin.y, width: rewardView.frame.size.width + 10, height: rewardView.frame.size.height)
+                        let animationRect = CGRect(x: trophyView.frame.origin.x - 8, y: trophyView.frame.origin.y, width: trophyView.frame.size.width + 10, height: trophyView.frame.size.height)
                         let color = colors[v%colors.count]
                         self.sparkle(color, inRect: animationRect)
                         if v > 0 {
                             // badges for combos!
                             self.animateMultiplierBonusBadge(multiplier: v, color: color, inRect: animationRect)
                         }
-                        rewardView.fadeIn()
+                        trophyView.fadeIn()
                     })
                     i += 1
                 }
                 
-                self.addSubview(rewardView)
+                self.addSubview(trophyView)
                 
-                rewardView.emoji = displaySafeEmoji
-                rewardView.body = descriptionText
+                trophyView.emoji = displaySafeEmoji
+                trophyView.body = descriptionText
                 
-                if let iconURLString = rewardDict["icon_url_string"] as? String {
-                    rewardView.iconURLString = iconURLString
+                if let iconURLString = trophyDict["icon_url_string"] as? String {
+                    trophyView.iconURLString = iconURLString
                 }
                 
-                rewardViews.append(rewardView)
+                trophyViews.append(trophyView)
             }
         }
     }
     
-    public func hideRewards() {
-        for rewardView in self.rewardViews {
-            rewardView.fadeOut()
+    public func hideTrophies() {
+        for trophyView in self.trophyViews {
+            trophyView.fadeOut()
         }
     }
     
-    public func showRewards() {
-        for rewardView in self.rewardViews {
-            rewardView.fadeIn()
+    public func showTrophiess() {
+        for trophyView in self.trophyViews {
+            trophyView.fadeIn()
         }
     }
     
@@ -265,9 +265,9 @@ protocol RideSummaryViewDelegate: class {
         CATransaction.commit()
     }
     
-    @objc func didTapReward(sender: AnyObject) {
-        if let reward = ((sender as? UITapGestureRecognizer)?.view as? TrophyView)?.associatedObject, let delegate = self.delegate {
-            delegate.didTapReward(withAssociatedObject: reward)
+    @objc func didTapTrophy(sender: AnyObject) {
+        if let trophy = ((sender as? UITapGestureRecognizer)?.view as? TrophyView)?.associatedObject, let delegate = self.delegate {
+            delegate.didTapTrophy(withAssociatedObject: trophy)
         }
     }
 }

@@ -580,7 +580,7 @@ class StatsViewController: UIViewController, ChartViewDelegate {
             let margin: CGFloat = 16
             let chartWidth = (self.view.frame.size.width - (CGFloat(numCharts + 1)) * margin)/CGFloat(numCharts)
             
-            if let longestStreak = TripReward.longestStreak(), let count = longestStreak.rewardValue?.intValue  {
+            if let longestStreak = TripTrophy.longestStreak(), let count = longestStreak.trophyValue?.intValue  {
                 self.rollupsLabel.text = String(format: "%@ Longest Streak: %i days!", longestStreak.emoji, count)
             }
         }

@@ -41,13 +41,13 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     
     private weak var cellToReAnimateOnAppActivate: UITableViewCell?
     private var shouldShowStreakAnimation = false
-    private var shouldShowRewardsAnimation = true
+    private var shouldShowTrophiesAnimation = true
     
     private var fetchedResultsController : NSFetchedResultsController<NSFetchRequestResult>?
     
     private var permissionsHeaderView: PermissionErrorStatesView!
     private var statusBar: UIView!
-    private var rewardsView: TrophyView?
+    private var trophyView: TrophyView?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -113,12 +113,12 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
     }
     
     func coreDataDidLoad() {
-        if (Profile.profile().tripMigrationNumber == 0) {
+        if (Profile.profile().tripMigrationNumber == 1) {
             for trip in Trip.allBikeTrips() {
-                trip.generateRewards()
+                trip.generateTrophies()
             }
             
-            Profile.profile().tripMigrationNumber = 1
+            Profile.profile().tripMigrationNumber = 2
             CoreDataManager.shared.saveContext()
         }
         
@@ -146,12 +146,12 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 if let oldTableCell = strongSelf.cellToReAnimateOnAppActivate,
                    let rideSummaryView = currentTableCell.viewWithTag(1) as? RideSummaryView, oldTableCell != currentTableCell {
                     // if the old first cell is no longer first, we need to re-show the rewards in the old first cell
-                    rideSummaryView.showRewards()
+                    rideSummaryView.showTrophiess()
                     
                 }
                 strongSelf.cellToReAnimateOnAppActivate = nil
                 
-                strongSelf.shouldShowRewardsAnimation = true
+                strongSelf.shouldShowTrophiesAnimation = true
                 strongSelf.tableView.reloadRows(at: [firstTripIndex], with: .none)
             }
         }
@@ -164,7 +164,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             let firstTripIndex = IndexPath(row: 0, section: 0)
             if let tableCell = strongSelf.tableView.cellForRow(at: firstTripIndex),
                let rideSummaryView = tableCell.viewWithTag(1) as? RideSummaryView {
-                rideSummaryView.hideRewards()
+                rideSummaryView.hideTrophies()
                 strongSelf.cellToReAnimateOnAppActivate = tableCell
             }
             
@@ -275,7 +275,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             self.tableView.backgroundColor = UIColor.white
             
             // if we're showing the empty table view we need a separator at the bottom of the rewards view
-            if let rewardsView = self.rewardsView {
+            if let rewardsView = self.trophyView {
                 let separatorView = UIView()
                 separatorView.backgroundColor = UIColor.lightGray
                 separatorView.translatesAutoresizingMaskIntoConstraints = false
@@ -380,38 +380,38 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
 
     
     private func configureTableHeaderView() -> UIView {
-        self.rewardsView = TrophyView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
+        self.trophyView = TrophyView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
         let stackView = UIStackView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
-        self.rewardsView!.emojiFont = UIFont.systemFont(ofSize: 50)
-        self.rewardsView!.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
-        if let currentStreak = TripReward.streakOfDay(day: Date()) {
-            self.rewardsView!.emoji = currentStreak.displayEmoji
-            self.rewardsView!.body = currentStreak.descriptionText
-        } else if let yesterdayStreak = TripReward.streakOfDay(day: Date().daysFrom(-1)) {
+        self.trophyView!.emojiFont = UIFont.systemFont(ofSize: 50)
+        self.trophyView!.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        if let currentStreak = TripTrophy.streakOfDay(day: Date()) {
+            self.trophyView!.emoji = currentStreak.displayEmoji
+            self.trophyView!.body = currentStreak.descriptionText
+        } else if let yesterdayStreak = TripTrophy.streakOfDay(day: Date().daysFrom(-1)) {
             if (Date().isBeforeNoon()) {
-                self.rewardsView!.emoji = "💗"
+                self.trophyView!.emoji = "💗"
 
-                if let count = yesterdayStreak.rewardValue?.intValue {
-                    self.rewardsView!.body = String(format: "Keep your %i day streak rolling", count)
+                if let count = yesterdayStreak.trophyValue?.intValue {
+                    self.trophyView!.body = String(format: "Keep your %i day streak rolling", count)
                 } else {
-                    self.rewardsView!.body = "Keep your streak rolling!"
+                    self.trophyView!.body = "Keep your streak rolling!"
                 }
             } else {
-                self.rewardsView!.emoji = "💔"
-                if let count = yesterdayStreak.rewardValue?.intValue {
-                    self.rewardsView!.body = String(format: "Don't end your %i day streak!", count)
+                self.trophyView!.emoji = "💔"
+                if let count = yesterdayStreak.trophyValue?.intValue {
+                    self.trophyView!.body = String(format: "Don't end your %i day streak!", count)
                 } else {
-                    self.rewardsView!.body = "Don't end your streak end!"
+                    self.trophyView!.body = "Don't end your streak end!"
                 }
             }
         } else if Trip.tripCount(activityType: .cycling) == 0 {
-            self.rewardsView!.emoji = "🐣"
-            self.rewardsView!.body = "No Rides Yet"
+            self.trophyView!.emoji = "🐣"
+            self.trophyView!.body = "No Rides Yet"
         } else {
-            self.rewardsView!.emoji = "💗"
-            self.rewardsView!.body = "Ride to start a ride streak"
+            self.trophyView!.emoji = "💗"
+            self.trophyView!.body = "Ride to start a ride streak"
         }
-        self.rewardsView!.updateConstraints()
+        self.trophyView!.updateConstraints()
         stackView.axis = .vertical
         
         let separatorView = UIView()
@@ -465,14 +465,14 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             NSLayoutConstraint(item: separatorView, attribute: .bottom, relatedBy: NSLayoutConstraint.Relation.equal, toItem: self.permissionsHeaderView, attribute: .bottom, multiplier: 1, constant: 0).isActive = true
             
             stackView.addArrangedSubview(permissionsHeaderView)
-            stackView.frame.size.height = self.rewardsView!.frame.self.height + permissionsHeaderView.frame.size.height
+            stackView.frame.size.height = self.trophyView!.frame.self.height + permissionsHeaderView.frame.size.height
             UIApplication.shared.keyWindow?.addSubview(self.statusBar)
         }
         else{
             self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
             self.statusBar.removeFromSuperview()
         }
-        stackView.addArrangedSubview(self.rewardsView!)
+        stackView.addArrangedSubview(self.trophyView!)
         
         return stackView
     }
@@ -628,19 +628,19 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             if trip.isInProgress {
                 if (rideSummaryView.tripLength != trip.length) {
                     rideSummaryView.setTripSummary(tripLength: trip.length, description: String(format: "Ride started at %@.", trip.timeString()))
-                    rideSummaryView.setRewards([])
+                    rideSummaryView.setTrophies([])
                 }
             } else {
-                var rewardDicts: [[String: Any]] = []
-                for element in trip.tripRewards {
-                    if let reward = element as? TripReward {
-                        var rewardDict: [String: Any] = [:]
-                        rewardDict["object"] = reward
-                        rewardDict["reward_uuid"] = reward.rewardUUID
-                        rewardDict["icon_url_string"] = reward.iconURLString
-                        rewardDict["emoji"] = reward.displayEmoji
-                        rewardDict["description"] = reward.descriptionText
-                        rewardDicts.append(rewardDict)
+                var trophyDicts: [[String: Any]] = []
+                for element in trip.tripTrophies {
+                    if let trophy = element as? TripTrophy {
+                        var trophyDict: [String: Any] = [:]
+                        trophyDict["object"] = trophy
+                        trophyDict["trophy_uuid"] = trophy.trophyUUID
+                        trophyDict["icon_url_string"] = trophy.iconURLString
+                        trophyDict["emoji"] = trophy.displayEmoji
+                        trophyDict["description"] = trophy.descriptionText
+                        trophyDicts.append(trophyDict)
                     }
                 }
                 rideSummaryView.setTripSummary(tripLength: trip.length, description: trip.displayStringWithTime())
@@ -648,19 +648,19 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
                 var shouldAnimate = false
                 if (indexPath.row == 0 && indexPath.section == 0) {
                    // animate only the most recent trip, and only once per viewWillAppear
-                   if (self.shouldShowRewardsAnimation) {
-                       self.shouldShowRewardsAnimation = false
+                   if (self.shouldShowTrophiesAnimation) {
+                       self.shouldShowTrophiesAnimation = false
                        shouldAnimate = true
                    }
                 }
-                rideSummaryView.setRewards(rewardDicts, animated: shouldAnimate)
+                rideSummaryView.setTrophies(trophyDicts, animated: shouldAnimate)
             }
             
         } else {
             otherTripsLabel.isHidden = false
             //rideSummaryView.isHidden = true
             rideSummaryView.setTripSummary(tripLength: 0, description: "")
-            rideSummaryView.setRewards([])
+            rideSummaryView.setTrophies([])
             
             if row.otherTrips.count == 1 {
                 otherTripsLabel.text = " 1 Other Trip"
@@ -707,10 +707,10 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
     }
     
-    func didTapReward(withAssociatedObject object: Any) {
+    func didTapTrophy(withAssociatedObject object: Any) {
         // Make sure the user has internet connectivity before loading trophy/reward
         if let isReachable = NetworkReachabilityManager()?.isReachable, isReachable == true {
-            guard let reward = object as? TripReward else {
+            guard let trophy = object as? TripTrophy else {
                 return
             }
             
@@ -727,7 +727,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         
     }
     
-    func presentFailureAlert(message: String = "Your reward could not be loaded. Please check that you are connected to the internet and try again") {
+    func presentFailureAlert(message: String = "Your trophy could not be loaded. Please check that you are connected to the internet and try again") {
         let alertController = UIAlertController(title: nil, message: message, preferredStyle: UIAlertController.Style.alert)
         alertController.addAction(UIAlertAction(title: "Darn", style: UIAlertAction.Style.cancel, handler: nil))
         self.present(alertController, animated: true, completion: nil)

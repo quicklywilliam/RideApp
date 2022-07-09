@@ -36,7 +36,7 @@ import BadgeSwift
         }
     }
     
-    var trophyProgress: TrophyProgress? = nil {
+    var trophyDefinition: TrophyDefinition? = nil {
         didSet {
             self.reloadEmojiImagesAndThenGradientBackgroundAndLabelColors()
         }
@@ -76,14 +76,14 @@ import BadgeSwift
     }
     
     private func reloadEmojiUI() {
-        guard let trophyProgress = self.trophyProgress else {
+        guard let trophyDefinition = self.trophyDefinition else {
             emojiView.image = nil
             backgroundImageView.image = nil
             
             return
         }
         
-        guard trophyProgress.emoji != "" else {
+        guard trophyDefinition.emoji != "" else {
             emojiView.image = nil
             backgroundImageView.image = nil
             encouragementTitleLabel.text = ""
@@ -253,7 +253,7 @@ import BadgeSwift
     }
     
     private func reloadEmojiImagesAndThenGradientBackgroundAndLabelColors() {
-        guard let trophyProgress = trophyProgress else {
+        guard let trophyDefinition = trophyDefinition else {
             emojiImage = nil
             
             self.reloadEmojiUI()
@@ -262,8 +262,8 @@ import BadgeSwift
         }
         
         self.emojiImageData.imageSize = CGSize(width:self.emojiImageSize, height:self.emojiImageSize)
-        self.emojiImageData.emoji = self.trophyProgress?.emoji
-        self.emojiImageData.iconURL = self.trophyProgress?.iconURL
+        self.emojiImageData.emoji = self.trophyDefinition?.emoji
+        self.emojiImageData.iconURL = self.trophyDefinition?.iconURL
         self.emojiImageData.emojiFontSize = self.emojiImageSize - 10
 
         let iconCompletionHandler: (Image?, UIImageColors?) -> Void = {(image, colors) in
@@ -284,7 +284,7 @@ import BadgeSwift
             guard let strongSelf = self else {
                 return
             }
-            if trophyProgress.iconURL != nil {
+            if trophyDefinition.iconURL != nil {
                 EmojiImageView.renderIconImage(withComputedData: strongSelf.emojiImageData, completionHandler: iconCompletionHandler)
             }
             else {
@@ -294,7 +294,7 @@ import BadgeSwift
     }
     
     private func refreshGradientBackgroundAndLabelColors(withColors gradientColors: UIImageColors?) {
-        guard let _ = trophyProgress, let colors = gradientColors else {
+        guard let _ = trophyDefinition, let colors = gradientColors else {
             return
         }
         
@@ -304,7 +304,7 @@ import BadgeSwift
         
         var gradientLayer: CAGradientLayer! = self.gradientLayer
         if gradientLayer == nil {
-            let cornerRadius: CGFloat = 10/57 * TrophyProgressButton.defaultBadgeDimension
+            let cornerRadius: CGFloat = 10/57 * TrophyBadgeButton.defaultBadgeDimension
             gradientLayer = CAGradientLayer()
             gradientLayer.locations = [0.4, 1.0]
             gradientLayer.startPoint = CGPoint(x: 0.5, y: 0.0)

@@ -1,5 +1,5 @@
 //
-//  Trip+RewardHelpers.swift
+//  Trip+TrophyHelpers.swift
 //  Ride
 //
 //  Created by William Henderson on 7/8/22.
@@ -12,40 +12,40 @@ import CocoaLumberjack
 import RouteRecorder
 
 extension Trip {
-    func generateRewards() {
+    func generateTrophies() {
         guard self.activityType == ActivityType.cycling else {
             // You don't get shit for not biking
             return
         }
         
-        // Delete Existing Rewards
-        for reward in self.tripRewards.allObjects as! [TripReward] {
-            self.managedObjectContext?.delete(reward)
+        // Delete Existing Trophies
+        for trophy in self.tripTrophies.allObjects as! [TripTrophy] {
+            self.managedObjectContext?.delete(trophy)
         }
         
         let count = self.countOfBikeTrip()
         
-        //  Simple count-based Rewards
+        //  Simple count-based Trophies
         if (count == 1) {
-            self.generateReward(emoji: "🐣", description: "Your first ride!", type: .count, value: count)
+            self.generateTrophy(emoji: "🐣", description: "Your first ride!", type: .count, value: count)
         } else if (count == 5) {
-            self.generateReward(emoji: "🖐", description: "Five rides!", type: .count, value: count)
+            self.generateTrophy(emoji: "🖐", description: "Five rides!", type: .count, value: count)
         } else if (count == 23) {
-            self.generateReward(emoji: "🤪", description: "Your 23rd ride! Here's a trophy, randomly.", type: .count, value: count)
+            self.generateTrophy(emoji: "🤪", description: "Your 23rd ride! Here's a trophy, randomly.", type: .count, value: count)
         }
         
-        //  Recurring count-based Rewards (priority goes from largest and most impressive to least)
+        //  Recurring count-based Trophies (priority goes from largest and most impressive to least)
         if (count % 1000 == 0) {
-            self.generateReward(emoji: "🙌", description: String(format: "Holy moly, that's your %ith ride!", count), type: .count, value: count)
+            self.generateTrophy(emoji: "🙌", description: String(format: "Holy moly, that's your %ith ride!", count), type: .count, value: count)
         } else if (count % 100 == 0) {
-            self.generateReward(emoji: "💯", description: String(format: "Whoa, your %ith ride!", count), type: .count, value: count)
+            self.generateTrophy(emoji: "💯", description: String(format: "Whoa, your %ith ride!", count), type: .count, value: count)
         } else if (count % 10 == 0 && count <= 200) {
-            self.generateReward(emoji: "🎉", description: String(format: "Your %ith ride!", count), type: .count, value: count)
+            self.generateTrophy(emoji: "🎉", description: String(format: "Your %ith ride!", count), type: .count, value: count)
         }
         
 //        Ride Streaks
         
-        if self.isFirstBikeTripOfDay { // only reward one streak trophy per day
+        if self.isFirstBikeTripOfDay { // only trophy one streak trophy per day
             let streakLength = self.streakLength()
             
             if streakLength > 1 {
@@ -71,29 +71,42 @@ extension Trip {
                     emoji = "❤️"
                 }
                 
-                self.generateReward(emoji: emoji, description: String(format: "%i day ride streak!", streakLength), type: .streak, value: streakLength)
+                self.generateTrophy(emoji: emoji, description: String(format: "%i day ride streak!", streakLength), type: .streak, value: streakLength)
             }
         }
         
         CoreDataManager.shared.saveContext()
     }
     
-    @discardableResult private func generateReward(emoji: String, description: String, type: RewardType, value: Int? = nil)->TripReward {
+    @discardableResult private func generateTrophy(emoji: String, description: String, type: TrophyType, value: Int? = nil)->TripTrophy {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
-        let reward = TripReward.init(entity: NSEntityDescription.entity(forEntityName: "TripReward", in: context)!, insertInto: context)
-        reward.emoji = emoji
-        reward.descriptionText = description
-        reward.rewardType = type
-        reward.trip = self
+        let trophy = TripTrophy.init(entity: NSEntityDescription.entity(forEntityName: "TripTrophy", in: context)!, insertInto: context)
+        trophy.emoji = emoji
+        trophy.descriptionText = description
+        trophy.trophyType = type
+        trophy.trip = self
         if let value = value {
-            reward.rewardValue = NSNumber(integerLiteral: value)
+            trophy.trophyValue = NSNumber(integerLiteral: value)
         }
         
         
-        return reward
+        return trophy
     }
     
+    class func trophyCountForTrophyDefiniton(trophyDefinition: TrophyDefinition)-> Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
+        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i", trophyDefinition.type.rawValue)
+        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "trophyValue", ascending: false)]
+        fetchedRequest.fetchLimit = 1
+
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
     
     func countOfBikeTrip() -> Int {
         let context = CoreDataManager.shared.currentManagedObjectContext()

@@ -119,8 +119,8 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
 //            }
 //        } else {
 //            var rewardDicts: [[String: Any]] = []
-//            for element in self.selectedTrip.tripRewards {
-//                if let reward = element as? TripReward {
+//            for element in self.selectedTrip.tripTrophies {
+//                if let reward = element as? TripTrophy {
 //                    var rewardDict: [String: Any] = [:]
 //                    rewardDict["object"] = reward
 //                    rewardDict["reward_uuid"] = reward.rewardUUID
@@ -291,7 +291,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         
     }
     
-    func didTapReward(withAssociatedObject object: Any) {
+    func didTapTrophy(withAssociatedObject object: Any) {
         self.presentFailureAlert()
     }
     
