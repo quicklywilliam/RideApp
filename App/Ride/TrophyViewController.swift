@@ -182,7 +182,7 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         let trophyCount = 1
         if trophyCount > 0 {
             // trophy that is not a reward but has been earned
-            self.descriptionLabel.text = trophyDefinition.instructions ?? ""
+            self.descriptionLabel.text = trophyDefinition.trophyProgress?.body ?? ""
         } else {
             // trophy not has been earned
             self.descriptionLabel.text = trophyDefinition.instructions ?? TrophyDefinition.emptyBodyPlaceholderString
