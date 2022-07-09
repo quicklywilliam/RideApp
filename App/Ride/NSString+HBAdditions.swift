@@ -57,15 +57,23 @@ extension String {
     }
     
     var preferredSkinTonedEmoji: String {
+        if let skinTone = UserDefaults.standard.string(forKey: "preferredSkinTone") {
+            return self.emojiWithSkinTone(skinTone: skinTone)
+        }
+            
+        return self
+    }
+    
+    func emojiWithSkinTone(skinTone: String)->String {
         if !self.supportsSkinTones {
             return self
         }
         
-        if let skinTone = UserDefaults.standard.string(forKey: "preferredSkinTone") {
-            return self + skinTone
+        if !String.emojiSkinToneModifiers.contains(skinTone) {
+            return self
         }
-            
-        return self
+        
+        return self + skinTone
     }
     
     var containsUnsupportEmoji: Bool {

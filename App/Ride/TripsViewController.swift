@@ -83,6 +83,10 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         }
         
         Mixpanel.mainInstance().track(event: "Opened trips table")
+        
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "SkinTonesChangedNotification"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
+            self?.tableView.reloadData()
+        }
     }
     
     private func loadFetchedResultsController() {

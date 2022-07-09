@@ -13,6 +13,7 @@ import Mixpanel
 
 class SettingsViewController: UITableViewController, MFMailComposeViewControllerDelegate {
     @IBOutlet weak var pauseResueTableViewCell: UITableViewCell!
+    @IBOutlet weak var skinToneTableViewCell: UITableViewCell!
     @IBOutlet weak var sendReportTableViewCell: UITableViewCell!
     @IBOutlet weak var deleteDataTableViewCell: UITableViewCell!
     @IBOutlet weak var debugCrazyPersonTableViewCell: UITableViewCell!
@@ -39,6 +40,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.updatePauseResumeText()
+        self.updateSkinToneCell()
         #if DEBUG
             shouldShowDebugRows = true
             
@@ -66,6 +68,9 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         NotificationCenter.default.removeObserver(self)
     }
 
+    func updateSkinToneCell() {
+        self.skinToneTableViewCell.textLabel?.text = "🖐".preferredSkinTonedEmoji + " Preferred Skin Tone"
+    }
     
     func updatePauseResumeText() {
         if (RouteRecorder.shared.routeManager.isPaused()) {
@@ -214,6 +219,30 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         } else if (cell == self.learnMoreRideTableViewCell) {
             UIApplication.shared.open(URL(string: "https://ride.app")!)
             cell.isSelected = false
+        } else if (cell == self.skinToneTableViewCell) {
+            let updateUIBlock = {
+                let notif = Notification(name: Notification.Name(rawValue: "SkinTonesChangedNotification"), object: self, userInfo: nil)
+                DispatchQueue.main.async {
+                    NotificationCenter.default.post(notif)
+                }
+                self.updateSkinToneCell()
+            }
+            
+            let alertController = UIAlertController(title: "Which skin tone do you prefer?", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+            alertController.addAction(UIAlertAction(title: "🖐", style: UIAlertAction.Style.default, handler: { (_) in
+                UserDefaults.standard.set(nil, forKey: "preferredSkinTone")
+                UserDefaults.standard.synchronize()
+                updateUIBlock()
+            }))
+            for tone in String.emojiSkinToneModifiers {
+                alertController.addAction(UIAlertAction(title: "🖐".emojiWithSkinTone(skinTone: tone), style: UIAlertAction.Style.default, handler: { (_) in
+                    UserDefaults.standard.set(tone, forKey: "preferredSkinTone")
+                    UserDefaults.standard.synchronize()
+                    updateUIBlock()
+                }))
+            }
+      
+            self.present(alertController, animated: true, completion: nil)
         }
         
     }
