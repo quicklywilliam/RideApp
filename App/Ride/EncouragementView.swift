@@ -70,7 +70,7 @@ import BadgeSwift
             return
         }
         
-        guard trophyDefinition.emoji != "" else {
+        guard trophyDefinition.displayEmoji != "" else {
             emojiView.image = nil
             backgroundImageView.image = nil
             encouragementTitleLabel.text = ""

@@ -23,6 +23,15 @@ public struct TrophyDefinition {
     let formatString: String!
 
     var emoji: String = ""
+    var displayEmoji: String {
+        if self.emoji == "" || self.emoji.containsUnsupportEmoji {
+            // support for older versions of iOS without a given emoji
+            return "🏆"
+        }
+        
+        return self.emoji.preferredSkinTonedEmoji
+    }
+    
     var encouragementInstructions: String? = nil
     var encouragementName: String? = nil
     var iconURL: URL? = nil

@@ -39,14 +39,9 @@ extension String {
     }
     
     var emojiVisibleLength: Int {
-           var count = 0
-
-           enumerateSubstrings(in: startIndex..<endIndex, options: .byComposedCharacterSequences) { (_, _, _, _) in
-               count = count + 1
-           }
-
-           return count
-       }
+        let typesetString = CTLineCreateWithAttributedString(NSAttributedString(string: self))
+        return CTLineGetGlyphCount(typesetString)
+    }
     
     var deSkintonedEmoji: String {
         if self.count == 0 {

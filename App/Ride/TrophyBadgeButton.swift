@@ -83,7 +83,7 @@ public protocol TrophyProgressButtonDelegate: class {
                 return String(format: "%@-%.0f-%.0f-%i", iconURL.lastPathComponent, self.countLabelSize, self.emojiFontSize, TrophyBadgeButton.versionNumber)
             }
             
-            return String(format: "%@-%.0f-%.0f-%i", trophyDefinition.emoji, self.countLabelSize, self.emojiFontSize, TrophyBadgeButton.versionNumber)
+            return String(format: "%@-%.0f-%.0f-%i", trophyDefinition.displayEmoji, self.countLabelSize, self.emojiFontSize, TrophyBadgeButton.versionNumber)
         }
     }
     
@@ -153,7 +153,7 @@ public protocol TrophyProgressButtonDelegate: class {
             return
         }
         
-        guard trophyDefinition.emoji != "" else {
+        guard trophyDefinition.displayEmoji != "" else {
             emojiProgressImageView.image = nil
             emojiImageView.image = nil
             badgeView.text = ""
@@ -247,7 +247,7 @@ public protocol TrophyProgressButtonDelegate: class {
     
         var saturatedImageData = ComputedImageData()
         saturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
-        saturatedImageData.emoji = self.trophyDefinition?.emoji
+        saturatedImageData.emoji = self.trophyDefinition?.displayEmoji
         saturatedImageData.iconURL = self.trophyDefinition?.iconURL
         saturatedImageData.saturated = true
         saturatedImageData.identifier = self.emojiSaturatedCacheKey
@@ -255,7 +255,7 @@ public protocol TrophyProgressButtonDelegate: class {
         
         var desaturatedImageData = ComputedImageData()
         desaturatedImageData.imageSize = CGSize(width: self.badgeDimension, height: self.badgeDimension)
-        desaturatedImageData.emoji = self.trophyDefinition?.emoji
+        desaturatedImageData.emoji = self.trophyDefinition?.displayEmoji
         desaturatedImageData.iconURL = self.trophyDefinition?.iconURL
         desaturatedImageData.saturated = false
         desaturatedImageData.identifier = self.emojiDesaturatedCacheKey
