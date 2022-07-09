@@ -15,7 +15,7 @@ class TrophiesViewController: UITableViewController {
     private static let marginX: CGFloat = 18.0
     private static let minimumTrophySpacing: CGFloat = 10.0
     
-    public var jsonRows: [JSON] = []
+    public var trophyCategoryRows: [JSON] = []
     private var reachabilityManager: NetworkReachabilityManager?
     private var trophiesPerRow: Int!
     private var trophySpacing: CGFloat = 10.0
@@ -43,21 +43,36 @@ class TrophiesViewController: UITableViewController {
             NotificationCenter.default.addObserver(self, selector: #selector(TrophiesViewController.updateData), name:UIApplication.didBecomeActiveNotification, object: nil)
         })
         
-        self.trophiesPerRow =  Int(floor((self.view.frame.size.width) / (TrophyProgressButton.defaultBadgeDimension + TrophiesViewController.minimumTrophySpacing)))
-        self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyProgressButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
+        self.trophiesPerRow =  Int(floor((self.view.frame.size.width) / (TrophyBadgeButton.defaultBadgeDimension + TrophiesViewController.minimumTrophySpacing)))
+        self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyBadgeButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
         
         self.statsAnimationState = .waitingForData
         self.reloadData()
         self.updateData()
     }
     
-    @objc fileprivate func updateData() {        
-        self.statsAnimationState = .needsAnimation
-        self.reloadData()
+    @objc fileprivate func updateData() {
+        if let manager = reachabilityManager  {
+            if  manager.isReachable {
+                AnotherAPIClient.shared.getTrophydex() {
+                    self.statsAnimationState = .needsAnimation
+                    self.reloadData()
+                }
+            }
+            else {
+                self.statsAnimationState = .needsAnimation
+                self.reloadData()
+            }
+        } else {
+            AnotherAPIClient.shared.getTrophydex() {
+                self.statsAnimationState = .needsAnimation
+                self.reloadData()
+            }
+        }
     }
     
     private func reloadData() {
-        jsonRows = []
+        trophyCategoryRows = []
         self.shouldHideStatSeries = false
         
         let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
@@ -70,7 +85,7 @@ class TrophiesViewController: UITableViewController {
         guard let versionString = Bundle.main.infoDictionary?["CFBundleVersion"] as? String, let version = Int(versionString), let requiredVersion = json?["requiredIOSClientVersion"].int, version >= requiredVersion else {
             let alertController = UIAlertController(title: "Ride App needs to be updated", message: "Please update your Ride app to view your trophies.", preferredStyle: UIAlertController.Style.alert)
             alertController.addAction(UIAlertAction(title: "Update Ride", style: UIAlertAction.Style.default) { _ in
-                if let appURL = URL(string: "itms://itunes.apple.com/us/app/ride-report-automatic-gps-bike-ride-tracker/id1053230099") {
+                if let appURL = URL(string: "itms://itunes.apple.com/us/app/ride-app-automatic-ride-mapper/id1628665501") {
                     UIApplication.shared.openURL(appURL)
                 }
             })
@@ -83,25 +98,7 @@ class TrophiesViewController: UITableViewController {
         }
         
         if let jsonArray = json?["content"].array {
-            jsonRows = jsonArray
-            
-            for row in jsonRows {
-                if let type = row["type"].string, type == "stats_series" {
-                    var totalRideCount = 0
-                    if let months = row["content"].array {
-                        for monthStats in months {
-                            if let rides = monthStats["rides"].int {
-                                totalRideCount += rides
-                            }
-                        }
-                        if totalRideCount == 0 {
-                            self.shouldHideStatSeries = true
-                            break
-                        }
-                    }
-                   
-                }
-            }
+            trophyCategoryRows = jsonArray
             
             self.tableView.reloadData()
         }
@@ -116,7 +113,7 @@ class TrophiesViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return jsonRows.count
+        return trophyCategoryRows.count
     }
     
     //
@@ -124,28 +121,31 @@ class TrophiesViewController: UITableViewController {
     //
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.section < jsonRows.count {
-            let jsonRow = jsonRows[indexPath.row]
-            if let type = jsonRow["type"].string {
-                if type == "category" {
-                    let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "TrophyCategoryCell", for: indexPath)
-                    
-                    self.configureTrophyCategoryCell(tableCell, json: jsonRow)
-                    return tableCell
-                } else if type == "stats_series" {
-                    var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EmptyTableViewCell", for: indexPath)
-                    if !self.shouldHideStatSeries {
-                        tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
-                        self.configureStatsSeriesCell(tableCell, json: jsonRow)
-                    }
-                    return tableCell
-                } else if type == "encouragements" {
-                    let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
-                    tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
-                    self.configureEncouragementsCell(tableCell, json: jsonRow)
-                    return tableCell
-                }
-            }
+        if indexPath.section < trophyCategoryRows.count {
+            let jsonRow = trophyCategoryRows[indexPath.row]
+            
+            let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "TrophyCategoryCell", for: indexPath)
+            
+            self.configureTrophyCategoryCell(tableCell, json: jsonRow)
+            return tableCell
+            
+//            if let type = jsonRow["type"].string {
+//                if type == "category" {
+//
+//                } else if type == "stats_series" {
+//                    var tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EmptyTableViewCell", for: indexPath)
+//                    if !self.shouldHideStatSeries {
+//                        tableCell = self.tableView.dequeueReusableCell(withIdentifier: "StatsSeriesCell", for: indexPath)
+//                        self.configureStatsSeriesCell(tableCell, json: jsonRow)
+//                    }
+//                    return tableCell
+//                } else if type == "encouragements" {
+//                    let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "EncouragementsCell", for: indexPath)
+//                    tableCell.selectionStyle = UITableViewCell.SelectionStyle.none
+//                    self.configureEncouragementsCell(tableCell, json: jsonRow)
+//                    return tableCell
+//                }
+//            }
         }  
         
         // if it's not a type we know about, render a 0 height cell to skip over it.
@@ -153,19 +153,20 @@ class TrophiesViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if indexPath.section < jsonRows.count {
-            let jsonRow = jsonRows[indexPath.row]
-            guard let type = jsonRow["type"].string else {
-                return
+        if indexPath.section < trophyCategoryRows.count {
+            let jsonRow = trophyCategoryRows[indexPath.row]
+            
+            if let trophyCategory = TrophyCategory(jsonRow) {
+                self.performSegue(withIdentifier: "showTrophyCategoryViewController", sender: trophyCategory)
             }
             
-            if type == "category" {
-                if let trophyCategory = TrophyCategory(jsonRow) {
-                    self.performSegue(withIdentifier: "showTrophyCategoryViewController", sender: trophyCategory)
-                }
-            } else if type == "stats_series" {
-                self.performSegue(withIdentifier: "showStatsViewController", sender: self)
-            }
+//            guard let type = jsonRow["type"].string else {
+//                return
+//            }
+//
+//            if type == "stats_series" {
+//                self.performSegue(withIdentifier: "showStatsViewController", sender: self)
+//            }
         }
     }
     
@@ -201,7 +202,7 @@ class TrophiesViewController: UITableViewController {
             }
 
             if type == "trophy_encouragement" {
-                let trophyProgress = TrophyProgress(content["trophy_progress"])
+                let trophyDefinition = TrophyDefinition(content["trophy_definition"])
                 var encouragementView: EncouragementView!
                 if i >= encouragementsStackView.arrangedSubviews.count {
                     encouragementView = EncouragementView()
@@ -215,17 +216,17 @@ class TrophiesViewController: UITableViewController {
                 encouragementView.title = content["title"].string
                 encouragementView.subtitle = content["subtitle"].string
                 encouragementView.header = content["header"].string
-                encouragementView.trophyProgress = trophyProgress
+                encouragementView.trophyDefinition = trophyDefinition
                 
                 encouragementView.removeTarget(nil, action: nil, for: .touchUpInside)
                 encouragementView.addAction(for: .touchUpInside) {
                     let storyBoard = UIStoryboard(name: "Main", bundle: nil)
-                    guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController, let trophyProgress = trophyProgress else {
+                    guard let trophyVC = storyBoard.instantiateViewController(withIdentifier: "trophyViewController") as? TrophyViewController, let trophyDefinition = trophyDefinition else {
                         return
                     }
                     
                     self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
-                    trophyVC.trophyProgress = trophyProgress
+                    trophyVC.trophyDefinition = trophyDefinition
                 }
                 
                 i += 1
@@ -255,7 +256,7 @@ class TrophiesViewController: UITableViewController {
         }
         
         for subview in trophiesView.arrangedSubviews {
-            if !(subview is TrophyProgressButton) {
+            if !(subview is TrophyBadgeButton) {
                 trophiesView.removeArrangedSubview(subview)
             }
         }
@@ -276,21 +277,21 @@ class TrophiesViewController: UITableViewController {
         trophiesView.distribution = .fill
         
         var i = 0
-        for trophyProgress in trophyCategory.trophyProgresses {
-            var trophyButton: TrophyProgressButton!
+        for trophyDefinition in trophyCategory.trophyDefinitions {
+            var trophyButton: TrophyBadgeButton!
             if i >= trophiesView.arrangedSubviews.count {
-                trophyButton = TrophyProgressButton()
+                trophyButton = TrophyBadgeButton()
                 trophyButton.translatesAutoresizingMaskIntoConstraints = false
                 trophyButton.setContentHuggingPriority(UILayoutPriority(rawValue: 1000), for: .horizontal)
                 trophiesView.addArrangedSubview(trophyButton)
-            } else if let button = trophiesView.arrangedSubviews[i] as? TrophyProgressButton  {
+            } else if let button = trophiesView.arrangedSubviews[i] as? TrophyBadgeButton  {
                 trophyButton = button
             }
             else {
                 continue
             }
             
-            trophyButton.trophyProgress = trophyProgress
+            trophyButton.trophyDefinition = trophyDefinition
             trophyButton.removeTarget(nil, action: nil, for: .touchUpInside)
             trophyButton.addAction(for: .touchUpInside) {
                 let storyBoard = UIStoryboard(name: "Main", bundle: nil)
@@ -299,7 +300,7 @@ class TrophiesViewController: UITableViewController {
                 }
                 
                 self.customPresentViewController(TrophyViewController.presenter(), viewController: trophyVC, animated: true, completion: nil)
-                trophyVC.trophyProgress = trophyProgress
+                trophyVC.trophyDefinition = trophyDefinition
             }
             
             i += 1
@@ -309,7 +310,7 @@ class TrophiesViewController: UITableViewController {
             }
         }
         
-        if trophyCategory.trophyProgresses.count < self.trophiesPerRow {
+        if trophyCategory.trophyDefinitions.count < self.trophiesPerRow {
             // Sometimes when the stack view is not full of trophy buttons they get stretched, so let's add a placeholder view
             let stretchingView = UIView()
             stretchingView.setContentHuggingPriority(UILayoutPriority(rawValue: 1), for: .horizontal)
@@ -318,17 +319,17 @@ class TrophiesViewController: UITableViewController {
             
             trophiesView.addArrangedSubview(stretchingView)
         }
-//        else if trophyCategory.trophyProgresses.count >= self.trophiesPerRow {
-//            for subview in trophiesView.arrangedSubviews {
-//                if !(subview is TrophyProgressButton) {
-//                  trophiesView.removeArrangedSubview(subview)
-//                }
-//            }
-//        }
+        else if trophyCategory.trophyDefinitions.count >= self.trophiesPerRow {
+            for subview in trophiesView.arrangedSubviews {
+                if !(subview is TrophyBadgeButton) {
+                  trophiesView.removeArrangedSubview(subview)
+                }
+            }
+        }
         
         while i < trophiesView.arrangedSubviews.count {
-            if let trophyButon = trophiesView.arrangedSubviews[i] as? TrophyProgressButton {
-                trophyButon.trophyProgress = nil
+            if let trophyButon = trophiesView.arrangedSubviews[i] as? TrophyBadgeButton {
+                trophyButon.trophyDefinition = nil
                 trophyButon.removeTarget(nil, action: nil, for: .touchUpInside)
             }
             i += 1
