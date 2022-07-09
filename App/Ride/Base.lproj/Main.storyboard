@@ -1768,13 +1768,13 @@ Label</string>
         <!--Achievements-->
         <scene sceneID="gwx-fL-T4h">
             <objects>
-                <navigationController title="Achievements" automaticallyAdjustsScrollViewInsets="NO" id="aoT-ug-8uv" sceneMemberID="viewController">
+                <navigationController title="Achievements" automaticallyAdjustsScrollViewInsets="NO" navigationBarHidden="YES" id="aoT-ug-8uv" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="" image="Achievements" id="P1y-z3-iiD">
                         <inset key="imageInsets" minX="0.0" minY="6" maxX="0.0" maxY="-6"/>
                     </tabBarItem>
                     <toolbarItems/>
+                    <nil key="simulatedTopBarMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="kIa-Zi-opN">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
