@@ -15,7 +15,7 @@ class TrophiesViewController: UITableViewController {
     private static let marginX: CGFloat = 18.0
     private static let minimumTrophySpacing: CGFloat = 10.0
     
-    public var trophyCategoryRows: [JSON] = []
+    public var trophyCategoryRows: [TrophyCategory] = []
     public var statsJson: JSON? = nil
     private var reachabilityManager: NetworkReachabilityManager?
     private var trophiesPerRow: Int!
@@ -93,8 +93,8 @@ class TrophiesViewController: UITableViewController {
             return
         }
         
-        if let jsonArray = Trophydex.trophyCategoriesJSON {
-            trophyCategoryRows = jsonArray
+        if let trophyCategories = Trophydex.trophyDex?.trophyCategories {
+            trophyCategoryRows = trophyCategories
             
             self.tableView.reloadData()
         }
@@ -125,11 +125,11 @@ class TrophiesViewController: UITableViewController {
             }
             return tableCell
         } else if indexPath.row - 1 < trophyCategoryRows.count {
-            let jsonRow = trophyCategoryRows[indexPath.row - 1]
+            let trophyCategory = trophyCategoryRows[indexPath.row - 1]
             
             let tableCell = self.tableView.dequeueReusableCell(withIdentifier: "TrophyCategoryCell", for: indexPath)
             
-            self.configureTrophyCategoryCell(tableCell, json: jsonRow)
+            self.configureTrophyCategoryCell(tableCell, trophyCategory: trophyCategory)
             return tableCell
         }  
         
@@ -141,11 +141,9 @@ class TrophiesViewController: UITableViewController {
         if indexPath.row == 0 {
             self.performSegue(withIdentifier: "showStatsViewController", sender: self)
         } else if indexPath.section - 1 < trophyCategoryRows.count {
-            let jsonRow = trophyCategoryRows[indexPath.row - 1]
+            let category = trophyCategoryRows[indexPath.row - 1]
             
-            if let trophyCategory = TrophyCategory(jsonRow) {
-                self.performSegue(withIdentifier: "showTrophyCategoryViewController", sender: trophyCategory)
-            }
+            self.performSegue(withIdentifier: "showTrophyCategoryViewController", sender: category)
         }
     }
     
@@ -223,11 +221,7 @@ class TrophiesViewController: UITableViewController {
         }
     }
     
-    func configureTrophyCategoryCell(_ tableCell: UITableViewCell, json: JSON) {
-        guard let trophyCategory = TrophyCategory(json) else {
-            return
-        }
-        
+    func configureTrophyCategoryCell(_ tableCell: UITableViewCell, trophyCategory: TrophyCategory) {
         guard let trophiesView = tableCell.viewWithTag(1) as? UIStackView,
             let label = tableCell.viewWithTag(3) as? UILabel,
             let button = tableCell.viewWithTag(4) as? UIButton else {
