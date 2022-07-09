@@ -56,7 +56,7 @@ extension Trip {
                         }
                         self.generateTrophy(emoji: definition.emoji, description: String(format: definition.formatString, streakLength), type: definition.type, value: streakLength)
                     }
-                case .impressiveDistance:
+                case .aggregateDistance:
                     if let recurringValue = definition.recurringValue, distanceOfTrips > Float(recurringValue) && // if the trip is long enough
                         floor(distanceOfTrips/Float(recurringValue)) - floor((distanceOfTrips - self.length)/Float(recurringValue)) == 1 // and if the trip is the one that took us over the limit
                     {

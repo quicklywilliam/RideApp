@@ -93,7 +93,7 @@ public class  TripTrophy : NSManagedObject {
                 trophyProgress.progress = Double(TripTrophy.longestStreak()?.trophyValue ?? 0) / Double(trophyDefinition.minValue ?? Int.max)
                 // for a ride streak, only count the first time in a given streak that they reached the threshold!
                 predicates.append(NSPredicate(format: "trophyValue == %i", minValue))
-            case .impressiveDistance:
+            case .aggregateDistance:
                 let distanceOfTrips = latestTrip?.distanceOfTripsUpToTrip() ?? 0
                 trophyProgress.progress = Double(distanceOfTrips) / Double(trophyDefinition.recurringValue ?? Int.max)
                 trophyProgress.body = trophyDefinition.formatString
@@ -166,7 +166,7 @@ public class  TripTrophy : NSManagedObject {
                                 nextUpCount = recurringValue
                             }
                         }
-                    case .impressiveDistance:
+                    case .aggregateDistance:
                         if nextUp == nil || (definition.recurringValue ?? 0) < nextUpCount {
                             // always show one of these so we aways have at least one Encouragement
                             nextUp = definition

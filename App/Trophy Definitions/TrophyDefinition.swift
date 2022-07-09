@@ -14,7 +14,7 @@ import SwiftyJSON
     case count
     case countRecurring
     case streak
-    case impressiveDistance
+    case aggregateDistance
 }
 
 public struct TrophyDefinition {
