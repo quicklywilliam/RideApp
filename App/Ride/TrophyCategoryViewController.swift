@@ -16,6 +16,7 @@ class TrophyCategoryViewController: UICollectionViewController {
         super.viewWillAppear(animated)
         
         self.title = trophyCategory?.name ?? "Trophies"
+        self.navigationController?.isNavigationBarHidden = false
     }
     
     override func viewWillDisappear(_ animated: Bool) {

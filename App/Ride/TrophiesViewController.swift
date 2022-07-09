@@ -50,6 +50,7 @@ class TrophiesViewController: UITableViewController {
         self.statsAnimationState = .waitingForData
         self.reloadData()
         self.updateData()
+        self.navigationController?.isNavigationBarHidden = true
     }
     
     @objc fileprivate func updateData() {

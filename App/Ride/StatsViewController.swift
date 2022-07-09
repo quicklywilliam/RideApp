@@ -161,6 +161,8 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         piechart1.clear()
         piechart2.clear()
         
+        self.navigationController?.isNavigationBarHidden = false
+        
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + Double(Int64(0.1 * Double(NSEC_PER_SEC))) / Double(NSEC_PER_SEC), execute: { () -> Void in
             // avoid a bug that could have this called twice on app launch
             NotificationCenter.default.addObserver(self, selector: #selector(StatsViewController.updateData), name: UIApplication.didBecomeActiveNotification, object: nil)
