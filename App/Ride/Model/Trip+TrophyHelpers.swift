@@ -40,15 +40,15 @@ extension Trip {
         for category in trophyDex.trophyCategories {
             for definition in category.trophyDefinitions {
                 switch definition.type {
-                case .count:
+                case .rideCount:
                     if let exactValue = definition.exactValue, count == exactValue {
                         self.generateTrophy(emoji: definition.emoji, description: definition.formatString, type: definition.type, value: count)
                     }
-                case .countRecurring:
+                case .rideCountRecurring:
                     if let recurringValue = definition.recurringValue, count % recurringValue == 0 {
                         self.generateTrophy(emoji: definition.emoji, description: String(format: definition.formatString, count), type: definition.type, value: count)
                     }
-                case .streak:
+                case .rideStreak:
                     if let minValue = definition.minValue,
                         let streakLength = streakLength, streakLength >= minValue {
                         if let maxValue = definition.maxValue, streakLength > maxValue { // max is optional

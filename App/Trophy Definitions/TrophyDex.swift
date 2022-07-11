@@ -11,6 +11,12 @@ import SwiftyJSON
 
 struct Trophydex {
     private static var _trophyDex: Trophydex? = nil
+    
+    let versionNumber: Int16
+    let requiredIOClientVersion: Int16
+    var trophyCategories: [TrophyCategory] = []
+    var encouragedTrophies: [TrophyDefinition] = []
+    
     static var trophyDex: Trophydex? {
         if _trophyDex == nil {
             let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
@@ -51,12 +57,6 @@ struct Trophydex {
             }
         }
     }
-    
-    let versionNumber: Int16
-    let requiredIOClientVersion: Int16
-    var trophyCategories: [TrophyCategory] = []
-    var encouragedTrophies: [TrophyDefinition] = []
-
     
     static func invalidateTrophyDexCache() {
         _trophyDex = nil

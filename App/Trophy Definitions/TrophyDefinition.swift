@@ -10,10 +10,10 @@ import Foundation
 import SwiftyJSON
 
 @objc public enum TrophyType : Int16 {
-    case unknown = 0
-    case count
-    case countRecurring
-    case streak
+    case simple = 0
+    case rideCount
+    case rideCountRecurring
+    case rideStreak
     case aggregateDistance
 }
 
