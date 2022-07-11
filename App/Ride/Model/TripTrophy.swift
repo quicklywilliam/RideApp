@@ -13,9 +13,9 @@ import CoreLocation
 import CocoaLumberjack
 
 public class  TripTrophy : NSManagedObject {
-    var trophyType : TrophyType {
+    var calculationType : TrophyCalculationType {
         get {
-            return TrophyType(rawValue: self.trophyTypeInteger) ?? TrophyType.simple
+            return TrophyCalculationType(rawValue: self.trophyTypeInteger) ?? TrophyCalculationType.singleRideConditions
         }
         set {
             self.trophyTypeInteger = newValue.rawValue
@@ -70,33 +70,31 @@ public class  TripTrophy : NSManagedObject {
     class func trophyProgressForTrophyDefiniton(trophyDefinition: TrophyDefinition)-> TrophyProgress {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
-        var predicates = [NSPredicate(format: "trophyTypeInteger == %i", trophyDefinition.type.rawValue)]
+        var predicates = [NSPredicate(format: "trophyTypeInteger == %i", trophyDefinition.calculationType.rawValue)]
         var trophyProgress = TrophyProgress()
         let latestTrip = Trip.mostRecentBikeTrip()
 
         
-        switch trophyDefinition.type {
-            case .rideCount:
-                trophyProgress.body = trophyDefinition.formatString
-                trophyProgress.progress = Double(latestTrip?.countOfBikeTrip() ?? 0) / Double(trophyDefinition.exactValue ?? Int.max)
-            case .rideCountRecurring:
-                guard let recurringValue = trophyDefinition.recurringValue else {
-                    return trophyProgress
+        switch trophyDefinition.calculationType {
+            case .totalRideCount:
+                if let range = trophyDefinition.range, let count = latestTrip?.countOfBikeTrip(), let progress = range.progress(count) {
+                    trophyProgress.progress = progress
                 }
-                trophyProgress.body = String(format: "%i rides", recurringValue)
-                trophyProgress.progress = Double(latestTrip?.countOfBikeTrip() ?? 0) / Double(trophyDefinition.recurringValue ?? Int.max)
             case .rideStreak:
-                guard let minValue = trophyDefinition.minValue else {
+                if let minValue = trophyDefinition.range?.minValue {
+                    // for a ride streak, only count the first time in a given streak that they reached the threshold!
+                    predicates.append(NSPredicate(format: "trophyValue == %i", minValue))
+                    if let range = trophyDefinition.range, let longestStreak = TripTrophy.longestStreak()?.trophyValue, let progress = range.progress(Int(longestStreak)) {
+                        trophyProgress.progress = progress
+                    }
+                } else {
+                    // somethng isnt right
                     return trophyProgress
                 }
-                trophyProgress.body = String(format: trophyDefinition.formatString, minValue)
-                trophyProgress.progress = Double(TripTrophy.longestStreak()?.trophyValue ?? 0) / Double(trophyDefinition.minValue ?? Int.max)
-                // for a ride streak, only count the first time in a given streak that they reached the threshold!
-                predicates.append(NSPredicate(format: "trophyValue == %i", minValue))
-            case .aggregateDistance:
-                let distanceOfTrips = latestTrip?.distanceOfTripsUpToTrip() ?? 0
-                trophyProgress.progress = Double(distanceOfTrips) / Double(trophyDefinition.recurringValue ?? Int.max)
-                trophyProgress.body = trophyDefinition.formatString
+            case .totalRideDistance:
+                if let range = trophyDefinition.range, let distanceOfTrips = latestTrip?.distanceOfTripsUpToTrip(), let progress = range.progress(Int(distanceOfTrips)) {
+                    trophyProgress.progress = progress
+                }
             default:
                 return trophyProgress
         }
@@ -135,20 +133,20 @@ public class  TripTrophy : NSManagedObject {
         for category in trophyDex.trophyCategories {
         categoryLoop: for definition in category.trophyDefinitions {
                 if definition.trophyProgress.count == 0 {
-                    switch definition.type {
-                    case .rideCount, .rideCountRecurring:
+                    switch definition.calculationType {
+                    case .totalRideCount:
                         if definition.trophyProgress.progress >= 0.75 {
                             // if they are over 7% of the way to the next count trophy
                             encouragements.append(definition)
                         }
                         break categoryLoop
                     case .rideStreak:
-                        if let currentStreak = TripTrophy.streakOfDay(day: Date()), let minValue = definition.minValue, let trophyValue = currentStreak.trophyValue, Int(trophyValue.doubleValue * 1.25) >= minValue {
+                        if let currentStreak = TripTrophy.streakOfDay(day: Date()), let minValue = definition.range?.minValue, let trophyValue = currentStreak.trophyValue, Int(trophyValue.doubleValue * 1.25) >= minValue {
                             // if they are on a streak and within 25% of the next one
                             encouragements.append(definition)
                         }
                         break categoryLoop
-                    case .aggregateDistance:
+                    case .totalRideDistance:
                         // always show one of these so we aways have at least one Encouragement
                         encouragements.append(definition)
                         break categoryLoop
@@ -165,7 +163,7 @@ public class  TripTrophy : NSManagedObject {
     class func longestStreak()-> TripTrophy? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
-        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i", TrophyType.rideStreak.rawValue)
+        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i", TrophyCalculationType.rideStreak.rawValue)
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "trophyValue", ascending: false)]
         fetchedRequest.fetchLimit = 1
 
@@ -187,7 +185,7 @@ public class  TripTrophy : NSManagedObject {
     class func streakOfDay(day: Date) -> TripTrophy? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
-        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i AND trip.startDate > %@", TrophyType.rideStreak.rawValue, Date().beginingOfDay() as CVarArg)
+        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i AND trip.startDate > %@", TrophyCalculationType.rideStreak.rawValue, Date().beginingOfDay() as CVarArg)
         
         let results: [TripTrophy]?
         do {

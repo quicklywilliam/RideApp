@@ -84,6 +84,10 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         OpenWeatherMapKit.instance.currentWeather(forCoordiante: (latitude: lastLoc.latitude, longitude: lastLoc.longitude)) { forecast, error in
             if let forecast = forecast {
                 trip.temperature = NSNumber(value: forecast.main.fahrenheit.currentTemp)
+                trip.cloudiness = NSNumber(value: forecast.clouds?.cloudiness ?? 0)
+                trip.windSpeed = NSNumber(value: forecast.wind.speed)
+                trip.rainOneHourAccumulation = NSNumber(value: forecast.rain?.rain_1h ?? 0)
+                trip.snowOneHourAccumulation = NSNumber(value: forecast.snow?.snow_1h ?? 0)
                 if let weatherDescription = forecast.weather.first {
                     trip.climacon = weatherDescription.emoji
                 }

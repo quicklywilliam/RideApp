@@ -28,39 +28,37 @@ extension Trip {
             self.managedObjectContext?.delete(trophy)
         }
         
-        let count = self.countOfBikeTrip()
+        let rideCount = self.countOfBikeTrip()
 
         var streakLength: Int? = nil
         if self.isFirstBikeTripOfDay { // only trophy one streak trophy per day
             // avoid calculating this if we dont need to, it's expensive
             streakLength = self.streakLength()
         }
-        let distanceOfTrips = distanceOfTripsUpToTrip()
+        let distanceOfTrips = Int(distanceOfTripsUpToTrip())
         
         for category in trophyDex.trophyCategories {
             for definition in category.trophyDefinitions {
-                switch definition.type {
-                case .rideCount:
-                    if let exactValue = definition.exactValue, count == exactValue {
-                        self.generateTrophy(emoji: definition.emoji, description: definition.formatString, type: definition.type, value: count)
+            calculationSwitch: switch definition.calculationType {
+                case .singleRideConditions:
+                    if let conditions = definition.conditions {
+                        for condition in conditions {
+                            if !evaluateCondition(condition) { break calculationSwitch }
+                        }
+                        
+                        self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: 0), calculationType: definition.calculationType, value: nil)
                     }
-                case .rideCountRecurring:
-                    if let recurringValue = definition.recurringValue, count % recurringValue == 0 {
-                        self.generateTrophy(emoji: definition.emoji, description: String(format: definition.formatString, count), type: definition.type, value: count)
+                case .totalRideCount:
+                    if let range = definition.range, range.evaluate(rideCount) {
+                        self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: rideCount), calculationType: definition.calculationType, value: rideCount)
                     }
                 case .rideStreak:
-                    if let minValue = definition.minValue,
-                        let streakLength = streakLength, streakLength >= minValue {
-                        if let maxValue = definition.maxValue, streakLength > maxValue { // max is optional
-                            break
-                        }
-                        self.generateTrophy(emoji: definition.emoji, description: String(format: definition.formatString, streakLength), type: definition.type, value: streakLength)
+                    if let range = definition.range, let streakLength = streakLength, range.evaluate(streakLength) {
+                        self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: streakLength), calculationType: definition.calculationType, value: streakLength)
                     }
-                case .aggregateDistance:
-                    if let recurringValue = definition.recurringValue, distanceOfTrips > Float(recurringValue) && // if the trip is long enough
-                        floor(distanceOfTrips/Float(recurringValue)) - floor((distanceOfTrips - self.length)/Float(recurringValue)) == 1 // and if the trip is the one that took us over the limit
-                    {
-                        self.generateTrophy(emoji: definition.emoji, description: definition.formatString, type: definition.type, value: Int(floor(distanceOfTrips/Float(recurringValue))))
+                case .totalRideDistance:
+                    if let range = definition.range, range.evaluate(distanceOfTrips, valueLength: Int(self.length)) {
+                        self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: distanceOfTrips), calculationType: definition.calculationType, value: distanceOfTrips)
                     }
                 default:
                     break
@@ -72,13 +70,49 @@ extension Trip {
         CoreDataManager.shared.saveContext()
     }
     
-    @discardableResult private func generateTrophy(emoji: String, description: String, type: TrophyType, value: Int? = nil)->TripTrophy {
+    func evaluateCondition(_ trophyCondition: TrophyCondition)->Bool {
+        var evaluationValue = 0
+        
+        switch trophyCondition.conditionType {
+        case .temperature:
+            guard let temp = self.temperature else {
+                return false
+            }
+            evaluationValue = temp.intValue.celsius
+        case .windSpeed:
+            guard let windSpeed = self.windSpeed else {
+                return false
+            }
+            evaluationValue = windSpeed.intValue
+        case .cloudiness:
+            guard let cloudiness = self.cloudiness else {
+                return false
+            }
+            evaluationValue = cloudiness.intValue
+        case .rainVolume:
+            guard let rainValue = self.rainOneHourAccumulation else {
+                return false
+            }
+            evaluationValue = rainValue.intValue
+        case .snowVolume:
+            guard let snowValue = self.snowOneHourAccumulation else {
+                return false
+            }
+            evaluationValue = snowValue.intValue
+        default:
+            return false
+        }
+        
+        return trophyCondition.range.evaluate(evaluationValue)
+    }
+    
+    @discardableResult private func generateTrophy(emoji: String, description: String, calculationType: TrophyCalculationType, value: Int? = nil)->TripTrophy {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         
         let trophy = TripTrophy.init(entity: NSEntityDescription.entity(forEntityName: "TripTrophy", in: context)!, insertInto: context)
         trophy.emoji = emoji
         trophy.descriptionText = description
-        trophy.trophyType = type
+        trophy.calculationType = calculationType
         trophy.trip = self
         if let value = value {
             trophy.trophyValue = NSNumber(integerLiteral: value)

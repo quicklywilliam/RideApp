@@ -9,18 +9,18 @@
 import Foundation
 import SwiftyJSON
 
-@objc public enum TrophyType : Int16 {
-    case simple = 0
-    case rideCount
-    case rideCountRecurring
-    case rideStreak
-    case aggregateDistance
+@objc public enum TrophyCalculationType : Int16 {
+    case singleRideConditions = 0 // awards any ride matching conditions
+    case totalRideCount // awards based on total ride count
+    case totalRideDistance // awards based on total ride distance
+    case rideStreak // awards based on multi day ride streak
 }
 
 public struct TrophyDefinition {
     public static let emptyBodyPlaceholderString = "???"
-    
-    let formatString: String!
+    var calculationType: TrophyCalculationType!
+    var range: TrophyCalculationRange? // should be given except for singleRideConditions
+    var conditions: [TrophyCondition]? // should be given singleRideConditions
 
     var emoji: String = ""
     var displayEmoji: String {
@@ -32,14 +32,18 @@ public struct TrophyDefinition {
         return self.emoji.preferredSkinTonedEmoji
     }
     
+    private let formatString: String!
+    func displayString(forCount count: Int)->String {
+        if formatString.contains("%i") {
+            return String(format: formatString, count)
+        }
+        
+        return formatString
+    }
+    
     var encouragementInstructions: String? = nil
     var encouragementName: String? = nil
     var iconURL: URL? = nil
-    var type: TrophyType!
-    var exactValue: Int?
-    var recurringValue: Int?
-    var maxValue: Int?
-    var minValue: Int?
     var moreInfoUrl: URL? = nil
     var trophyCategory: TrophyCategory!
     
@@ -58,9 +62,9 @@ public struct TrophyDefinition {
             return nil
         }
         
-        guard let typeInt = dictionary["type"].int16 else {
+        guard let calculationTypeInt = dictionary["calculation_type"].int16 else {
             return nil
-            }
+        }
         
         guard let formatString = dictionary["format_string"].string else {
             return nil
@@ -74,19 +78,28 @@ public struct TrophyDefinition {
             self.iconURL = nil
         }
         
+        if let range = TrophyCalculationRange(dictionary["range"]) {
+            self.range = range
+        }
+        
+        if let conditionsJson = dictionary["conditions"].array {
+            self.conditions = []
+            for conditionJson in conditionsJson {
+                if let condition = TrophyCondition(conditionJson) {
+                    self.conditions?.append(condition)
+                }
+            }
+        }
+        
         if let urlString = dictionary["more_info_url"].string {
             self.moreInfoUrl = URL(string: urlString)
         }
         
         self.emoji = emoji
         self.formatString = formatString
-        self.type = TrophyType(rawValue: typeInt)
+        self.calculationType = TrophyCalculationType(rawValue: calculationTypeInt)
         self.encouragementInstructions = dictionary["encouragement_instructions"].string
         self.encouragementName = dictionary["encouragement_title"].string
-        self.exactValue = dictionary["exact_value"].int
-        self.recurringValue = dictionary["recurring_value"].int
-        self.maxValue = dictionary["max_value"].int
-        self.minValue = dictionary["min_value"].int
     }
     
 }

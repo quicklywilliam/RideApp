@@ -12,7 +12,6 @@ import CoreData
 
 extension Trip {
     @NSManaged public var activityTypeInteger: Int16
-    @NSManaged public var climacon: String?
     @NSManaged public var displayDataURLString: String?
     @NSManaged public var endDate: Date
     @NSManaged public var endingPlacemarkName: String?
@@ -25,9 +24,15 @@ extension Trip {
     @NSManaged public var startingPlacemarkName: String?
     @NSManaged public var routeGeoJson: String?
     @NSManaged public var isSummarySynced: Bool
-    @NSManaged public var temperature: NSNumber?
     @NSManaged public var uuid: String!
     @NSManaged public var bikeTripOfTripsListRow: TripsListRow?
     @NSManaged public var otherTripOfTripsListRow: TripsListRow?
     @NSManaged public var tripTrophies: NSSet
+    
+    @NSManaged public var climacon: String?
+    @NSManaged public var temperature: NSNumber?
+    @NSManaged public var cloudiness: NSNumber?
+    @NSManaged public var windSpeed: NSNumber?
+    @NSManaged public var rainOneHourAccumulation: NSNumber?
+    @NSManaged public var snowOneHourAccumulation: NSNumber?
 }
