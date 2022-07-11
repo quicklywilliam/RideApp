@@ -95,6 +95,8 @@ public class  TripTrophy : NSManagedObject {
                 if let range = trophyDefinition.range, let distanceOfTrips = latestTrip?.distanceOfTripsUpToTrip(), let progress = range.progress(Int(distanceOfTrips)) {
                     trophyProgress.progress = progress
                 }
+            case .singleRideConditions:
+                break // single ride trophies do not show progress
             default:
                 return trophyProgress
         }
