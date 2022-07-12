@@ -25,21 +25,20 @@ struct Trophydex {
             }
             
             _trophyDex = trophyDex
-            _trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
             
-            DispatchQueue.main.async {
-                if (Trophydex.currentVersionIsSupport && Profile.profile().lastTrophyMigrationVersionNumber < _trophyDex!.versionNumber) {
-                    // TODO: at some point doing this for every ride will stop being a good idea =/
+            if (Trophydex.currentVersionIsSupport && Profile.profile().lastTrophyMigrationVersionNumber < _trophyDex!.versionNumber) {
+                DispatchQueue.main.async {
                     for trip in Trip.allBikeTrips() {
                         trip.generateTrophies()
                     }
-                    
                     Profile.profile().lastTrophyMigrationVersionNumber = _trophyDex!.versionNumber
+                    
+                    _trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
                     CoreDataManager.shared.saveContext()
                 }
+            } else {
+                _trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
             }
-            
-            
         }
         
         return _trophyDex
