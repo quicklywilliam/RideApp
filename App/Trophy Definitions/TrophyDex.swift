@@ -44,7 +44,7 @@ struct Trophydex {
         return _trophyDex
     }
     
-    init?(_ trophyDexJson: JSON) {
+    private init?(_ trophyDexJson: JSON) {
         self.versionNumber = trophyDexJson["version_number"].int16 ?? 0 // if we don't find this, don't run a migration
         self.requiredIOClientVersion = trophyDexJson["requiredIOSClientVersion"].int16 ?? Int16.max // if we don't find this, the client isn't compatible
         

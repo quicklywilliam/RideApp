@@ -164,26 +164,11 @@ extension Trip {
     }
     
     func priorDaysBikeTrip() -> Trip? {
-        let priorDay = self.startDate.daysFrom(-1)
-        
-        let context = CoreDataManager.shared.currentManagedObjectContext()
-        let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
-        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate => %@ AND startDate <= %@", ActivityType.cycling.rawValue, priorDay.beginingOfDay() as CVarArg, priorDay.endOfDay() as CVarArg)
-        fetchedRequest.fetchLimit = 1
-        fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: true)]
-        
-        let results: [Trip]?
-        do {
-            results = try context.fetch(fetchedRequest)
-        } catch let error {
-            DDLogWarn(String(format: "Error executing fetch request: %@", error as NSError))
-            results = nil
-        }
-        if (results == nil) {
+        guard let trips = Trip.bikeTripsOfDay(day: self.startDate.daysFrom(-1)) else {
             return nil
         }
         
-        return results!.first
+        return trips.first
     }
     
     func streakLength() -> Int {

@@ -302,7 +302,7 @@ public class  Trip: NSManagedObject {
     class func bikeTripsOfDay(day: Date) -> [Trip]? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<Trip>(entityName: "Trip")
-        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate > %@", ActivityType.cycling.rawValue, day.beginingOfDay() as CVarArg)
+        fetchedRequest.predicate = NSPredicate(format: "activityTypeInteger == %i AND startDate >= %@ AND startDate <= %@", ActivityType.cycling.rawValue, day.beginingOfDay() as CVarArg, day.endOfDay() as CVarArg)
         fetchedRequest.sortDescriptors = [NSSortDescriptor(key: "startDate", ascending: true)]
         
         let results: [Trip]?
