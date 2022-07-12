@@ -67,7 +67,6 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     func didCloseRoute(route: Route) {
         let trip = Trip.findAndUpdateOrCreateTrip(withRoute: route)
         trip.isInProgress = false
-        trip.generateTrophies()
         TripStats.invalidateStats()
         
         if let routeGeoJson = trip.geoJsonRouteString() {
@@ -94,6 +93,7 @@ class TripsManager : NSObject, RouteRecorderDelegate {
                 CoreDataManager.shared.saveContext()
             }
             
+            trip.generateTrophies()
             trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
         }
         
