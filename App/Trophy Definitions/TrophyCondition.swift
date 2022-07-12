@@ -15,8 +15,7 @@ import SwiftyJSON
     case cloudiness
     case rainVolume
     case snowVolume
-    case destinationLongitude
-    case destinationLatitude
+    case destination
 }
 
 public struct TrophyCondition {

@@ -69,6 +69,11 @@ class TripsManager : NSObject, RouteRecorderDelegate {
         trip.isInProgress = false
         TripStats.invalidateStats()
         
+        if let firstLoc = route.fetchFirstLocation(), let lastLoc = route.fetchLastLocation() {
+            trip.startLocation = TripLocation(routeLocation: firstLoc)
+            trip.endLocation = TripLocation(routeLocation: lastLoc)
+        }
+        
         if let routeGeoJson = trip.geoJsonRouteString() {
             trip.routeGeoJson = routeGeoJson
             CoreDataManager.shared.saveContext()

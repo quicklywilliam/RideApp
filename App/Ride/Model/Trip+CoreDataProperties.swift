@@ -35,4 +35,7 @@ extension Trip {
     @NSManaged public var windSpeed: NSNumber?
     @NSManaged public var rainOneHourAccumulation: NSNumber?
     @NSManaged public var snowOneHourAccumulation: NSNumber?
+    
+    @NSManaged public var startLocation: TripLocation?
+    @NSManaged public var endLocation: TripLocation?
 }

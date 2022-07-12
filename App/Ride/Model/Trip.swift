@@ -667,17 +667,17 @@ public class  Trip: NSManagedObject {
     }
     
     func findPlacemarksWithHandler(handler: @escaping ()->Void) {
-        guard let route = self.route, let startLoc = route.fetchFirstLocation(), let endLoc = route.fetchLastLocation() else {
+        guard let startLoc = startLocation, let endLoc = endLocation else {
             handler()
             return
         }
         let geocoder = CLGeocoder()
-        geocoder.reverseGeocodeLocation(startLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+        geocoder.reverseGeocodeLocation(CLLocation(latitude: startLoc.latitude, longitude: startLoc.longitude), completionHandler: { (placemarks, error) -> Void in
             if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
                 let startingPlacemark = unwrappedPlacemarks[0]
                 self.startingPlacemarkName = startingPlacemark.subLocality
                 
-                geocoder.reverseGeocodeLocation(endLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+                geocoder.reverseGeocodeLocation(CLLocation(latitude: endLoc.latitude, longitude: endLoc.longitude), completionHandler: { (placemarks, error) -> Void in
                     if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
                         let endingPlacemark = unwrappedPlacemarks[0]
                         self.endingPlacemarkName = endingPlacemark.subLocality
@@ -689,7 +689,7 @@ public class  Trip: NSManagedObject {
                 })
                 return
             } else {
-                geocoder.reverseGeocodeLocation(endLoc.clLocation(), completionHandler: { (placemarks, error) -> Void in
+                geocoder.reverseGeocodeLocation(CLLocation(latitude: endLoc.latitude, longitude: endLoc.longitude), completionHandler: { (placemarks, error) -> Void in
                     if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
                         let endingPlacemark = unwrappedPlacemarks[0]
                         self.endingPlacemarkName = endingPlacemark.subLocality

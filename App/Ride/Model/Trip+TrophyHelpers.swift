@@ -99,6 +99,11 @@ extension Trip {
                 return false
             }
             evaluationValue = snowValue.intValue
+        case .destination:
+            guard let endLoc = self.endLocation else {
+                return false
+            }
+            return trophyCondition.range.evaluate(endLoc.coordinate())
         default:
             return false
         }

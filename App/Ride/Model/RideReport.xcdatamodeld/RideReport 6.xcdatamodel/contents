@@ -34,7 +34,9 @@
         <attribute name="uuid" optional="YES" attributeType="String"/>
         <attribute name="windSpeed" optional="YES" attributeType="Integer 16" usesScalarValueType="NO"/>
         <relationship name="bikeTripOfTripsListRow" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="TripsListRow" inverseName="bikeTrip" inverseEntity="TripsListRow"/>
+        <relationship name="endLocation" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TripLocation" inverseName="endLocationOfTrip" inverseEntity="TripLocation"/>
         <relationship name="otherTripOfTripsListRow" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TripsListRow" inverseName="otherTrips" inverseEntity="TripsListRow"/>
+        <relationship name="startLocation" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="TripLocation" inverseName="startLocationOfTrip" inverseEntity="TripLocation"/>
         <relationship name="tripTrophies" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TripTrophy" inverseName="trip" inverseEntity="TripTrophy"/>
         <fetchIndex name="byActivityTypeIntegerIndex">
             <fetchIndexElement property="activityTypeInteger" type="Binary" order="ascending"/>
@@ -48,6 +50,16 @@
         <fetchIndex name="byUuidIndex">
             <fetchIndexElement property="uuid" type="Binary" order="ascending"/>
         </fetchIndex>
+    </entity>
+    <entity name="TripLocation" representedClassName=".TripLocation" syncable="YES">
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="horizontalAccuracy" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute name="latitude" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute name="longitude" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute name="speed" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <attribute name="verticalAccuracy" attributeType="Double" defaultValueString="-1" usesScalarValueType="YES"/>
+        <relationship name="endLocationOfTrip" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Trip" inverseName="endLocation" inverseEntity="Trip"/>
+        <relationship name="startLocationOfTrip" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="Trip" inverseName="startLocation" inverseEntity="Trip"/>
     </entity>
     <entity name="TripsListRow" representedClassName="TripsListRow" syncable="YES">
         <attribute name="isOtherTripsRow" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
@@ -75,7 +87,8 @@
     </entity>
     <elements>
         <element name="Profile" positionX="-63" positionY="-18" width="128" height="149"/>
-        <element name="Trip" positionX="-9" positionY="99" width="128" height="404"/>
+        <element name="Trip" positionX="-9" positionY="99" width="128" height="434"/>
+        <element name="TripLocation" positionX="-27" positionY="90" width="128" height="149"/>
         <element name="TripsListRow" positionX="-45" positionY="135" width="128" height="119"/>
         <element name="TripsListSection" positionX="-36" positionY="144" width="128" height="74"/>
         <element name="TripTrophy" positionX="-27" positionY="90" width="128" height="164"/>
