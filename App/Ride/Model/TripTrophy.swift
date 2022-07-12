@@ -187,7 +187,7 @@ public class  TripTrophy : NSManagedObject {
     class func streakOfDay(day: Date) -> TripTrophy? {
         let context = CoreDataManager.shared.currentManagedObjectContext()
         let fetchedRequest = NSFetchRequest<TripTrophy>(entityName: "TripTrophy")
-        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i AND trip.startDate > %@", TrophyCalculationType.rideStreak.rawValue, Date().beginingOfDay() as CVarArg)
+        fetchedRequest.predicate = NSPredicate(format: "trophyTypeInteger == %i AND trip.startDate > %@", TrophyCalculationType.rideStreak.rawValue, day.beginingOfDay() as CVarArg)
         
         let results: [TripTrophy]?
         do {
