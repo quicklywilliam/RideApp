@@ -366,6 +366,13 @@
 		841CBD81287E0826000F0685 /* TripLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD7D287E0826000F0685 /* TripLocation.swift */; };
 		841CBD82287E0826000F0685 /* TripLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD7D287E0826000F0685 /* TripLocation.swift */; };
 		841CBD83287E0826000F0685 /* TripLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD7D287E0826000F0685 /* TripLocation.swift */; };
+		841CBD8A287E5636000F0685 /* TrophyCategoryBuilderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD89287E5636000F0685 /* TrophyCategoryBuilderViewController.swift */; };
+		841CBD8C287E590F000F0685 /* TrophyBuilder.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 841CBD8B287E590F000F0685 /* TrophyBuilder.storyboard */; };
+		841CBD8E287E5991000F0685 /* TrophyCreateButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD8D287E5991000F0685 /* TrophyCreateButton.swift */; };
+		841CBD90287E643B000F0685 /* TrophyDefinitionBuilderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD8F287E643B000F0685 /* TrophyDefinitionBuilderViewController.swift */; };
+		841CBD92287E7325000F0685 /* TrophyConditionBuilderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD91287E7325000F0685 /* TrophyConditionBuilderViewController.swift */; };
+		841CBD94287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD93287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift */; };
+		841CBD97287F1D6A000F0685 /* TrophyConditionLocationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD96287F1D6A000F0685 /* TrophyConditionLocationViewController.swift */; };
 		842141951C3DD9D2009DA851 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 842141941C3DD9D2009DA851 /* SpriteKit.framework */; };
 		8421419B1C3DDB86009DA851 /* RewardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* RewardsViewController.swift */; };
 		8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */; };
@@ -735,6 +742,13 @@
 		841CBD78287CB730000F0685 /* Int+Temperature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Temperature.swift"; sourceTree = "<group>"; };
 		841CBD7C287E0826000F0685 /* TripLocation+CoreDataProperties.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = "TripLocation+CoreDataProperties.swift"; path = "Ride/Model/TripLocation+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		841CBD7D287E0826000F0685 /* TripLocation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TripLocation.swift; path = Ride/Model/TripLocation.swift; sourceTree = "<group>"; };
+		841CBD89287E5636000F0685 /* TrophyCategoryBuilderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyCategoryBuilderViewController.swift; sourceTree = "<group>"; };
+		841CBD8B287E590F000F0685 /* TrophyBuilder.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = TrophyBuilder.storyboard; sourceTree = "<group>"; };
+		841CBD8D287E5991000F0685 /* TrophyCreateButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrophyCreateButton.swift; sourceTree = "<group>"; };
+		841CBD8F287E643B000F0685 /* TrophyDefinitionBuilderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyDefinitionBuilderViewController.swift; sourceTree = "<group>"; };
+		841CBD91287E7325000F0685 /* TrophyConditionBuilderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyConditionBuilderViewController.swift; sourceTree = "<group>"; };
+		841CBD93287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyConditionPushSelectorCell.swift; sourceTree = "<group>"; };
+		841CBD96287F1D6A000F0685 /* TrophyConditionLocationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyConditionLocationViewController.swift; sourceTree = "<group>"; };
 		841D87111BFD4E3000CE28CD /* Ride Report.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Ride Report.entitlements"; sourceTree = "<group>"; };
 		842141941C3DD9D2009DA851 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
 		8421419A1C3DDB86009DA851 /* RewardsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RewardsViewController.swift; sourceTree = "<group>"; };
@@ -993,14 +1007,6 @@
 			name = Map;
 			sourceTree = "<group>";
 		};
-		32F15E3F2857AFB400C889A4 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				32F15E422857B01C00C889A4 /* PermissionErrorStatesView.swift */,
-			);
-			name = Views;
-			sourceTree = "<group>";
-		};
 		3D0D561B1F5A13A700410679 /* API */ = {
 			isa = PBXGroup;
 			children = (
@@ -1128,10 +1134,10 @@
 		3D77384C1F58A06900155DB8 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				32F15E3F2857AFB400C889A4 /* Views */,
 				84D1555419D2733500316995 /* AppDelegate.swift */,
 				3293945120A4B9BD00A2571B /* Settings.storyboard */,
 				84D1555B19D2733500316995 /* Main.storyboard */,
+				841CBD8B287E590F000F0685 /* TrophyBuilder.storyboard */,
 				3293944520A4A95600A2571B /* Share.storyboard */,
 				32DA7B8F20F3D44400880F4E /* Maps.storyboard */,
 				3293944820A4B79000A2571B /* Setup.storyboard */,
@@ -1253,14 +1259,26 @@
 			path = ../Submodules/DMActivityInstagram/DMActivityInstagram;
 			sourceTree = "<group>";
 		};
+		841CBD86287E55C5000F0685 /* Trophy Builder */ = {
+			isa = PBXGroup;
+			children = (
+				841CBD89287E5636000F0685 /* TrophyCategoryBuilderViewController.swift */,
+				841CBD8F287E643B000F0685 /* TrophyDefinitionBuilderViewController.swift */,
+				841CBD91287E7325000F0685 /* TrophyConditionBuilderViewController.swift */,
+				841CBD93287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift */,
+				841CBD96287F1D6A000F0685 /* TrophyConditionLocationViewController.swift */,
+			);
+			name = "Trophy Builder";
+			sourceTree = "<group>";
+		};
 		842599D61B90F3540038C3CA /* Setup */ = {
 			isa = PBXGroup;
 			children = (
+				84BD37021A706C6D0084B6AF /* SetupFinishedViewController.swift */,
 				327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */,
 				84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */,
 				84EA5BED1A6F226400C71F53 /* SetupPermissionsViewController.swift */,
 				84BD36FF1A706A0E0084B6AF /* SetupWelcomeViewController.swift */,
-				84BD37021A706C6D0084B6AF /* SetupFinishedViewController.swift */,
 				3D65B9721D678C6500385D74 /* SetupWatchActivitySyncingViewController.swift */,
 				327DD9CC2848E75E008044D7 /* SetupEbikeViewController.swift */,
 				327DD9CF2848E76E008044D7 /* SetupSubsidyInfoViewController.swift */,
@@ -1274,6 +1292,7 @@
 			children = (
 				844B949A1B8BE1A3009F4E27 /* BKPasscodeView */,
 				848777B81A683A4A00B59B06 /* PopupView.swift */,
+				32F15E422857B01C00C889A4 /* PermissionErrorStatesView.swift */,
 				3DA687B21E82086400483741 /* BalloonMarker.swift */,
 				847F5632285961CE004A45DF /* AnimatedHandshakeEmojiLabel.swift */,
 				3DB9BD191CC6DE13004A5BD0 /* AnimatedGradientLabel.swift */,
@@ -1282,6 +1301,7 @@
 				84EA5BDA1A6DA8DF00C71F53 /* RideSummaryView.swift */,
 				3DA8C10E1F8EE0C400BE1460 /* TrophyView.swift */,
 				3DB027701F91654400D7BB72 /* TrophyBadgeButton.swift */,
+				841CBD8D287E5991000F0685 /* TrophyCreateButton.swift */,
 				84C29F6C1BDEDD070003A26B /* ClearButton.swift */,
 				84AFFEAA1B041462009ABC19 /* ColorPallete.swift */,
 				84091CD71BD848A400264652 /* RCounter.h */,
@@ -1308,6 +1328,7 @@
 		8445317819FEEB4D0096F26E /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				841CBD86287E55C5000F0685 /* Trophy Builder */,
 				3215935A21013EED00620A2F /* Map */,
 				842599D61B90F3540038C3CA /* Setup */,
 				3DBABFD51CCEDB9F00665646 /* Connected Apps */,
@@ -1893,6 +1914,7 @@
 				3293945320A4B9BD00A2571B /* Settings.storyboard in Resources */,
 				84D1555F19D2733500316995 /* Images.xcassets in Resources */,
 				32F15E3E2857A69700C889A4 /* PermissionErrorStateView.xib in Resources */,
+				841CBD8C287E590F000F0685 /* TrophyBuilder.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2520,11 +2542,13 @@
 				3DB9BD1A1CC6DE13004A5BD0 /* AnimatedGradientLabel.swift in Sources */,
 				8451FA8B1B9E40B8008ACDCD /* HelpViewController.swift in Sources */,
 				3DA8C1081F8ECDC300BE1460 /* Encouragement.swift in Sources */,
+				841CBD92287E7325000F0685 /* TrophyConditionBuilderViewController.swift in Sources */,
 				8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */,
 				841CBD75287C8739000F0685 /* TrophyCalculationRange.swift in Sources */,
 				848777B71A6834C300B59B06 /* UIView+HBadditions.swift in Sources */,
 				32F6D59920F00B36005912FC /* RouteMapViewController.swift in Sources */,
 				3D72BE181F58C47A0043ECBA /* Profile+CoreDataProperties.swift in Sources */,
+				841CBD8E287E5991000F0685 /* TrophyCreateButton.swift in Sources */,
 				3DA8C1091F8ECDC700BE1460 /* Encouragement+CoreDataProperties.swift in Sources */,
 				841CBD81287E0826000F0685 /* TripLocation.swift in Sources */,
 				3D79FE601CBD955400EF21C5 /* HealthKitSetupViewController.swift in Sources */,
@@ -2534,6 +2558,7 @@
 				3D634F9B1ECCEFF8008B1894 /* NotificationManager.swift in Sources */,
 				84B223A91A881C3900CA27EB /* UIDevice+HBAdditions.m in Sources */,
 				3D72BD9E1F58ABE80043ECBA /* TripTrophy.swift in Sources */,
+				841CBD8A287E5636000F0685 /* TrophyCategoryBuilderViewController.swift in Sources */,
 				84C29F6D1BDEDD070003A26B /* ClearButton.swift in Sources */,
 				3D72BD981F58ABE80043ECBA /* Trip.swift in Sources */,
 				3D74E21C1DA2C0130079A7E6 /* TripSummaryViewController.swift in Sources */,
@@ -2557,11 +2582,13 @@
 				3D4CA9F01FD0C36D00BCFD33 /* RideReportTabBarController.swift in Sources */,
 				8409C4A81C518B2400999446 /* HealthKitManager.swift in Sources */,
 				32D3C3982852D09F00A4D68D /* SetupTermsViewController.swift in Sources */,
+				841CBD94287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift in Sources */,
 				841623312878BA0800BCD720 /* Trip+TrophyHelpers.swift in Sources */,
 				84EA5BE11A6DE84900C71F53 /* SetupViewController.swift in Sources */,
 				3DF07A711DA5B9D20015005C /* NSLocale+Additions.swift in Sources */,
 				84EBAC2A28790A3200DCB39B /* TrophyProgress.swift in Sources */,
 				8451FA781B9E24FF008ACDCD /* SettingsViewController.swift in Sources */,
+				841CBD97287F1D6A000F0685 /* TrophyConditionLocationViewController.swift in Sources */,
 				3D72BDBB1F58AD440043ECBA /* Date+HBAdditions.swift in Sources */,
 				84AFFEAB1B041462009ABC19 /* ColorPallete.swift in Sources */,
 				3D72BE141F58C47A0043ECBA /* Profile.swift in Sources */,
@@ -2573,6 +2600,7 @@
 				3D9F2EF11D11C71600BE4E0C /* OtherTripsViewController.swift in Sources */,
 				3D19303B1EAE912200915813 /* RideNotificationView.swift in Sources */,
 				84EBAC3628795C4B00DCB39B /* TrophyDex.swift in Sources */,
+				841CBD90287E643B000F0685 /* TrophyDefinitionBuilderViewController.swift in Sources */,
 				3D493C491E7C5EC800BB7B34 /* StatsViewController.swift in Sources */,
 				1EA46E40284FD846007FCEFE /* ApiClient.swift in Sources */,
 				84EA5BDB1A6DA8DF00C71F53 /* RideSummaryView.swift in Sources */,

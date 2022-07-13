@@ -41,13 +41,11 @@ extension Trip {
             for definition in category.trophyDefinitions {
             calculationSwitch: switch definition.calculationType {
                 case .singleRideConditions:
-                    if let conditions = definition.conditions {
-                        for condition in conditions {
-                            if !evaluateCondition(condition) { break calculationSwitch }
-                        }
-                        
-                        self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: 0), calculationType: definition.calculationType, value: nil)
+                    for condition in definition.conditions {
+                        if !evaluateCondition(condition) { break calculationSwitch }
                     }
+                    
+                    self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: 0), calculationType: definition.calculationType, value: nil)
                 case .totalRideCount:
                     if let range = definition.range, range.evaluate(rideCount) {
                         self.generateTrophy(emoji: definition.emoji, description: definition.displayString(forCount: rideCount), calculationType: definition.calculationType, value: rideCount)
@@ -99,6 +97,11 @@ extension Trip {
                 return false
             }
             evaluationValue = snowValue.intValue
+        case .origin:
+            guard let startLoc = self.startLocation else {
+                return false
+            }
+            return trophyCondition.range.evaluate(startLoc.coordinate())
         case .destination:
             guard let endLoc = self.endLocation else {
                 return false

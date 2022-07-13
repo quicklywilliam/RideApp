@@ -20,6 +20,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     @IBOutlet weak var debugContinousPredictionTableViewCell: UITableViewCell!
     @IBOutlet weak var manuallyStartRideTableViewCell: UITableViewCell!
     @IBOutlet weak var learnMoreRideTableViewCell: UITableViewCell!
+    @IBOutlet weak var trophyBuilderCell: UITableViewCell!
     
     var shouldShowDebugRows = false
     
@@ -243,9 +244,22 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             }
       
             self.present(alertController, animated: true, completion: nil)
+        } else if (cell == self.trophyBuilderCell) {
+            self.transitionToTrophyBuilder()
+            cell.isSelected = false
         }
         
     }
+    
+    func transitionToTrophyBuilder() {
+        let storyBoard = UIStoryboard(name: "TrophyBuilder", bundle: nil)
+        let createVC : TrophyCategoryBuilderViewController = storyBoard.instantiateViewController(withIdentifier: "trophyCategoryBuilderViewController") as! TrophyCategoryBuilderViewController
+        
+        let navVc = UINavigationController(rootViewController: createVC)
+        
+        self.present(navVc, animated: false)
+    }
+    
     
     func sendLogFile() {
         guard MFMailComposeViewController.canSendMail() else {

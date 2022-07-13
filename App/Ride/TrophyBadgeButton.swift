@@ -23,6 +23,7 @@ public protocol TrophyProgressButtonDelegate: class {
     public static var versionNumber = 1
     public static var defaultBadgeDimension: CGFloat = 78
     
+    @IBInspectable var alwaysShowEarned = false
     @IBInspectable var countLabelSize: CGFloat = 16
     @IBInspectable var emojiFontSize: CGFloat = 50
     @IBInspectable var badgeDimension: CGFloat = TrophyBadgeButton.defaultBadgeDimension
@@ -125,7 +126,10 @@ public protocol TrophyProgressButtonDelegate: class {
         }
         
         let trophyProgress = trophyDefinition.trophyProgress
-        let progressToShow = trophyProgress.count >= 1 ? 1 : trophyProgress.progress // don't show the progress indicator if you've earned the trophy at least once
+        var progressToShow = trophyProgress.count >= 1 ? 1 : trophyProgress.progress // don't show the progress indicator if you've earned the trophy at least once
+        if alwaysShowEarned {
+            progressToShow = 1.0
+        }
 
         let piePath = UIBezierPath()
         let centerPoint = CGPoint(x: badgeDimension/2, y:badgeDimension/2)

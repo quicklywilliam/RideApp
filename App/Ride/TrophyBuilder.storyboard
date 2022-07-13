@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Trophies-->
+        <scene sceneID="fDB-jv-iS2">
+            <objects>
+                <collectionViewController storyboardIdentifier="trophyCategoryBuilderViewController" title="Trophies" hidesBottomBarWhenPushed="YES" id="6aZ-bW-kGz" customClass="TrophyCategoryBuilderViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <collectionView key="view" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" dataMode="prototypes" id="Hab-fw-AKx">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="4" id="nrb-QO-6Tx">
+                            <size key="itemSize" width="82" height="120"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="10" minY="10" maxX="10" maxY="10"/>
+                        </collectionViewFlowLayout>
+                        <cells>
+                            <collectionViewCell opaque="NO" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="trophyContainerView" id="IvA-V1-DgH">
+                                <rect key="frame" x="10" y="10" width="82" height="120"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO">
+                                    <rect key="frame" x="0.0" y="0.0" width="82" height="120"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <button opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vsk-Vr-9Si" customClass="TrophyBadgeButton" customModule="Ride_Report" customModuleProvider="target">
+                                            <rect key="frame" x="0.0" y="4" width="80" height="80"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="80" id="qJA-Ty-hVe"/>
+                                                <constraint firstAttribute="height" constant="80" id="wXt-Nr-LFf"/>
+                                            </constraints>
+                                        </button>
+                                        <label opaque="NO" userInteractionEnabled="NO" tag="2" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Foo boo bar hadsas has az man mat" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumScaleFactor="0.55000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="LSj-ye-5Bc">
+                                            <rect key="frame" x="0.0" y="86" width="82" height="34"/>
+                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </view>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <gestureRecognizers/>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="LSj-ye-5Bc" secondAttribute="bottom" id="64k-nQ-WQl"/>
+                                    <constraint firstItem="Vsk-Vr-9Si" firstAttribute="top" secondItem="IvA-V1-DgH" secondAttribute="top" constant="4" id="Axa-eA-i1e"/>
+                                    <constraint firstAttribute="trailing" secondItem="LSj-ye-5Bc" secondAttribute="trailing" id="H25-Ub-3gS"/>
+                                    <constraint firstItem="LSj-ye-5Bc" firstAttribute="top" secondItem="Vsk-Vr-9Si" secondAttribute="bottom" constant="2" id="N9u-MB-efA"/>
+                                    <constraint firstItem="LSj-ye-5Bc" firstAttribute="leading" secondItem="IvA-V1-DgH" secondAttribute="leading" id="Q6H-fg-LMf"/>
+                                    <constraint firstItem="Vsk-Vr-9Si" firstAttribute="leading" secondItem="IvA-V1-DgH" secondAttribute="leading" id="W8B-Pe-AR5"/>
+                                </constraints>
+                            </collectionViewCell>
+                            <collectionViewCell opaque="NO" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="createTrophyView" id="5jP-a2-Uks">
+                                <rect key="frame" x="114" y="10" width="82" height="120"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO">
+                                    <rect key="frame" x="0.0" y="0.0" width="82" height="120"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <button opaque="NO" userInteractionEnabled="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1Cm-4L-kbD" customClass="TrophyCreateButton" customModule="Ride_Report" customModuleProvider="target">
+                                            <rect key="frame" x="0.0" y="4" width="80" height="80"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="80" id="P7h-I3-JnV"/>
+                                                <constraint firstAttribute="height" constant="80" id="nB0-ZV-uGe"/>
+                                            </constraints>
+                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                            <state key="normal">
+                                                <color key="titleColor" systemColor="labelColor"/>
+                                            </state>
+                                        </button>
+                                        <label opaque="NO" userInteractionEnabled="NO" tag="2" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Create Trophy" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" minimumScaleFactor="0.55000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="yTV-Dk-TZ0">
+                                            <rect key="frame" x="0.0" y="86" width="82" height="34"/>
+                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </view>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <gestureRecognizers/>
+                                <constraints>
+                                    <constraint firstItem="1Cm-4L-kbD" firstAttribute="leading" secondItem="5jP-a2-Uks" secondAttribute="leading" id="1PE-eI-lN5"/>
+                                    <constraint firstItem="1Cm-4L-kbD" firstAttribute="top" secondItem="5jP-a2-Uks" secondAttribute="top" constant="4" id="6sC-0E-tDR"/>
+                                    <constraint firstItem="yTV-Dk-TZ0" firstAttribute="leading" secondItem="5jP-a2-Uks" secondAttribute="leading" id="ApW-Vg-V5C"/>
+                                    <constraint firstAttribute="bottom" secondItem="yTV-Dk-TZ0" secondAttribute="bottom" id="FMh-5u-Zxh"/>
+                                    <constraint firstItem="yTV-Dk-TZ0" firstAttribute="top" secondItem="1Cm-4L-kbD" secondAttribute="bottom" constant="2" id="Lnr-Zw-br0"/>
+                                    <constraint firstAttribute="trailing" secondItem="yTV-Dk-TZ0" secondAttribute="trailing" id="O0s-F9-cjM"/>
+                                </constraints>
+                            </collectionViewCell>
+                        </cells>
+                        <connections>
+                            <outlet property="dataSource" destination="6aZ-bW-kGz" id="tvR-GZ-FoA"/>
+                            <outlet property="delegate" destination="6aZ-bW-kGz" id="mOt-8x-3eL"/>
+                        </connections>
+                    </collectionView>
+                    <navigationItem key="navigationItem" id="5Zz-y9-sIz"/>
+                </collectionViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="P51-c0-OCY" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="396" y="154"/>
+        </scene>
+    </scenes>
+    <designables>
+        <designable name="1Cm-4L-kbD">
+            <size key="intrinsicContentSize" width="30" height="34"/>
+        </designable>
+        <designable name="Vsk-Vr-9Si">
+            <size key="intrinsicContentSize" width="30" height="30"/>
+        </designable>
+    </designables>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

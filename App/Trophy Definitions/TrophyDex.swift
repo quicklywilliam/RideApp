@@ -9,13 +9,19 @@
 import Foundation
 import SwiftyJSON
 
-struct Trophydex {
+struct Trophydex: Encodable {
     private static var _trophyDex: Trophydex? = nil
     
     let versionNumber: Int16
     let requiredIOClientVersion: Int16
     var trophyCategories: [TrophyCategory] = []
     var encouragedTrophies: [TrophyDefinition] = []
+    
+    enum CodingKeys: String, CodingKey {
+        case versionNumber = "version_number"
+        case requiredIOClientVersion = "requiredIOSClientVersion"
+        case trophyCategories = "content"
+    }
     
     static var trophyDex: Trophydex? {
         if _trophyDex == nil {

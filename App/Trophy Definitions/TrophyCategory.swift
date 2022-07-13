@@ -9,9 +9,17 @@
 import Foundation
 import SwiftyJSON
 
-public struct TrophyCategory {
+public struct TrophyCategory: Equatable, Encodable {
     var name: String = ""
     var trophyDefinitions: [TrophyDefinition] = []
+    
+    enum CodingKeys: String, CodingKey {
+            case name
+            case trophyDefinitions = "content"
+    }
+    
+    init() {
+    }
     
     init?(_ dictionary: JSON) {        
         guard let name = dictionary["name"].string,
@@ -26,5 +34,10 @@ public struct TrophyCategory {
                 trophyDefinitions.append(troph)
             }
         }
+    }
+    
+    public static func == (lhs: TrophyCategory, rhs: TrophyCategory) -> Bool {
+        return lhs.name == rhs.name
+            && lhs.trophyDefinitions == rhs.trophyDefinitions
     }
 }

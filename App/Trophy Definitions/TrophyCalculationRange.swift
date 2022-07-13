@@ -10,14 +10,65 @@ import Foundation
 import SwiftyJSON
 import CoreLocation
 
-public struct TrophyCalculationRange {
+public struct TrophyCalculationRange: Equatable, Encodable {
     var exactValue: Int?
     var recurringValue: Int?
     var maxValue: Int?
     var minValue: Int?
     
-    var location: CLLocationCoordinate2D?
+    
+    private var longitude: Double?
+    private var latitude: Double?
+    var location: CLLocationCoordinate2D? {
+        get {
+            guard let long = longitude, let lat = latitude else {
+                return nil
+            }
+            return CLLocationCoordinate2D(latitude: lat, longitude: long)
+        }
+        set {
+            longitude = newValue?.longitude
+            latitude = newValue?.latitude
+        }
+    }
     var radius: Double?
+    
+    enum CodingKeys: String, CodingKey {
+        case exactValue = "exact_value"
+        case recurringValue = "recurring_value"
+        case maxValue = "max_value"
+        case minValue = "min_value"
+        case longitude
+        case latitude
+        case radius = "radius"
+    }
+    
+    var description: String {
+        if let exactValue = exactValue {
+            return "== " + String(exactValue)
+        }
+        
+        if let recurringValue = recurringValue {
+            return "% " + String(recurringValue)
+        }
+        
+        if let minValue = minValue, let maxValue = maxValue {
+            return ">= " + String(minValue) + "," + ">= " + String(maxValue)
+        } else if let minValue = minValue {
+            return ">= " + String(minValue)
+        } else if let maxValue = maxValue {
+            return "<= " + String(maxValue)
+        }
+        
+        if let coord = self.location, let radius = self.radius {
+            return "is within " + String(Int(radius)) + "m of [" + String(coord.latitude) + "," + String(coord.longitude) + "]"
+        }
+        
+        return "is anything"
+    }
+    
+    init?() {
+    }
     
     init?(_ dictionary: JSON) {
         self.exactValue = dictionary["exact_value"].int
@@ -26,9 +77,20 @@ public struct TrophyCalculationRange {
         self.minValue = dictionary["min_value"].int
         
         if let long = dictionary["longitude"].double, let lat = dictionary["latitude"].double {
-            self.location = CLLocationCoordinate2D(latitude: lat, longitude: long)
+            self.longitude = long
+            self.latitude = lat
             self.radius = dictionary["radius"].double
         }
+    }
+    
+    public static func == (lhs: TrophyCalculationRange, rhs: TrophyCalculationRange) -> Bool {
+        return lhs.exactValue == rhs.exactValue &&
+            lhs.recurringValue == rhs.recurringValue &&
+            lhs.maxValue == rhs.maxValue &&
+            lhs.minValue == rhs.minValue &&
+            lhs.location?.latitude == rhs.location?.latitude &&
+            lhs.location?.longitude == rhs.location?.longitude &&
+            lhs.radius == rhs.radius
     }
     
     func progress(_ value: Int) -> Double? {
