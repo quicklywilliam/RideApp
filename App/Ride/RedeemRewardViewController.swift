@@ -106,14 +106,8 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
     }
     
     private func refreshUI() {
-        guard let trophyProgress = self.trophyProgress else {
-            self.activityIndicator.startAnimating()
-            return
-        }
-        
-        //self.miniTrophyProgressButton.trophyDefinition = trophyProgress.definition
+        self.miniTrophyProgressButton.trophyDefinition = trophyDefintion
         self.miniTrophyProgressButton.showsCount = false
-        self.activityIndicator.stopAnimating()
         self.activityIndicator.isHidden = true
         
         if let _ = trophyDefintion?.moreInfoUrl {
@@ -122,8 +116,8 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             moreInfoTextView.isHidden = true
         }
         
-        if let reward = trophyReward, let rewardInstance = reward.instances.first, case .coupon(let title, let message, _) = rewardInstance.type  {
-            if let expiresDate = rewardInstance.expires  {
+        if let reward = trophyReward, case .plainTextCoupon(let coupon) = reward.type  {
+            if let expiresDate = reward.expires  {
                 if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
                     // if it's coming up in a week
                     expiresLabel.textColor = ColorPallete.shared.badRed
@@ -134,7 +128,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 expiresLabel.isHidden = true
             }
             
-            if let trophyDefintion = trophyDefintion, trophyProgress.count > 0 {
+            if let trophyDefintion = trophyDefintion, trophyDefintion.trophyProgress.count > 0 {
                 let detailText = TrophyViewController.detailStringForTrophy(trophyDefiniton: trophyDefintion)
                 detailLabel.isHidden = false
                 detailLabel.text = detailText
@@ -149,11 +143,7 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
                 organizationNameLabel.isHidden = true
             }
             
-            if let imageURLString = trophyProgress.imageURL?.absoluteString, let url = URL(string: imageURLString) {
-                imageView.kf.setImage(with: url)
-            } else {
-                imageView.isHidden = true
-            }
+            imageView.isHidden = true // not used, for now
             
             if let description = reward.description, description.count > 0 {
                 self.descriptionLabel.isHidden = false
@@ -163,18 +153,18 @@ class RedeemRewardViewController: UIViewController, PresentrDelegate {
             }
             self.descriptionLabel.adjustsFontSizeToFitWidth = true
             
-            if title.count > 0 {
+            if let title = reward.title, title.count > 0 {
                 self.couponTitleLabel.isHidden = false
                 self.couponTitleLabel.text = title
             } else {
                 self.couponTitleLabel.isHidden = true
             }
             
-            self.couponMessageLabel.text = message
+            self.couponMessageLabel.text = coupon.message
             self.couponMessageLabel.textColor = ColorPallete.shared.notificationActionGrey
             self.couponMessageLabel.adjustsFontSizeToFitWidth = true
             self.couponMessageLabel.minimumScaleFactor = 0.5
-            self.couponMessageLabel.attributedText = NSAttributedString(string: message, attributes: [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 80)])
+            self.couponMessageLabel.attributedText = NSAttributedString(string: coupon.message, attributes: [NSAttributedString.Key.font : UIFont.systemFont(ofSize: 80)])
             self.couponMessageLabel.direction = .leftToRight
             self.couponMessageLabel.shouldAnimateContinuously = true
             self.couponMessageLabel.gradientColor = ColorPallete.shared.brightBlue

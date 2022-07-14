@@ -13,7 +13,6 @@ public struct TrophyProgress {
     var progress: Double = 0
     var count: Int = 0
     
-    var imageURL: URL? = nil
     var instructions: String? = nil
     var lastEarned: Date? = nil
     

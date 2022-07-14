@@ -215,53 +215,82 @@ class TrophyViewController: UIViewController, TrophyProgressButtonDelegate {
         
         self.detailLabel.text = TrophyViewController.detailStringForTrophy(trophyDefiniton: trophyDefinition)
         
-//        if let reward = trophyProgress.reward, let instance = reward.instances.first {
-//            let dateFormatter = DateFormatter()
-//            dateFormatter.locale = Locale.current
-//            dateFormatter.dateFormat = "MMM d ''yy"
-//            
-//            self.rewardExpiresLabel.isHidden = false
-//
-//            if instance.voided {
-//                self.redeeemRewardButton.isEnabled = false
-//                self.redeeemRewardButton.setTitle("VOID", for: .disabled)
-//                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
-//                self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
-//                
-//                if let expiresDate = instance.expires {
-//                    if expiresDate < Date() {
-//                        self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
-//                    }
-//                    else {
-//                        // This probably means the coupon was voided because it was redeemed, so the future expiration date is just confusing. 
-//                        self.rewardExpiresLabel.isHidden = true
-//                    }
-//                }
-//                else if instance.voided {
-//                    self.rewardExpiresLabel.text = "Redeemed."
-//                }
-//                else {
-//                    self.rewardExpiresLabel.isHidden = true
-//                }
-//            } else {
-//                self.redeeemRewardButton.isEnabled = true
-//                self.redeemContentView.bringSubviewToFront(self.redeemContentView)
-//                if let expiresDate = instance.expires {
-//
-//                    if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
-//                        // if it's coming up in a week
-//                        self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed
-//                    }
-//                    
-//                    self.rewardExpiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate) + "."
-//                } else {
-//                    self.rewardExpiresLabel.isHidden = true
-//                }
-//            }
-//        } else {
-//            self.rewardExpiresLabel.isHidden = true
-//        }
+        if let reward = trophyDefinition.reward {
+            let dateFormatter = DateFormatter()
+            dateFormatter.locale = Locale.current
+            dateFormatter.dateFormat = "MMM d ''yy"
+            
+            self.redeeemRewardButton.isHidden = false
+            self.rewardExpiresLabel.isHidden = false
+
+            if reward.voided {
+                self.redeeemRewardButton.isEnabled = false
+                self.redeeemRewardButton.setTitle("VOID", for: .disabled)
+                self.redeeemRewardButton.setTitleColor(ColorPallete.shared.badRed, for: .disabled)
+                self.redeeemRewardButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 24.0)
+                
+                if let expiresDate = reward.expires {
+                    if expiresDate < Date() {
+                        self.rewardExpiresLabel.text = "Expired on " + dateFormatter.string(from: expiresDate) + "."
+                    }
+                    else {
+                        // This probably means the coupon was voided because it was redeemed, so the future expiration date is just confusing.
+                        self.rewardExpiresLabel.isHidden = true
+                    }
+                }
+                else if reward.voided {
+                    self.rewardExpiresLabel.text = "VOID"
+                }
+                else {
+                    self.rewardExpiresLabel.isHidden = true
+                }
+            } else {
+                if trophyDefinition.trophyProgress.count == 0 {
+                    self.redeeemRewardButton.isEnabled = false
+                    self.redeeemRewardButton.setTitle("You haven't earned this reward yet", for: .disabled)
+                } else {
+                    self.redeeemRewardButton.isEnabled = true
+                    
+                }
+
+                self.redeemContentView.bringSubviewToFront(self.redeemContentView)
+                
+                if let expiresDate = reward.expires {
+
+                    if expiresDate.compare(Date().daysFrom(7)) == .orderedAscending {
+                        // if it's coming up in a week
+                        self.rewardExpiresLabel.textColor = ColorPallete.shared.badRed
+                    }
+                    
+                    self.rewardExpiresLabel.text = "Expires on " + dateFormatter.string(from: expiresDate) + "."
+                } else {
+                    self.rewardExpiresLabel.isHidden = true
+                }
+            }
+        } else {
+            self.rewardExpiresLabel.isHidden = true
+            self.redeeemRewardButton.isHidden = true
+        }
         
+    }
+    
+    @IBAction func redeemRewardButtonTapped(_ sender: AnyObject) {
+        // If the user has earned the trophy and there is a reward
+        if let trophyProgress = trophyDefinition?.trophyProgress, let reward = trophyDefinition?.reward, trophyProgress.count >= 1, !reward.voided {
+            let presentingViewController = self.presentingViewController as? RideReportTabBarController
+            self.dismiss(animated: false) {
+                let storyBoard = UIStoryboard(name: "Main", bundle: nil)
+                let redeemVC : RedeemRewardViewController = storyBoard.instantiateViewController(withIdentifier: "redeemRewardViewController") as! RedeemRewardViewController
+
+                if let presentingVC = presentingViewController {
+                    // Present the redeem view from the presenting view controller so when it gets dismissed we are returned back there
+                    presentingVC.customPresentViewController(RedeemRewardViewController.presenter(), viewController: redeemVC, animated: true)
+
+                    redeemVC.trophyReward = reward
+                    redeemVC.trophyDefintion = self .trophyDefinition
+                }
+            }
+        }
     }
     
     @IBAction func cancel(_ sender: AnyObject) {

@@ -47,6 +47,8 @@ public struct TrophyDefinition: Equatable, Encodable {
     var moreInfoUrl: URL? = nil
     var trophyCategory: TrophyCategory!
     
+    var reward: TrophyReward!
+    
     enum CodingKeys: String, CodingKey {
         case calculationType = "calculation_type"
         case range = "range"
@@ -57,6 +59,7 @@ public struct TrophyDefinition: Equatable, Encodable {
         case encouragementInstructions = "encouragement_instructions"
         case iconURL = "icon_url"
         case moreInfoUrl = "more_info_url"
+        case reward = "reward"
     }
     
     private var _trophyProgress: TrophyProgress? = nil
@@ -122,6 +125,10 @@ public struct TrophyDefinition: Equatable, Encodable {
         
         if let urlString = dictionary["more_info_url"].string {
             self.moreInfoUrl = URL(string: urlString)
+        }
+        
+        if let reward = TrophyReward(dictionary["reward"]) {
+            self.reward = reward
         }
         
         self.emoji = emoji

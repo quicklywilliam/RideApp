@@ -9,74 +9,66 @@
 import Foundation
 import SwiftyJSON
 
-enum TrophyRewardCouponFormat {
-    case plaintext
-    
-    init?(_ formatString: String?) {
-        if formatString == "plaintext" {
-            self = .plaintext
-        } else {
-            return nil
-        }
-    }
-}
-
-enum TrophyRewardInstanceType {
-    case unknown
-    case coupon(title: String, message: String, format: TrophyRewardCouponFormat)
-}
-
-struct TrophyRewardInstance {
-    var voided: Bool
-    let uuid: String
-    let expires: Date?
-    let type: TrophyRewardInstanceType
+struct TrophyRewardPlainTextCoupon: Codable {
+    var message: String
     
     init?(_ dictionary: JSON) {
-        guard let thisUuid = dictionary["uuid"].string else {
+        guard let msg = dictionary["message"].string else {
             return nil
         }
-        
-        uuid = thisUuid
-        voided = dictionary["voided"].bool ?? false
-        
-        if let expiresString = dictionary["expires"].string, let expiresDate = Date.dateFromJSONString(expiresString) {
-            expires = expiresDate
-        } else {
-            expires = nil
-        }
-        
-        let coupon = dictionary["coupon"]
-        if let couponTitle = coupon["title"].string, let couponMessage = coupon["message"].string, let couponFormat = TrophyRewardCouponFormat(coupon["format"].string) {
-            type = .coupon(title: couponTitle, message: couponMessage, format: couponFormat)
-        } else {
-            type = .unknown
-        }
+        message = msg
     }
 }
 
-public struct TrophyReward {
+enum TrophyRewardType {
+    case unknown
+    case plainTextCoupon(coupon: TrophyRewardPlainTextCoupon)
+}
+
+public struct TrophyReward: Codable {
     let description: String!
     let organizationName: String?
-    var instances: [TrophyRewardInstance]
+    let title: String?
+    var voided: Bool = false
+    let expires: Date?
+    private var coupon: TrophyRewardPlainTextCoupon?
+    
+    var type: TrophyRewardType {
+        if let coupon = self.coupon {
+            return .plainTextCoupon(coupon: coupon)
+        }
+        return .unknown
+    }
+    
+    enum CodingKeys: String, CodingKey {
+        case description
+        case organizationName = "organization_name"
+        case voided
+        case expires
+        case coupon
+        case title
+    }
     
     init?(_ dictionary: JSON) {
-        guard let thisDescription = dictionary["description"].string else {
+        guard let description = dictionary["description"].string else {
             return nil
         }
-        description = thisDescription
+        self.description = description
+        
+        self.voided = dictionary["voided"].bool ?? false
+             
+         if let expiresString = dictionary["expires"].string, let expiresDate = Date.dateFromJSONString(expiresString) {
+             self.expires = expiresDate
+         } else {
+             self.expires = nil
+         }
         
         self.organizationName = dictionary["organization_name"].string
-        
-        var instancesArray: [TrophyRewardInstance] = []
+        self.title = dictionary["title"].string
 
-        if let jsonInstances = dictionary["instances"].array {
-            for jsonInstance in jsonInstances {
-                if let trophyRewardInstance = TrophyRewardInstance(jsonInstance) {
-                    instancesArray.append(trophyRewardInstance)
-                }
-            }
+         
+        if let coupon = TrophyRewardPlainTextCoupon(dictionary["coupon"]) {
+            self.coupon = coupon
         }
-        self.instances = instancesArray
-    }
+     }
 }

@@ -171,9 +171,25 @@ public protocol TrophyProgressButtonDelegate: class {
             }
         }
         
-        if let layer = self.borderLayer {
-            layer.removeFromSuperlayer()
-            self.borderLayer = nil
+        if (self.showsRewardsBorder && trophyDefinition.reward != nil) {
+                if self.borderLayer == nil {
+                    let borderLayer = CAShapeLayer()
+                    borderLayer.fillColor = UIColor.clear.cgColor
+                    borderLayer.strokeColor = ColorPallete.shared.goodGreen.cgColor
+                    borderLayer.lineWidth = self.rewardBorderWidth
+                    borderLayer.lineJoin = CAShapeLayerLineJoin.round
+                    borderLayer.lineDashPattern = [8,5]
+                    
+                    self.layer.addSublayer(borderLayer)
+                    self.borderLayer = borderLayer
+                }
+                self.repostionBorderLayer()
+                self.bringSubviewToFront(self.badgeView)
+        } else {
+            if let layer = self.borderLayer {
+                layer.removeFromSuperlayer()
+                self.borderLayer = nil
+            }
         }
     }
     
