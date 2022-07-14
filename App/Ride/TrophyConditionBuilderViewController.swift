@@ -169,14 +169,21 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
         }.onChange({ selectedRow in
             if let val = selectedRow.value {
                 self.row.value?.range.radius = Double(val)
+                if let locRow = self.form.rowBy(tag: "LocTag") as? TrophyConditionLocationRow {
+                    locRow.radius = Double(val)
+                }
             } else {
                 self.row.value?.range.radius = nil
+                if let locRow = self.form.rowBy(tag: "LocTag") as? TrophyConditionLocationRow {
+                    locRow.radius = 0
+                }
             }
         })
         
         <<< TrophyConditionLocationRow() { row in
             row.title = "Location"
             row.tag = "LocTag"
+            row.radius = self.row.value?.range.radius ?? 0
             if let loc = self.row.value?.range.location {
                 row.value = CLLocation(latitude: loc.latitude, longitude: loc.longitude)
             } else {

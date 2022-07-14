@@ -20,6 +20,8 @@ public final class TrophyConditionLocationRow: OptionsRow<PushSelectorCell<CLLoc
     
     /// Will be called before the presentation occurs.
     public var onPresentCallback: ((FormViewController, PresenterRow) -> Void)?
+    
+    public var radius: Double!
 
     public required init(tag: String?) {
         super.init(tag: tag)
@@ -69,6 +71,8 @@ public class TrophyConditionLocationViewController : UIViewController, TypedRowC
 
     public var row: RowOf<CLLocation>!
     public var onDismissCallback: ((UIViewController) -> ())?
+    
+    var circle: MKCircle?
 
     lazy var mapView : MKMapView = { [unowned self] in
         let v = MKMapView(frame: self.view.bounds)
@@ -78,7 +82,7 @@ public class TrophyConditionLocationViewController : UIViewController, TypedRowC
 
     lazy var pinView: UIImageView = { [unowned self] in
         let v = UIImageView(frame: CGRect(x: 0, y: 0, width: 50, height: 50))
-        v.image = UIImage(named: "pinGreen", in: Bundle(for: MapViewController.self), compatibleWith: nil)
+        v.image = UIImage(named: "pinMarker", in: Bundle(for: MapViewController.self), compatibleWith: nil)
         v.image = v.image?.withRenderingMode(.alwaysTemplate)
         v.tintColor = self.view.tintColor
         v.backgroundColor = .clear
@@ -134,6 +138,7 @@ public class TrophyConditionLocationViewController : UIViewController, TypedRowC
         mapView.delegate = self
         mapView.addSubview(pinView)
         mapView.layer.insertSublayer(ellipsisLayer, below: pinView.layer)
+        
 
         if let value = row.value {
             let region = MKCoordinateRegion(center: value.coordinate, latitudinalMeters: 400, longitudinalMeters: 400)
@@ -152,6 +157,13 @@ public class TrophyConditionLocationViewController : UIViewController, TypedRowC
         let center = mapView.convert(mapView.centerCoordinate, toPointTo: pinView)
         pinView.center = CGPoint(x: center.x, y: center.y - (pinView.bounds.height/2))
         ellipsisLayer.position = center
+        
+        var radius: Double = 0
+        if let row = row as? TrophyConditionLocationRow {
+            radius = row.radius
+        }
+        circle = MKCircle(center: mapView.centerCoordinate, radius: radius)
+        mapView.addOverlay(circle!)
     }
 
     func updateTitle(){
@@ -161,6 +173,14 @@ public class TrophyConditionLocationViewController : UIViewController, TypedRowC
         let latitude = fmt.string(from: NSNumber(value: mapView.centerCoordinate.latitude))!
         let longitude = fmt.string(from: NSNumber(value: mapView.centerCoordinate.longitude))!
         title = "\(latitude), \(longitude)"
+    }
+    
+    public func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
+        let circleView = MKCircleRenderer(overlay: overlay)
+        circleView.strokeColor = ColorPallete.shared.transitBlue
+        circleView.lineWidth = 3
+        
+        return circleView
     }
 
     public func mapView(_ mapView: MKMapView, regionWillChangeAnimated animated: Bool) {
@@ -176,7 +196,16 @@ public class TrophyConditionLocationViewController : UIViewController, TypedRowC
             self?.pinView.center = CGPoint(x: self!.pinView.center.x, y: self!.pinView.center.y + 10)
             })
         let target = mapView.convert(ellipsisLayer.position, toCoordinateFrom: mapView)
-        row.value = CLLocation(latitude: target.latitude, longitude: target.longitude)
+        let loc = CLLocation(latitude: target.latitude, longitude: target.longitude)
+        row.value = loc
+        
+        if let circle = circle {
+            let newCircle = MKCircle(center: loc.coordinate, radius: circle.radius)
+            mapView.addOverlay(newCircle)
+            mapView.removeOverlay(circle)
+            self.circle = newCircle
+        }
+        
         updateTitle()
     }
 }
