@@ -11,6 +11,7 @@ import CoreData
 import SwiftyJSON
 import CoreLocation
 import CocoaLumberjack
+import RouteRecorder
 
 public class  TripTrophy : NSManagedObject {
     var calculationType : TrophyCalculationType {
@@ -152,6 +153,17 @@ public class  TripTrophy : NSManagedObject {
                         // always show one of these so we aways have at least one Encouragement
                         encouragements.append(definition)
                         break categoryLoop
+                    case .singleRideConditions:
+                        if let locCondition = definition.conditions.first, let loc = locCondition.range.location, let currentLocation = RouteRecorder.shared.routeManager.currentLocation, locCondition.conditionType == .destination, definition.conditions.count == 1 {
+                            
+                            // if they are reasonably nearby
+                            let circle = CLCircularRegion(center: loc, radius: 1000, identifier: "circle")
+                            
+                            if circle.contains(currentLocation.coordinate) {
+                                encouragements.append(definition)
+                                break categoryLoop
+                            }
+                        }
                     default:
                         break
                     }
