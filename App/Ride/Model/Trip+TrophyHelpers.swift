@@ -107,6 +107,10 @@ extension Trip {
                 return false
             }
             return trophyCondition.range.evaluate(endLoc.coordinate())
+        case .startDate:
+            return trophyCondition.range.evaluate(self.startDate)
+        case .endDate:
+            return trophyCondition.range.evaluate(self.endDate)
         default:
             return false
         }

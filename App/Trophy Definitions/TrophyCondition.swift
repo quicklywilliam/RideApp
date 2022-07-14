@@ -17,6 +17,8 @@ import SwiftyJSON
     case snowVolume
     case origin
     case destination
+    case startDate
+    case endDate
     
     var debugDescription: String {
         return self.description
@@ -38,6 +40,10 @@ import SwiftyJSON
             return "Origin"
         case .destination:
             return "Destination"
+        case .startDate:
+            return "Start Date"
+        case .endDate:
+            return "End Date"
         }
     }
 }

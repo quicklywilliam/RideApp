@@ -123,7 +123,10 @@ class TrophyCategoryBuilderViewController: UICollectionViewController {
     }
     
     @objc func shareButtonPressed(_ sender: UIBarButtonItem) {
-        guard let jsonData = try? JSONEncoder().encode(TrophyBuilderCategory.trophyCategory),
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        
+        guard let jsonData = try? encoder.encode(TrophyBuilderCategory.trophyCategory),
               let jsonString = try? String(data: jsonData, encoding: .utf8) else {
             return
         }

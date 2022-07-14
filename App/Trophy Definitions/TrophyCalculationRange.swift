@@ -33,6 +33,9 @@ public struct TrophyCalculationRange: Equatable, Encodable {
     }
     var radius: Double?
     
+    var fromDate: Date?
+    var toDate: Date?
+    
     enum CodingKeys: String, CodingKey {
         case exactValue = "exact_value"
         case recurringValue = "recurring_value"
@@ -41,6 +44,8 @@ public struct TrophyCalculationRange: Equatable, Encodable {
         case longitude
         case latitude
         case radius = "radius"
+        case fromDate = "from_date"
+        case toDate = "to_date"
     }
     
     var description: String {
@@ -64,6 +69,10 @@ public struct TrophyCalculationRange: Equatable, Encodable {
             return "is within " + String(Int(radius)) + "m of [" + String(coord.latitude) + "," + String(coord.longitude) + "]"
         }
         
+        if let fromDate = self.fromDate, let toDate = self.toDate {
+            return "is between " + fromDate.colloquialDate() + " and " + toDate.colloquialDate()
+        }
+        
         return "is anything"
     }
     
@@ -81,6 +90,15 @@ public struct TrophyCalculationRange: Equatable, Encodable {
             self.latitude = lat
             self.radius = dictionary["radius"].double
         }
+        
+        if let fromDateString = dictionary["from_date"].string,
+           let fromDate = Date.dateFromJSONString(fromDateString),
+           let toDateString = dictionary["to_date"].string,
+           let toDate = Date.dateFromJSONString(toDateString)
+            {
+            self.fromDate = fromDate
+            self.toDate = toDate
+        }
     }
     
     public static func == (lhs: TrophyCalculationRange, rhs: TrophyCalculationRange) -> Bool {
@@ -90,7 +108,9 @@ public struct TrophyCalculationRange: Equatable, Encodable {
             lhs.minValue == rhs.minValue &&
             lhs.location?.latitude == rhs.location?.latitude &&
             lhs.location?.longitude == rhs.location?.longitude &&
-            lhs.radius == rhs.radius
+            lhs.radius == rhs.radius &&
+            lhs.fromDate == rhs.fromDate &&
+            lhs.toDate == rhs.toDate
     }
     
     func progress(_ value: Int) -> Double? {
@@ -139,5 +159,13 @@ public struct TrophyCalculationRange: Equatable, Encodable {
         let circle = CLCircularRegion(center: coord, radius: radius, identifier: "circle")
         
         return circle.contains(coordinate)
+    }
+    
+    func evaluate(_ date: Date)-> Bool {
+        guard let fromDate = self.fromDate, let toDate = self.toDate else {
+            return false
+        }
+        
+        return date >= fromDate && date <= toDate
     }
 }

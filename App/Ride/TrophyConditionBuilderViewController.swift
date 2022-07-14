@@ -73,7 +73,7 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
                 row.tag = "ConditionRowTag"
                 row.selectorTitle = "Choose a Type"
                 row.displayValueFor =  { $0.map { $0.description} }
-                row.options = [.temperature, .windSpeed, .cloudiness, .rainVolume, .snowVolume, .origin, .destination]
+            row.options = [.temperature, .windSpeed, .cloudiness, .rainVolume, .snowVolume, .origin, .destination, .startDate, .endDate]
         }.onChange({ selectedRow in
             let val = selectedRow.value ?? .temperature
             self.row.value?.conditionType = val
@@ -81,20 +81,45 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
             guard let minRow = self.form.rowBy(tag: "MinValTag") as? IntRow,
                     let maxRow = self.form.rowBy(tag: "MaxValTag") as? IntRow,
                     let radiusRow = self.form.rowBy(tag: "RadiusTag") as? IntRow,
-                    let locRow = self.form.rowBy(tag: "LocTag") as? TrophyConditionLocationRow else {
+                    let locRow = self.form.rowBy(tag: "LocTag") as? TrophyConditionLocationRow,
+                    let fromDateRow = self.form.rowBy(tag: "FromDateTag") as? DateTimeInlineRow,
+                    let toDateRow = self.form.rowBy(tag: "ToDateTag") as? DateTimeInlineRow else {
                   return
               }
               
               if val == .origin || val == .destination {
+                  // if its a loc, nil out the other values
                   minRow.value = nil
                   maxRow.value = nil
                   self.row.value?.range.minValue = nil
                   self.row.value?.range?.maxValue = nil
+                  
+                  fromDateRow.value = nil
+                  toDateRow.value = nil
+                  self.row.value?.range.fromDate = nil
+                  self.row.value?.range.toDate = nil
+              } else if val == .startDate || val == .endDate {
+                  minRow.value = nil
+                  maxRow.value = nil
+                  self.row.value?.range.minValue = nil
+                  self.row.value?.range?.maxValue = nil
+                  
+                  radiusRow.value = nil
+                  locRow.value = nil
+                  fromDateRow.value = nil
+                  toDateRow.value = nil
+                  self.row.value?.range.radius = nil
+                  self.row.value?.range?.location = nil
               } else {
                   radiusRow.value = nil
                   locRow.value = nil
                   self.row.value?.range.radius = nil
                   self.row.value?.range?.location = nil
+                  
+                  fromDateRow.value = nil
+                  toDateRow.value = nil
+                  self.row.value?.range.fromDate = nil
+                  self.row.value?.range.toDate = nil
               }
         })
         
@@ -107,7 +132,7 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
                     return true
                 }
                 
-                return (conditionType == .destination || conditionType == .origin)
+                return (conditionType == .destination || conditionType == .origin || conditionType == .startDate || conditionType == .endDate)
             })
         }.onChange({ selectedRow in
             self.row.value?.range.minValue = selectedRow.value
@@ -122,7 +147,7 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
                     return true
                 }
                 
-                return (conditionType == .destination || conditionType == .origin)
+                return (conditionType == .destination || conditionType == .origin || conditionType == .startDate || conditionType == .endDate)
             })
         }.onChange({ selectedRow in
             self.row.value?.range.maxValue = selectedRow.value
@@ -139,7 +164,7 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
                     return true
                 }
                 
-                return (conditionType != .destination && conditionType != .origin)
+                return conditionType != .destination && conditionType != .origin
             })
         }.onChange({ selectedRow in
             if let val = selectedRow.value {
@@ -166,6 +191,48 @@ public class TrophyConditionBuilderViewController: FormViewController, TypedRowC
             })
         }.onChange({ selectedRow in
             self.row.value?.range.location = selectedRow.value?.coordinate
+        })
+        
+        <<< DateTimeInlineRow() { row in
+            row.title = "From Date"
+            row.tag = "FromDateTag"
+            if let fromDate = self.row.value?.range.fromDate {
+                row.value = fromDate
+            }
+            row.hidden = Condition.function(["ConditionRowTag"], { form in
+                guard let conditionRow = (form.rowBy(tag: "ConditionRowTag") as? PushRow<TrophyConditionType>), let conditionType = conditionRow.value else {
+                    return true
+                }
+                
+                return conditionType != .startDate && conditionType != .endDate
+            })
+        }.onChange({ selectedRow in
+            if let val = selectedRow.value {
+                self.row.value?.range?.fromDate = val
+            } else {
+                self.row.value?.range.fromDate = nil
+            }
+        })
+        
+        <<< DateTimeInlineRow() { row in
+            row.title = "To Date"
+            row.tag = "ToDateTag"
+            if let toDate = self.row.value?.range.toDate {
+                row.value = toDate
+            }
+            row.hidden = Condition.function(["ConditionRowTag"], { form in
+                guard let conditionRow = (form.rowBy(tag: "ConditionRowTag") as? PushRow<TrophyConditionType>), let conditionType = conditionRow.value else {
+                    return true
+                }
+                
+                return conditionType != .startDate && conditionType != .endDate
+            })
+        }.onChange({ selectedRow in
+            if let val = selectedRow.value {
+                self.row.value?.range?.toDate = val
+            } else {
+                self.row.value?.range.toDate = nil
+            }
         })
     }
 }
