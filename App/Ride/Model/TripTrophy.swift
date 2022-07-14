@@ -154,16 +154,37 @@ public class  TripTrophy : NSManagedObject {
                         encouragements.append(definition)
                         break categoryLoop
                     case .singleRideConditions:
-                        if let locCondition = definition.conditions.first, let loc = locCondition.range.location, let currentLocation = RouteRecorder.shared.routeManager.currentLocation, locCondition.conditionType == .destination, definition.conditions.count == 1 {
-                            
-                            // if they are reasonably nearby
-                            let circle = CLCircularRegion(center: loc, radius: 1000, identifier: "circle")
-                            
-                            if circle.contains(currentLocation.coordinate) {
-                                encouragements.append(definition)
+                        for condition in definition.conditions {
+                            switch condition.conditionType {
+                            case .destination:
+                                if let loc = condition.range.location, let currentLocation = RouteRecorder.shared.routeManager.currentLocation {
+                                    let circle = CLCircularRegion(center: loc, radius: 1600, identifier: "circle")
+                                    
+                                    // if they are not reasonably nearby
+                                    if !circle.contains(currentLocation.coordinate) {
+                                        break categoryLoop
+                                    }
+                                } else {
+                                    break categoryLoop
+                                }
+                            case .startDate, .endDate:
+                                if let fromDate = condition.range.fromDate, let toDate = condition.range.toDate {
+                                    let now = Date()
+                                    
+                                    // if the trophy doesn't start within 2 hours or it has already passed
+                                    if now.hoursFrom(2) <= fromDate || now >= toDate {
+                                        break categoryLoop
+                                    }
+                                } else {
+                                    break categoryLoop
+                                }
+                            default:
+                                // if we hit any other condition, break
                                 break categoryLoop
                             }
                         }
+                        // if we make it through, append!
+                        encouragements.append(definition)
                     default:
                         break
                     }
