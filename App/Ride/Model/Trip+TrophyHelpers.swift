@@ -12,20 +12,24 @@ import CocoaLumberjack
 import RouteRecorder
 
 extension Trip {
+    func clearExistingTrophies() {
+        // Delete Existing Trophies
+        for trophy in self.tripTrophies.allObjects as! [TripTrophy] {
+            self.managedObjectContext?.delete(trophy)
+        }
+    }
+    
     func generateTrophies() {
         guard self.activityType == ActivityType.cycling else {
             // You don't get shit for not biking
             return
         }
         
+        self.clearExistingTrophies()
+        
         guard let trophyDex = Trophydex.trophyDex else {
             // no trophy dex, no trophies
             return
-        }
-        
-        // Delete Existing Trophies
-        for trophy in self.tripTrophies.allObjects as! [TripTrophy] {
-            self.managedObjectContext?.delete(trophy)
         }
         
         let rideCount = self.countOfBikeTrip()

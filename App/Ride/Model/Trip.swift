@@ -14,6 +14,7 @@ import CoreLocation
 import CoreMotion
 import MapKit
 import HealthKit
+import OpenWeatherMapKit
 import UserNotifications
 import CocoaLumberjack
 
@@ -80,6 +81,11 @@ public class  Trip: NSManagedObject {
             let oldValue = self.activityType
             
             self.activityTypeInteger = newValue.rawValue
+            if newValue == .cycling {
+                self.sendNotificationAndTrophiesForBikeRide()
+            } else {
+                self.clearExistingTrophies()
+            }
             
             if oldValue != newValue || (self.bikeTripOfTripsListRow == nil && self.otherTripOfTripsListRow == nil) {
                 self.updateTripListRow()
@@ -552,6 +558,34 @@ public class  Trip: NSManagedObject {
             // 1 second delay to avoid it being cleared at the end of the run loop by cancelTripStateNotification
             self.tripStateNotification?.fireDate = Date().secondsFrom(1)
             UIApplication.shared.scheduleLocalNotification(self.tripStateNotification!)
+        }
+    }
+    
+    func sendNotificationAndTrophiesForBikeRide() {
+        guard self.activityType == .cycling else {
+            return
+        }
+        
+        guard let lastLoc = self.route?.fetchLastLocation() else {
+            self.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
+            return
+        }
+        
+        OpenWeatherMapKit.instance.currentWeather(forCoordiante: (latitude: lastLoc.latitude, longitude: lastLoc.longitude)) { forecast, error in
+            if let forecast = forecast {
+                self.temperature = NSNumber(value: forecast.main.fahrenheit.currentTemp)
+                self.cloudiness = NSNumber(value: forecast.clouds?.cloudiness ?? 0)
+                self.windSpeed = NSNumber(value: forecast.wind.speed)
+                self.rainOneHourAccumulation = NSNumber(value: forecast.rain?.rain_1h ?? 0)
+                self.snowOneHourAccumulation = NSNumber(value: forecast.snow?.snow_1h ?? 0)
+                if let weatherDescription = forecast.weather.first {
+                    self.climacon = weatherDescription.emoji
+                }
+                CoreDataManager.shared.saveContext()
+            }
+            
+            self.generateTrophies()
+            self.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
         }
     }
     

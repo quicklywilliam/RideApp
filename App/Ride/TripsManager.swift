@@ -79,29 +79,10 @@ class TripsManager : NSObject, RouteRecorderDelegate {
             CoreDataManager.shared.saveContext()
             RouteRecorder.setRouteTripGeoJsonStored(route)
         }
-                
-        guard let lastLoc = route.fetchLastLocation() else {
-            trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
-            return
-        }
         
-        OpenWeatherMapKit.instance.currentWeather(forCoordiante: (latitude: lastLoc.latitude, longitude: lastLoc.longitude)) { forecast, error in
-            if let forecast = forecast {
-                trip.temperature = NSNumber(value: forecast.main.fahrenheit.currentTemp)
-                trip.cloudiness = NSNumber(value: forecast.clouds?.cloudiness ?? 0)
-                trip.windSpeed = NSNumber(value: forecast.wind.speed)
-                trip.rainOneHourAccumulation = NSNumber(value: forecast.rain?.rain_1h ?? 0)
-                trip.snowOneHourAccumulation = NSNumber(value: forecast.snow?.snow_1h ?? 0)
-                if let weatherDescription = forecast.weather.first {
-                    trip.climacon = weatherDescription.emoji
-                }
-                CoreDataManager.shared.saveContext()
-            }
-            
-            trip.generateTrophies()
-            trip.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
+        if trip.activityType == .cycling {
+            trip.sendNotificationAndTrophiesForBikeRide()
         }
-        
     }
     
     private func startup() {
