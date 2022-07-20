@@ -45,8 +45,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         config.environment = "development"
         
         // setup Ride Report to log to Xcode if available
-        DDLog.add(DDTTYLogger.sharedInstance)
-        DDTTYLogger.sharedInstance.colorsEnabled = true
+        if let logger = DDTTYLogger.sharedInstance {
+            DDLog.add(logger)
+            logger.colorsEnabled = true
+        }
 #endif
 
 #if !targetEnvironment(simulator)
@@ -61,8 +63,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 #endif
 
         self.fileLogger = DDFileLogger()
-        self.fileLogger.rollingFrequency = TimeInterval(60 * 60 * 24)
-        self.fileLogger.logFileManager.maximumNumberOfLogFiles = 7
+        DispatchQueue.main.async {
+            // dumb work around for https://github.com/RideReport/tickets/issues/5256
+            self.fileLogger.rollingFrequency = TimeInterval(60 * 60 * 24)
+            self.fileLogger.logFileManager.maximumNumberOfLogFiles = 7
+        }
         DDLog.add(self.fileLogger)
         
         // isBatteryMonitoringEnabled needed to check battery state

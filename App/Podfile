@@ -7,7 +7,7 @@ def shared_pods
     pod 'Alamofire',					'4.8.1'
     pod 'SwiftyJSON',					'4.2.0'
     pod 'OAuthSwift',					'1.2.2'
-    pod 'CocoaLumberjack/Swift',		'3.5.1'
+    pod 'CocoaLumberjack/Swift',		'3.7.4'
     pod 'GzipSwift',					'4.0.4'
     pod "Rollbar", "~> 1.4.2"
     pod 'Mixpanel-swift'
@@ -58,7 +58,7 @@ target 'Ride Report Notification Content' do
     pod 'SwiftyJSON',					'4.2.0'
     pod 'Kingfisher',					'4.10.1'
     pod 'GzipSwift',					'4.0.4'
-    pod 'CocoaLumberjack/Swift',		'3.5.1'
+    pod 'CocoaLumberjack/Swift',		'3.7.4'
 end
 
 
