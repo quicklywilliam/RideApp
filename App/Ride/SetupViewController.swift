@@ -83,16 +83,11 @@ class SetupViewController: UINavigationController  {
         if (!hasAddedSubsidyToSetup && (RouteManager.authorizationStatus() == .authorizedAlways || RouteManager.authorizationStatus() == .authorizedWhenInUse)) {
             if let currentLocation = RouteRecorder.shared.routeManager.currentLocation {
                 let denverCenterPoint = CLLocation(latitude: 39.7401943650473, longitude: -104.98775482177734)
-                let portlandCenterPoint = CLLocation(latitude: 45.5234793, longitude: -122.6620265)
-
                 let distanceFromDenverCenter = currentLocation.distance(from: denverCenterPoint)
-                let distanceFromPortlandCenter = currentLocation.distance(from: portlandCenterPoint)
-
-                let isTestFlight = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
-
-                // Check if location is within 100 miles of the denver, or portland center if the build is local or in testflight
-                if (distanceFromDenverCenter < 160934 || (distanceFromPortlandCenter < 160934 && isTestFlight)) {
-                    // Add subsidy setup flow if location is within 100 miles of denver or portland center
+                
+                // Check if location is within 100 miles of the denver
+                if (distanceFromDenverCenter < 160934 ) {
+                    // Add subsidy setup flow if location is within 100 miles of denver
                     
                     hasAddedSubsidyToSetup = true
                     let setupEbikeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupEbikeVC") as! SetupChildViewController
