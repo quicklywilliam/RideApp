@@ -48,25 +48,42 @@ class TrophiesViewController: UITableViewController {
         self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyBadgeButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
         
         self.statsAnimationState = .waitingForData
-        self.reloadData()
         self.updateData()
+        
+        
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "TrophydexDidFinishLoading"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
+            guard let strongSelf = self else {
+                return
+            }
+            strongSelf.statsAnimationState = .needsAnimation
+            strongSelf.reloadData()
+        }
+        
+        self.updateData()
+        
         self.navigationController?.isNavigationBarHidden = true
     }
     
     @objc fileprivate func updateData() {
-        if let manager = reachabilityManager  {
-            if  manager.isReachable {
-                AnotherAPIClient.shared.getTrophydex() {
-                    self.statsAnimationState = .needsAnimation
-                    self.reloadData()
-                }
-            }
-            else {
+        if let manager = reachabilityManager, manager.isReachable {
+            AnotherAPIClient.shared.getTrophydex() {
                 self.statsAnimationState = .needsAnimation
                 self.reloadData()
             }
         } else {
-            AnotherAPIClient.shared.getTrophydex() {
+            Trophydex.reloadTrophydexCache() { // load the cached version
+                guard Trophydex.hasLoadedTrophydex else {
+                    let alertController = UIAlertController(title: "Could not load Trophydex", message: "Please connect to the internet and try again.", preferredStyle: UIAlertController.Style.alert)
+                    alertController.addAction(UIAlertAction(title: "Okey Dokey", style: UIAlertAction.Style.cancel) { _ in
+                        if let tabBarController = self.parent?.tabBarController {
+                            tabBarController.selectedIndex = 0
+                        }
+                    })
+                    self.present(alertController, animated: true, completion: nil)
+                    
+                    return
+                }
+                
                 self.statsAnimationState = .needsAnimation
                 self.reloadData()
             }
@@ -87,7 +104,9 @@ class TrophiesViewController: UITableViewController {
                 }
             })
             alertController.addAction(UIAlertAction(title: "mm… mb later", style: UIAlertAction.Style.cancel) { _ in
-                self.navigationController?.popViewController(animated: true)
+                if let tabBarController = self.parent?.tabBarController {
+                    tabBarController.selectedIndex = 0
+                }
             })
             self.present(alertController, animated: true, completion: nil)
             

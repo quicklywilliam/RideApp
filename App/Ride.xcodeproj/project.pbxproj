@@ -434,9 +434,9 @@
 		84EBAC322879358500DCB39B /* TripStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC312879358500DCB39B /* TripStats.swift */; };
 		84EBAC332879358500DCB39B /* TripStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC312879358500DCB39B /* TripStats.swift */; };
 		84EBAC342879358500DCB39B /* TripStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC312879358500DCB39B /* TripStats.swift */; };
-		84EBAC3628795C4B00DCB39B /* TrophyDex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC3528795C4B00DCB39B /* TrophyDex.swift */; };
-		84EBAC3728795C4B00DCB39B /* TrophyDex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC3528795C4B00DCB39B /* TrophyDex.swift */; };
-		84EBAC3828795C4B00DCB39B /* TrophyDex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC3528795C4B00DCB39B /* TrophyDex.swift */; };
+		84EBAC3628795C4B00DCB39B /* Trophydex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC3528795C4B00DCB39B /* Trophydex.swift */; };
+		84EBAC3728795C4B00DCB39B /* Trophydex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC3528795C4B00DCB39B /* Trophydex.swift */; };
+		84EBAC3828795C4B00DCB39B /* Trophydex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EBAC3528795C4B00DCB39B /* Trophydex.swift */; };
 		84EC8D771E839B53008D79F6 /* DateValueFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84EC8D761E839B53008D79F6 /* DateValueFormatter.swift */; };
 		84F137531B5DADD30023EC82 /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F137521B5DADD30023EC82 /* CoreTelephony.framework */; };
 		84F137551B5DADD80023EC82 /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F137541B5DADD80023EC82 /* GLKit.framework */; };
@@ -805,7 +805,7 @@
 		84EBAC2928790A3200DCB39B /* TrophyProgress.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrophyProgress.swift; sourceTree = "<group>"; };
 		84EBAC2D28790B0000DCB39B /* TrophyReward.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrophyReward.swift; sourceTree = "<group>"; };
 		84EBAC312879358500DCB39B /* TripStats.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TripStats.swift; path = Ride/Model/TripStats.swift; sourceTree = "<group>"; };
-		84EBAC3528795C4B00DCB39B /* TrophyDex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyDex.swift; sourceTree = "<group>"; };
+		84EBAC3528795C4B00DCB39B /* Trophydex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trophydex.swift; sourceTree = "<group>"; };
 		84EC8D761E839B53008D79F6 /* DateValueFormatter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateValueFormatter.swift; sourceTree = "<group>"; };
 		84F137521B5DADD30023EC82 /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = System/Library/Frameworks/CoreTelephony.framework; sourceTree = SDKROOT; };
 		84F137541B5DADD80023EC82 /* GLKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GLKit.framework; path = System/Library/Frameworks/GLKit.framework; sourceTree = SDKROOT; };
@@ -1242,7 +1242,7 @@
 				841CBD70287C779D000F0685 /* TrophyCondition.swift */,
 				841CBD74287C8739000F0685 /* TrophyCalculationRange.swift */,
 				84EBAC2D28790B0000DCB39B /* TrophyReward.swift */,
-				84EBAC3528795C4B00DCB39B /* TrophyDex.swift */,
+				84EBAC3528795C4B00DCB39B /* Trophydex.swift */,
 			);
 			path = "Trophy Definitions";
 			sourceTree = "<group>";
@@ -2444,7 +2444,7 @@
 				3D72BDCC1F58AD440043ECBA /* TimeInterval+HBAdditions.swift in Sources */,
 				3D781350203DF5F6004D4983 /* RideNotificationView.swift in Sources */,
 				84EBAC2C28790A3200DCB39B /* TrophyProgress.swift in Sources */,
-				84EBAC3828795C4B00DCB39B /* TrophyDex.swift in Sources */,
+				84EBAC3828795C4B00DCB39B /* Trophydex.swift in Sources */,
 				3D0D560A1F58C8DB00410679 /* TripsManager.swift in Sources */,
 				3D781315203DF5CC004D4983 /* ReportModeClassificationViewController.swift in Sources */,
 				3D781360203DF6B6004D4983 /* Reachability.m in Sources */,
@@ -2490,7 +2490,7 @@
 				322C4D4A2135F3580018E5C1 /* TrophyBadgeButton.swift in Sources */,
 				3D72BDEF1F58B0950043ECBA /* CoreDataManager.swift in Sources */,
 				3DA8C10A1F8ECDCB00BE1460 /* Encouragement+CoreDataProperties.swift in Sources */,
-				84EBAC3728795C4B00DCB39B /* TrophyDex.swift in Sources */,
+				84EBAC3728795C4B00DCB39B /* Trophydex.swift in Sources */,
 				322C4D302135F12F0018E5C1 /* TripViewController.swift in Sources */,
 				3D65E8DF1F634197002D143A /* TripsListRow.swift in Sources */,
 				3D65E8E51F634197002D143A /* TripsListSection.swift in Sources */,
@@ -2599,7 +2599,7 @@
 				3D72BDCA1F58AD440043ECBA /* TimeInterval+HBAdditions.swift in Sources */,
 				3D9F2EF11D11C71600BE4E0C /* OtherTripsViewController.swift in Sources */,
 				3D19303B1EAE912200915813 /* RideNotificationView.swift in Sources */,
-				84EBAC3628795C4B00DCB39B /* TrophyDex.swift in Sources */,
+				84EBAC3628795C4B00DCB39B /* Trophydex.swift in Sources */,
 				841CBD90287E643B000F0685 /* TrophyDefinitionBuilderViewController.swift in Sources */,
 				3D493C491E7C5EC800BB7B34 /* StatsViewController.swift in Sources */,
 				1EA46E40284FD846007FCEFE /* ApiClient.swift in Sources */,

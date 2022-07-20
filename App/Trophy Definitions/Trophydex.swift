@@ -1,5 +1,5 @@
 //
-//  TrophyDex.swift
+//  Trophydex.swift
 //  Ride
 //
 //  Created by William Henderson on 7/8/22.
@@ -10,7 +10,7 @@ import Foundation
 import SwiftyJSON
 
 struct Trophydex: Encodable {
-    private static var _trophyDex: Trophydex? = nil
+    static var trophyDex: Trophydex? = nil
     
     let versionNumber: Int16
     let requiredIOClientVersion: Int16
@@ -21,33 +21,6 @@ struct Trophydex: Encodable {
         case versionNumber = "version_number"
         case requiredIOClientVersion = "requiredIOSClientVersion"
         case trophyCategories = "content"
-    }
-    
-    static var trophyDex: Trophydex? {
-        if _trophyDex == nil {
-            let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
-            guard let jsonData = try? Data(contentsOf: url), let json = try? JSON(data: jsonData), let trophyDex = Trophydex(json) else {
-                return nil
-            }
-            
-            _trophyDex = trophyDex
-            
-            if (Trophydex.currentVersionIsSupport && Profile.profile().lastTrophyMigrationVersionNumber < _trophyDex!.versionNumber) {
-                DispatchQueue.main.async {
-                    for trip in Trip.allBikeTrips() {
-                        trip.generateTrophies()
-                    }
-                    Profile.profile().lastTrophyMigrationVersionNumber = _trophyDex!.versionNumber
-                    
-                    _trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
-                    CoreDataManager.shared.saveContext()
-                }
-            } else {
-                _trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
-            }
-        }
-        
-        return _trophyDex
     }
     
     private init?(_ trophyDexJson: JSON) {
@@ -63,8 +36,40 @@ struct Trophydex: Encodable {
         }
     }
     
-    static func invalidateTrophyDexCache() {
-        _trophyDex = nil
+    static func reloadTrophydexCache(completionHandler: @escaping ()->Void  = {}) {
+        trophyDex = nil
+        
+        let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
+        guard let jsonData = try? Data(contentsOf: url), let json = try? JSON(data: jsonData), let newTrophyDex = Trophydex(json) else {
+            completionHandler()
+            return
+        }
+        
+        trophyDex = newTrophyDex
+        
+        if (Trophydex.currentVersionIsSupport && Profile.profile().lastTrophyMigrationVersionNumber < trophyDex!.versionNumber) {
+            DispatchQueue.main.async {
+                for trip in Trip.allBikeTrips() {
+                    trip.generateTrophies()
+                }
+                Profile.profile().lastTrophyMigrationVersionNumber = trophyDex!.versionNumber
+                
+                trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
+                CoreDataManager.shared.saveContext()
+                completionHandler()
+            }
+        } else {
+            trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
+            completionHandler()
+        }
+    }
+    
+    static var hasLoadedTrophydex: Bool {
+        guard Trophydex.trophyDex != nil else {
+            return false
+        }
+        
+        return true
     }
     
     static var currentVersionIsSupport: Bool {

@@ -82,11 +82,13 @@ public class AnotherAPIClient {
                 case .success(let json):
                     let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
                     try? json.write(to: url, atomically: true, encoding: .utf8)
-                    Trophydex.invalidateTrophyDexCache()
+                    Trophydex.reloadTrophydexCache() {
+                        completionHandler()
+                    }
                 case .failure(let error):
                     DDLogWarn(String(format: "Error retriving getting trophy data: %@", error as CVarArg))
+                    completionHandler()
                 }
-                completionHandler()
             }
         }
 }

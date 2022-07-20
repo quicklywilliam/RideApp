@@ -295,7 +295,7 @@ public class APIClient {
     //
     
 #if DEBUG
-    @discardableResult public func getRouteLocations(withUUID uuid: String)->AuthenticatedAPIRequest {
+@discardableResult public func getRouteLocations(withUUID uuid: String)->AuthenticatedAPIRequest {
         return AuthenticatedAPIRequest(client: self, method: .get, route: "routes/" + uuid + "/locations", completionHandler: { (response) -> Void in
             switch response.result {
             case .success(let json):
