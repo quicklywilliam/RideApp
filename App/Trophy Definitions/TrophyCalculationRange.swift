@@ -131,7 +131,7 @@ public struct TrophyCalculationRange: Equatable, Encodable {
     
     func evaluate(_ value: Int, valueLength: Int = 1) -> Bool {
         if let exactValue = exactValue {
-            return value == exactValue
+            return value >= exactValue && (value - valueLength) < exactValue
         }
         
         if let maxValue = maxValue, value > maxValue {
