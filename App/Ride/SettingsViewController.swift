@@ -309,7 +309,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         }
         
         
-        let uidToken = AnotherAPIClient.shared.userIdentificationToken
+        let uidToken = Profile.profile().userId.uuidString
         let body = String(format: "I hereby request that Knock Software Inc destroy all personal data records.\n\n\n\n\n=====================\n User Identifier Token:%@", uidToken)
         
         let composer = MFMailComposeViewController()

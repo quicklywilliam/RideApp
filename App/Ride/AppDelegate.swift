@@ -139,7 +139,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // Instantiate user profile
         let profile = Profile.profile()
-        UserDefaults.standard.set(profile.userId.uuidString, forKey: "userId")
+        APIClient.userID = profile.userId.uuidString
         // Identify the user with mixpanel after we've initted the profile
         Mixpanel.mainInstance().identify(distinctId: profile.userId.uuidString)
         
@@ -234,7 +234,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Mixpanel.mainInstance().flush()
         
         // Upsert the profile to the server whenever the app is entering the foreground
-        AnotherAPIClient.shared.syncProfile(Profile.profile())
+        AppAPIClient.shared.syncProfile(Profile.profile())
     }
     
     func applicationDidEnterBackground(_ application: UIApplication) {

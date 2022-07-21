@@ -1,5 +1,5 @@
 //
-//  APICLient.swift
+//  AppAPIClient.swift
 //  Ride
 //
 //  Created by Taylor Boudreau on 6/7/22.
@@ -13,14 +13,8 @@ import CoreData
 import Mixpanel
 import SwiftyJSON
 
-public class AnotherAPIClient {
-    public static let shared = AnotherAPIClient()
-    
-    public var userIdentificationToken: String {
-        get {
-            return UIDevice.current.identifierForVendor!.uuidString
-        }
-    }
+public class AppAPIClient {
+    public static let shared = AppAPIClient()
     
     public func reclassifyTrip(_ trip: Trip) {
         let trip_dict: [String: Any] = [

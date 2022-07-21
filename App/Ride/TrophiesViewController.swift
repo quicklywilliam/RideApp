@@ -64,7 +64,7 @@ class TrophiesViewController: UITableViewController {
     
     @objc fileprivate func updateData() {
         if let manager = reachabilityManager, manager.isReachable {
-            AnotherAPIClient.shared.getTrophydex() {
+            AppAPIClient.shared.getTrophydex() {
                 self.statsAnimationState = .needsAnimation
                 self.reloadData()
             }

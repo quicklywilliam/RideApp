@@ -253,6 +253,7 @@ public protocol APIClientDelegate: class {
 
 public class APIClient {
     public static private(set) var shared : APIClient!
+    public static var userID: String?
     
     weak open var delegate: APIClientDelegate?
     
@@ -397,7 +398,7 @@ public class APIClient {
             DDLogWarn("Tried to upload route that was already uploaded!")
             return
         }
-        guard let userId = UserDefaults.standard.string(forKey: "userId") else {
+        guard let userId = APIClient.userID else {
             DDLogWarn("UserId missing when uploading trip!")
             return
         }
