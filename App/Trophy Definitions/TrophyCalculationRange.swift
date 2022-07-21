@@ -80,6 +80,10 @@ public struct TrophyCalculationRange: Equatable, Encodable {
     }
     
     init?(_ dictionary: JSON) {
+        if dictionary.isEmpty {
+            return nil
+        }
+        
         self.exactValue = dictionary["exact_value"].int
         self.recurringValue = dictionary["recurring_value"].int
         self.maxValue = dictionary["max_value"].int

@@ -12,6 +12,7 @@ import SwiftyJSON
 public struct TrophyCategory: Equatable, Encodable {
     var name: String = ""
     var trophyDefinitions: [TrophyDefinition] = []
+    var range: TrophyCalculationRange?
     
     enum CodingKeys: String, CodingKey {
             case name
@@ -28,6 +29,10 @@ public struct TrophyCategory: Equatable, Encodable {
         }
         
         self.name = name
+        
+        if let range = TrophyCalculationRange(dictionary["range"]) {
+            self.range = range
+        }
         
         for trophyJson in trophyJsons {
             if let troph = TrophyDefinition(trophyJson, category: self) {

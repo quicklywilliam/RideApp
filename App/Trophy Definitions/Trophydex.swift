@@ -8,6 +8,7 @@
 
 import Foundation
 import SwiftyJSON
+import RouteRecorder
 
 struct Trophydex: Encodable {
     static var trophyDex: Trophydex? = nil
@@ -27,12 +28,32 @@ struct Trophydex: Encodable {
         self.versionNumber = trophyDexJson["version_number"].int16 ?? 0 // if we don't find this, don't run a migration
         self.requiredIOClientVersion = trophyDexJson["requiredIOSClientVersion"].int16 ?? Int16.max // if we don't find this, the client isn't compatible
         
-        if let trophyCategoriesJson = trophyDexJson["content"].array{
-            for trophyCategoryJson in trophyCategoriesJson {
-                if let troph = TrophyCategory(trophyCategoryJson) {
-                    trophyCategories.append(troph)
+        guard let trophyCategoriesJson = trophyDexJson["content"].array else {
+            return
+        }
+        
+        trophyCategoryLoop: for trophyCategoryJson in trophyCategoriesJson {
+            guard let troph = TrophyCategory(trophyCategoryJson) else {
+                continue trophyCategoryLoop
+            }
+            if let range = troph.range {
+                if range.location != nil {
+                    guard let currentLocation = RouteRecorder.shared.routeManager.currentLocation else {
+                        continue trophyCategoryLoop
+                    }
+                    if !range.evaluate(currentLocation.coordinate) {
+                        continue trophyCategoryLoop
+                    }
+                } else if range.fromDate != nil {
+                    if !range.evaluate(Date()) {
+                        continue trophyCategoryLoop
+                    }
+                } else {
+                    // unsupported range type, ignore
+                    continue trophyCategoryLoop
                 }
             }
+            trophyCategories.append(troph)
         }
     }
     
