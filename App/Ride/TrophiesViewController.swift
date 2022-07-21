@@ -47,9 +47,7 @@ class TrophiesViewController: UITableViewController {
         self.trophiesPerRow =  Int(floor((self.view.frame.size.width) / (TrophyBadgeButton.defaultBadgeDimension + TrophiesViewController.minimumTrophySpacing)))
         self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyBadgeButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
         
-        self.statsAnimationState = .waitingForData
-        self.updateData()
-        
+        self.statsAnimationState = .waitingForData        
         
         NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "TrophydexDidFinishLoading"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
             guard let strongSelf = self else {
