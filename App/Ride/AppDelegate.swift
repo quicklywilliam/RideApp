@@ -123,7 +123,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                                        randomForestManager: RandomForestManager(),
                                        classificationManager: SensorClassificationManager())
         }
-        
+        var launchedFromBackground = false
+        if launchOptions?[UIApplication.LaunchOptionsKey.location] != nil {
+            DDLogInfo("Launched in background due to location update")
+            launchedFromBackground = true
+        }
+        RouteRecorder.shared.routeManager.startup(launchedFromBackground)
+
         TripsManager.startup()
         
         if #available(iOS 10.0, *) {
@@ -147,12 +153,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // For new users, we wait to start permission-needing managers
             // This avoids immediately presenting the privacy permission dialogs.
             NotificationManager.startup()
-            if launchOptions?[UIApplication.LaunchOptionsKey.location] != nil {
-                DDLogInfo("Launched in background due to location update")
-                RouteRecorder.shared.routeManager.startup(true)
-            } else {
-                RouteRecorder.shared.routeManager.startup(false)
-            }
             self.transitionToMainNavController()
         } else {
             // Otherwise SetupPermissionsViewController starts up the permission-needing managers

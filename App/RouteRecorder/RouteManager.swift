@@ -55,9 +55,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     // MARK: - Initializers
     //
     
-    public func startup(_ fromBackground: Bool, handler: @escaping ()->Void = {() in }) {
-        self.pendingRegistrationHandler = handler
-        
+    public func startup(_ fromBackground: Bool) {
         if (fromBackground) {
             self.didStartFromBackground = true
             
@@ -72,26 +70,75 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
                 })
             }
         }
-        
+                
         self.routeRecorder.locationManager.delegate = self
-        if RouteManager.authorizationStatus() == .notDetermined {
-            self.routeRecorder.locationManager.requestAlwaysAuthorization()
-        } else {
+        if RouteManager.authorizationStatus() == .authorizedAlways {
             self.startTrackingMachine()
-            
-            if let handler = self.pendingRegistrationHandler {
-                DispatchQueue.main.async {
-                    self.pendingRegistrationHandler = nil
-                    handler()
-                }
-            }
         }
+        
         self.routeRecorder.locationManager.activityType = CLActivityType.fitness
         self.routeRecorder.locationManager.pausesLocationUpdatesAutomatically = false
         
         DispatchQueue.main.async {
             self.closeOpenRoutes()
         }
+    }
+    
+    public func requestWhenInUseAuthorization(handler: @escaping ()->Void = {() in }) {
+        self.pendingRegistrationHandler = handler
+                        
+        if RouteManager.authorizationStatus() == .notDetermined {
+            // called after the permission dialog is dismissed. Apple intentionally designed the framework to not give us a delegate callback in all situations, so we have to resort to this fucking jiggery-pokery instead.
+            NotificationCenter.default.addObserver(self, selector: #selector(RouteManager.appDidBecomeActiveAfterAuthorizationRequest), name: UIApplication.didBecomeActiveNotification, object: nil)
+
+            self.routeRecorder.locationManager.requestWhenInUseAuthorization()
+        } else {
+            self.pendingRegistrationHandler = nil
+            handler()
+        }
+    }
+    
+    
+    @objc func appDidBecomeActiveAfterAuthorizationRequest() {
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
+        if let handler = self.pendingRegistrationHandler {
+            self.pendingRegistrationHandler = nil
+            handler()
+        }
+    }
+    
+    private var stupidFuckingApplePermissionDialogTimeoutTimer: Timer?
+    
+    public func requestAlwaysAllowAuthorization(handler: @escaping ()->Void = {() in }) {
+        self.pendingRegistrationHandler = handler
+
+        if RouteManager.authorizationStatus() == .authorizedWhenInUse {
+            // we can only ask if the user has selected "When in Use"
+            
+            // called after the permission dialog is dismissed (see not above)
+            NotificationCenter.default.addObserver(self, selector: #selector(RouteManager.appDidBecomeActiveAfterAuthorizationRequest), name: UIApplication.didBecomeActiveNotification, object: nil)
+            
+            // called when the permission dialog is persented. Apple *also* intentionally designed the framework to sometimes not show a dialog when requestAlwaysAuthorization is called, so again more jiggery-pokery.
+            NotificationCenter.default.addObserver(self, selector: #selector(RouteManager.appWillResignActiveAfterAuthorizationRequest), name: UIApplication.willResignActiveNotification, object: nil)
+            self.stupidFuckingApplePermissionDialogTimeoutTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { _ in
+                NotificationCenter.default.removeObserver(self, name: UIApplication.didEnterBackgroundNotification, object: nil)
+                self.stupidFuckingApplePermissionDialogTimeoutTimer = nil
+                self.pendingRegistrationHandler = nil
+                handler()
+            }
+
+            self.routeRecorder.locationManager.requestAlwaysAuthorization()
+        } else {
+            self.pendingRegistrationHandler = nil
+            handler()
+        }
+    }
+    
+    
+    @objc func appWillResignActiveAfterAuthorizationRequest() {
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didEnterBackgroundNotification, object: nil)
+        self.stupidFuckingApplePermissionDialogTimeoutTimer?.invalidate()
+        self.stupidFuckingApplePermissionDialogTimeoutTimer = nil
     }
     
     private func closeOpenRoutes() {
@@ -711,16 +758,14 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     public func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
         DDLogVerbose("Did change authorization status")
         
-        if (status == CLAuthorizationStatus.authorizedAlways) {
+        if (status == .authorizedAlways) {
             self.startTrackingMachine()
+        } else if (status == .authorizedWhenInUse) {
+            // tell the user they need to give us access to the zion mainframes
+            DDLogVerbose("Authorized for when in use")
         } else {
             // tell the user they need to give us access to the zion mainframes
             DDLogVerbose("Not authorized for location access!")
-        }
-        
-        if let handler = self.pendingRegistrationHandler {
-            self.pendingRegistrationHandler = nil
-            handler()
         }
     }
     

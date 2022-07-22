@@ -14,8 +14,10 @@ import UIImageColors
 enum CurrentPermissionAsk {
     case askForNotifications
     case askedForNotifications
-    case askForLocations
-    case askedForLocations
+    case askForLocationWhenInUse
+    case askedForLocationWhenInUse
+    case askForLocationAlways
+    case askedForLocationAlways
     case sayFinished
     case finished
 }
@@ -34,7 +36,7 @@ class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var notificationDetailsLabel: UILabel!
     @IBOutlet weak var emojiLabel: UILabel!
     
-    private var currentPermissionsAsk: CurrentPermissionAsk = .askForLocations
+    private var currentPermissionsAsk: CurrentPermissionAsk = .askForLocationWhenInUse
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -55,120 +57,148 @@ class SetupPermissionsViewController: SetupChildViewController {
         self.helperTextLabel.delay(1.0) {
             NotificationManager.startup() { (status) in
                 DispatchQueue.main.async {
-                    let completionBlock = { [weak self] in
-                        guard let strongSelf = self else {
-                            return
-                        }
-                        Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
-                            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
-                        ])
-                        strongSelf.currentPermissionsAsk = .sayFinished
-                        strongSelf.nextPermission()
-                    }
+                    Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
+                        "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
+                    ])
                     
                     if (status == .denied) {
                         let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride App needs permission to send notifications to deliver trip reports to your lock screen.", preferredStyle: UIAlertController.Style.alert)
                         alertController.addAction(UIAlertAction(title: "Go to Notification Settings", style: UIAlertAction.Style.default) { (_) in
                             let url = URL(string: UIApplication.openSettingsURLString)
                             if url != nil && UIApplication.shared.canOpenURL(url!) {
+                                NotificationCenter.default.addObserver(self, selector: #selector(SetupPermissionsViewController.appDidBecomeActiveAfterSendingUserToNotificationSettingsApp), name: UIApplication.didBecomeActiveNotification, object: nil)
                                 UIApplication.shared.openURL(url!)
-                            }
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                                completionBlock()
+                            } else {
+                                self.currentPermissionsAsk = .sayFinished
+                                self.nextPermission()
                             }
                         })
                         alertController.addAction(UIAlertAction(title: "Disable Lock Screen Reports", style: UIAlertAction.Style.destructive) { (_) in
-                            completionBlock()
+                            self.currentPermissionsAsk = .sayFinished
+                            self.nextPermission()
                         })
                         self.present(alertController, animated: true, completion: nil)
                     } else {
-                        completionBlock()
+                        self.currentPermissionsAsk = .sayFinished
+                        self.nextPermission()
                     }
                 }
             }
         }
     }
     
-    private func requestLocationsPermission() {
+    private func requestWhenInUseLocationPermission() {
         let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
-        Mixpanel.mainInstance().track(event: "Started locations permissions setup", properties:[
+        Mixpanel.mainInstance().track(event: "Started location when in use permissions setup", properties:[
             "locationAuthorizationStatus":authStrValue
         ])
-        self.currentPermissionsAsk = .askedForLocations
+        self.currentPermissionsAsk = .askedForLocationWhenInUse
         
         self.helperTextLabel.delay(0.5) {
-            RouteRecorder.shared.routeManager.startup(false) {
-                let completionBlock = { [weak self] in
-                    guard let strongSelf = self else {
-                        return
-                    }
-                    
-                    let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
-                    Mixpanel.mainInstance().track(event: "Finished locations permissions setup", properties:[
-                        "locationAuthorizationStatus":finalAuthStrValue
-                    ])
-                    strongSelf.currentPermissionsAsk = .askForNotifications
-                    strongSelf.nextPermission()
-                }
+            RouteRecorder.shared.routeManager.requestWhenInUseAuthorization() {
+                let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+                Mixpanel.mainInstance().track(event: "Finished location when in use permissions setup", properties:[
+                    "locationAuthorizationStatus":finalAuthStrValue
+                ])
                 
                 if (RouteManager.authorizationStatus() == .denied || RouteManager.authorizationStatus() == .restricted) {
-                    let alertController = UIAlertController(title: "Location Services are disabled", message: "Ride App needs these location permissions so it can automatically log your ride without you needing to launch the app.", preferredStyle: UIAlertController.Style.alert)
-                    alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
-                        let url = URL(string: UIApplication.openSettingsURLString)
-                        if url != nil && UIApplication.shared.canOpenURL(url!) {
-                            UIApplication.shared.openURL(url!)
-                        }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                            completionBlock()
-                        }
-                    })
-                    alertController.addAction(UIAlertAction(title: "Enable Ride Later", style: UIAlertAction.Style.destructive) { (_) in
-                        completionBlock()
-                    })
-                    self.present(alertController, animated: true, completion: nil)
-                } else if (RouteManager.authorizationStatus() == .authorizedWhenInUse ){
-                    let alertController = UIAlertController(title: "Background Location Services are disabled", message: "Ride App needs these location permissions so it can automatically log your ride without you needing to launch the app.", preferredStyle: UIAlertController.Style.alert)
-                    alertController.addAction(UIAlertAction(title: "Go to Location Settings", style: UIAlertAction.Style.default) { (_) in
-                        let url = URL(string: UIApplication.openSettingsURLString)
-                        if url != nil && UIApplication.shared.canOpenURL(url!) {
-                            UIApplication.shared.openURL(url!)
-                        }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                            completionBlock()
-                        }
-                    })
-                    alertController.addAction(UIAlertAction(title: "Enable Ride Later", style: UIAlertAction.Style.destructive) { (_) in
-                        completionBlock()
-                    })
-                    self.present(alertController, animated: true, completion: nil)
+                    self.askUserToCorrectLocationPermissions()
                 } else {
-                    completionBlock()
+                    self.currentPermissionsAsk = .askForLocationAlways
+                    self.nextPermission()
+                }
+            }
+        }
+    }
+    
+    private func askUserToCorrectLocationPermissions() {
+        let alertController = UIAlertController(title: "Ride App needs 'Always' location permssions", message: "Ride App uses your location in the background to automatically log your rides without you needing to launch the app. Your location is never shared.", preferredStyle: UIAlertController.Style.alert)
+        alertController.addAction(UIAlertAction(title: "Change in Settings", style: UIAlertAction.Style.default) { (_) in
+            let url = URL(string: UIApplication.openSettingsURLString)
+            if url != nil && UIApplication.shared.canOpenURL(url!) {
+                NotificationCenter.default.addObserver(self, selector: #selector(SetupPermissionsViewController.appDidBecomeActiveAfterSendingUserToLocationSettingsApp), name: UIApplication.didBecomeActiveNotification, object: nil)
+                    UIApplication.shared.openURL(url!)
+            } else {
+                self.currentPermissionsAsk = .askForNotifications
+                self.nextPermission()
+            }
+        })
+        alertController.addAction(UIAlertAction(title: "Enable Ride Later", style: UIAlertAction.Style.destructive) { (_) in
+            self.currentPermissionsAsk = .askForNotifications
+            self.nextPermission()
+        })
+        self.present(alertController, animated: true, completion: nil)
+    }
+    
+    @objc func appDidBecomeActiveAfterSendingUserToLocationSettingsApp() {
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
+        self.currentPermissionsAsk = .askForNotifications
+        self.nextPermission()
+    }
+    
+    @objc func appDidBecomeActiveAfterSendingUserToNotificationSettingsApp() {
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
+        self.currentPermissionsAsk = .sayFinished
+        self.nextPermission()
+    }
+    
+    private func requestAlwaysAllowLocationPermission() {
+        let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+        Mixpanel.mainInstance().track(event: "Started location always permissions setup", properties:[
+            "locationAuthorizationStatus":authStrValue
+        ])
+        self.currentPermissionsAsk = .askedForLocationAlways
+        
+        self.helperTextLabel.delay(0.5) {
+            RouteRecorder.shared.routeManager.requestAlwaysAllowAuthorization() {
+                let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
+                Mixpanel.mainInstance().track(event: "Finished location always permissions setup", properties:[
+                    "locationAuthorizationStatus":finalAuthStrValue
+                ])
+                
+                if (RouteManager.authorizationStatus() == .denied || RouteManager.authorizationStatus() == .restricted || RouteManager.authorizationStatus() == .authorizedWhenInUse) {
+                    self.askUserToCorrectLocationPermissions()
+                } else {
+                    self.currentPermissionsAsk = .askForNotifications
+                    self.nextPermission()
                 }
             }
         }
     }
     
     func nextPermission() {
-        if self.currentPermissionsAsk == .askForLocations {
-            
-            
+        if self.currentPermissionsAsk == .askForLocationWhenInUse {
             let boldFontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16.0, weight: .bold)]
             let notificationAttributedString = NSMutableAttributedString(string: "We need you to tap ")
             let boldString = NSAttributedString(string: "‘Allow While Using App’", attributes: boldFontAttributes)
             notificationAttributedString.append(boldString)
-            notificationAttributedString.append(NSAttributedString(string:" now, and ‘Always Allow’ when your phone asks you later."))
+            notificationAttributedString.append(NSAttributedString(string:"."))
             self.helperTextLabel.attributedText = notificationAttributedString
-            self.notificationDetailsLabel.text = "Ride App uses your location to detect your bike rides. Your precise location never leaves your phone."
+            self.notificationDetailsLabel.text = "Ride App uses your location to log your bike rides. Your precise location never leaves your phone."
             self.emojiLabel.text = "🛰"
             
+            if RouteManager.authorizationStatus() != .authorizedWhenInUse {
+                self.requestWhenInUseLocationPermission()
+            } else {
+                self.currentPermissionsAsk = .askForLocationAlways
+                self.nextPermission()
+            }
+        }
+        else if self.currentPermissionsAsk == .askForLocationAlways {
+            let boldFontAttributes = [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 16.0, weight: .bold)]
+            let notificationAttributedString = NSMutableAttributedString(string: "We need you to tap ")
+            let boldString = NSAttributedString(string: "‘Change to Always Allow’", attributes: boldFontAttributes)
+            notificationAttributedString.append(boldString)
+            notificationAttributedString.append(NSAttributedString(string:"."))
+            self.helperTextLabel.attributedText = notificationAttributedString
+            self.notificationDetailsLabel.text = "Ride App needs to access your location in the background to automatically detect your bike rides."
+            self.emojiLabel.text = "🤖"
+            
             if RouteManager.authorizationStatus() != .authorizedAlways {
-        
-                self.requestLocationsPermission()
+                self.requestAlwaysAllowLocationPermission()
             } else {
                 self.currentPermissionsAsk = .askForNotifications
                 self.nextPermission()
-                
-                
             }
         }
         else if self.currentPermissionsAsk == .askForNotifications {
@@ -193,8 +223,6 @@ class SetupPermissionsViewController: SetupChildViewController {
                         }
                         
                     } else {
-                        RouteRecorder.shared.routeManager.startup(false)
-                        
                         self.currentPermissionsAsk = .sayFinished // location permission is not needed, for now
                         self.nextPermission()
                     }
