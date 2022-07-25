@@ -282,13 +282,10 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             if mode != selectedTrip.activityType {
                 self.selectedTrip.activityType = self.modeSelectorView.selectedMode
             }
+            AppAPIClient.shared.reclassifyTrip(self.selectedTrip)
+            CoreDataManager.shared.saveContext()
+            self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
         }
-    
-        AppAPIClient.shared.reclassifyTrip(self.selectedTrip)
-        CoreDataManager.shared.saveContext()
-        self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
-
-        
     }
     
     func didTapTrophy(withAssociatedObject object: Any) {
