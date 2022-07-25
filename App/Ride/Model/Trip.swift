@@ -572,20 +572,22 @@ public class  Trip: NSManagedObject {
         }
         
         OpenWeatherMapKit.instance.currentWeather(forCoordiante: (latitude: lastLoc.latitude, longitude: lastLoc.longitude)) { forecast, error in
-            if let forecast = forecast {
-                self.temperature = NSNumber(value: forecast.main.fahrenheit.currentTemp)
-                self.cloudiness = NSNumber(value: forecast.clouds?.cloudiness ?? 0)
-                self.windSpeed = NSNumber(value: forecast.wind.speed)
-                self.rainOneHourAccumulation = NSNumber(value: forecast.rain?.rain_1h ?? 0)
-                self.snowOneHourAccumulation = NSNumber(value: forecast.snow?.snow_1h ?? 0)
-                if let weatherDescription = forecast.weather.first {
-                    self.climacon = weatherDescription.emoji
+            DispatchQueue.main.async {
+                if let forecast = forecast {
+                    self.temperature = NSNumber(value: forecast.main.fahrenheit.currentTemp)
+                    self.cloudiness = NSNumber(value: forecast.clouds?.cloudiness ?? 0)
+                    self.windSpeed = NSNumber(value: forecast.wind.speed)
+                    self.rainOneHourAccumulation = NSNumber(value: forecast.rain?.rain_1h ?? 0)
+                    self.snowOneHourAccumulation = NSNumber(value: forecast.snow?.snow_1h ?? 0)
+                    if let weatherDescription = forecast.weather.first {
+                        self.climacon = weatherDescription.emoji
+                    }
+                    CoreDataManager.shared.saveContext()
                 }
-                CoreDataManager.shared.saveContext()
+                
+                self.generateTrophies()
+                self.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
             }
-            
-            self.generateTrophies()
-            self.sendTripCompletionNotificationLocally(secondsFromNow:0.0, silent: true)
         }
     }
     
@@ -707,32 +709,38 @@ public class  Trip: NSManagedObject {
         }
         let geocoder = CLGeocoder()
         geocoder.reverseGeocodeLocation(CLLocation(latitude: startLoc.latitude, longitude: startLoc.longitude), completionHandler: { (placemarks, error) -> Void in
-            if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
-                let startingPlacemark = unwrappedPlacemarks[0]
-                self.startingPlacemarkName = startingPlacemark.subLocality
-                
-                geocoder.reverseGeocodeLocation(CLLocation(latitude: endLoc.latitude, longitude: endLoc.longitude), completionHandler: { (placemarks, error) -> Void in
-                    if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
-                        let endingPlacemark = unwrappedPlacemarks[0]
-                        self.endingPlacemarkName = endingPlacemark.subLocality
-                        handler()
-                        return
-                    } else {
-                        handler()
-                    }
-                })
-                return
-            } else {
-                geocoder.reverseGeocodeLocation(CLLocation(latitude: endLoc.latitude, longitude: endLoc.longitude), completionHandler: { (placemarks, error) -> Void in
-                    if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
-                        let endingPlacemark = unwrappedPlacemarks[0]
-                        self.endingPlacemarkName = endingPlacemark.subLocality
-                        handler()
-                        return
-                    } else {
-                        handler()
-                    }
-                })
+            DispatchQueue.main.async {
+                if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                    let startingPlacemark = unwrappedPlacemarks[0]
+                    self.startingPlacemarkName = startingPlacemark.subLocality
+                    
+                    geocoder.reverseGeocodeLocation(CLLocation(latitude: endLoc.latitude, longitude: endLoc.longitude), completionHandler: { (placemarks, error) -> Void in
+                        DispatchQueue.main.async {
+                            if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                                let endingPlacemark = unwrappedPlacemarks[0]
+                                self.endingPlacemarkName = endingPlacemark.subLocality
+                                handler()
+                                return
+                            } else {
+                                handler()
+                            }
+                        }
+                    })
+                    return
+                } else {
+                    geocoder.reverseGeocodeLocation(CLLocation(latitude: endLoc.latitude, longitude: endLoc.longitude), completionHandler: { (placemarks, error) -> Void in
+                        DispatchQueue.main.async {
+                            if let unwrappedPlacemarks = placemarks, unwrappedPlacemarks.count > 0 {
+                                let endingPlacemark = unwrappedPlacemarks[0]
+                                self.endingPlacemarkName = endingPlacemark.subLocality
+                                handler()
+                                return
+                            } else {
+                                handler()
+                            }
+                        }
+                    })
+                }
             }
         })
     }
