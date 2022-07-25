@@ -15,4 +15,5 @@ extension Profile {
     @NSManaged var purchaseStore : String?
     @NSManaged var denverSubsidyProgramMember : Bool
     @NSManaged var lastTrophyMigrationVersionNumber : Int16
+    @NSManaged var hasCompletedSetup : Bool
 }

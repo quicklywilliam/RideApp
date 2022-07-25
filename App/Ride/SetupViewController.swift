@@ -47,7 +47,7 @@ class SetupViewController: UINavigationController  {
         
         self.myViewControllers = [setupWelcomeVC, setupTermsVC]
         
-        if (!UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
+        if (!Profile.profile().hasCompletedSetup) {
             // if they haven't seen setup, ask for permissions
             
             let setupPermissionVC = self.storyboard!.instantiateViewController(withIdentifier: "setupPermissions") as! SetupChildViewController
@@ -143,8 +143,8 @@ class SetupViewController: UINavigationController  {
     }
     
     func done(userInfo : [String: Any]? = nil) {
-        UserDefaults.standard.set(true, forKey: "hasSeenSetup")
-        UserDefaults.standard.synchronize()
+        Profile.profile().hasCompletedSetup = true
+        CoreDataManager.shared.saveContext()
         AppAPIClient.shared.syncProfile(Profile.profile())
         
         let lastPage = self.myViewControllers.last!

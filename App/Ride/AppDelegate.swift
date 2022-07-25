@@ -150,6 +150,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Mixpanel.mainInstance().identify(distinctId: profile.userId.uuidString)
         
         if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
+            // migration path for old versions of the app
+            profile.hasCompletedSetup = true
+            CoreDataManager.shared.saveContext()
+            UserDefaults.standard.removeObject(forKey: "hasSeenSetup")
+            UserDefaults.standard.synchronize()
+        }
+        
+        if (profile.hasCompletedSetup) {
             // For new users, we wait to start permission-needing managers
             // This avoids immediately presenting the privacy permission dialogs.
             NotificationManager.startup()
