@@ -57,13 +57,13 @@ struct Trophydex: Encodable {
         }
     }
     
-    static func reloadTrophydexCache(completionHandler: @escaping ()->Void  = {}) {
+    @discardableResult static func reloadTrophydexCache(completionHandler: @escaping ()->Void  = {})->Bool {
         trophyDex = nil
         
         let url = CoreDataManager.shared.applicationDocumentsDirectory.appendingPathComponent("trophydex.json")
         guard let jsonData = try? Data(contentsOf: url), let json = try? JSON(data: jsonData), let newTrophyDex = Trophydex(json) else {
             completionHandler()
-            return
+            return false
         }
         
         trophyDex = newTrophyDex
@@ -83,6 +83,8 @@ struct Trophydex: Encodable {
             trophyDex!.encouragedTrophies = TripTrophy.generateEncouragedTrophies()
             completionHandler()
         }
+        
+        return true
     }
     
     static var hasLoadedTrophydex: Bool {

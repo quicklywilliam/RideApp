@@ -70,7 +70,7 @@ public class AppAPIClient {
 
     }
     
-    func getTrophydex(completionHandler: @escaping ()->Void) {
+    func getTrophydex(completionHandler: @escaping ()->Void = {}) {
         Alamofire.request("https://raw.githubusercontent.com/RideReport/TrophyDataSpecification/main/trophy_categories.json", method:.get) .responseString { (response) in
                 switch response.result {
                 case .success(let json):

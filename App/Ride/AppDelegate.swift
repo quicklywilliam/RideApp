@@ -161,6 +161,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // For new users, we wait to start permission-needing managers
             // This avoids immediately presenting the privacy permission dialogs.
             NotificationManager.startup()
+            if !Trophydex.reloadTrophydexCache() {
+                AppAPIClient.shared.getTrophydex()
+            }
             self.transitionToMainNavController()
         } else {
             // Otherwise SetupPermissionsViewController starts up the permission-needing managers
