@@ -10,7 +10,7 @@ import Foundation
 import SpriteKit
 import CoreMotion
 
-class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKSceneDelegate
+class TrophySnowGlobeController: UIViewController, SKPhysicsContactDelegate, SKSceneDelegate
 {
     @IBOutlet weak var spriteKitView: SKView!
     @IBOutlet weak var rewardPopup: PopupView!
@@ -42,8 +42,6 @@ class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKScene
         self.rewardPopup.isHidden = true
         
         self.motionManager.deviceMotionUpdateInterval = 0.10
-        
-        self.title = "Trophy Snow Globe"
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -282,7 +280,7 @@ class RewardsViewController: UIViewController, SKPhysicsContactDelegate, SKScene
             return
         }
         
-        self.rewardPopup.delay(1) {
+        self.rewardPopup.delay(3) {
             if self.touchedSprite == nil {
                 self.rewardPopup.fadeOut()
             }

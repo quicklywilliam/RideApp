@@ -27,8 +27,6 @@ import Foundation
     }
     
     private var textLabel : UILabel! = nil
-    private var widthConstraint : NSLayoutConstraint! = nil
-    private var heightConstraint : NSLayoutConstraint! = nil
     
     required init?(coder aDecoder: NSCoder) {
         super.init(coder: aDecoder)
@@ -41,43 +39,33 @@ import Foundation
     }
     
     func commonInit() {
+        self.translatesAutoresizingMaskIntoConstraints = false
+        
         self.textLabel = UILabel(frame: CGRect.zero)
         self.textLabel.numberOfLines = 0
+        self.textLabel.preferredMaxLayoutWidth = UIScreen.main.bounds.width - 20
         self.textLabel.lineBreakMode = NSLineBreakMode.byWordWrapping
+        self.textLabel.textAlignment = .center
         self.textLabel.adjustsFontSizeToFitWidth = true
         self.textLabel.minimumScaleFactor = 0.4
+        self.textLabel.translatesAutoresizingMaskIntoConstraints = false
         self.reloadView()
         self.addSubview(self.textLabel)
+        
+        self.addConstraint(NSLayoutConstraint(item: self, attribute: .leading, relatedBy: .equal, toItem: self.textLabel, attribute: .leadingMargin, multiplier: 1.0, constant: -18))
+        self.addConstraint(NSLayoutConstraint(item: self, attribute: .trailing, relatedBy: .equal, toItem: self.textLabel, attribute: .trailingMargin, multiplier: 1.0, constant: 18))
+        self.addConstraint(NSLayoutConstraint(item: self, attribute: .top, relatedBy: .equal, toItem: self.textLabel, attribute: .topMargin, multiplier: 1.0, constant: -18))
+        self.addConstraint(NSLayoutConstraint(item: self, attribute: .bottom, relatedBy: .equal, toItem: self.textLabel, attribute: .bottomMargin, multiplier: 1.0, constant: 28))
     }
     
     private func reloadView() {
         let yOffset = self.arrowHeight
         self.textLabel.frame = CGRect(x: 7, y: yOffset, width: self.frame.size.width, height: self.frame.size.height - yOffset)
         
-        let rightHandBefore = self.frame.origin.x + self.frame.width
         self.textLabel.textColor = fontColor
         self.textLabel.text = self.text
         self.textLabel.font = UIFont.systemFont(ofSize: self.fontSize)
-        if let superview = self.superview {
-            self.textLabel.frame.size.width = superview.frame.width - 30
-        }
-        self.textLabel.sizeToFit()
-        
-        let newWidth = self.textLabel.frame.width + 20
-        let newHeight = self.textLabel.frame.height + 28
-        self.frame = CGRect(x: rightHandBefore - newWidth, y: self.frame.origin.y, width: newWidth, height: newHeight)
-        
-        if (self.widthConstraint != nil) {
-            self.removeConstraint(self.widthConstraint)
-        }
-        self.widthConstraint = NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.width, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: newWidth)
-        self.addConstraint(self.widthConstraint)
-        
-        if (self.heightConstraint != nil) {
-            self.removeConstraint(self.heightConstraint)
-        }
-        self.heightConstraint = NSLayoutConstraint(item: self, attribute: NSLayoutConstraint.Attribute.height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: NSLayoutConstraint.Attribute.notAnAttribute, multiplier: 1.0, constant: newHeight)
-        self.addConstraint(self.heightConstraint)
+ 
         self.setNeedsDisplay()
     }
     

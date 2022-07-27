@@ -232,7 +232,7 @@
 		3D781318203DF5CC004D4983 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */; };
 		3D78131A203DF5CC004D4983 /* TripsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847A056E1A02E757008F5371 /* TripsViewController.swift */; };
 		3D78131C203DF5CC004D4983 /* StatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D493C481E7C5EC800BB7B34 /* StatsViewController.swift */; };
-		3D78131D203DF5CC004D4983 /* RewardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* RewardsViewController.swift */; };
+		3D78131D203DF5CC004D4983 /* TrophySnowGlobeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* TrophySnowGlobeController.swift */; };
 		3D78131E203DF5CC004D4983 /* OtherTripsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D9F2EF01D11C71600BE4E0C /* OtherTripsViewController.swift */; };
 		3D78131F203DF5CC004D4983 /* RedeemRewardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D125EB71EB012C200DA2E6E /* RedeemRewardViewController.swift */; };
 		3D781320203DF5CC004D4983 /* TrophyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF08F4C1F96AFF500EC3892 /* TrophyViewController.swift */; };
@@ -374,7 +374,7 @@
 		841CBD94287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD93287E7EF1000F0685 /* TrophyConditionPushSelectorCell.swift */; };
 		841CBD97287F1D6A000F0685 /* TrophyConditionLocationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841CBD96287F1D6A000F0685 /* TrophyConditionLocationViewController.swift */; };
 		842141951C3DD9D2009DA851 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 842141941C3DD9D2009DA851 /* SpriteKit.framework */; };
-		8421419B1C3DDB86009DA851 /* RewardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* RewardsViewController.swift */; };
+		8421419B1C3DDB86009DA851 /* TrophySnowGlobeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419A1C3DDB86009DA851 /* TrophySnowGlobeController.swift */; };
 		8421419D1C3F06EE009DA851 /* CollectionTypeAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */; };
 		842141A71C407CEE009DA851 /* TripViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842141A61C407CEE009DA851 /* TripViewController.swift */; };
 		842FDCB41BD56F880079AFCC /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84F1375C1B5DADF60023EC82 /* SystemConfiguration.framework */; };
@@ -753,7 +753,7 @@
 		841CBD96287F1D6A000F0685 /* TrophyConditionLocationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrophyConditionLocationViewController.swift; sourceTree = "<group>"; };
 		841D87111BFD4E3000CE28CD /* Ride Report.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Ride Report.entitlements"; sourceTree = "<group>"; };
 		842141941C3DD9D2009DA851 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
-		8421419A1C3DDB86009DA851 /* RewardsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RewardsViewController.swift; sourceTree = "<group>"; };
+		8421419A1C3DDB86009DA851 /* TrophySnowGlobeController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrophySnowGlobeController.swift; sourceTree = "<group>"; };
 		8421419C1C3F06EE009DA851 /* CollectionTypeAdditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CollectionTypeAdditions.swift; sourceTree = "<group>"; };
 		842141A61C407CEE009DA851 /* TripViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TripViewController.swift; sourceTree = "<group>"; };
 		8429E5CB1A5DC58500EB3E94 /* Ride Report Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Ride Report Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1345,7 +1345,7 @@
 				8451FA771B9E24FF008ACDCD /* SettingsViewController.swift */,
 				847A056E1A02E757008F5371 /* TripsViewController.swift */,
 				3D493C481E7C5EC800BB7B34 /* StatsViewController.swift */,
-				8421419A1C3DDB86009DA851 /* RewardsViewController.swift */,
+				8421419A1C3DDB86009DA851 /* TrophySnowGlobeController.swift */,
 				3D9F2EF01D11C71600BE4E0C /* OtherTripsViewController.swift */,
 				3D125EB71EB012C200DA2E6E /* RedeemRewardViewController.swift */,
 				3DF08F4C1F96AFF500EC3892 /* TrophyViewController.swift */,
@@ -2429,7 +2429,7 @@
 				841CBD77287C8739000F0685 /* TrophyCalculationRange.swift in Sources */,
 				84EBAC342879358500DCB39B /* TripStats.swift in Sources */,
 				3D72BDA01F58ABE80043ECBA /* TripTrophy.swift in Sources */,
-				3D78131D203DF5CC004D4983 /* RewardsViewController.swift in Sources */,
+				3D78131D203DF5CC004D4983 /* TrophySnowGlobeController.swift in Sources */,
 				3D781320203DF5CC004D4983 /* TrophyViewController.swift in Sources */,
 				3D78135D203DF686004D4983 /* UIImage+HBAdditions.swift in Sources */,
 				3DD08F121ECE17DB00246B78 /* NSObject+HBAdditions.m in Sources */,
@@ -2635,7 +2635,7 @@
 				3D21CF531CA9D5DB002C7108 /* ReportModeClassificationViewController.swift in Sources */,
 				3D125EB81EB012C200DA2E6E /* RedeemRewardViewController.swift in Sources */,
 				840042631C1B774700368A82 /* RideShareViewController.swift in Sources */,
-				8421419B1C3DDB86009DA851 /* RewardsViewController.swift in Sources */,
+				8421419B1C3DDB86009DA851 /* TrophySnowGlobeController.swift in Sources */,
 				3DEF6A091FDF4CA600E5ABA7 /* TrophiesViewController.swift in Sources */,
 				3D2DBC091CAC7CB800016982 /* ModeSelectorView.swift in Sources */,
 				84BD37031A706C6D0084B6AF /* SetupFinishedViewController.swift in Sources */,

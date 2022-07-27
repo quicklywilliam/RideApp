@@ -10,10 +10,13 @@ import Foundation
 import Alamofire
 import SwiftyJSON
 import Charts
+import Presentr
 
 class TrophiesViewController: UITableViewController {
     private static let marginX: CGFloat = 18.0
     private static let minimumTrophySpacing: CGFloat = 10.0
+    
+    @IBOutlet public var snowGlobeHintView: UIView!
     
     public var trophyCategoryRows: [TrophyCategory] = []
     public var statsJson: JSON? = nil
@@ -43,6 +46,14 @@ class TrophiesViewController: UITableViewController {
             // avoid a bug that could have this called twice on app launch
             NotificationCenter.default.addObserver(self, selector: #selector(TrophiesViewController.updateData), name:UIApplication.didBecomeActiveNotification, object: nil)
         })
+        
+        if TripTrophy.trophyCount() <= 10 {
+            // dont give em a hint until they have some snow
+            self.snowGlobeHintView.isHidden = true
+        }
+        
+        self.tableView.contentInset = UIEdgeInsets(top: -1 * self.snowGlobeHintView.bounds.height, left: 0, bottom: 0, right: 0)
+        self.tableView.contentInsetAdjustmentBehavior = .automatic
         
         self.trophiesPerRow =  Int(floor((self.view.frame.size.width) / (TrophyBadgeButton.defaultBadgeDimension + TrophiesViewController.minimumTrophySpacing)))
         self.trophySpacing = (self.view.frame.size.width - 2*TrophiesViewController.marginX - (CGFloat(trophiesPerRow) * TrophyBadgeButton.defaultBadgeDimension)) / CGFloat(trophiesPerRow - 1)
@@ -489,7 +500,9 @@ class TrophiesViewController: UITableViewController {
     
     override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         if motion == .motionShake {
-            self.performSegue(withIdentifier: "showTrophySnowGlobe", sender: self)
+            
+            let trophyGlobeVC = self.storyboard!.instantiateViewController(withIdentifier: "trophyGlobeNavVC")
+            self.customPresentViewController(Presentr(presentationType: .fullScreen), viewController: trophyGlobeVC, animated: true, completion: nil)
         }
     }
 }

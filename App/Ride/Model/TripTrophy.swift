@@ -290,4 +290,15 @@ public class  TripTrophy : NSManagedObject {
         
         return dictResults
     }
+    
+    class func trophyCount() -> Int {
+        let context = CoreDataManager.shared.currentManagedObjectContext()
+        let fetchedRequest = NSFetchRequest<Trip>(entityName: "TripTrophy")
+        
+        if let count = try? context.count(for: fetchedRequest) {
+            return count
+        }
+        
+        return 0
+    }
 }

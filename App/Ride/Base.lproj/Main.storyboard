@@ -689,9 +689,39 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <view key="tableHeaderView" contentMode="scaleToFill" id="f1K-Ya-RV4">
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="140"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <subviews>
+                                <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="y not try giving your phone a shake?" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="15" translatesAutoresizingMaskIntoConstraints="NO" id="NeH-MD-Ux1">
+                                    <rect key="frame" x="64.5" y="22" width="274" height="20.5"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" white="0.60585118006993011" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </label>
+                                <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🐣" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="15" translatesAutoresizingMaskIntoConstraints="NO" id="0LE-Tk-jRX">
+                                    <rect key="frame" x="24.5" y="8" width="34" height="48"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="48" id="8Pw-pg-KW9"/>
+                                        <constraint firstAttribute="width" constant="34" id="Th3-NA-rir"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                    <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </label>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="NeH-MD-Ux1" firstAttribute="centerX" secondItem="f1K-Ya-RV4" secondAttribute="centerX" constant="14" id="7UV-EM-bJG"/>
+                                <constraint firstItem="NeH-MD-Ux1" firstAttribute="centerY" secondItem="0LE-Tk-jRX" secondAttribute="centerY" id="Owe-Ou-X0Q"/>
+                                <constraint firstItem="0LE-Tk-jRX" firstAttribute="top" secondItem="f1K-Ya-RV4" secondAttribute="top" constant="8" id="SXm-3b-oOl"/>
+                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="NeH-MD-Ux1" secondAttribute="trailing" constant="8" id="ZrN-o6-4oS"/>
+                                <constraint firstItem="NeH-MD-Ux1" firstAttribute="leading" secondItem="0LE-Tk-jRX" secondAttribute="trailing" constant="6" id="w5C-eJ-apQ"/>
+                            </constraints>
+                        </view>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="EncouragementsCell" rowHeight="168" id="oFW-0W-wqx">
-                                <rect key="frame" x="0.0" y="44.5" width="375" height="168"/>
+                                <rect key="frame" x="0.0" y="184.5" width="375" height="168"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="oFW-0W-wqx" id="qQm-6m-WF4">
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="168"/>
@@ -729,7 +759,7 @@
                                 </tableViewCellContentView>
                             </tableViewCell>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="StatsSeriesCell" id="v7k-DT-gaF">
-                                <rect key="frame" x="0.0" y="212.5" width="375" height="136"/>
+                                <rect key="frame" x="0.0" y="352.5" width="375" height="136"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="v7k-DT-gaF" id="skk-PV-abl">
                                     <rect key="frame" x="0.0" y="0.0" width="350.5" height="136"/>
@@ -789,7 +819,7 @@
                                 </constraints>
                             </tableViewCell>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="TrophyCategoryCell" rowHeight="136" id="LBX-80-HUQ">
-                                <rect key="frame" x="0.0" y="348.5" width="375" height="136"/>
+                                <rect key="frame" x="0.0" y="488.5" width="375" height="136"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="LBX-80-HUQ" id="be1-Nt-Ty7">
                                     <rect key="frame" x="0.0" y="0.0" width="350.5" height="136"/>
@@ -847,7 +877,7 @@
                                 </constraints>
                             </tableViewCell>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="EmptyTableViewCell" rowHeight="0.0" id="3aP-Kc-lhQ">
-                                <rect key="frame" x="0.0" y="484.5" width="375" height="1.1920928955078125e-07"/>
+                                <rect key="frame" x="0.0" y="624.5" width="375" height="1.1920928955078125e-07"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="3aP-Kc-lhQ" id="auC-SV-rB6">
                                     <rect key="frame" x="0.0" y="0.0" width="375" height="1.1920928955078125e-07"/>
@@ -861,33 +891,31 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" id="4Lr-BO-c05"/>
+                    <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
+                        <outlet property="snowGlobeHintView" destination="f1K-Ya-RV4" id="Ppw-qL-uds"/>
                         <segue destination="x1F-ty-14F" kind="show" identifier="showTrophyCategoryViewController" id="huo-hH-xrE"/>
-                        <segue destination="4DY-1f-UaH" kind="presentation" identifier="showTrophySnowGlobe" modalTransitionStyle="crossDissolve" id="wl1-hz-NYb"/>
                         <segue destination="yqV-GZ-Luw" kind="show" identifier="showStatsViewController" id="Ik8-sE-4ta"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="73k-DN-7C5" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-754" y="-225"/>
+            <point key="canvasLocation" x="-796" y="-331.48425787106447"/>
         </scene>
-        <!--Rewards View Controller-->
+        <!--Trophy Snow Globe Controller-->
         <scene sceneID="550-Jo-gSm">
             <objects>
-                <viewController storyboardIdentifier="rewardsViewController" id="hgj-Ug-fDs" customClass="RewardsViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" ambiguous="YES" id="hJl-Yr-562">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
+                <viewController storyboardIdentifier="trophyGlobeVC" id="hgj-Ug-fDs" customClass="TrophySnowGlobeController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="hJl-Yr-562">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OXK-3C-Lwj" customClass="SKView">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="585.5"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OXK-3C-Lwj" customClass="SKView">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                                 <subviews>
                                     <view hidden="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DQX-lR-nka" customClass="PopupView" customModule="Ride_Report" customModuleProvider="target">
-                                        <rect key="frame" x="149.5" y="159" width="76" height="45"/>
+                                        <rect key="frame" x="149.5" y="159" width="76" height="113.5"/>
                                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="45" id="kvk-uL-dhB"/>
-                                        </constraints>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="color" keyPath="strokeColor">
                                                 <color key="value" red="0.90196079019999997" green="0.90196079019999997" blue="0.90196079019999997" alpha="0.85999999999999999" colorSpace="custom" customColorSpace="sRGB"/>
@@ -918,19 +946,13 @@
                                                 <color key="value" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
-                                        <variation key="widthClass=compact">
-                                            <mask key="constraints">
-                                                <include reference="kvk-uL-dhB"/>
-                                            </mask>
-                                        </variation>
                                     </view>
                                 </subviews>
                                 <color key="backgroundColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
-                                    <constraint firstAttribute="bottom" secondItem="DQX-lR-nka" secondAttribute="bottom" constant="381.5" id="1b5-kW-wAy"/>
-                                    <constraint firstItem="DQX-lR-nka" firstAttribute="top" secondItem="OXK-3C-Lwj" secondAttribute="top" constant="159" id="2OQ-ma-5kx"/>
-                                    <constraint firstItem="DQX-lR-nka" firstAttribute="leading" secondItem="OXK-3C-Lwj" secondAttribute="leading" constant="149.33333333333337" id="DCa-rl-KPN"/>
-                                    <constraint firstAttribute="trailing" secondItem="DQX-lR-nka" secondAttribute="trailing" constant="149.5" id="Vdf-h4-mk4"/>
+                                    <constraint firstItem="DQX-lR-nka" firstAttribute="centerY" secondItem="OXK-3C-Lwj" secondAttribute="centerY" id="G7Y-6Z-azv"/>
+                                    <constraint firstItem="DQX-lR-nka" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="OXK-3C-Lwj" secondAttribute="leading" constant="10" id="Oks-Vv-LKV"/>
+                                    <constraint firstItem="DQX-lR-nka" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="OXK-3C-Lwj" secondAttribute="leading" constant="10" id="v8G-DR-OXD"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -942,20 +964,16 @@
                             <constraint firstItem="OXK-3C-Lwj" firstAttribute="top" secondItem="hJl-Yr-562" secondAttribute="top" id="Fzv-SG-Yis"/>
                             <constraint firstItem="DQX-lR-nka" firstAttribute="centerX" secondItem="IMm-hR-chi" secondAttribute="centerX" id="Ubo-3g-bui"/>
                             <constraint firstItem="OXK-3C-Lwj" firstAttribute="bottom" secondItem="IMm-hR-chi" secondAttribute="bottom" id="diO-iV-xFo"/>
-                            <constraint firstItem="DQX-lR-nka" firstAttribute="centerY" secondItem="hJl-Yr-562" secondAttribute="centerY" multiplier="2:3" id="upK-dt-UyT"/>
                         </constraints>
                         <variation key="widthClass=compact">
                             <mask key="subviews">
                                 <include reference="OXK-3C-Lwj"/>
                             </mask>
-                            <mask key="constraints">
-                                <include reference="upK-dt-UyT"/>
-                            </mask>
                         </variation>
                     </view>
                     <navigationItem key="navigationItem" id="3aX-t8-ad2">
                         <barButtonItem key="backBarButtonItem" title="Rides" id="82z-Z0-dZc"/>
-                        <barButtonItem key="leftBarButtonItem" title="Done" id="5aH-HX-FDW">
+                        <barButtonItem key="leftBarButtonItem" title="Leave this place" id="5aH-HX-FDW">
                             <connections>
                                 <action selector="cancel:" destination="hgj-Ug-fDs" id="pUx-QC-qvr"/>
                             </connections>
@@ -969,7 +987,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Gdo-v0-RHm" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1695" y="-1253"/>
+            <point key="canvasLocation" x="1601" y="-1200"/>
         </scene>
         <!--Trophies-->
         <scene sceneID="GeD-n6-O1T">
@@ -1789,20 +1807,21 @@ Label</string>
         <!--Navigation Controller-->
         <scene sceneID="SGf-9P-kcR">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="4DY-1f-UaH" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="trophyGlobeNavVC" automaticallyAdjustsScrollViewInsets="NO" id="4DY-1f-UaH" sceneMemberID="viewController">
                     <toolbarItems/>
+                    <navigationItem key="navigationItem" id="azl-9h-wUS"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="LHv-JG-cJY">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="56"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="hgj-Ug-fDs" kind="relationship" relationship="rootViewController" id="saF-ke-Ibi"/>
+                        <segue destination="hgj-Ug-fDs" kind="relationship" relationship="rootViewController" id="Bgp-xn-6YF"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mXa-RL-gDL" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="943" y="-1228"/>
+            <point key="canvasLocation" x="750" y="-1200"/>
         </scene>
         <!--RideShareViewController-->
         <scene sceneID="O56-uA-b4C">
