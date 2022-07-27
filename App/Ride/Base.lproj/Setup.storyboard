@@ -1004,7 +1004,202 @@ You are making a difference!</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xOM-Lm-JOD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-732.30769230769226" y="393.8388625592417"/>
+            <point key="canvasLocation" x="-815" y="369"/>
+        </scene>
+        <!--Setup Select Bike Type View Controller-->
+        <scene sceneID="WXg-1I-nFU">
+            <objects>
+                <viewController storyboardIdentifier="setupSelectBikeTypeVC" id="1Jl-2k-y9M" customClass="SetupSelectBikeTypeViewController" customModule="Ride_Report" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="edO-WA-fbV">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="hTs-wz-K4P">
+                                <rect key="frame" x="45" y="336.5" width="285" height="85"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="85" id="Jgq-Sk-26g"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="filled" image="setup_yes_selected" imagePlacement="leading" imagePadding="20">
+                                    <attributedString key="attributedTitle">
+                                        <fragment content="Ebike">
+                                            <attributes>
+                                                <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                <font key="NSFont" metaFont="systemBold" size="16"/>
+                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                    <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="ebikeButtonPressed:" destination="1Jl-2k-y9M" eventType="touchUpInside" id="CAY-mq-hkL"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="9W4-jl-taB">
+                                <rect key="frame" x="45" y="450" width="285" height="85"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" image="setup_no_selected" imagePlacement="leading" imagePadding="20">
+                                    <attributedString key="attributedTitle">
+                                        <fragment content="Pedal Bike">
+                                            <attributes>
+                                                <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                <font key="NSFont" metaFont="systemBold" size="16"/>
+                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                    <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="pedalBikeButtonPressed:" destination="1Jl-2k-y9M" eventType="touchUpInside" id="fJW-op-nfQ"/>
+                                </connections>
+                            </button>
+                            <textField opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="🚲" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="uPt-8d-wkG">
+                                <rect key="frame" x="105" y="20" width="127" height="150"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="127" id="bW2-If-uKT"/>
+                                    <constraint firstAttribute="height" constant="150" id="lv8-m8-4Dy"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="100"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ride App will optimize your experience for your bike." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zX3-To-wGV">
+                                <rect key="frame" x="50" y="278.5" width="275" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="275" id="6yL-b2-Flp"/>
+                                    <constraint firstAttribute="height" constant="50" id="F1r-Fr-BtU"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7Nd-Ps-edY">
+                                <rect key="frame" x="205" y="577" width="150" height="40"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Continue"/>
+                                <connections>
+                                    <action selector="continueButtonPressed:" destination="JwN-hh-n29" eventType="touchUpInside" id="i5d-Dy-MCd"/>
+                                    <action selector="continueButtonPressed:" destination="1Jl-2k-y9M" eventType="touchUpInside" id="jBb-32-Nof"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vKi-qu-nEI">
+                                <rect key="frame" x="20" y="577" width="150" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="b1D-iY-5xn"/>
+                                    <constraint firstAttribute="width" constant="150" id="mzl-Mu-bFx"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Skip"/>
+                                <connections>
+                                    <action selector="continueButtonPressed:" destination="1Jl-2k-y9M" eventType="touchUpInside" id="tae-Gr-DrB"/>
+                                    <action selector="skipButtonPressed:" destination="JwN-hh-n29" eventType="touchUpInside" id="VwK-gN-R9n"/>
+                                    <action selector="skipButtonPressed:" destination="1Jl-2k-y9M" eventType="touchUpInside" id="kLX-um-co3"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="⚡️" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="euL-fn-JeM">
+                                <rect key="frame" x="264" y="340.5" width="49" height="69"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="49" id="P6n-dy-lUn"/>
+                                    <constraint firstAttribute="height" constant="69" id="ccK-hK-HTT"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name=".AppleColorEmojiUI" family=".Apple Color Emoji UI" pointSize="40"/>
+                                <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vnl-IU-2wa">
+                                <rect key="frame" x="62.5" y="169" width="250" height="75"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="75" id="Iqf-uW-cb8"/>
+                                    <constraint firstAttribute="width" constant="250" id="R5Z-aB-auX"/>
+                                </constraints>
+                                <attributedString key="attributedText">
+                                    <fragment content="What ">
+                                        <attributes>
+                                            <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <font key="NSFont" metaFont="system" size="24"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                    <fragment content="type of bike">
+                                        <attributes>
+                                            <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <font key="NSFont" size="24" name="HelveticaNeue-Bold"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                    <fragment content=" will you mostly ride?">
+                                        <attributes>
+                                            <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <font key="NSFont" metaFont="system" size="24"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                </attributedString>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🥵" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5pe-LS-15N">
+                                <rect key="frame" x="263" y="454" width="49" height="69"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="69" id="Ja5-EB-GmU"/>
+                                    <constraint firstAttribute="width" constant="49" id="bYE-i7-lib"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name=".AppleColorEmojiUI" family=".Apple Color Emoji UI" pointSize="32"/>
+                                <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="❓" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="lHq-cY-V2l">
+                                <rect key="frame" x="177" y="36" width="127" height="150"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="127" id="eUs-b6-nRA"/>
+                                    <constraint firstAttribute="height" constant="150" id="oxD-QZ-V4h"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="79"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rnh-LU-ncX"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="rnh-LU-ncX" firstAttribute="bottom" secondItem="7Nd-Ps-edY" secondAttribute="bottom" constant="50" id="5AG-i8-ehX"/>
+                            <constraint firstItem="7Nd-Ps-edY" firstAttribute="width" secondItem="vKi-qu-nEI" secondAttribute="width" id="5uh-ws-Orn"/>
+                            <constraint firstItem="rnh-LU-ncX" firstAttribute="trailing" secondItem="euL-fn-JeM" secondAttribute="trailing" constant="62" id="A0S-BL-SOF"/>
+                            <constraint firstItem="lHq-cY-V2l" firstAttribute="centerY" secondItem="uPt-8d-wkG" secondAttribute="centerY" constant="16" id="APL-eL-tgt"/>
+                            <constraint firstItem="9W4-jl-taB" firstAttribute="height" secondItem="hTs-wz-K4P" secondAttribute="height" id="Bhh-EN-2Ek"/>
+                            <constraint firstItem="rnh-LU-ncX" firstAttribute="trailing" secondItem="hTs-wz-K4P" secondAttribute="trailing" constant="45" id="Bsw-hV-NZK"/>
+                            <constraint firstItem="9W4-jl-taB" firstAttribute="width" secondItem="hTs-wz-K4P" secondAttribute="width" id="CTp-jK-oNb"/>
+                            <constraint firstItem="vKi-qu-nEI" firstAttribute="top" secondItem="9W4-jl-taB" secondAttribute="bottom" constant="42" id="DpX-mZ-edq"/>
+                            <constraint firstItem="Vnl-IU-2wa" firstAttribute="top" secondItem="uPt-8d-wkG" secondAttribute="bottom" constant="-1" id="FXg-mh-V0b"/>
+                            <constraint firstItem="lHq-cY-V2l" firstAttribute="leading" secondItem="uPt-8d-wkG" secondAttribute="trailing" constant="-55" id="It4-8t-cTd"/>
+                            <constraint firstItem="hTs-wz-K4P" firstAttribute="leading" secondItem="rnh-LU-ncX" secondAttribute="leading" constant="45" id="LsB-AD-IiQ"/>
+                            <constraint firstItem="5pe-LS-15N" firstAttribute="centerY" secondItem="9W4-jl-taB" secondAttribute="centerY" constant="-4" id="Q6F-rf-SH4"/>
+                            <constraint firstItem="euL-fn-JeM" firstAttribute="centerY" secondItem="hTs-wz-K4P" secondAttribute="centerY" constant="-4" id="VZB-yh-4EF"/>
+                            <constraint firstItem="7Nd-Ps-edY" firstAttribute="height" secondItem="vKi-qu-nEI" secondAttribute="height" id="W5S-8B-ZbF"/>
+                            <constraint firstItem="vKi-qu-nEI" firstAttribute="leading" secondItem="rnh-LU-ncX" secondAttribute="leading" constant="20" id="a2Y-io-Cyh"/>
+                            <constraint firstItem="rnh-LU-ncX" firstAttribute="bottom" secondItem="vKi-qu-nEI" secondAttribute="bottom" constant="50" id="aAR-FJ-WW2"/>
+                            <constraint firstItem="uPt-8d-wkG" firstAttribute="top" secondItem="rnh-LU-ncX" secondAttribute="top" constant="20" id="aJd-VK-T90"/>
+                            <constraint firstItem="rnh-LU-ncX" firstAttribute="trailing" secondItem="5pe-LS-15N" secondAttribute="trailing" constant="63" id="fVN-tb-ggO"/>
+                            <constraint firstItem="rnh-LU-ncX" firstAttribute="trailing" secondItem="7Nd-Ps-edY" secondAttribute="trailing" constant="20" id="oCl-n2-Atu"/>
+                            <constraint firstItem="zX3-To-wGV" firstAttribute="centerX" secondItem="rnh-LU-ncX" secondAttribute="centerX" id="rva-x6-G0H"/>
+                            <constraint firstItem="hTs-wz-K4P" firstAttribute="top" secondItem="zX3-To-wGV" secondAttribute="bottom" constant="8" id="tDH-SA-dNb"/>
+                            <constraint firstItem="Vnl-IU-2wa" firstAttribute="centerX" secondItem="rnh-LU-ncX" secondAttribute="centerX" id="uWa-am-T58"/>
+                            <constraint firstItem="9W4-jl-taB" firstAttribute="leading" secondItem="hTs-wz-K4P" secondAttribute="leading" id="vsd-hy-Ej2"/>
+                            <constraint firstItem="9W4-jl-taB" firstAttribute="top" secondItem="hTs-wz-K4P" secondAttribute="bottom" constant="28.333333333333258" id="w7T-Wz-sLz"/>
+                            <constraint firstItem="7Nd-Ps-edY" firstAttribute="centerY" secondItem="vKi-qu-nEI" secondAttribute="centerY" id="x37-GE-bkF"/>
+                            <constraint firstItem="uPt-8d-wkG" firstAttribute="centerX" secondItem="rnh-LU-ncX" secondAttribute="centerX" constant="-19" id="yMU-Hn-z52"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="continueButton" destination="7Nd-Ps-edY" id="y11-eS-kI0"/>
+                        <outlet property="ebikeButton" destination="hTs-wz-K4P" id="BWc-zu-dtL"/>
+                        <outlet property="pedalBikeButton" destination="9W4-jl-taB" id="4vO-nc-8HY"/>
+                        <outlet property="skipButton" destination="vKi-qu-nEI" id="vgg-Np-vwu"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="WGr-cc-FKc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1519.2" y="367.46626686656674"/>
         </scene>
     </scenes>
     <resources>

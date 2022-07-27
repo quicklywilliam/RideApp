@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="20086" systemVersion="21F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="26">
     <entity name="Profile" representedClassName=".Profile" syncable="YES">
+        <attribute name="bikeTypeInteger" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="denverSubsidyProgramMember" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="gender" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
@@ -87,7 +88,7 @@
         <relationship name="trip" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Trip" inverseName="tripTrophies" inverseEntity="Trip"/>
     </entity>
     <elements>
-        <element name="Profile" positionX="-63" positionY="-18" width="128" height="164"/>
+        <element name="Profile" positionX="-63" positionY="-18" width="128" height="179"/>
         <element name="Trip" positionX="-9" positionY="99" width="128" height="434"/>
         <element name="TripLocation" positionX="-27" positionY="90" width="128" height="149"/>
         <element name="TripsListRow" positionX="-45" positionY="135" width="128" height="119"/>

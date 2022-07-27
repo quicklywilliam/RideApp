@@ -14,6 +14,7 @@ extension Profile {
     @NSManaged var voucherCode : String?
     @NSManaged var purchaseStore : String?
     @NSManaged var denverSubsidyProgramMember : Bool
+    @NSManaged public var bikeTypeInteger: Int16
     @NSManaged var lastTrophyMigrationVersionNumber : Int16
     @NSManaged var hasCompletedSetup : Bool
 }

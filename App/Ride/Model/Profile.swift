@@ -12,8 +12,15 @@ import CoreLocation
 import HealthKit
 import CocoaLumberjack
 
+
+@objc public enum BikeType : Int16, Encodable {
+    case unknown = 0
+    case pedalBike
+    case eBike
+    case multipleBikes
+}
+
 public class Profile: NSManagedObject {
-    
     public var weightKilograms: Double? {
         get {
             willAccessValue(forKey: "weightKilograms")
@@ -52,6 +59,15 @@ public class Profile: NSManagedObject {
                 return uid
             }
             return userId
+        }
+    }
+    
+    var bikeType : BikeType {
+        get {
+            return BikeType(rawValue: self.bikeTypeInteger) ?? BikeType.unknown
+        }
+        set {
+            self.bikeTypeInteger = newValue.rawValue
         }
     }
     

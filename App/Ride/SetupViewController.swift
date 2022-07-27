@@ -35,6 +35,9 @@ class SetupViewController: UINavigationController  {
     }
     
     func setupViewControllersForGettingStarted() {
+        let setupBikeTypeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupSelectBikeTypeVC") as! SetupChildViewController
+        self.setupVC(vc: setupBikeTypeVC)
+        
         let setupWelcomeVC = self.storyboard!.instantiateViewController(withIdentifier: "setupWelcomeVC") as! SetupChildViewController
         self.setupVC(vc: setupWelcomeVC)
         
@@ -54,7 +57,9 @@ class SetupViewController: UINavigationController  {
             self.setupVC(vc: setupPermissionVC)
             self.myViewControllers.append(setupPermissionVC)
         }
-                
+        
+        self.myViewControllers.append(setupBikeTypeVC)
+        
         self.myViewControllers.append(setupFinished)
         
         self.myViewControllers.first!.childViewControllerWillPresent()

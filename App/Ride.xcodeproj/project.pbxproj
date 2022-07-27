@@ -403,6 +403,8 @@
 		847F5633285961CE004A45DF /* AnimatedHandshakeEmojiLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847F5632285961CE004A45DF /* AnimatedHandshakeEmojiLabel.swift */; };
 		848777B71A6834C300B59B06 /* UIView+HBadditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848777B61A6834C300B59B06 /* UIView+HBadditions.swift */; };
 		848777B91A683A4A00B59B06 /* PopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848777B81A683A4A00B59B06 /* PopupView.swift */; };
+		849A0E442891B85A00FC040F /* SetupSelectBikeTypeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849A0E432891B85A00FC040F /* SetupSelectBikeTypeViewController.swift */; };
+		849A0E452891B85A00FC040F /* SetupSelectBikeTypeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849A0E432891B85A00FC040F /* SetupSelectBikeTypeViewController.swift */; };
 		849FB1F61B87F1250002306F /* ride.report.cer in Resources */ = {isa = PBXBuildFile; fileRef = 849FB1F51B87F1250002306F /* ride.report.cer */; };
 		84AFFEAB1B041462009ABC19 /* ColorPallete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AFFEAA1B041462009ABC19 /* ColorPallete.swift */; };
 		84B223A91A881C3900CA27EB /* UIDevice+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 84B223A81A881C3900CA27EB /* UIDevice+HBAdditions.m */; };
@@ -778,6 +780,7 @@
 		848777B61A6834C300B59B06 /* UIView+HBadditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = "UIView+HBadditions.swift"; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		848777B81A683A4A00B59B06 /* PopupView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = PopupView.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		849162A11ADC3FCB0035900B /* Ride Tests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Ride Tests-Bridging-Header.h"; sourceTree = "<group>"; };
+		849A0E432891B85A00FC040F /* SetupSelectBikeTypeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SetupSelectBikeTypeViewController.swift; sourceTree = "<group>"; };
 		849FB1F51B87F1250002306F /* ride.report.cer */ = {isa = PBXFileReference; lastKnownFileType = file; path = ride.report.cer; sourceTree = "<group>"; };
 		84AFFEAA1B041462009ABC19 /* ColorPallete.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = ColorPallete.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
 		84B223A71A881C3900CA27EB /* UIDevice+HBAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = "UIDevice+HBAdditions.h"; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objcpp; };
@@ -1276,6 +1279,7 @@
 			children = (
 				84BD37021A706C6D0084B6AF /* SetupFinishedViewController.swift */,
 				327DD9D2284E709A008044D7 /* BikeShopTableViewController.swift */,
+				849A0E432891B85A00FC040F /* SetupSelectBikeTypeViewController.swift */,
 				84EA5BE01A6DE84900C71F53 /* SetupViewController.swift */,
 				84EA5BED1A6F226400C71F53 /* SetupPermissionsViewController.swift */,
 				84BD36FF1A706A0E0084B6AF /* SetupWelcomeViewController.swift */,
@@ -2446,6 +2450,7 @@
 				84EBAC2C28790A3200DCB39B /* TrophyProgress.swift in Sources */,
 				84EBAC3828795C4B00DCB39B /* Trophydex.swift in Sources */,
 				3D0D560A1F58C8DB00410679 /* TripsManager.swift in Sources */,
+				849A0E452891B85A00FC040F /* SetupSelectBikeTypeViewController.swift in Sources */,
 				3D781315203DF5CC004D4983 /* ReportModeClassificationViewController.swift in Sources */,
 				3D781360203DF6B6004D4983 /* Reachability.m in Sources */,
 				3D78135B203DF686004D4983 /* UIKit+ClosureAdditions.swift in Sources */,
@@ -2571,6 +2576,7 @@
 				3D3DB2941FEC738800DFF9CF /* TrophyDefinition.swift in Sources */,
 				3DF08F4D1F96AFF600EC3892 /* TrophyViewController.swift in Sources */,
 				8411B0881C20EC20002E8E80 /* DMActivityInstagram.m in Sources */,
+				849A0E442891B85A00FC040F /* SetupSelectBikeTypeViewController.swift in Sources */,
 				3D72BD951F58ABE80043ECBA /* RideReport.xcdatamodeld in Sources */,
 				842141A71C407CEE009DA851 /* TripViewController.swift in Sources */,
 				84EBAC2E28790B0000DCB39B /* TrophyReward.swift in Sources */,

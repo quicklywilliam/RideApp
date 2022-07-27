@@ -42,9 +42,10 @@ public class AppAPIClient {
 
         let profileDict: [String: Any] = [
             "user_id": profile.userId.uuidString,
-            "voucher_code": profile.voucherCode,
-            "purchase_store": profile.purchaseStore,
-            "denver_subsidy_program_member": profile.denverSubsidyProgramMember
+            "voucher_code": profile.voucherCode ?? "",
+            "purchase_store": profile.purchaseStore ?? "",
+            "denver_subsidy_program_member": profile.denverSubsidyProgramMember,
+            "bike_type": profile.bikeType.rawValue
         ]
         
         let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
@@ -59,7 +60,8 @@ public class AppAPIClient {
                 Mixpanel.mainInstance().people.set(properties: [
                     "user_id":profile.userId.uuidString,
                     "purchase_store":profile.purchaseStore,
-                    "denver_subsidy_program_member": profile.denverSubsidyProgramMember
+                    "denver_subsidy_program_member": profile.denverSubsidyProgramMember,
+                    "bike_type": Int(profile.bikeType.rawValue)
                 ])
 
             case .failure(let error):

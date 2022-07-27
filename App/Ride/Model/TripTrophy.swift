@@ -141,6 +141,9 @@ public class  TripTrophy : NSManagedObject {
                         if definition.trophyProgress.progress >= 0.75 {
                             // if they are over 7% of the way to the next count trophy
                             encouragements.append(definition)
+                        } else if let exactValue = definition.range?.exactValue, exactValue == 1 {
+                            // special case for bobble chick!
+                            encouragements.append(definition)
                         }
                         break categoryLoop
                     case .rideStreak:
