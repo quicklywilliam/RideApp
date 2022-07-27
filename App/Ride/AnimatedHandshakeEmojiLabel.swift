@@ -16,7 +16,13 @@ struct MultiSkintoneHandshakeEmoji {
     
     static var randomHandShake: String {
         get {
-            return rightwardBaseEmoji + String.emojiSkinToneModifiers[Int(arc4random_uniform(UInt32(String.emojiSkinToneModifiers.count)))] + zeroWidthJoin + leftwardBaseEmoji + String.emojiSkinToneModifiers[Int(arc4random_uniform(UInt32(String.emojiSkinToneModifiers.count)))]
+            if #available(iOS 15.4, *) {
+                return rightwardBaseEmoji + String.emojiSkinToneModifiers[Int(arc4random_uniform(UInt32(String.emojiSkinToneModifiers.count)))] + zeroWidthJoin + leftwardBaseEmoji + String.emojiSkinToneModifiers[Int(arc4random_uniform(UInt32(String.emojiSkinToneModifiers.count)))]
+
+            } else {
+                // older OS's do not support the multi-skintone handshake
+                return "🤝"
+            }
         }
     }
 }
