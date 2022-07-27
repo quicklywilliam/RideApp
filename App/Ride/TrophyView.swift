@@ -201,4 +201,28 @@ import Kingfisher
         
         self.setContentHuggingPriority(UILayoutPriority.defaultHigh, for: .vertical)
     }
+    
+    
+    func bobbleEmoji() {
+        CATransaction.begin()
+        
+        let shakeAnimation = CAKeyframeAnimation(keyPath: "transform")
+        
+        //let rotationOffsets = [M_PI, -M_PI_2, -0.2, 0.2, -0.2, 0.2, -0.2, 0.2, 0.0]
+        shakeAnimation.values = [
+            NSValue(caTransform3D:CATransform3DMakeRotation(10 * CGFloat(CGFloat.pi/180), 0, 0, -1)),
+            NSValue(caTransform3D: CATransform3DMakeRotation(-10 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
+            NSValue(caTransform3D: CATransform3DMakeRotation(6 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
+            NSValue(caTransform3D: CATransform3DMakeRotation(-6 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
+            NSValue(caTransform3D: CATransform3DMakeRotation(2 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
+            NSValue(caTransform3D: CATransform3DMakeRotation(-2 * CGFloat(CGFloat.pi/180), 0, 0, 1))
+        ]
+        shakeAnimation.keyTimes = [0, 0.2, 0.4, 0.65, 0.8, 1]
+        shakeAnimation.isAdditive = true
+        shakeAnimation.duration = 0.6
+        
+        emojiLabel.layer.add(shakeAnimation, forKey:"transform")
+        
+        CATransaction.commit()
+    }
 }

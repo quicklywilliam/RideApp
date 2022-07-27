@@ -209,29 +209,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         self.tableView.updateConstraints()
     }
     
-    func bobbleView(_ view: UIView) {
-        CATransaction.begin()
-        
-        let shakeAnimation = CAKeyframeAnimation(keyPath: "transform")
-        
-        //let rotationOffsets = [M_PI, -M_PI_2, -0.2, 0.2, -0.2, 0.2, -0.2, 0.2, 0.0]
-        shakeAnimation.values = [
-            NSValue(caTransform3D:CATransform3DMakeRotation(10 * CGFloat(CGFloat.pi/180), 0, 0, -1)),
-            NSValue(caTransform3D: CATransform3DMakeRotation(-10 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
-            NSValue(caTransform3D: CATransform3DMakeRotation(6 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
-            NSValue(caTransform3D: CATransform3DMakeRotation(-6 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
-            NSValue(caTransform3D: CATransform3DMakeRotation(2 * CGFloat(CGFloat.pi/180), 0, 0, 1)),
-            NSValue(caTransform3D: CATransform3DMakeRotation(-2 * CGFloat(CGFloat.pi/180), 0, 0, 1))
-        ]
-        shakeAnimation.keyTimes = [0, 0.2, 0.4, 0.65, 0.8, 1]
-        shakeAnimation.isAdditive = true
-        shakeAnimation.duration = 0.6
-        
-        view.layer.add(shakeAnimation, forKey:"transform")
-        
-        CATransaction.commit()
-    }
-    
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         
@@ -371,7 +348,7 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
 
     
     private func configureTableHeaderView() -> UIView {
-        self.trophyView = TrophyView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
+        self.trophyView = TrophyView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width - 8, height: 64.0))
         let stackView = UIStackView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.self.width, height: 64.0))
         self.trophyView!.emojiFont = UIFont.systemFont(ofSize: 50)
         self.trophyView!.bodyFont = UIFont.systemFont(ofSize: 20, weight: .semibold)
@@ -397,7 +374,10 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
             }
         } else if Trip.tripCount(activityType: .cycling) == 0 {
             self.trophyView!.emoji = "🐣"
-            self.trophyView!.body = "No Rides Yet"
+            self.trophyView!.delay(1) {
+                self.trophyView!.bobbleEmoji()
+            }
+            self.trophyView!.body = "Earn this sweet baby chick trophy with your first ride!"
         } else {
             self.trophyView!.emoji = "💗"
             self.trophyView!.body = "Ride to start a ride streak"
