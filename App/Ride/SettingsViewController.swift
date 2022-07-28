@@ -150,12 +150,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         if (cell == self.sendReportTableViewCell) {
             self.sendLogFile()
         } else if (cell == self.deleteDataTableViewCell) {
-            let alertController = UIAlertController(title: "As described in our Terms of Service, Ride App collects aggregate and anonymized data to help make biking better. We will never share your personal information. If you wish for us to remove any data we've collected, you can file a Data Deletion Request.", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
+            let alertController = UIAlertController(title: "As described in our Terms of Service, Ride App collects aggregate and anonymized data to help make biking better. We do not collect or share your personal information, including route data. You can also ask us to delete any anonymized data we've collected about you.", message: nil, preferredStyle: UIAlertController.Style.actionSheet)
             alertController.addAction(UIAlertAction(title: "View Terms of Service", style: UIAlertAction.Style.default, handler: { (_) in
                 UIApplication.shared.open(URL(string: "https://ride.app/terms-of-service")!)
                 cell.isSelected = false
             }))
-            alertController.addAction(UIAlertAction(title: "File Data Deletion Request", style: UIAlertAction.Style.destructive, handler: { (_) in
+            alertController.addAction(UIAlertAction(title: "Permanently Delete Aggregate Data", style: UIAlertAction.Style.destructive, handler: { (_) in
                 self.sendDataDeletionRequest()
                 cell.isSelected = false
             }))
@@ -300,26 +300,7 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
     }
     
     func sendDataDeletionRequest() {
-        guard MFMailComposeViewController.canSendMail() else {
-            let alertController = UIAlertController(title: "No email account", message: "Whoops, it looks like you don't have an email account configured on this iPhone. If you don't wish to set one up right now, you can file a data deletion request by emailing us at legal@ridereport.com.", preferredStyle: UIAlertController.Style.alert)
-            alertController.addAction(UIAlertAction(title: "Got it", style: UIAlertAction.Style.cancel, handler: nil))
-            self.present(alertController, animated: true, completion: nil)
-            
-            return
-        }
-        
-        
-        let uidToken = Profile.profile().userId.uuidString
-        let body = String(format: "I hereby request that Knock Software Inc destroy all personal data records.\n\n\n\n\n=====================\n User Identifier Token:%@", uidToken)
-        
-        let composer = MFMailComposeViewController()
-        composer.setToRecipients(["legal@ridereport.com"])
-        composer.setSubject("Data Deletion Request")
-
-        composer.mailComposeDelegate = self
-        composer.setMessageBody(body as String, isHTML: false)
-        
-        self.present(composer, animated:true, completion:nil)
+        AppAPIClient.shared.fileDataDeletionRequest()
     }
     
     func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {

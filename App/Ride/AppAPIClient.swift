@@ -72,6 +72,32 @@ public class AppAPIClient {
 
     }
     
+    public func fileDataDeletionRequest() {
+        let uidToken = Profile.profile().userId.uuidString
+        let body = String(format: "*Data Deletion Request*\n\n\n\n\n=====================\n User Identifier Token:%@", uidToken)
+        
+        
+        let payload: [String: Any] = [
+            "text": body
+        ]
+        
+        let headers = ["Content-Type": "application/json"]
+        let url = URL.init(string: "https://hooks.slack.com/services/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")!
+
+
+        Alamofire.request(url, method:.post, parameters: payload,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+            switch response.result {
+            case .success(_):
+                DDLogInfo("Sent data deletion request")
+
+            case .failure(let error):
+                DDLogWarn(String(format: "Error sending data deletion request: %@", error as CVarArg))
+            }
+        }
+
+
+    }
+    
     func getTrophydex(completionHandler: @escaping ()->Void = {}) {
         Alamofire.request("https://raw.githubusercontent.com/RideReport/TrophyDataSpecification/main/trophy_categories.json", method:.get) .responseString { (response) in
                 switch response.result {
