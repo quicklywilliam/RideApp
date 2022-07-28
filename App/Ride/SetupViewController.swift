@@ -85,7 +85,7 @@ class SetupViewController: UINavigationController  {
                 }
             }
         }
-        if (!hasAddedSubsidyToSetup && (RouteManager.authorizationStatus() == .authorizedAlways || RouteManager.authorizationStatus() == .authorizedWhenInUse)) {
+        if (Profile.profile().bikeType == .eBike && !hasAddedSubsidyToSetup && (RouteManager.authorizationStatus() == .authorizedAlways || RouteManager.authorizationStatus() == .authorizedWhenInUse)) {
             if let currentLocation = RouteRecorder.shared.routeManager.currentLocation {
                 let denverCenterPoint = CLLocation(latitude: 39.7401943650473, longitude: -104.98775482177734)
                 let distanceFromDenverCenter = currentLocation.distance(from: denverCenterPoint)
