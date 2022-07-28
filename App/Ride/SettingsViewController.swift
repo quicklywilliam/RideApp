@@ -96,6 +96,12 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
             return 0
         }
         
+        let isTestFlight = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        
+        if (indexPath.section == 1 && !(shouldShowDebugRows || isTestFlight)) {
+            return 0
+        }
+        
         return super.tableView(tableView, heightForRowAt: indexPath)
     }
     
