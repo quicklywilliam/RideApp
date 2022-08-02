@@ -34,7 +34,7 @@ class RideShareViewController : UIViewController {
     private var dateTimeFormatter: DateFormatter!
 
     @IBOutlet weak var shareView: UIView!
-    @IBOutlet weak var rideSummaryView: RideNotificationView!
+    @IBOutlet weak var rideSummaryView: RideSummaryView!
     @IBOutlet weak var mapView:  MGLMapView!
     
     weak var mapViewController: RouteMapViewController? = nil
@@ -57,7 +57,6 @@ class RideShareViewController : UIViewController {
         for viewController in self.children {
             if (viewController.isKind(of: RouteMapViewController.self)) {
                 if let map = viewController as? RouteMapViewController {
-                    map.insets.top = 50 + (self.rideSummaryView.frame.size.height)
                     self.mapViewController = map
                 }
             }
@@ -115,11 +114,21 @@ class RideShareViewController : UIViewController {
             return
         }
         
-        self.rideSummaryView.dateString = String(format: "%@", self.dateTimeFormatter.string(from: trip.startDate as Date))
-
-        self.rideSummaryView.body = trip.fullDisplayString()
-        self.rideSummaryView.hideControls(false)
-
+        var trophyDicts: [[String: Any]] = []
+        for element in trip.tripTrophies {
+            if let trophy = element as? TripTrophy {
+                var trophyDict: [String: Any] = [:]
+                trophyDict["object"] = trophy
+                trophyDict["trophy_uuid"] = trophy.trophyUUID
+                trophyDict["icon_url_string"] = trophy.iconURLString
+                trophyDict["emoji"] = trophy.displayEmoji
+                trophyDict["description"] = trophy.descriptionText
+                trophyDicts.append(trophyDict)
+            }
+        }
+        
+        rideSummaryView.setTripSummary(tripLength: trip.length, description: trip.displayStringWithTime())
+        rideSummaryView.setTrophies(trophyDicts, animated: false)
     }
     
 }
