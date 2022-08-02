@@ -165,7 +165,7 @@ public class  TripTrophy : NSManagedObject {
                                     
                                     // if they are not reasonably nearby
                                     if !circle.contains(currentLocation.coordinate) {
-                                        break categoryLoop
+                                        continue categoryLoop
                                     }
                                 } else {
                                     break categoryLoop
