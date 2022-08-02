@@ -50,6 +50,7 @@ class TripViewController: UIViewController {
             mapViewController.setSelectedTrip(self.selectedTrip)
         }
         
+        self.updateDrawerBounds()
         self.updateMapViewDisplayBounds()
     }
     
@@ -232,12 +233,15 @@ class TripViewController: UIViewController {
                 }
             }
         }
-
+        
+        updateDrawerBounds()
+    }
+    
+    private func updateDrawerBounds() {
         guard let tripSummaryViewController = self.tripSummaryViewController else {
             return
         }
         
-        // There's some weird stuff with the drawer positioning when the view loads and this is just working around it. We should probably revisit some day.
         let maxY = self.view.frame.size.height - tripSummaryViewController.minY
         UIView.animate(withDuration: 0.3, animations: {
             self.tripSummaryContainerView.frame = CGRect(x: 0, y: maxY, width: self.tripSummaryContainerView.frame.width, height: self.tripSummaryContainerView.frame.height)

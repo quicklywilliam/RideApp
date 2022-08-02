@@ -39,17 +39,15 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     private var timeFormatter : DateFormatter!
     private var dateFormatter : DateFormatter!
     
+    
+    private var padding: CGFloat = 8
     var maxY: CGFloat {
         get {
             guard buttonsView != nil else {
                 return 0
             }
             
-            if let trip = self.selectedTrip, trip.activityType.isMicroMobilityVehicleMode {
-                return statsView2.frame.maxY
-            }
-            
-            return buttonsView.frame.maxY
+            return buttonsView.frame.maxY + padding
         }
     }
     
@@ -58,8 +56,13 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
             guard rideSummaryView != nil else {
                 return 0
             }
+            
+            if let trip = self.selectedTrip, !trip.activityType.isMicroMobilityVehicleMode {
+                return buttonsView.frame.maxY + padding
+            }
+            
             // The lowest we want this view to descend is just enough so the mode shift selection is visible
-            return buttonsView.frame.maxY
+            return rideSummaryView.frame.maxY + padding
         }
     }
 
@@ -69,10 +72,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                 return 0
             }
             
-            if let trip = self.selectedTrip, trip.isInProgress {
-                return rideSummaryView.frame.maxY
-            }
-            return buttonsView.frame.maxY
+            return rideSummaryView.frame.maxY + padding
         }
     }
     
