@@ -135,6 +135,11 @@ public class  TripTrophy : NSManagedObject {
  
         for category in trophyDex.trophyCategories {
         categoryLoop: for definition in category.trophyDefinitions {
+                if definition.encouragementName == nil || definition.encouragementInstructions == nil {
+                    // don't encourage secret trophies
+                    continue categoryLoop
+                }
+                
                 if definition.trophyProgress.count == 0 {
                     switch definition.calculationType {
                     case .totalRideCount:
