@@ -19,6 +19,7 @@ class TripViewController: UIViewController {
     private var feedbackGenerator: NSObject!
     
     @IBOutlet weak var tripSummaryContainerView: UIView!
+    @IBOutlet private var tripSummaryHeightConstraint: NSLayoutConstraint?
     
     weak var tripSummaryViewController: TripSummaryViewController? = nil
     weak var mapViewController: RouteMapViewController? = nil
@@ -67,13 +68,12 @@ class TripViewController: UIViewController {
             self.feedbackGenerator = UIImpactFeedbackGenerator(style: UIImpactFeedbackGenerator.FeedbackStyle.medium)
             (self.feedbackGenerator as! UIImpactFeedbackGenerator).prepare()
         }
-        
+                
         for viewController in self.children {
             if (viewController.isKind(of: MapViewController.self)) {
                 self.mapViewController = viewController as? RouteMapViewController
             } else if (viewController.isKind(of: TripSummaryViewController.self)) {
                 self.tripSummaryViewController = viewController as? TripSummaryViewController
-                NSLayoutConstraint(item: self.tripSummaryContainerView, attribute: .height, relatedBy: NSLayoutConstraint.Relation.equal, toItem: nil, attribute: .notAnAttribute, multiplier: 1, constant: viewController.view.bounds.height).isActive = true
             }
         }
     }
@@ -81,6 +81,13 @@ class TripViewController: UIViewController {
     //
     // MARK: - UIVIewController
     //
+    
+    override func preferredContentSizeDidChange(forChildContentContainer container: UIContentContainer) {
+      super.preferredContentSizeDidChange(forChildContentContainer: container)
+      if (container as? TripSummaryViewController) != nil {
+        tripSummaryHeightConstraint?.constant = container.preferredContentSize.height
+      }
+    }
     
     @IBAction func tappedShare(_: AnyObject) {
         let storyBoard = UIStoryboard(name: "Main", bundle: nil)

@@ -16,6 +16,8 @@ import UIImageColors
 import UIKit
 
 class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
+    @IBOutlet weak var stackView: UIStackView!
+    
     @IBOutlet weak var grabberBarView: UIView!
     @IBOutlet weak var modeSelectorView: ModeSelectorView!
     @IBOutlet weak var rideSummaryView: RideSummaryView!
@@ -26,7 +28,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     @IBOutlet weak var statsView2: UIView!
     
     @IBOutlet weak var weatherLabel: UILabel!
-    @IBOutlet weak var calorieLabel: UILabel!
+    @IBOutlet weak var carbonLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var avgSpeedLabel: UILabel!
     
@@ -86,7 +88,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
         super.viewDidLoad()
         
         self.rideSummaryView.delegate = self
-    
+        self.view.translatesAutoresizingMaskIntoConstraints = false
         
         grabberBarView.layer.cornerRadius = 3
         grabberBarView.clipsToBounds = true
@@ -105,6 +107,12 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
 
     }
     
+    override func viewDidLayoutSubviews() {
+      super.viewDidLayoutSubviews()
+        let targetSize = CGSize(width: self.stackView.frame.size.width, height: self.stackView.frame.size.height)
+        self.preferredContentSize = self.stackView.systemLayoutSizeFitting(targetSize)
+    }
+    
     func reloadUI() {
         self.changeModeLabel.text = "This trip was a " + self.selectedTrip.activityType.noun.lowercased() + "."
 //        if (!modeSelectorView.isHidden) {
@@ -112,27 +120,27 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
 //            return
 //        }
 //
-//        if self.selectedTrip.isInProgress {
-//            if (rideSummaryView.tripLength != self.selectedTrip.length) {
-//                rideSummaryView.setTripSummary(tripLength: self.selectedTrip.length, description: String(format: "Trip started at %@.", self.selectedTrip.timeString()))
-//                rideSummaryView.setRewards([])
-//            }
-//        } else {
-//            var rewardDicts: [[String: Any]] = []
-//            for element in self.selectedTrip.tripTrophies {
-//                if let reward = element as? TripTrophy {
-//                    var rewardDict: [String: Any] = [:]
-//                    rewardDict["object"] = reward
-//                    rewardDict["reward_uuid"] = reward.rewardUUID
-//                    rewardDict["icon_url_string"] = reward.iconURLString
-//                    rewardDict["emoji"] = reward.displaySafeEmoji
-//                    rewardDict["description"] = reward.descriptionText
-//                    rewardDicts.append(rewardDict)
-//                }
-//            }
-//            rideSummaryView.setTripSummary(tripLength: self.selectedTrip.length, description: self.selectedTrip.displayStringWithTime())
-//            rideSummaryView.setRewards(rewardDicts, animated: false)
-//        }
+        if self.selectedTrip.isInProgress {
+            if (rideSummaryView.tripLength != self.selectedTrip.length) {
+                rideSummaryView.setTripSummary(tripLength: self.selectedTrip.length, description: String(format: "Trip started at %@.", self.selectedTrip.timeString()))
+                rideSummaryView.setTrophies([])
+            }
+        } else {
+            var trophyDicts: [[String: Any]] = []
+            for element in self.selectedTrip.tripTrophies {
+                if let trophy = element as? TripTrophy {
+                    var trophyDict: [String: Any] = [:]
+                    trophyDict["object"] = trophy
+                    trophyDict["trophy_uuid"] = trophy.trophyUUID
+                    trophyDict["icon_url_string"] = trophy.iconURLString
+                    trophyDict["emoji"] = trophy.displayEmoji
+                    trophyDict["description"] = trophy.descriptionText
+                    trophyDicts.append(trophyDict)
+                }
+            }
+            rideSummaryView.setTripSummary(tripLength: self.selectedTrip.length, description: self.selectedTrip.displayStringWithTime())
+            rideSummaryView.setTrophies(trophyDicts, animated: true)
+        }
         
 //        if (self.selectedTrip != nil) {
 //            let trip = self.selectedTrip
@@ -149,11 +157,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
                     avgSpeedLabel.text = "--"
                 }
 
-                if let calories = self.selectedTrip.calories {
-                    calorieLabel.text = String(format: "%0.fcal", calories)
-                } else {
-                    calorieLabel.text = "--"
-                }
+                carbonLabel.text = String(format: "%.1fkg", (self.selectedTrip.length.miles * 404)/1000)
 
                 statsView.isHidden = false
                 statsView2.isHidden = false
@@ -190,11 +194,7 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     //
     // MARK: - UIVIewController
     //
-    
-    override func viewDidLayoutSubviews() {
-        NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
-    }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
@@ -250,27 +250,6 @@ class TripSummaryViewController: UIViewController, RideSummaryViewDelegate {
     //
     // MARK: - UI Actions
     //
-    
-    @IBAction func changeMode(_: AnyObject) {
-//        CATransaction.begin()
-//        let transition = CATransition()
-//        transition.duration = 0.5
-//        transition.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
-//        transition.type = CATransitionType.reveal
-//        transition.subtype = CATransitionSubtype.fromRight
-//
-//        self.buttonsView.layer.add(transition, forKey: "transition")
-//
-//        self.modeSelectorView.selectedSegmentIndex = UISegmentedControl.noSegment
-//        self.modeSelectorView.isHidden = false
-//        self.changeModeButton.isHidden = false
-//        self.changeModeLabel.isHidden = true
-//        CATransaction.commit()
-//
-//        NotificationCenter.default.post(name: Notification.Name(rawValue: "TripSummaryViewDidChangeHeight"), object: nil)
-        
-        // Upload this trip to the server
-    }
 
     @IBAction func selectedNewMode(_: AnyObject) {
         self.didSelectMode()
