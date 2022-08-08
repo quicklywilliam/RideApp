@@ -419,7 +419,13 @@ public class APIClient {
 #endif
         route_data.append(route_dict)
         
-        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+        
+        var headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+        // for some reason configuring headers on the session fails.
+        for (key,value) in SessionManager.defaultHTTPHeaders {
+            headers[key] = value
+        }
+        
         let parameters: [String: Any] = ["trips": route_data]
         DDLogInfo("Uploading route…")
         

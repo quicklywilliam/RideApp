@@ -15,18 +15,28 @@ import SwiftyJSON
 public class AppAPIClient {
     public static let shared = AppAPIClient()
     
+    private class var authenticatedHeaders: [String: String]  {
+        var headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
+
+        // for some reason configuring headers on the session fails.
+        for (key,value) in SessionManager.defaultHTTPHeaders {
+            headers[key] = value
+        }
+        
+        return headers
+    }
+    
     public func reclassifyTrip(_ trip: Trip) {
         let trip_dict: [String: Any] = [
             "id": trip.uuid,
             "mode": trip.activityType.noun,
         ]
         
-        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
         DDLogInfo("Reclassifying trip with id " + trip.uuid)
         let url = URL.init(string: "https://api.ridereport.com/v2/rideapp/trips")!.appendingPathComponent(trip.uuid)
         
         
-        Alamofire.request(url, method:.put, parameters: trip_dict,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+        Alamofire.request(url, method:.put, parameters: trip_dict,encoding: JSONEncoding.default, headers: AppAPIClient.authenticatedHeaders) .responseString { (response) in
             switch response.result {
             case .success(_):
                 DDLogInfo("Trip reclassified")
@@ -47,11 +57,9 @@ public class AppAPIClient {
             "bike_type": profile.bikeType.rawValue
         ]
         
-        let headers = ["Authorization": "5f42226a-a103-4c6b-9cc9-9def80e60b7c", "Content-Type": "application/json"]
         let url = URL.init(string: "https://api.ridereport.com/v2/rideapp/profiles")!
 
-
-        Alamofire.request(url, method:.post, parameters: profileDict,encoding: JSONEncoding.default, headers: headers) .responseString { (response) in
+        Alamofire.request(url, method:.post, parameters: profileDict,encoding: JSONEncoding.default, headers: AppAPIClient.authenticatedHeaders) .responseString { (response) in
             switch response.result {
             case .success(_):
                 DDLogInfo("Updating profile")
