@@ -171,7 +171,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         DispatchQueue.main.async {
             // This happens last of all, after TripsManager has started and the Trophydex has loaded, etc.
-            RouteRecorder.shared.closeOpenRoutes()
+            RouteRecorder.shared.routeManager.closeOpenRoutes()
         }
         
         return true

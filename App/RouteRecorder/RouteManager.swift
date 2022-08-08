@@ -137,7 +137,7 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         self.stupidFuckingApplePermissionDialogTimeoutTimer = nil
     }
     
-    func closeOpenRoutes() {
+    public func closeOpenRoutes() {
         for route in Route.openRoutes() {
             if (route.locations.count <= 6) {
                 // if it doesn't more than 3 points, toss it.
