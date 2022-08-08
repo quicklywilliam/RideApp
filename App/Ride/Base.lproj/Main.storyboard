@@ -1139,11 +1139,6 @@
                     <navigationItem key="navigationItem" id="z4R-cX-Dk7">
                         <nil key="title"/>
                         <barButtonItem key="backBarButtonItem" title="Rides" id="V2k-Ia-Opv"/>
-                        <barButtonItem key="rightBarButtonItem" systemItem="action" id="TJ0-yy-Ox4">
-                            <connections>
-                                <action selector="tappedShare:" destination="A5D-RC-UCB" id="xH9-aj-EyG"/>
-                            </connections>
-                        </barButtonItem>
                     </navigationItem>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <nil key="simulatedBottomBarMetrics"/>
