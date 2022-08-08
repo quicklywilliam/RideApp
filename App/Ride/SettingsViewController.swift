@@ -282,7 +282,8 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
         let osNumber = UIDevice.current.systemVersion
         let phoneModel = UIDevice.current.deviceModel()
-        let body = String(format: "Tell us briefly what happened.\n\n\n\n\n=====================\n Version:%@ (%@)\niOS Version: %@\niPhone Model: %@", versionNumber, buildNumber, osNumber, phoneModel!)
+        let uidToken = Profile.profile().userId.uuidString
+        let body = String(format: "Tell us briefly what happened.\n\n\n\n\n=====================\n Version:%@ (%@)\niOS Version: %@\niPhone Model: %@\nToken: %@", versionNumber, buildNumber, osNumber, phoneModel!, uidToken)
         
         let composer = MFMailComposeViewController()
         composer.setToRecipients(["ridesupport@ridereport.com"])
