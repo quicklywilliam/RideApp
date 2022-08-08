@@ -143,8 +143,8 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
     
     private func closeOpenRoutes() {
         for route in Route.openRoutes() {
-            if (route.locations.count <= 3) {
-                // if it doesn't more than 3 points, toss it.
+            if (route.locations.count <= 6) {
+                // if it doesn't more than 6 points, toss it.
                 DDLogInfo("Canceling route with fewer than 3 locations")
                 route.cancel()
             } else if !route.isClosed {

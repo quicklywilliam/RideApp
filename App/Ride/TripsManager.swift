@@ -88,6 +88,5 @@ class TripsManager : NSObject, RouteRecorderDelegate {
     private func startup() {
         RouteRecorder.shared.delegate = self
         OpenWeatherMapKit.initialize(withAppId: "e14ad136dff5b996a0cd755a398dcf74")
-        
     }
 }
