@@ -151,6 +151,7 @@ class SetupViewController: UINavigationController  {
         Profile.profile().hasCompletedSetup = true
         CoreDataManager.shared.saveContext()
         AppAPIClient.shared.syncProfile(Profile.profile())
+        AppAPIClient.shared.getTrophydex()
         
         let lastPage = self.myViewControllers.last!
         lastPage.childViewControllerWillPresent(userInfo)

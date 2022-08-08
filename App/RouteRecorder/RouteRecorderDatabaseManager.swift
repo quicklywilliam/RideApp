@@ -45,6 +45,16 @@ class RouteRecorderDatabaseManager {
     }
     
     private func startup () {
+        // clean up open route
+        for route in Route.openRoutes() {
+            if (route.locationCount() <= 6) {
+                // if it doesn't more than 6 points, toss it.
+                route.cancel()
+            } else if !route.isClosed {
+                route.close()
+            }
+        }
+        
         self.saveContext()
         self.isStartingUp = false
         NotificationCenter.default.post(name: Notification.Name(rawValue: "RouteRecorderDatabaseManagerDidStartup"), object: nil)

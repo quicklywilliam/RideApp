@@ -92,10 +92,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 
         // Start Managers. The order matters!
         CoreDataManager.startup()
-        
-        if !Trophydex.reloadTrophydexCache() {
-            AppAPIClient.shared.getTrophydex()
-        }
 
 #if DEBUG
     if ProcessInfo.processInfo.environment["USE_TEST_MODE"] != nil {
@@ -165,6 +161,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // For new users, we wait to start permission-needing managers
             // This avoids immediately presenting the privacy permission dialogs.
             NotificationManager.startup()
+            if !Trophydex.reloadTrophydexCache() {
+                AppAPIClient.shared.getTrophydex()
+            }
             self.transitionToMainNavController()
         } else {
             // Otherwise SetupPermissionsViewController starts up the permission-needing managers
