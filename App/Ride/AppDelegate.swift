@@ -129,7 +129,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             launchedFromBackground = true
         }
         RouteRecorder.shared.routeManager.startup(launchedFromBackground)
-
         TripsManager.startup()
         
         if #available(iOS 10.0, *) {
@@ -168,6 +167,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         } else {
             // Otherwise SetupPermissionsViewController starts up the permission-needing managers
             self.transitionToSetup()
+        }
+        
+        DispatchQueue.main.async {
+            // This happens last of all, after TripsManager has started and the Trophydex has loaded, etc.
+            RouteRecorder.shared.closeOpenRoutes()
         }
         
         return true

@@ -78,10 +78,6 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         
         self.routeRecorder.locationManager.activityType = CLActivityType.fitness
         self.routeRecorder.locationManager.pausesLocationUpdatesAutomatically = false
-        
-        DispatchQueue.main.async {
-            self.closeOpenRoutes()
-        }
     }
     
     public func requestWhenInUseAuthorization(handler: @escaping ()->Void = {() in }) {
@@ -141,9 +137,9 @@ public class RouteManager : NSObject, CLLocationManagerDelegate {
         self.stupidFuckingApplePermissionDialogTimeoutTimer = nil
     }
     
-    private func closeOpenRoutes() {
+    func closeOpenRoutes() {
         for route in Route.openRoutes() {
-            if (route.locations.count <= 3) {
+            if (route.locations.count <= 6) {
                 // if it doesn't more than 3 points, toss it.
                 DDLogInfo("Canceling route with fewer than 3 locations")
                 route.cancel()
