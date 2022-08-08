@@ -8,7 +8,6 @@
 
 import Foundation
 import SwiftyJSON
-import Mixpanel
 
 import UIKit
 
@@ -26,8 +25,6 @@ class BikeShopTableViewController: UITableViewController {
         }
         let bikeShopJson = try? JSON(data: jsonData)
         self.bikeShops = bikeShopJson!["stores"].object as! Array<[String: Any]>
-        
-        Mixpanel.mainInstance().track(event: "Opened bike shop picker")
         
         self.tableView.backgroundColor = ColorPallete.shared.navBarBackgroundColor
     

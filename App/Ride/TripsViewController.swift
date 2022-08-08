@@ -15,7 +15,6 @@ import CocoaLumberjack
 import StoreKit
 import Alamofire
 import CoreLocation
-import Mixpanel
 
 // FIXME: comparison operators with optionals were removed from the Swift Standard Libary.
 // Consider refactoring the code to use the non-optional operators.
@@ -81,8 +80,6 @@ class TripsViewController: UIViewController, UITableViewDataSource, UITableViewD
         if #available(iOS 15.0, *) {
             self.tableView.sectionHeaderTopPadding = 0
         }
-        
-        Mixpanel.mainInstance().track(event: "Opened trips table")
         
         NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: "SkinTonesChangedNotification"), object: nil, queue: nil) {[weak self] (notification : Notification) -> Void in
             self?.tableView.reloadData()

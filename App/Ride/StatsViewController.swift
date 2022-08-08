@@ -16,7 +16,6 @@ import CocoaLumberjack
 import CoreLocation
 import CoreData
 import UIImageColors
-import Mixpanel
 
 extension Date: Strideable {
     public func distance(to other: Date) -> TimeInterval {
@@ -150,9 +149,6 @@ class StatsViewController: UIViewController, ChartViewDelegate {
         self.bobbleChickView.addGestureRecognizer(tapRecognizer)
         
         seriesSegment.selectedSegmentIndex = 0
-        
-        Mixpanel.mainInstance().track(event: "Opened stats view")
-        
     }
     
     

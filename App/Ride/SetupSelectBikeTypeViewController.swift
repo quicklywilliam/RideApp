@@ -9,7 +9,6 @@
 import Foundation
 import UIImageColors
 import UIKit
-import Mixpanel
 
 class SetupSelectBikeTypeViewController: SetupChildViewController {
     @IBOutlet weak var bikeLabel: UILabel!
@@ -53,15 +52,10 @@ class SetupSelectBikeTypeViewController: SetupChildViewController {
         self.skipButton.setTitleColor(.black, for: .normal)
         self.skipButton.layer.cornerRadius = 10.0
         self.skipButton.isEnabled = true
-        
-        Mixpanel.mainInstance().track(event: "Started select bike type form")
     }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-    }
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        Mixpanel.mainInstance().track(event: "Finished select bike type form", properties:["selectedBikeTypeOption":Int(Profile.profile().bikeType.rawValue)])
     }
     
     @IBAction func ebikeButtonPressed(_ sender: Any) {

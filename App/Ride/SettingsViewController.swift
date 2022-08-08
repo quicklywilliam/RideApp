@@ -9,7 +9,6 @@
 import Foundation
 import MessageUI
 import RouteRecorder
-import Mixpanel
 
 class SettingsViewController: UITableViewController, MFMailComposeViewControllerDelegate {
     @IBOutlet weak var pauseResueTableViewCell: UITableViewCell!
@@ -34,8 +33,6 @@ class SettingsViewController: UITableViewController, MFMailComposeViewController
         
         self.tableView.estimatedSectionHeaderHeight = 18.0
         self.tableView.estimatedSectionFooterHeight = 18.0
-        
-        Mixpanel.mainInstance().track(event: "Opened settings view")
     }
     
     override func viewWillAppear(_ animated: Bool) {

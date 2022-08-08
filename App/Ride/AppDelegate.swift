@@ -13,8 +13,6 @@ import CoreData
 import CoreMotion
 import CocoaLumberjack
 import Mapbox
-import Rollbar
-import Mixpanel
 import SystemConfiguration
 
 #if DEBUG
@@ -39,27 +37,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let config: RollbarConfiguration = RollbarConfiguration()
-        config.environment = "production"
 #if DEBUG
-        config.environment = "development"
-        
         // setup Ride Report to log to Xcode if available
         if let logger = DDTTYLogger.sharedInstance {
             DDLog.add(logger)
             logger.colorsEnabled = true
         }
-#endif
-
-#if !targetEnvironment(simulator)
-        // Setup rollbar for crash reporting
-        Rollbar.initWithAccessToken("c207bed7d34f4db6b0245ad9d0783130", configuration: config)
-        // Setup mixpanel for event tracking
-        Mixpanel.initialize(token: "b3a579ad95730c6a7950739511e01e09")
-        Mixpanel.mainInstance().flushOnBackground = false
-        Mixpanel.mainInstance().flushInterval = 0
-#else
-        Mixpanel.initialize(token: "")
 #endif
 
         self.fileLogger = DDFileLogger()
@@ -145,8 +128,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Instantiate user profile
         let profile = Profile.profile()
         APIClient.userID = profile.userId.uuidString
-        // Identify the user with mixpanel after we've initted the profile
-        Mixpanel.mainInstance().identify(distinctId: profile.userId.uuidString)
         
         if (UserDefaults.standard.bool(forKey: "hasSeenSetup")) {
             // migration path for old versions of the app
@@ -245,16 +226,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func applicationWillEnterForeground(_ application: UIApplication) {
-        // Send any queued events to mixpanel
-        Mixpanel.mainInstance().flush()
-        
         // Upsert the profile to the server whenever the app is entering the foreground
         AppAPIClient.shared.syncProfile(Profile.profile())
-    }
-    
-    func applicationDidEnterBackground(_ application: UIApplication) {
-        // Send any queued events to mixpanel once when backgrounding the app
-        Mixpanel.mainInstance().flush()
     }
    
     func applicationWillTerminate(_ application: UIApplication) {

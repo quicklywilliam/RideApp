@@ -7,15 +7,10 @@
 //
 
 import Foundation
-import Mixpanel
 
 class SetupFinishedViewController: SetupChildViewController {
     
     @IBOutlet weak var helperTextLabel : UILabel!
-    
-    override func viewDidLoad() {
-        Mixpanel.mainInstance().track(event: "Finished setup")
-    }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)

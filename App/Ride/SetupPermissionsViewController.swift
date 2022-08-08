@@ -8,7 +8,6 @@
 
 import Foundation
 import RouteRecorder
-import Mixpanel
 import UIImageColors
 
 enum CurrentPermissionAsk {
@@ -21,15 +20,6 @@ enum CurrentPermissionAsk {
     case sayFinished
     case finished
 }
-
-var mixpanelAuthStatusMapping = [
-    0: "notDetermined",
-    1: "restricted",
-    2: "denied",
-    3: "authorizedAlways",
-    4: "authorizedWhenInUse"
-]
-
 
 class SetupPermissionsViewController: SetupChildViewController {
     @IBOutlet weak var helperTextLabel : UILabel!
@@ -51,16 +41,9 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestNotificationsPermission() {
-        Mixpanel.mainInstance().track(event: "Started notifications permissions setup", properties:[
-            "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
-        ])
         self.helperTextLabel.delay(1.0) {
             NotificationManager.startup() { (status) in
                 DispatchQueue.main.async {
-                    Mixpanel.mainInstance().track(event: "Finished notifications permissions setup", properties:[
-                        "notificationAuthorizationStatus":String(describing:NotificationManager.lastAuthorizationStatus)
-                    ])
-                    
                     if (status == .denied) {
                         let alertController = UIAlertController(title: "Notifications are disabled", message: "Ride App needs permission to send notifications to deliver trip reports to your lock screen.", preferredStyle: UIAlertController.Style.alert)
                         alertController.addAction(UIAlertAction(title: "Go to Notification Settings", style: UIAlertAction.Style.default) { (_) in
@@ -88,19 +71,10 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestWhenInUseLocationPermission() {
-        let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
-        Mixpanel.mainInstance().track(event: "Started location when in use permissions setup", properties:[
-            "locationAuthorizationStatus":authStrValue
-        ])
         self.currentPermissionsAsk = .askedForLocationWhenInUse
         
         self.helperTextLabel.delay(0.5) {
             RouteRecorder.shared.routeManager.requestWhenInUseAuthorization() {
-                let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
-                Mixpanel.mainInstance().track(event: "Finished location when in use permissions setup", properties:[
-                    "locationAuthorizationStatus":finalAuthStrValue
-                ])
-                
                 if (RouteManager.authorizationStatus() == .denied || RouteManager.authorizationStatus() == .restricted) {
                     self.askUserToCorrectLocationPermissions()
                 } else {
@@ -143,19 +117,10 @@ class SetupPermissionsViewController: SetupChildViewController {
     }
     
     private func requestAlwaysAllowLocationPermission() {
-        let authStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
-        Mixpanel.mainInstance().track(event: "Started location always permissions setup", properties:[
-            "locationAuthorizationStatus":authStrValue
-        ])
         self.currentPermissionsAsk = .askedForLocationAlways
         
         self.helperTextLabel.delay(0.5) {
             RouteRecorder.shared.routeManager.requestAlwaysAllowAuthorization() {
-                let finalAuthStrValue = mixpanelAuthStatusMapping[Int(RouteManager.authorizationStatus().rawValue)]
-                Mixpanel.mainInstance().track(event: "Finished location always permissions setup", properties:[
-                    "locationAuthorizationStatus":finalAuthStrValue
-                ])
-                
                 if (RouteManager.authorizationStatus() == .denied || RouteManager.authorizationStatus() == .restricted || RouteManager.authorizationStatus() == .authorizedWhenInUse) {
                     self.askUserToCorrectLocationPermissions()
                 } else {

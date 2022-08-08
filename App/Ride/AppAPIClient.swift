@@ -10,7 +10,6 @@ import Foundation
 import CocoaLumberjack
 import Alamofire
 import CoreData
-import Mixpanel
 import SwiftyJSON
 
 public class AppAPIClient {
@@ -56,13 +55,6 @@ public class AppAPIClient {
             switch response.result {
             case .success(_):
                 DDLogInfo("Updating profile")
-                // Set properties on mixpanel user after we save the profile
-                Mixpanel.mainInstance().people.set(properties: [
-                    "user_id":profile.userId.uuidString,
-                    "purchase_store":profile.purchaseStore,
-                    "denver_subsidy_program_member": profile.denverSubsidyProgramMember,
-                    "bike_type": Int(profile.bikeType.rawValue)
-                ])
 
             case .failure(let error):
                 DDLogWarn(String(format: "Error syncing profile: %@", error as CVarArg))
